@@ -265,14 +265,14 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   var Y = window.YardMath, $ = function (id) { return document.getElementById(id); }, svg = $('map'), NS = 'http://www.w3.org/2000/svg';
   var KEY = 'yardMap', AIR_FT = 400, NAMES = { bed: 'Bed', patio: 'Patio', house: 'House', tree: 'Tree', scan: 'Scan', fence: 'Fence' }, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var TIPS = {
-    select: 'Click something to change it. Drag it to move it, or drag the map to look around.',
+    select: 'Click something to change it. Drag it to move it, or drag the map to look around.', shape: 'Drag a corner to move it. Drag a small dot between corners to add one. To remove a corner, click it, then press Delete.', size: 'Drag the round handle on the edge to size the tree. Drag anywhere else on it to move it.',
     bed: 'Click each corner of the bed. Click the first corner again, or press Enter, to finish.',
     patio: 'Click each corner. Click the first corner again, or press Enter, to finish.',
     house: 'Click each corner of the house. Click the first corner again, or press Enter, to finish.',
     fence: 'Click each corner or end of the fence. Double-click, or press Enter, to finish.', match: '',
     tree: 'Click where the trunk is.', measure: 'Click two points to measure between them.', scale: 'Click both ends of something you know the length of, like a fence or a driveway.'
   };
-  var doc = { bg: null, origin: null, objs: [] }, view = { x: -60, y: -60, s: 5 }, tool = 'select', sel = null, pts = [], hover = null, past = [], future = [], measured = null, nextId = 1;
+  var doc = { bg: null, origin: null, objs: [] }, view = { x: -60, y: -60, s: 5 }, tool = 'select', sel = null, pts = [], hover = null, past = [], future = [], measured = null, nextId = 1, selV = null, doneAt = 0;
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function r1(n) { return (Math.round(n * 10) / 10).toLocaleString(undefined, { maximumFractionDigits: 1 }); }
@@ -283,7 +283,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
 
   // ---------- history and saving ----------
   function mark() { past.push(JSON.stringify(doc.objs)); if (past.length > 100) past.shift(); future = []; }
-  function step(from, to) { if (!from.length) return; to.push(JSON.stringify(doc.objs)); doc.objs = JSON.parse(from.pop()); if (!get(sel)) sel = null; changed(); }
+  function step(from, to) { if (!from.length) return; to.push(JSON.stringify(doc.objs)); doc.objs = JSON.parse(from.pop()); selV = null; if (!get(sel)) sel = null; changed(); }
   var saveT;
   function changed() { render(); panel(); clearTimeout(saveT); saveT = setTimeout(store, 300); }
   function store() {
@@ -335,11 +335,14 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   function sx(p) { return [(p[0] - view.x) * view.s, (p[1] - view.y) * view.s]; }
   function world(e) { var b = svg.getBoundingClientRect(); return [(e.clientX - b.left) / view.s + view.x, (e.clientY - b.top) / view.s + view.y]; }
   function path(p) { return p.map(function (q) { return sx(q).map(function (n) { return n.toFixed(1); }).join(','); }).join(' '); }
-  function edges(g, p, open) {
+  function edges(g, p, open, off) {
+    var c = off ? sx(open ? along(p) : Y.mid(p)) : null;
     for (var i = 0; i < p.length - (open ? 1 : 0); i++) {
       var q = p[(i + 1) % p.length], a = sx(p[i]), b = sx(q);
       if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 56) continue;
-      g.appendChild(el('text', { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 + 4, 'class': 'lab' }, r1(Y.dist(p[i], q)) + ' ft'));
+      var L = Math.hypot(a[0] - b[0], a[1] - b[1]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, nx = 0, ny = 0;
+      if (off) { nx = -(b[1] - a[1]) / L; ny = (b[0] - a[0]) / L; if ((mx - c[0]) * nx + (my - c[1]) * ny < 0) { nx = -nx; ny = -ny; } nx *= 30; ny *= 20; }
+      g.appendChild(el('text', { x: mx + nx, y: my + ny + 4, 'class': 'lab' }, r1(Y.dist(p[i], q)) + ' ft'));
     }
   }
   function render() {
@@ -351,6 +354,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       for (x = Math.ceil(view.x / st) * st; x < view.x + W / view.s; x += st) f.appendChild(el('line', { x1: (x - view.x) * view.s, x2: (x - view.x) * view.s, y1: 0, y2: H, stroke: C('grid'), 'stroke-width': 0.5 }));
       for (y = Math.ceil(view.y / st) * st; y < view.y + H / view.s; y += st) f.appendChild(el('line', { y1: (y - view.y) * view.s, y2: (y - view.y) * view.s, x1: 0, x2: W, stroke: C('grid'), 'stroke-width': 0.5 }));
     }
+    var shaping = !!(get(sel) && get(sel).pts); // scan names step aside while a shape shows its lengths
     ['house', 'patio', 'bed', 'fence', 'tree', 'scan'].forEach(function (type) {
       doc.objs.forEach(function (o) {
         if (o.type !== type) return;
@@ -360,19 +364,28 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
           if (fence) [[18, 'transparent'], [on ? 9 : 7, line.stroke], [4, C('fence')]].forEach(function (w) { g.appendChild(el('polyline', { points: path(o.pts), fill: 'none', stroke: w[1], 'stroke-width': w[0], 'stroke-linejoin': 'round', 'pointer-events': 'stroke' })); });
           else g.appendChild(el('polygon', Object.assign({ points: path(o.pts), fill: C(type), 'fill-opacity': tool === 'match' ? 0.1 : type === 'bed' ? 0.6 : 0.55 }, line)));
           var c = sx(middle(o)); if (fence) c[1] += 16;
-          if (on) edges(g, o.pts, fence);
-          if (type !== 'house' || on) g.appendChild(el('text', { x: c[0], y: c[1] + 4, 'class': 'lab' }, short(o.name)));
-          if (on && tool === 'select') o.pts.forEach(function (p, i) { var q = sx(p); g.appendChild(el('circle', { cx: q[0], cy: q[1], r: 8, fill: C('halo'), stroke: C('sel'), 'stroke-width': 3, 'data-v': i })); });
+          if (on) edges(g, o.pts, fence, true);
+          if (fence ? !on : type !== 'house' || on) g.appendChild(el('text', { x: c[0], y: c[1] + 4, 'class': 'lab' }, short(o.name)));
+          if (on && tool === 'select') {
+            o.pts.forEach(function (p, i) {
+              if (fence && i === o.pts.length - 1) return;
+              var a = sx(p), b = sx(o.pts[(i + 1) % o.pts.length]); if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 44) return;
+              g.appendChild(el('circle', { cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, r: 12, fill: 'transparent', 'data-m': i, style: 'cursor:copy' }));
+              g.appendChild(el('circle', { cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, r: 5, fill: C('sel'), stroke: C('halo'), 'stroke-width': 2, 'pointer-events': 'none' }));
+            });
+            o.pts.forEach(function (p, i) { var q = sx(p); g.appendChild(el('circle', { cx: q[0], cy: q[1], r: i === selV ? 10 : 8, fill: i === selV ? C('sel') : C('halo'), stroke: i === selV ? C('halo') : C('sel'), 'stroke-width': 3, 'data-v': i, style: 'cursor:move' })); });
+          }
         } else if (type === 'tree') {
           var t = sx([o.x, o.y]);
           g.appendChild(el('circle', Object.assign({ cx: t[0], cy: t[1], r: Math.max(6, o.r * view.s), fill: C('tree'), 'fill-opacity': 0.35 }, line, o.evergreen ? {} : { 'stroke-dasharray': '7 5' })));
           g.appendChild(el('circle', { cx: t[0], cy: t[1], r: 5, fill: C('tree'), stroke: C('halo'), 'stroke-width': 2 }));
           g.appendChild(el('text', { x: t[0], y: t[1] + 20, 'class': 'lab' }, short(o.name)));
+          if (on && tool === 'select') { var R = Math.max(6, o.r * view.s); g.appendChild(el('text', { x: t[0], y: t[1] - 12, 'class': 'lab' }, r1(o.r * 2) + ' ft across')); g.appendChild(el('circle', { cx: t[0] + R, cy: t[1], r: 9, fill: C('halo'), stroke: C('sel'), 'stroke-width': 3, 'data-r': 1, style: 'cursor:ew-resize' })); }
         } else {
           var s = sx([o.x, o.y]);
           g.appendChild(el('circle', { cx: s[0], cy: s[1], r: 19, fill: C('halo'), stroke: on ? C('sel') : C('ink'), 'stroke-width': on ? 5 : 3, 'stroke-dasharray': o.placed ? 'none' : '5 4' }));
           g.appendChild(el('text', { x: s[0], y: s[1] + 5, 'class': 'lab' }, r1(o.sun) + 'h'));
-          g.appendChild(el('text', { x: s[0], y: s[1] + 36, 'class': 'lab' }, short(o.name) + (o.placed ? '' : ' (drag me)')));
+          if (!shaping || !o.placed) g.appendChild(el('text', { x: s[0], y: s[1] + 36, 'class': 'lab' }, short(o.name) + (o.placed ? '' : ' (drag me)')));
         }
         f.appendChild(g);
       });
@@ -437,7 +450,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       else if (o.pts) h += '<dl><dt>Size</dt><dd>' + r1(Y.area(o.pts)) + ' sq ft</dd></dl>';
       if (o.type === 'tree') h += '<label for="f-wide">Branches spread (ft across)</label><input id="f-wide" type="number" min="1" max="200" step="1" value="' + o.r * 2 + '"><label class="check"><input id="f-ever" type="checkbox"' + (o.evergreen ? ' checked' : '') + '> Keeps its leaves in winter</label>';
       if (o.type === 'scan') h += scanFacts(o);
-      d.innerHTML = h + '<div class="row"><button id="f-del" class="btn" type="button">Delete</button></div>';
+      d.innerHTML = h + '<div class="row">' + (o.pts && selV != null ? '<button id="f-corner" class="btn" type="button">Remove this corner</button>' : '') + '<button id="f-del" class="btn" type="button">Delete ' + NAMES[o.type].toLowerCase() + '</button></div>';
       wireDetail(o);
       if (had && $(had)) $(had).focus();
     } else d.innerHTML = '';
@@ -470,6 +483,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     on('f-tall', 'change', function () { mark(); o.tall = n(this, 0, 40, o.tall); changed(); });
     on('f-ever', 'change', function () { mark(); o.evergreen = this.checked; changed(); });
     on('f-ok', 'click', function () { mark(); o.placed = true; changed(); $('f-name').focus(); });
+    on('f-corner', 'click', dropCorner);
     on('f-del', 'click', remove);
   }
   function remove() {
@@ -480,6 +494,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
 
   // ---------- tools ----------
   function setTool(t) {
+    selV = null;
     tool = t; pts = []; hover = null; measured = null; if (t !== 'select') sel = null;
     svg.classList.toggle('draw', t !== 'select'); $('tip').textContent = TIPS[t]; if (t !== 'scale') $('scaleBox').hidden = true;
     document.querySelectorAll('[data-tool]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tool === t); });
@@ -488,7 +503,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   function add(o) { mark(); o.id = nextId++; o.name = o.name || freshName(o.type); if (o.type === 'bed') { o.mulch = 3; o.soil = 0; } if (o.type === 'fence') o.tall = 6; doc.objs.push(o); return o; }
   function finish() {
     if (pts.length < (tool === 'fence' ? 2 : 3)) { $('tip').textContent = tool === 'fence' ? 'A fence needs at least two points.' : 'A shape needs at least three corners.'; return; }
-    var o = add({ type: tool, pts: pts }); setTool('select'); sel = o.id; changed();
+    var o = add({ type: tool, pts: pts }); setTool('select'); sel = o.id; doneAt = Date.now(); changed(); tip();
   }
   function snap(p) { return pts.length > 1 ? Y.square(pts[pts.length - 2], pts[pts.length - 1], p) : p; }
   // Lining up a new picture: pair a corner in the picture with the same corner on the map, twice. The first pair moves it, the second sizes it.
@@ -530,7 +545,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     svg.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]);
     if (ptr.size === 2) { drag = null; return; }
     var g = e.target.closest('[data-id]'), o = g && tool === 'select' ? get(+g.dataset.id) : null;
-    drag = { from: [e.clientX, e.clientY], vx: view.x, vy: view.y, moved: false, o: o, v: e.target.dataset.v, was: o ? JSON.stringify(o) : null };
+    drag = { from: [e.clientX, e.clientY], vx: view.x, vy: view.y, moved: false, o: o, v: e.target.dataset.v, m: e.target.dataset.m, r: e.target.dataset.r, was: o ? JSON.stringify(o) : null };
   });
   svg.addEventListener('pointermove', function (e) {
     if (ptr.has(e.pointerId) && ptr.size === 2) {
@@ -543,19 +558,34 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     if (!drag) { if (pts.length) { hover = tool === 'measure' || tool === 'scale' || tool === 'match' ? world(e) : snap(world(e)); render(); } return; }
     var dx = e.clientX - drag.from[0], dy = e.clientY - drag.from[1];
     if (!drag.moved && Math.hypot(dx, dy) < 6) return;
-    if (!drag.moved) { drag.moved = true; if (drag.o) { mark(); sel = drag.o.id; } }
+    if (!drag.moved) {
+      drag.moved = true;
+      if (drag.o) { if (drag.m == null) mark(); if (sel !== drag.o.id) selV = null; sel = drag.o.id; if (drag.m != null) { drag.v = addCorner(drag.o, +drag.m); drag.was = JSON.stringify(drag.o); } else if (drag.v != null) selV = +drag.v; }
+    }
     if (!drag.o) { view.x = drag.vx - dx / view.s; view.y = drag.vy - dy / view.s; render(); return; }
     var w = JSON.parse(drag.was), o = drag.o, fx = dx / view.s, fy = dy / view.s;
-    if (drag.v != null) o.pts[+drag.v] = [w.pts[+drag.v][0] + fx, w.pts[+drag.v][1] + fy];
+    if (drag.r) { var at = world(e); o.r = Math.min(100, Math.max(0.5, Math.round(Y.dist([o.x, o.y], at) * 2) / 2)); }
+    else if (drag.v != null) o.pts[+drag.v] = [w.pts[+drag.v][0] + fx, w.pts[+drag.v][1] + fy];
     else if (o.pts) o.pts = w.pts.map(function (p) { return [p[0] + fx, p[1] + fy]; });
     else { o.x = w.x + fx; o.y = w.y + fy; if (o.type === 'scan') o.placed = true; }
     render();
   });
+  function tip() { var o = get(sel); $('tip').textContent = !o ? TIPS.select : o.pts ? TIPS.shape : o.type === 'tree' ? TIPS.size : TIPS.select; }
+  function addCorner(o, i) { mark(); var a = o.pts[i], b = o.pts[(i + 1) % o.pts.length]; o.pts.splice(i + 1, 0, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]); selV = i + 1; return i + 1; }
+  function dropCorner() {
+    var o = get(sel); if (!o || !o.pts || selV == null) return;
+    if (o.pts.length <= (o.type === 'fence' ? 2 : 3)) { $('tip').textContent = o.type === 'fence' ? 'A fence needs at least two points.' : 'A shape needs at least three corners.'; return; }
+    mark(); o.pts.splice(selV, 1); selV = null; changed(); $('tip').textContent = 'Corner removed. Undo brings it back.'; svg.focus();
+  }
   function up(e) {
     ptr.delete(e.pointerId); var d = drag; drag = null; if (!d) return;
-    if (d.moved) { if (d.o) changed(); return; }
+    if (d.moved) { if (d.o) { changed(); if (tool === 'select') tip(); } return; }
     if (e.type === 'pointercancel') return;
-    if (tool === 'select') { sel = d.o ? d.o.id : null; $('tip').textContent = TIPS.select; render(); panel(); } else click(world(e));
+    if (tool === 'select') {
+      if (Date.now() - doneAt < 400) return; // second half of the double click that finished a shape
+      if (d.o && d.m != null) { addCorner(d.o, +d.m); changed(); tip(); return; }
+      selV = d.o && d.o.id === sel && d.v != null ? +d.v : null; sel = d.o ? d.o.id : null; tip(); render(); panel();
+    } else click(world(e));
   }
   svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
   svg.addEventListener('wheel', function (e) { e.preventDefault(); zoom(Math.exp(-Math.max(-100, Math.min(100, e.deltaY)) * 0.002), e.clientX, e.clientY); }, { passive: false });
@@ -579,13 +609,13 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Enter' && pts.length && e.target === svg || e.key === 'Enter' && pts.length && e.target === document.body) { e.preventDefault(); if (/^(bed|patio|house|fence)$/.test(tool)) finish(); return; }
     if (e.key === 'Backspace' && pts.length) { e.preventDefault(); pts.pop(); render(); return; }
-    if ((e.key === 'Delete' || e.key === 'Backspace') && get(sel)) { e.preventDefault(); remove(); return; }
+    if ((e.key === 'Delete' || e.key === 'Backspace') && get(sel)) { e.preventDefault(); if (selV != null) dropCorner(); else remove(); return; }
     var a = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (a && e.target === svg) {
       e.preventDefault(); var o = get(sel), k = e.shiftKey ? 5 : 1;
       if (!o) { view.x += a[0] * 40 / view.s; view.y += a[1] * 40 / view.s; render(); return; }
       if (!e.repeat) mark();
-      if (o.pts) o.pts = o.pts.map(function (p) { return [p[0] + a[0] * k, p[1] + a[1] * k]; }); else { o.x += a[0] * k; o.y += a[1] * k; if (o.type === 'scan') o.placed = true; }
+      if (o.pts) o.pts = o.pts.map(function (p, i) { return selV == null || i === selV ? [p[0] + a[0] * k, p[1] + a[1] * k] : p; }); else { o.x += a[0] * k; o.y += a[1] * k; if (o.type === 'scan') o.placed = true; }
       changed();
     }
     if (e.key === '+' || e.key === '=') zoom(1.25);
@@ -711,7 +741,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   $('list').addEventListener('click', function (e) {
     var b = e.target.closest('[data-pick]'); if (!b) return;
     if (tool !== 'select') setTool('select');
-    sel = +b.dataset.pick; var o = get(sel), c = o.pts ? middle(o) : [o.x, o.y], q = sx(c);
+    sel = +b.dataset.pick; selV = null; tip(); var o = get(sel), c = o.pts ? middle(o) : [o.x, o.y], q = sx(c);
     if (q[0] < 0 || q[1] < 0 || q[0] > svg.clientWidth || q[1] > svg.clientHeight) { view.x = c[0] - svg.clientWidth / view.s / 2; view.y = c[1] - svg.clientHeight / view.s / 2; }
     render(); panel(); $('f-name').focus();
   });
