@@ -282,7 +282,7 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
   <!-- STEP 1 -->
   <section class="step" aria-labelledby="s1">
     <div class="step-head"><span class="num" aria-hidden="true">1</span><h2 id="s1">Capture the sky</h2></div>
-    <p><strong>Guided scan.</strong> Stand where you want to plant, hold the phone upright, and aim at each dot. It takes the pictures for you and sees the whole sky, winter sun included. There are 17 dots.</p>
+    <p><strong>Guided scan.</strong> Stand where you want to plant, hold the phone upright, and aim at each dot. It takes the pictures for you and sees the whole sky, winter sun included. There are 17 dots. Your phone will ask to use the camera and your location, which sets the sun's path.</p>
     <button id="scanBtn" class="btn primary wide" type="button">Start the guided scan</button>
     <div id="scanMsg" class="msg" role="status" aria-live="polite"></div>
     <details id="onePhoto"><summary>Use one photo instead</summary>
@@ -1255,21 +1255,25 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
     }
     rebuildPaths(); scheduleDraw(); scheduleResults();
   }
-  function useGeolocation() {
+  var NEED_LOC = ' Next, add your location in step 2.';
+  function useGeolocation(fromScan) {
+    fromScan = fromScan === true;
     var msg = $('locMsg'), btn = $('geoBtn');
     if (!('geolocation' in navigator)) { setMsg(msg, 'This page can\'t get your location here. Type it in instead.', 'error'); return; }
     btn.disabled = true; setMsg(msg, 'Finding your location...', '');
     navigator.geolocation.getCurrentPosition(function (pos) {
       btn.disabled = false;
+      if (fromScan && S.lat != null) return; // typed one in while we were looking
       $('latlon').value = pos.coords.latitude.toFixed(5) + ', ' + pos.coords.longitude.toFixed(5);
       applyLocation(false);
+      if (fromScan) { var sm = $('scanMsg'); sm.textContent = sm.textContent.replace(NEED_LOC, ''); }
     }, function (err) {
       btn.disabled = false;
       var t = err && err.code === 1 ? 'Location permission was turned down, or this page isn\'t allowed to ask. Type it in instead.'
         : err && err.code === 3 ? 'Finding your location took too long. Try again, or type it in.'
         : 'Your location isn\'t available right now. Type it in instead.';
       setMsg(msg, t, 'error');
-    }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
+    }, { enableHighAccuracy: true, timeout: 30000, maximumAge: 60000 });
   }
   function numIn(el, lo, hi, fallback) { var v = parseFloat(el.value); if (!isFinite(v)) return fallback; return Math.min(hi, Math.max(lo, v)); }
 
@@ -1365,6 +1369,7 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
       $('onePhoto').open = true; return;
     }
     if (scan !== me) { me.stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+    if (S.lat == null) useGeolocation(true); // fills in step 2 while they scan
     var v = $('scanVideo'); v.srcObject = me.stream;
     $('scan').hidden = false; document.body.style.overflow = 'hidden'; document.querySelector('main').inert = true;
     try { await v.play(); } catch (e) { /* autoplay attribute covers it */ }
@@ -1476,7 +1481,7 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
       syncLensUI(); $('scanBtn').textContent = 'Scan again'; setMsg($('fileMsg'), '', ''); $('fileLabel').textContent = 'Choose a sky photo';
       setMsg($('scanMsg'), 'Sky captured.' + (missed ? ' ' + missed + (missed === 1 ? ' dot was' : ' dots were') + ' skipped, so part of the sky may be missing.' : '') +
         (hasNorth ? ' North came from the phone\'s compass; if the sun is showing, tap it in step 4 to correct it.' : ' No compass reading came through, so set the direction in step 3 or tap the sun in step 4.') +
-        (S.lat == null ? ' Next, add your location in step 2.' : ''), hasNorth && !missed ? 'ok' : 'warn');
+        (S.lat == null ? NEED_LOC : ''), hasNorth && !missed ? 'ok' : 'warn');
       $('scanBtn').focus();
     }, 50);
   }
