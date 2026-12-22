@@ -81,7 +81,7 @@
 }
 
 
-:root { --m-house: #6b6f76; --m-patio: #b8ab93; --m-bed: #8a4b1f; --m-tree: #2f6b3a; --m-ink: #14201a; --m-halo: #ffffff; --m-sel: #0b57d0; --m-ground: #cfd8c4; --m-grid: #8fa085; }
+:root { --m-house: #6b6f76; --m-patio: #b8ab93; --m-bed: #8a4b1f; --m-tree: #2f6b3a; --m-fence: #5b3a1e; --m-ink: #14201a; --m-halo: #ffffff; --m-sel: #0b57d0; --m-ground: #cfd8c4; --m-grid: #8fa085; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .app { display: grid; grid-template-columns: 360px minmax(0, 1fr); height: 100vh; height: 100dvh; }
@@ -153,6 +153,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       <p class="hint" id="locHint">Filled in when you add a scan. Load aerial photo sends this spot to the US Geological Survey for the photo and to Esri or OpenStreetMap for building outlines. In and near Texas it also goes to the state's map office. Nothing else leaves your browser.</p>
       <div class="row"><button id="air" class="btn primary" type="button">Load aerial photo</button><label class="btn" for="ownPic" style="margin:0">Use my own picture</label><input id="ownPic" class="hide" type="file" accept="image/*"></div>
       <div id="airMsg" class="msg" role="status" aria-live="polite"></div>
+      <div id="picTools" class="row" hidden><button id="matchGo" class="btn" type="button">Line up the picture</button><button id="scaleAgain" class="btn" type="button">Set the scale</button></div>
       <div id="scaleBox" hidden>
         <label for="scaleFt">How long is the line you drew, in feet?</label>
         <div class="row"><input id="scaleFt" type="number" min="1" step="0.5"><button id="scaleGo" class="btn primary" type="button">Set scale</button></div>
@@ -192,6 +193,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       <button class="btn" type="button" data-tool="select" aria-pressed="true">Select</button>
       <button class="btn" type="button" data-tool="bed" aria-pressed="false">Draw a bed</button>
       <button class="btn" type="button" data-tool="tree" aria-pressed="false">Tree</button>
+      <button class="btn" type="button" data-tool="fence" aria-pressed="false">Fence</button>
       <button class="btn" type="button" data-tool="patio" aria-pressed="false">Patio or path</button>
       <button class="btn" type="button" data-tool="house" aria-pressed="false">House</button>
       <button class="btn" type="button" data-tool="measure" aria-pressed="false">Measure</button>
@@ -261,12 +263,13 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
 (function () {
   'use strict';
   var Y = window.YardMath, $ = function (id) { return document.getElementById(id); }, svg = $('map'), NS = 'http://www.w3.org/2000/svg';
-  var KEY = 'yardMap', AIR_FT = 400, NAMES = { bed: 'Bed', patio: 'Patio', house: 'House', tree: 'Tree', scan: 'Scan' }, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var KEY = 'yardMap', AIR_FT = 400, NAMES = { bed: 'Bed', patio: 'Patio', house: 'House', tree: 'Tree', scan: 'Scan', fence: 'Fence' }, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var TIPS = {
     select: 'Click something to change it. Drag it to move it, or drag the map to look around.',
     bed: 'Click each corner of the bed. Click the first corner again, or press Enter, to finish.',
     patio: 'Click each corner. Click the first corner again, or press Enter, to finish.',
     house: 'Click each corner of the house. Click the first corner again, or press Enter, to finish.',
+    fence: 'Click each corner or end of the fence. Double-click, or press Enter, to finish.', match: '',
     tree: 'Click where the trunk is.', measure: 'Click two points to measure between them.', scale: 'Click both ends of something you know the length of, like a fence or a driveway.'
   };
   var doc = { bg: null, origin: null, objs: [] }, view = { x: -60, y: -60, s: 5 }, tool = 'select', sel = null, pts = [], hover = null, past = [], future = [], measured = null, nextId = 1;
@@ -313,8 +316,9 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
           if (L && num(c.heading, 0, 360) && num(L.fov, 1, 360)) n.cam = { heading: c.heading, mirror: !!c.mirror, lens: { type: L.type === 'fish' ? 'fish' : 'rect', fov: L.fov, circlePct: num(L.circlePct, 1, 400) ? L.circlePct : 100 } };
         }
       } else {
-        if (!Array.isArray(o.pts) || o.pts.length < 3 || o.pts.length > 500 || !o.pts.every(function (p) { return Array.isArray(p) && num(p[0], -B, B) && num(p[1], -B, B); })) return;
+        if (!Array.isArray(o.pts) || o.pts.length < (o.type === 'fence' ? 2 : 3) || o.pts.length > 500 || !o.pts.every(function (p) { return Array.isArray(p) && num(p[0], -B, B) && num(p[1], -B, B); })) return;
         n.pts = o.pts.map(function (p) { return [p[0], p[1]]; });
+        if (o.type === 'fence') n.tall = num(o.tall, 0, 40) ? o.tall : 6;
         if (o.type === 'bed') { n.mulch = num(o.mulch, 0, 48) ? o.mulch : 3; n.soil = num(o.soil, 0, 48) ? o.soil : 0; }
       }
       out.objs.push(n);
@@ -324,6 +328,9 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
 
   // ---------- drawing the map ----------
   function el(tag, at, text) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; return e; }
+  function middle(o) { return o.type !== 'fence' ? Y.mid(o.pts) : along(o.pts); }
+  function along(p) { var i = Math.floor((p.length - 1) / 2); return [(p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2]; } // middle of the middle stretch
+  function run(p) { for (var i = 1, n = 0; i < p.length; i++) n += Y.dist(p[i - 1], p[i]); return n; }
   function short(n) { return n.length > 22 ? n.slice(0, 21).trim() + '…' : n; }
   function sx(p) { return [(p[0] - view.x) * view.s, (p[1] - view.y) * view.s]; }
   function world(e) { var b = svg.getBoundingClientRect(); return [(e.clientX - b.left) / view.s + view.x, (e.clientY - b.top) / view.s + view.y]; }
@@ -344,14 +351,16 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       for (x = Math.ceil(view.x / st) * st; x < view.x + W / view.s; x += st) f.appendChild(el('line', { x1: (x - view.x) * view.s, x2: (x - view.x) * view.s, y1: 0, y2: H, stroke: C('grid'), 'stroke-width': 0.5 }));
       for (y = Math.ceil(view.y / st) * st; y < view.y + H / view.s; y += st) f.appendChild(el('line', { y1: (y - view.y) * view.s, y2: (y - view.y) * view.s, x1: 0, x2: W, stroke: C('grid'), 'stroke-width': 0.5 }));
     }
-    ['house', 'patio', 'bed', 'tree', 'scan'].forEach(function (type) {
+    ['house', 'patio', 'bed', 'fence', 'tree', 'scan'].forEach(function (type) {
       doc.objs.forEach(function (o) {
         if (o.type !== type) return;
         var on = o.id === sel, g = el('g', { 'data-id': o.id }), line = { stroke: on ? C('sel') : C('halo'), 'stroke-width': on ? 4 : 2 };
         if (o.pts) {
-          g.appendChild(el('polygon', Object.assign({ points: path(o.pts), fill: C(type), 'fill-opacity': type === 'bed' ? 0.6 : 0.55 }, line)));
-          var c = sx(Y.mid(o.pts));
-          if (on) edges(g, o.pts);
+          var fence = type === 'fence';
+          if (fence) [[18, 'transparent'], [on ? 9 : 7, line.stroke], [4, C('fence')]].forEach(function (w) { g.appendChild(el('polyline', { points: path(o.pts), fill: 'none', stroke: w[1], 'stroke-width': w[0], 'stroke-linejoin': 'round', 'pointer-events': 'stroke' })); });
+          else g.appendChild(el('polygon', Object.assign({ points: path(o.pts), fill: C(type), 'fill-opacity': tool === 'match' ? 0.1 : type === 'bed' ? 0.6 : 0.55 }, line)));
+          var c = sx(middle(o)); if (fence) c[1] += 16;
+          if (on) edges(g, o.pts, fence);
           if (type !== 'house' || on) g.appendChild(el('text', { x: c[0], y: c[1] + 4, 'class': 'lab' }, short(o.name)));
           if (on && tool === 'select') o.pts.forEach(function (p, i) { var q = sx(p); g.appendChild(el('circle', { cx: q[0], cy: q[1], r: 8, fill: C('halo'), stroke: C('sel'), 'stroke-width': 3, 'data-v': i })); });
         } else if (type === 'tree') {
@@ -373,8 +382,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       var g2 = el('g', { 'pointer-events': 'none' });
       g2.appendChild(el('polyline', { points: path(d), fill: 'none', stroke: C('halo'), 'stroke-width': 6 }));
       g2.appendChild(el('polyline', { points: path(d), fill: 'none', stroke: C('sel'), 'stroke-width': 3 }));
-      edges(g2, d, true);
-      d.forEach(function (p, i) { var q = sx(p); g2.appendChild(el('circle', { cx: q[0], cy: q[1], r: i === 0 && pts.length > 2 ? 10 : 5, fill: C('halo'), stroke: C('sel'), 'stroke-width': 3 })); });
+      if (tool !== 'match') edges(g2, d, true);
+      d.forEach(function (p, i) { var q = sx(p); g2.appendChild(el('circle', { cx: q[0], cy: q[1], r: i === 0 && pts.length > 2 && tool !== 'fence' ? 10 : 5, fill: C('halo'), stroke: C('sel'), 'stroke-width': 3 })); });
       f.appendChild(g2);
     }
     // scale bar and north
@@ -382,13 +391,14 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     f.appendChild(el('path', { d: bar, fill: 'none', stroke: C('halo'), 'stroke-width': 6 }));
     f.appendChild(el('path', { d: bar, fill: 'none', stroke: C('ink'), 'stroke-width': 2.5 }));
     f.appendChild(el('text', { x: 16 + L / 2, y: H - 24, 'class': 'lab' }, nice + ' ft'));
-    if (!doc.bg || !doc.bg.own) {
+    if (!doc.bg || !doc.bg.own || doc.origin) {
       f.appendChild(el('path', { d: 'M' + (W - 26) + ' 16l9 24l-9 -6l-9 6z', fill: C('ink'), stroke: C('halo'), 'stroke-width': 2 }));
       f.appendChild(el('text', { x: W - 26, y: 56, 'class': 'lab' }, 'N'));
     }
     svg.replaceChildren(f);
-    $('credit').hidden = !doc.bg || doc.bg.own;
-    $('credit').textContent = doc.bg ? 'Photo: ' + (doc.bg.from || 'USGS') + (doc.bg.homes ? '. Buildings: ' + doc.bg.homes : '') : '';
+    $('credit').textContent = !doc.bg ? '' : [doc.bg.own ? '' : 'Photo: ' + (doc.bg.from || 'USGS'), doc.bg.homes ? 'Buildings: ' + doc.bg.homes : ''].filter(Boolean).join('. ');
+    $('credit').hidden = !$('credit').textContent; $('picTools').hidden = !(doc.bg && doc.bg.own);
+    $('matchGo').hidden = !doc.objs.some(function (o) { return o.pts; });
     $('undo').disabled = !past.length; $('redo').disabled = !future.length;
   }
 
@@ -421,8 +431,9 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     d.hidden = !o;
     if (o) {
       var h = '<h2 id="h-detail">' + esc(o.name) + '</h2><label for="f-name">Name</label><input id="f-name" type="text" maxlength="60" value="' + esc(o.name) + '">';
-      if (o.pts) h += '<label for="f-type">What is it?</label><select id="f-type">' + options([['bed', 'Bed'], ['patio', 'Patio or path'], ['house', 'House or building']], o.type) + '</select>';
+      if (o.pts && o.type !== 'fence') h += '<label for="f-type">What is it?</label><select id="f-type">' + options([['bed', 'Bed'], ['patio', 'Patio or path'], ['house', 'House or building']], o.type) + '</select>';
       if (o.type === 'bed') h += '<div class="row"><div><label for="f-mulch">Mulch depth (in)</label><input id="f-mulch" type="number" min="0" max="48" step="0.5" value="' + o.mulch + '"></div><div><label for="f-soil">Soil to add (in)</label><input id="f-soil" type="number" min="0" max="48" step="0.5" value="' + o.soil + '"></div></div>' + bedFacts(o);
+      else if (o.type === 'fence') h += '<label for="f-tall">How tall (ft)</label><input id="f-tall" type="number" min="0" max="40" step="0.5" value="' + o.tall + '"><dl><dt>Length</dt><dd>' + r1(run(o.pts)) + ' ft</dd></dl>';
       else if (o.pts) h += '<dl><dt>Size</dt><dd>' + r1(Y.area(o.pts)) + ' sq ft</dd></dl>';
       if (o.type === 'tree') h += '<label for="f-wide">Branches spread (ft across)</label><input id="f-wide" type="number" min="1" max="200" step="1" value="' + o.r * 2 + '"><label class="check"><input id="f-ever" type="checkbox"' + (o.evergreen ? ' checked' : '') + '> Keeps its leaves in winter</label>';
       if (o.type === 'scan') h += scanFacts(o);
@@ -432,9 +443,9 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     } else d.innerHTML = '';
     var L = $('list');
     if (!doc.objs.length) L.innerHTML = '<p class="small">Nothing yet. Load your photo, then pick Draw a bed above the map.</p>';
-    else L.innerHTML = '<ul class="list">' + ['bed', 'scan', 'tree', 'patio', 'house'].map(function (t) {
+    else L.innerHTML = '<ul class="list">' + ['bed', 'scan', 'tree', 'fence', 'patio', 'house'].map(function (t) {
       return doc.objs.filter(function (q) { return q.type === t; }).map(function (q) {
-        var r = t === 'bed' ? r1(Y.area(q.pts)) + ' sq ft, ' + sunText(q).text : t === 'scan' ? (q.placed ? r1(q.sun) + ' h' : 'needs placing') : t === 'tree' ? r1(q.r * 2) + ' ft across' : r1(Y.area(q.pts)) + ' sq ft';
+        var r = t === 'bed' ? r1(Y.area(q.pts)) + ' sq ft, ' + sunText(q).text : t === 'scan' ? (q.placed ? r1(q.sun) + ' h' : 'needs placing') : t === 'tree' ? r1(q.r * 2) + ' ft across' : t === 'fence' ? r1(run(q.pts)) + ' ft long' : r1(Y.area(q.pts)) + ' sq ft';
         return '<li><button type="button" data-pick="' + q.id + '"' + (q.id === sel ? ' aria-current="true"' : '') + '><span>' + esc(q.name) + '</span><span>' + esc(r) + '</span></button></li>';
       }).join('');
     }).join('') + '</ul>';
@@ -456,6 +467,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     on('f-mulch', 'change', function () { mark(); o.mulch = n(this, 0, 48, o.mulch); changed(); });
     on('f-soil', 'change', function () { mark(); o.soil = n(this, 0, 48, o.soil); changed(); });
     on('f-wide', 'change', function () { mark(); o.r = n(this, 1, 200, o.r * 2) / 2; changed(); });
+    on('f-tall', 'change', function () { mark(); o.tall = n(this, 0, 40, o.tall); changed(); });
     on('f-ever', 'change', function () { mark(); o.evergreen = this.checked; changed(); });
     on('f-ok', 'click', function () { mark(); o.placed = true; changed(); $('f-name').focus(); });
     on('f-del', 'click', remove);
@@ -473,13 +485,30 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     document.querySelectorAll('[data-tool]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tool === t); });
     render(); panel();
   }
-  function add(o) { mark(); o.id = nextId++; o.name = o.name || freshName(o.type); if (o.type === 'bed') { o.mulch = 3; o.soil = 0; } doc.objs.push(o); return o; }
+  function add(o) { mark(); o.id = nextId++; o.name = o.name || freshName(o.type); if (o.type === 'bed') { o.mulch = 3; o.soil = 0; } if (o.type === 'fence') o.tall = 6; doc.objs.push(o); return o; }
   function finish() {
-    if (pts.length < 3) { $('tip').textContent = 'A shape needs at least three corners.'; return; }
+    if (pts.length < (tool === 'fence' ? 2 : 3)) { $('tip').textContent = tool === 'fence' ? 'A fence needs at least two points.' : 'A shape needs at least three corners.'; return; }
     var o = add({ type: tool, pts: pts }); setTool('select'); sel = o.id; changed();
   }
   function snap(p) { return pts.length > 1 ? Y.square(pts[pts.length - 2], pts[pts.length - 1], p) : p; }
+  // Lining up a new picture: pair a corner in the picture with the same corner on the map, twice. The first pair moves it, the second sizes it.
+  var pinned = null, MATCH = ['Your outlines are right, the picture needs lining up. In the picture, click a corner of your house.', 'Now click that same corner on the outline.', 'One more. In the picture, click a corner on the far side of the house.', 'Click that same corner on the outline.'];
+  function startMatch() { setTool('match'); pinned = null; $('tip').textContent = MATCH[0]; }
+  function corner(p) { // the nearest drawn corner, if one is close to the click
+    var best = p, d = 16 / view.s; doc.objs.forEach(function (o) { (o.pts || []).forEach(function (q) { var e = Y.dist(q, p); if (e < d) { d = e; best = q; } }); }); return best;
+  }
+  function matchClick(p) {
+    var b = doc.bg;
+    if (!pts.length) { pts = [p]; $('tip').textContent = MATCH[pinned ? 3 : 1]; render(); return; }
+    var from = pts[0], to = corner(p);
+    if (!pinned) { b.x += to[0] - from[0]; b.y += to[1] - from[1]; pinned = to; pts = []; hover = null; $('tip').textContent = MATCH[2]; changed(); return; }
+    var k = Y.dist(to, pinned) / Y.dist(from, pinned);
+    if (Y.dist(from, pinned) < 5 || !(k > 0.02 && k < 50)) { pts = []; hover = null; $('tip').textContent = 'Those two corners are too close together. In the picture, click one farther away.'; render(); return; }
+    b.x = pinned[0] + (b.x - pinned[0]) * k; b.y = pinned[1] + (b.y - pinned[1]) * k; b.w *= k; b.h *= k; pts = []; hover = null;
+    setTool('select'); fit(); changed(); msg('airMsg', 'Picture lined up. If it looks off, choose Line up the picture and try again.', 'ok');
+  }
   function click(p) {
+    if (tool === 'match') { matchClick(p); return; }
     if (tool === 'tree') { var t = add({ type: 'tree', x: p[0], y: p[1], r: 10, evergreen: false }); setTool('select'); sel = t.id; changed(); return; }
     if (tool === 'measure' || tool === 'scale') {
       if (pts.length === 1) {
@@ -489,7 +518,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       } else { measured = null; pts = [p]; }
       render(); return;
     }
-    if (pts.length > 2 && Y.dist(p, pts[0]) * view.s < 14) { finish(); return; }
+    if (tool !== 'fence' && pts.length > 2 && Y.dist(p, pts[0]) * view.s < 14) { finish(); return; }
+    if (tool === 'fence' && pts.length > 1 && Y.dist(p, pts[pts.length - 1]) * view.s < 14) { finish(); return; }
     p = snap(p);
     if (pts.length && Y.dist(p, pts[pts.length - 1]) * view.s < 4) return; // second half of a double click
     pts.push(p); render();
@@ -510,7 +540,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       ptr.set(e.pointerId, [e.clientX, e.clientY]); return;
     }
     if (ptr.has(e.pointerId)) ptr.set(e.pointerId, [e.clientX, e.clientY]);
-    if (!drag) { if (pts.length) { hover = tool === 'measure' || tool === 'scale' ? world(e) : snap(world(e)); render(); } return; }
+    if (!drag) { if (pts.length) { hover = tool === 'measure' || tool === 'scale' || tool === 'match' ? world(e) : snap(world(e)); render(); } return; }
     var dx = e.clientX - drag.from[0], dy = e.clientY - drag.from[1];
     if (!drag.moved && Math.hypot(dx, dy) < 6) return;
     if (!drag.moved) { drag.moved = true; if (drag.o) { mark(); sel = drag.o.id; } }
@@ -547,7 +577,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     if ((e.ctrlKey || e.metaKey) && !typing && /^[zy]$/i.test(e.key)) { e.preventDefault(); if (e.key.toLowerCase() === 'y' || e.shiftKey) step(future, past); else step(past, future); return; }
     if (e.key === 'Escape' && tool !== 'select') { setTool('select'); return; }
     if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === 'Enter' && pts.length && e.target === svg || e.key === 'Enter' && pts.length && e.target === document.body) { e.preventDefault(); if (/^(bed|patio|house)$/.test(tool)) finish(); return; }
+    if (e.key === 'Enter' && pts.length && e.target === svg || e.key === 'Enter' && pts.length && e.target === document.body) { e.preventDefault(); if (/^(bed|patio|house|fence)$/.test(tool)) finish(); return; }
     if (e.key === 'Backspace' && pts.length) { e.preventDefault(); pts.pop(); render(); return; }
     if ((e.key === 'Delete' || e.key === 'Backspace') && get(sel)) { e.preventDefault(); remove(); return; }
     var a = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
@@ -583,9 +613,9 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       var got = await airPhoto(o), b = got.b;
       if (b.size < 15000) { msg('airMsg', 'No aerial photo came back for that spot. The source covers the United States only. Check the numbers, or use your own picture.', 'error'); $('air').disabled = false; return; }
       var src = await toData(b), old = doc.origin;
-      if (old && !(doc.bg && doc.bg.own)) { var sh = Y.llToFt(old.lat, old.lon, o); shift(sh[0], sh[1]); } // keep drawings over the same ground
+      if (old) { var sh = Y.llToFt(old.lat, old.lon, o); shift(sh[0], sh[1]); } // keep drawings over the same ground
       past = []; future = []; // earlier steps used the old position
-      doc.origin = o; doc.bg = { src: src, x: -AIR_FT / 2, y: -AIR_FT / 2, w: AIR_FT, h: AIR_FT, own: false, from: got.from, homes: doc.bg && !doc.bg.own && doc.bg.homes || '' };
+      doc.origin = o; doc.bg = { src: src, x: -AIR_FT / 2, y: -AIR_FT / 2, w: AIR_FT, h: AIR_FT, own: false, from: got.from, homes: doc.bg && doc.bg.homes || '' };
       look(0, 0, 160, 160); changed();
       msg('airMsg', 'Photo loaded. Looking for building outlines...');
       var n = await buildings(o);
@@ -624,12 +654,15 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     if (!file) return;
     var img = new Image(), u = URL.createObjectURL(file); img.src = u;
     try { await img.decode(); } catch (e) { URL.revokeObjectURL(u); msg('airMsg', 'That picture couldn\'t be opened. Try a JPEG or PNG.', 'error'); return; }
-    var k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    var k = Math.min(1, 2200 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
     c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
-    var w = 150, h = w * c.height / c.width;
-    doc.origin = null; doc.bg = { src: c.toDataURL('image/jpeg', 0.85), x: -w / 2, y: -h / 2, w: w, h: h, own: true };
-    look(0, 0, w * 1.05, h * 1.05); changed(); setTool('scale'); msg('airMsg', 'Picture added. Now draw a line along something you know the length of.', 'ok');
+    var w = 150, h = w * c.height / c.width, drawn = doc.objs.some(function (o) { return o.pts; }), at = drawn ? [view.x + svg.clientWidth / view.s / 2, view.y + svg.clientHeight / view.s / 2] : [0, 0];
+    if (!drawn) doc.origin = null;
+    doc.bg = { src: c.toDataURL('image/jpeg', 0.85), x: at[0] - w / 2, y: at[1] - h / 2, w: w, h: h, own: true, homes: doc.bg && doc.bg.homes || '' };
+    look(at[0], at[1], w * 1.05, h * 1.05); changed();
+    if (drawn) { startMatch(); msg('airMsg', 'Picture added. Follow the steps above the map to line it up with what you\'ve drawn. It needs to be north up.', 'ok'); return; }
+    setTool('scale'); msg('airMsg', 'Picture added. Now draw a line along something you know the length of.', 'ok');
   }
   function setScale() {
     var ft = parseFloat($('scaleFt').value);
@@ -678,13 +711,13 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   $('list').addEventListener('click', function (e) {
     var b = e.target.closest('[data-pick]'); if (!b) return;
     if (tool !== 'select') setTool('select');
-    sel = +b.dataset.pick; var o = get(sel), c = o.pts ? Y.mid(o.pts) : [o.x, o.y], q = sx(c);
+    sel = +b.dataset.pick; var o = get(sel), c = o.pts ? middle(o) : [o.x, o.y], q = sx(c);
     if (q[0] < 0 || q[1] < 0 || q[0] > svg.clientWidth || q[1] > svg.clientHeight) { view.x = c[0] - svg.clientWidth / view.s / 2; view.y = c[1] - svg.clientHeight / view.s / 2; }
     render(); panel(); $('f-name').focus();
   });
   $('undo').onclick = function () { step(past, future); }; $('redo').onclick = function () { step(future, past); };
   $('zin').onclick = function () { zoom(1.3); }; $('zout').onclick = function () { zoom(1 / 1.3); }; $('fit').onclick = fit;
-  $('air').onclick = loadAir; $('scaleGo').onclick = setScale;
+  $('air').onclick = loadAir; $('matchGo').onclick = startMatch; $('scaleAgain').onclick = function () { setTool('scale'); }; $('scaleGo').onclick = setScale;
   $('ownPic').onchange = function () { ownPicture(this.files[0]); this.value = ''; };
   $('scanFile').onchange = function () { scanFiles(Array.from(this.files)); this.value = ''; };
   $('rectGo').onclick = function () {
