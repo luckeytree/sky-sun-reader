@@ -81,12 +81,14 @@
 }
 
 
-:root { --m-house: #6b6f76; --m-patio: #b8ab93; --m-bed: #8a4b1f; --m-tree: #2f6b3a; --m-fence: #5b3a1e; --m-line: #8b1a4a; --m-plain: #eef0e6; --m-ink: #14201a; --m-halo: #ffffff; --m-sel: #0b57d0; --m-ground: #cfd8c4; --m-grid: #8fa085; }
+:root { --m-house: #6b6f76; --m-patio: #b8ab93; --m-bed: #8a4b1f; --m-tree: #2f6b3a; --m-fence: #5b3a1e; --m-line: #8b1a4a; --m-plain: #eef0e6; --sun-full: #ffd84d; --sun-part: #e8944a; --sun-low: #8a6fb0; --sun-shade: #2f3a6e; --m-ink: #14201a; --m-halo: #ffffff; --m-sel: #0b57d0; --m-ground: #cfd8c4; --m-grid: #8fa085; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .app { display: grid; grid-template: "bar bar bar" auto "side stage inspect" minmax(0, 1fr) / 300px minmax(0, 1fr) 290px; height: 100vh; height: 100dvh; }
 .bar { grid-area: bar; } .side { grid-area: side; } .stage { grid-area: stage; }
 .inspect { grid-area: inspect; overflow-y: auto; padding: 14px 16px; border-left: 1px solid var(--border); background: var(--surface); }
+/* a shadow at the edge says there is more to scroll to */
+.inspect { background: linear-gradient(var(--surface) 30%, transparent) top / 100% 40px no-repeat local, linear-gradient(transparent, var(--surface) 70%) bottom / 100% 40px no-repeat local, linear-gradient(rgba(0, 0, 0, 0.28), transparent) top / 100% 12px no-repeat scroll, linear-gradient(transparent, rgba(0, 0, 0, 0.28)) bottom / 100% 12px no-repeat scroll, var(--surface); }
 .inspect section { border-top: 0; padding: 0; }
 .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .head h2 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
@@ -125,6 +127,10 @@ input[type="checkbox"] { width: 20px; min-height: 20px; height: 20px; accent-col
 #map { width: 100%; height: 100%; display: block; background: var(--m-ground); touch-action: none; cursor: grab; position: absolute; inset: 0; }
 #map.draw { cursor: crosshair; }
 #map:focus-visible { outline-offset: -3px; }
+.inspect .sunCard { font-size: 14px; border-bottom: 1px solid var(--border); padding: 0 0 8px; margin: 0 0 14px; }
+.sunCard label { margin-top: 6px; } .sunCard ul { list-style: none; margin: 10px 0 6px; padding: 0; }
+.sunCard li { display: flex; align-items: center; gap: 8px; padding: 2px 0; } .sunCard li b { flex: 1; } .sunCard p { margin: 6px 0; }
+.chip { width: 22px; height: 16px; border-radius: 4px; border: 1px solid var(--muted); flex: none; }
 .credit { position: absolute; right: 0; bottom: 0; font-size: 12px; background: var(--surface); color: var(--text); padding: 2px 8px; }
 .msg { font-size: 14px; border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
 .msg:empty { display: none; }
@@ -174,7 +180,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     <button class="btn" type="button" data-tool="house" aria-pressed="false">House</button>
     <button class="btn" type="button" data-tool="measure" aria-pressed="false">Measure</button>
     <span class="gap"></span>
-    <button class="btn" type="button" id="picHide" hidden>Hide picture</button>
+    <button class="btn" type="button" id="sunBtn" aria-pressed="false">Sun layer</button>
+      <button class="btn" type="button" id="picHide" hidden>Hide picture</button>
     <span class="grp"><button class="btn" type="button" id="undo" disabled>Undo</button>
     <button class="btn" type="button" id="redo" disabled>Redo</button>
     <button class="btn" type="button" id="zout" aria-label="Zoom out">&minus;</button>
@@ -239,6 +246,14 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     <div id="mapWrap"><svg id="map" tabindex="0" role="application" aria-label="Map of your yard. Arrow keys move the selected item one foot, or the map when nothing is selected."></svg><div class="credit" id="credit" hidden></div></div>
   </div>
   <aside class="inspect none" id="inspect" aria-label="Selected item">
+    <section class="sunCard" id="sunCard" aria-labelledby="h-sun" hidden>
+      <h2 id="h-sun">Sun layer</h2>
+      <label for="sunWhen">Time of year</label>
+      <select id="sunWhen"><option value="grow">Growing season</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="fall">Fall</option><option value="winter">Winter</option></select>
+      <ul><li><span class="chip" style="background:var(--sun-full)"></span><b>Full sun</b>6 h or more</li><li><span class="chip" style="background:var(--sun-part)"></span><b>Part sun</b>4.5 to 6 h</li><li><span class="chip" style="background:var(--sun-low)"></span><b>Part shade</b>3 to 4.5 h</li><li><span class="chip" style="background:var(--sun-shade)"></span><b>Full shade</b>under 3 h</li></ul>
+      <p id="sunNote" role="status" aria-live="polite"></p>
+      <p class="hint" id="sunHint">Direct sun on a clear day. Fainter areas are far from any scan.</p>
+    </section>
     <p id="noSel" class="small">Select something on the map or in the list to see its options here.</p>
     <section id="detail" aria-labelledby="h-detail" hidden></section>
   </aside>
@@ -270,7 +285,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     x = y = 0; for (i = 0; i < n; i++) { x += p[i][0]; y += p[i][1]; } return [x / n, y / n];
   }
   function volume(sqft, inches) { var cf = sqft * inches / 12; return { cuft: cf, cuyd: cf / 27, bags: Math.ceil(cf / 2 - 1e-9) }; }
-  function category(h) { return h >= 6 ? 'Full sun' : h >= 3 ? 'Part sun' : 'Full shade'; }
+  function category(h) { return h >= 6 ? 'Full sun' : h >= 4.5 ? 'Part sun' : h >= 3 ? 'Part shade' : 'Full shade'; }
   // Sun for a bed: readings in it or within 6 ft; otherwise the nearest one within 20 ft, marked as nearby only.
   function bedSun(p, scans) {
     var d = scans.map(function (s) { return { s: s, d: toPoly([s.x, s.y], p) }; }).sort(function (a, b) { return a.d - b.d; });
@@ -291,6 +306,559 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   }
   function parseLL(t) { var m = String(t).trim().match(/^(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)$/); if (!m) return null; var a = +m[1], b = +m[2]; return Math.abs(a) <= 85 && Math.abs(b) <= 180 ? { lat: a, lon: b } : null; }
   g.YardMath = { area: area, dist: dist, perimeter: perimeter, inside: inside, toPoly: toPoly, crosses: crosses, mid: mid, volume: volume, category: category, bedSun: bedSun, llToFt: llToFt, airBox: airBox, square: square, parseLL: parseLL };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script id="sky-math">
+(function (g) {
+  'use strict';
+  var D2R = Math.PI / 180, R2D = 180 / Math.PI;
+  function mod(a, n) { return ((a % n) + n) % n; }
+
+  // ---------- Solar position (NOAA Solar Calculator algorithm, Meeus-based) ----------
+  function julianDay(date) { return date.getTime() / 86400000 + 2440587.5; }
+
+  // Declination (deg) and equation of time (minutes) for a Julian day.
+  function solarParams(jd) {
+    var T = (jd - 2451545.0) / 36525.0;
+    var L0 = mod(280.46646 + T * (36000.76983 + T * 0.0003032), 360);
+    var M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+    var e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+    var Mr = M * D2R;
+    var C = Math.sin(Mr) * (1.914602 - T * (0.004817 + 0.000014 * T)) +
+            Math.sin(2 * Mr) * (0.019993 - 0.000101 * T) +
+            Math.sin(3 * Mr) * 0.000289;
+    var trueLong = L0 + C;
+    var omega = 125.04 - 1934.136 * T;
+    var lambda = trueLong - 0.00569 - 0.00478 * Math.sin(omega * D2R);
+    var eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60;
+    var eps = eps0 + 0.00256 * Math.cos(omega * D2R);
+    var decl = Math.asin(Math.sin(eps * D2R) * Math.sin(lambda * D2R)) * R2D;
+    var y = Math.pow(Math.tan(eps * D2R / 2), 2);
+    var L0r = L0 * D2R;
+    var eqTime = 4 * R2D * (y * Math.sin(2 * L0r) - 2 * e * Math.sin(Mr) +
+      4 * e * y * Math.sin(Mr) * Math.cos(2 * L0r) - 0.5 * y * y * Math.sin(4 * L0r) -
+      1.25 * e * e * Math.sin(2 * Mr));
+    return { decl: decl, eqTime: eqTime };
+  }
+
+  // Geometric (no refraction) sun altitude and azimuth. lat/lon in degrees, lon east positive.
+  // Azimuth is compass degrees clockwise from true north.
+  function solarPosition(date, lat, lon) {
+    var p = solarParams(julianDay(date));
+    var utcMin = mod(date.getTime(), 86400000) / 60000;
+    var tst = mod(utcMin + p.eqTime + 4 * lon, 1440);
+    var ha = tst / 4 - 180;
+    var latR = lat * D2R, dR = p.decl * D2R, haR = ha * D2R;
+    var cosZ = Math.sin(latR) * Math.sin(dR) + Math.cos(latR) * Math.cos(dR) * Math.cos(haR);
+    cosZ = Math.max(-1, Math.min(1, cosZ));
+    var zen = Math.acos(cosZ) * R2D;
+    var az = mod(Math.atan2(Math.sin(haR), Math.cos(haR) * Math.sin(latR) - Math.tan(dR) * Math.cos(latR)) * R2D + 180, 360);
+    return { altitude: 90 - zen, azimuth: az, declination: p.decl, eqTime: p.eqTime, hourAngle: ha };
+  }
+
+  // UTC Date for a given local APPARENT solar time (hours, 12 = solar noon) on a calendar day.
+  // Hours of sun don't need a time zone, so everything downstream runs on sun time.
+  function dateFromSolarTime(year, month, day, solarHours, lon) {
+    var base = Date.UTC(year, month - 1, day);
+    var eq = solarParams(julianDay(new Date(base + (12 * 60 - 4 * lon) * 60000))).eqTime;
+    var utcMin = solarHours * 60 - 4 * lon - eq;
+    var d = new Date(base + utcMin * 60000);
+    eq = solarParams(julianDay(d)).eqTime; // one refinement pass
+    return new Date(base + (solarHours * 60 - 4 * lon - eq) * 60000);
+  }
+
+  // Day length in hours from the sunrise hour angle. zenithDeg 90.833 is the standard
+  // sunrise/sunset definition (refraction plus the sun's radius); 90 is the sun's centre on the horizon.
+  function dayLengthHours(year, month, day, lat, lon, zenithDeg) {
+    if (zenithDeg == null) zenithDeg = 90.833;
+    var decl = solarParams(julianDay(dateFromSolarTime(year, month, day, 12, lon))).decl;
+    var latR = lat * D2R, dR = decl * D2R;
+    var c = Math.cos(zenithDeg * D2R) / (Math.cos(latR) * Math.cos(dR)) - Math.tan(latR) * Math.tan(dR);
+    if (c >= 1) return 0;
+    if (c <= -1) return 24;
+    return 2 * Math.acos(c) * R2D / 15;
+  }
+
+  // ---------- Lens projection ----------
+  // cam = { W, H, heading, mirror, lens: { type: 'rect'|'fish', fov, circlePct } }
+  // mirror: the saved photo is flipped left to right (some phones save selfies that way).
+  // 'rect' (phone ultra-wide): rectilinear r = f * tan(zenith); fov is the DIAGONAL field of view.
+  // 'fish' (clip-on fisheye): equidistant r = f * zenith; the image circle's diameter is
+  //   circlePct % of the short side, and its edge is at zenith = fov / 2.
+  function lensGeometry(cam) {
+    var W = cam.W, H = cam.H, L = cam.lens;
+    if (L.type === 'fish') {
+      var R = Math.min(W, H) / 2 * (L.circlePct || 100) / 100;
+      var half = L.fov / 2 * D2R;
+      return { f: R / half, R: R, maxZen: Math.min(half, Math.PI * 0.999) };
+    }
+    var halfDiag = Math.hypot(W, H) / 2;
+    return { f: halfDiag / Math.tan(L.fov / 2 * D2R), R: Infinity, maxZen: 89.5 * D2R };
+  }
+
+  // IMAGE GEOMETRY (mirroring). The camera looks UP, so the photo is the sky seen from below.
+  // Lie on your back with the top of your head pointing north and look up: east is on your LEFT,
+  // west on your right. So with the image top at compass heading H, a sky direction at azimuth az
+  // has rel = az - H, and sits at image offset
+  //     dx = -r * sin(rel)   (x grows to the right)
+  //     dy = -r * cos(rel)   (y grows downward)
+  // Check, H = 0: north (rel 0) -> top; east (rel 90) -> LEFT; south -> bottom; west -> RIGHT.
+  // This is the mirror image of a map, where east is on the right.
+  function skyToPixel(altDeg, azDeg, cam) {
+    var g = lensGeometry(cam);
+    var zen = (90 - altDeg) * D2R;
+    var cx = cam.W / 2, cy = cam.H / 2;
+    if (zen < 0) zen = 0;
+    if (zen > g.maxZen) return { x: NaN, y: NaN, inView: false };
+    var r = cam.lens.type === 'fish' ? g.f * zen : g.f * Math.tan(zen);
+    var rel = (azDeg - cam.heading) * D2R;
+    var x = cx - (cam.mirror ? -1 : 1) * r * Math.sin(rel);
+    var y = cy - r * Math.cos(rel);
+    var inView = x >= 0 && x < cam.W && y >= 0 && y < cam.H && r <= g.R;
+    return { x: x, y: y, inView: inView };
+  }
+
+  function pixelToSky(x, y, cam) {
+    var g = lensGeometry(cam);
+    var dx = (cam.mirror ? -1 : 1) * (x - cam.W / 2), dy = y - cam.H / 2;
+    var r = Math.hypot(dx, dy);
+    var rel = r === 0 ? 0 : Math.atan2(-dx, -dy);
+    var zen = cam.lens.type === 'fish' ? r / g.f : Math.atan(r / g.f);
+    return {
+      altitude: 90 - zen * R2D,
+      azimuth: mod(cam.heading + rel * R2D, 360),
+      inView: r <= g.R && x >= 0 && x < cam.W && y >= 0 && y < cam.H
+    };
+  }
+
+  // Heading that puts the known sun direction under the tapped pixel.
+  function solveHeading(sunAlt, sunAz, x, y, cam) {
+    var c0 = { W: cam.W, H: cam.H, lens: cam.lens, heading: 0, mirror: cam.mirror };
+    var s = pixelToSky(x, y, c0);
+    return { heading: mod(sunAz - s.azimuth, 360), tapAltitude: s.altitude, altitudeError: s.altitude - sunAlt };
+  }
+
+  // ---------- Sun-hour counting ----------
+  // Samples every stepMin minutes of sun time (midpoints) and sorts each daylight sample into
+  // sun (lands on sky), shade (lands on blocked) or out (outside what the photo sees).
+  function sunHoursForDay(year, month, day, lat, lon, cam, isSky, stepMin) {
+    stepMin = stepMin || 5;
+    var sun = 0, shade = 0, out = 0;
+    for (var t = stepMin / 2; t < 1440; t += stepMin) {
+      var p = solarPosition(dateFromSolarTime(year, month, day, t / 60, lon), lat, lon);
+      if (p.altitude <= 0) continue;
+      var px = skyToPixel(p.altitude, p.azimuth, cam);
+      if (!px.inView || (cam.seen && !cam.seen(Math.floor(px.x), Math.floor(px.y)))) out += stepMin;
+      else if (isSky(Math.floor(px.x), Math.floor(px.y))) sun += stepMin;
+      else shade += stepMin;
+    }
+    return { sun: sun / 60, shade: shade / 60, out: out / 60, daylight: (sun + shade + out) / 60 };
+  }
+
+  function monthlySunHours(year, lat, lon, cam, isSky) {
+    var res = [];
+    for (var m = 1; m <= 12; m++) res.push(sunHoursForDay(year, m, 15, lat, lon, cam, isSky, 5));
+    return res;
+  }
+
+  // Growing season: April to September north of the equator, October to March south of it.
+  function seasonMonths(lat) { return lat >= 0 ? [4, 5, 6, 7, 8, 9] : [10, 11, 12, 1, 2, 3]; }
+  function seasonAverage(months, lat) {
+    var ms = seasonMonths(lat), s = { sun: 0, shade: 0, out: 0, daylight: 0 };
+    ms.forEach(function (m) { var r = months[m - 1]; s.sun += r.sun; s.shade += r.shade; s.out += r.out; s.daylight += r.daylight; });
+    ['sun', 'shade', 'out', 'daylight'].forEach(function (k) { s[k] /= ms.length; });
+    return s;
+  }
+  function category(h) { return h >= 6 ? 'full' : h >= 3 ? 'part' : 'shade'; }
+
+  // ---------- Sky classification ----------
+  // 1 = sky, 0 = blocked. Sky is bright and bluish, or bright and low-saturation (white or grey cloud).
+  // sens 0..100: higher calls more pixels sky.
+  function classifyPixels(rgba, n, sens) {
+    var s = sens / 100;
+    var tBlue = 170 - 110 * s;      // brightness floor for blue sky
+    var tWhite = 215 - 90 * s;      // brightness floor for white or grey sky
+    var sMax = 0.10 + 0.18 * s;     // max saturation for white or grey sky
+    var out = new Uint8Array(n);
+    for (var i = 0, j = 0; i < n; i++, j += 4) {
+      var r = rgba[j], gg = rgba[j + 1], b = rgba[j + 2];
+      var Y = 0.299 * r + 0.587 * gg + 0.114 * b;
+      var mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
+      var sat = mx === 0 ? 0 : (mx - mn) / mx;
+      var blue = b >= r + 12 && b >= gg - 8 && Y > tBlue;
+      var white = sat < sMax && Y > tWhite;
+      out[i] = (blue || white) ? 1 : 0;
+    }
+    return out;
+  }
+
+  // ---------- EXIF (JPEG only) ----------
+  function ascii(v, o, n) { var s = ''; for (var i = 0; i < n && o + i < v.byteLength; i++) s += String.fromCharCode(v.getUint8(o + i)); return s; }
+
+  function parseExif(buf) {
+    var v = new DataView(buf), out = { format: 'other' };
+    if (buf.byteLength < 12) return out;
+    if (v.getUint16(0) !== 0xFFD8) {
+      if (ascii(v, 4, 4) === 'ftyp' && /hei|mif|hev|avif/i.test(ascii(v, 8, 4))) out.format = 'heic';
+      else if (v.getUint32(0) === 0x89504E47) out.format = 'png';
+      return out;
+    }
+    out.format = 'jpeg';
+    var off = 2;
+    while (off + 4 <= buf.byteLength) {
+      if (v.getUint8(off) !== 0xFF) break;
+      var marker = v.getUint8(off + 1);
+      if (marker === 0xFF) { off++; continue; }
+      if (marker === 0xD9 || marker === 0xDA) break;
+      if ((marker >= 0xD0 && marker <= 0xD7) || marker === 0x01) { off += 2; continue; }
+      var len = v.getUint16(off + 2);
+      if (marker === 0xE1 && len >= 16 && ascii(v, off + 4, 6) === 'Exif\0\0') {
+        try { readTiff(v, off + 10, Math.min(len - 8, buf.byteLength - off - 10), out); } catch (e) { out.exifError = true; }
+        break;
+      }
+      off += 2 + len;
+    }
+    return out;
+  }
+
+  function readTiff(v, start, len, out) {
+    var bo = v.getUint16(start), le = bo === 0x4949;
+    if (!le && bo !== 0x4D4D) return;
+    function u16(o) { return v.getUint16(start + o, le); }
+    function u32(o) { return v.getUint32(start + o, le); }
+    if (u16(2) !== 42) return;
+    var SIZES = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
+    function readIFD(o) {
+      var tags = {};
+      if (!o || o + 2 > len) return tags;
+      var n = u16(o);
+      for (var i = 0; i < n; i++) {
+        var e = o + 2 + i * 12;
+        if (e + 12 > len) break;
+        tags[u16(e)] = { type: u16(e + 2), count: u32(e + 4), at: e + 8 };
+      }
+      return tags;
+    }
+    function val(t) {
+      if (!t || !SIZES[t.type]) return null;
+      var size = SIZES[t.type] * t.count;
+      var o = size <= 4 ? t.at : u32(t.at);
+      if (o + size > len) return null;
+      var a = [], i;
+      if (t.type === 2) { var s = ''; for (i = 0; i < t.count; i++) { var c = v.getUint8(start + o + i); if (!c) break; s += String.fromCharCode(c); } return s; }
+      for (i = 0; i < t.count; i++) {
+        if (t.type === 3) a.push(u16(o + i * 2));
+        else if (t.type === 4) a.push(u32(o + i * 4));
+        else if (t.type === 5) { var den = u32(o + i * 8 + 4); a.push(den ? u32(o + i * 8) / den : 0); }
+        else if (t.type === 10) { var dn = v.getInt32(start + o + i * 8 + 4, le); a.push(dn ? v.getInt32(start + o + i * 8, le) / dn : 0); }
+        else a.push(v.getUint8(start + o + i));
+      }
+      return a;
+    }
+    var ifd0 = readIFD(u32(4));
+    var dt = val(ifd0[0x0132]);
+    if (ifd0[0x8769]) {
+      var ex = readIFD((val(ifd0[0x8769]) || [0])[0]);
+      var dto = val(ex[0x9003]); if (dto) dt = dto;
+      var ofs = val(ex[0x9011]); if (typeof ofs === 'string' && /^[+-]\d\d:\d\d$/.test(ofs)) out.offset = ofs;
+      var f35 = val(ex[0xA405]); if (f35 && f35[0]) out.focal35 = f35[0];
+    }
+    if (typeof dt === 'string' && /^\d{4}:\d\d:\d\d \d\d:\d\d/.test(dt)) out.dateTime = dt;
+    if (ifd0[0x8825]) {
+      var gps = readIFD((val(ifd0[0x8825]) || [0])[0]);
+      var lat = val(gps[2]), lon = val(gps[4]), latRef = val(gps[1]), lonRef = val(gps[3]);
+      if (lat && lon && lat.length === 3 && lon.length === 3) {
+        var la = lat[0] + lat[1] / 60 + lat[2] / 3600, lo = lon[0] + lon[1] / 60 + lon[2] / 3600;
+        if (latRef === 'S') la = -la;
+        if (lonRef === 'W') lo = -lo;
+        if (isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180 && !(la === 0 && lo === 0)) { out.lat = la; out.lon = lo; }
+      }
+    }
+  }
+
+  // "lat, lon" text, also "40.7 N, 74.0 W".
+  function parseLatLon(text) {
+    var s = String(text || '').trim();
+    if (!s) return { empty: true };
+    var parts = s.replace(/[°]/g, ' ').split(/[,;]|\s{2,}|\s+(?=[-+]?\d)/).map(function (p) { return p.trim(); }).filter(Boolean);
+    if (parts.length !== 2) return { error: 'Type two numbers: latitude, then longitude, with a comma between.' };
+    function num(p, pos, neg) {
+      var m = p.match(/^([-+]?\d+(?:\.\d+)?)\s*([NSEWnsew])?$/);
+      if (!m) return NaN;
+      var x = parseFloat(m[1]);
+      if (m[2]) { var h = m[2].toUpperCase(); if (h === neg) x = -Math.abs(x); else if (h !== pos) return NaN; }
+      return x;
+    }
+    var lat = num(parts[0], 'N', 'S'), lon = num(parts[1], 'E', 'W');
+    if (!isFinite(lat) || !isFinite(lon)) return { error: 'Those numbers did not read. Try something like 40.71, -74.01.' };
+    if (Math.abs(lat) > 90) return { error: 'Latitude must be between -90 and 90.' };
+    if (Math.abs(lon) > 180) return { error: 'Longitude must be between -180 and 180.' };
+    return { lat: lat, lon: lon };
+  }
+
+  function fovFromFocal35(f35) { return 2 * Math.atan(Math.hypot(36, 24) / 2 / f35) * R2D; }
+
+  // ---------- Guided scan ----------
+  // World axes: x east, y north, z up. A rotation is 9 numbers, row by row, taking phone axes to world axes
+  // (W3C deviceorientation: Z-X'-Y''). The back camera looks along the phone's -z, with +y up in the picture.
+  function orientationMatrix(alpha, beta, gamma) {
+    var cA = Math.cos(alpha * D2R), sA = Math.sin(alpha * D2R), cB = Math.cos(beta * D2R), sB = Math.sin(beta * D2R),
+      cG = Math.cos(gamma * D2R), sG = Math.sin(gamma * D2R);
+    return [cA * cG - sA * sB * sG, -sA * cB, cA * sG + sA * sB * cG,
+      sA * cG + cA * sB * sG, cA * cB, sA * sG - cA * sB * cG,
+      -cB * sG, sB, cB * cG];
+  }
+  function dirOf(alt, az) { var c = Math.cos(alt * D2R); return [c * Math.sin(az * D2R), c * Math.cos(az * D2R), Math.sin(alt * D2R)]; }
+  function cameraAim(R) { return { altitude: Math.asin(Math.max(-1, Math.min(1, -R[8]))) * R2D, azimuth: mod(Math.atan2(-R[2], -R[5]) * R2D, 360) }; }
+  // Turn about the vertical (degrees, counterclockwise from above) from rotation B to rotation A, as [cos, sin] sums.
+  function yawBetween(A, B) {
+    var m00 = 0, m11 = 0, m10 = 0, m01 = 0;
+    for (var k = 0; k < 3; k++) { m00 += A[k] * B[k]; m11 += A[3 + k] * B[3 + k]; m10 += A[3 + k] * B[k]; m01 += A[k] * B[3 + k]; }
+    return [m00 + m11, m10 - m01];
+  }
+  // Picture position of world direction d, for a w x h picture whose long side spans fov degrees.
+  function projectShot(d, R, w, h, fov) {
+    var cx = R[0] * d[0] + R[3] * d[1] + R[6] * d[2], cy = R[1] * d[0] + R[4] * d[1] + R[7] * d[2], cz = R[2] * d[0] + R[5] * d[1] + R[8] * d[2];
+    if (cz > -0.05) return null;
+    var f = Math.max(w, h) / 2 / Math.tan(fov / 2 * D2R);
+    return [w / 2 - f * cx / cz, h / 2 + f * cy / cz];
+  }
+  function scanTargets() {
+    var t = [], i;
+    for (i = 0; i < 10; i++) t.push({ alt: 20, az: i * 36 });
+    for (i = 0; i < 6; i++) t.push({ alt: 60, az: i * 60 });
+    t.push({ alt: 88, az: 0 });
+    return t;
+  }
+  // shots: [{ R, w, h, rgba }]. Returns the whole sky as an upward 180 degree fisheye picture whose top is the
+  // scan's own zero direction, plus seen[] (1 where some shot covers that pixel).
+  function stitchScan(shots, fov, size) {
+    var rgba = new Uint8ClampedArray(size * size * 4), seen = new Uint8Array(size * size), i, x, y;
+    var c = { W: size, H: size, heading: 0, mirror: false, lens: { type: 'fish', fov: 180, circlePct: 100 } };
+    for (y = 0; y < size; y++) for (x = 0; x < size; x++) {
+      var o = y * size + x, j = o * 4, p = pixelToSky(x + 0.5, y + 0.5, c);
+      rgba[j + 3] = 255;
+      if (!p.inView) continue;
+      var d = dirOf(p.altitude, p.azimuth), best = 0, bs = null, bx = 0, by = 0;
+      for (i = 0; i < shots.length; i++) {
+        var s = shots[i], q = projectShot(d, s.R, s.w, s.h, fov);
+        if (!q) continue;
+        var edge = Math.min(q[0], q[1], s.w - q[0], s.h - q[1]) / Math.min(s.w, s.h);
+        if (edge > best) { best = edge; bs = s; bx = Math.floor(q[0]); by = Math.floor(q[1]); }
+      }
+      if (!bs) continue;
+      var k = (by * bs.w + bx) * 4;
+      rgba[j] = bs.rgba[k]; rgba[j + 1] = bs.rgba[k + 1]; rgba[j + 2] = bs.rgba[k + 2]; seen[o] = 1;
+    }
+    return { rgba: rgba, seen: seen };
+  }
+  // Finds the camera's field of view by how well overlapping pictures agree. Null when the overlap is too plain to tell.
+  function estimateFov(shots) {
+    var small = shots.map(function (s) {
+      var k = Math.max(1, Math.floor(Math.max(s.w, s.h) / 80)), w = Math.floor(s.w / k), h = Math.floor(s.h / k), L = new Float32Array(w * h);
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+        var t = 0;
+        for (var b = 0; b < k; b++) for (var a = 0; a < k; a++) { var j = ((y * k + b) * s.w + x * k + a) * 4; t += 0.3 * s.rgba[j] + 0.6 * s.rgba[j + 1] + 0.1 * s.rgba[j + 2]; }
+        L[y * w + x] = t / (k * k);
+      }
+      return { R: s.R, w: w, h: h, L: L };
+    });
+    var pairs = [];
+    for (var i = 0; i < small.length; i++) for (var j = i + 1; j < small.length; j++) {
+      var A = small[i].R, B = small[j].R;
+      if (A[2] * B[2] + A[5] * B[5] + A[8] * B[8] > 0.6) pairs.push([small[i], small[j]]);
+    }
+    function score(fov) {
+      var tot = 0, wt = 0;
+      pairs.forEach(function (pr) {
+        var a = pr[0], b = pr[1], R = a.R, f = Math.max(a.w, a.h) / 2 / Math.tan(fov / 2 * D2R);
+        var n = 0, sa = 0, sb = 0, saa = 0, sbb = 0, sab = 0;
+        for (var y = 1; y < a.h; y += 2) for (var x = 1; x < a.w; x += 2) {
+          var u = (x + 0.5 - a.w / 2) / f, v = -(y + 0.5 - a.h / 2) / f;
+          var q = projectShot([R[0] * u + R[1] * v - R[2], R[3] * u + R[4] * v - R[5], R[6] * u + R[7] * v - R[8]], b.R, b.w, b.h, fov);
+          if (!q || q[0] < 0 || q[1] < 0 || q[0] >= b.w || q[1] >= b.h) continue;
+          var p = a.L[y * a.w + x], r = b.L[Math.floor(q[1]) * b.w + Math.floor(q[0])];
+          n++; sa += p; sb += r; saa += p * p; sbb += r * r; sab += p * r;
+        }
+        if (n < 60) return;
+        var va = saa / n - sa * sa / n / n, vb = sbb / n - sb * sb / n / n;
+        if (va < 100 || vb < 100) return; // plain sky says nothing
+        tot += (sab / n - sa * sb / n / n) / Math.sqrt(va * vb); wt++;
+      });
+      return wt >= 3 ? tot / wt : -1;
+    }
+    var best = -1, bf = 0, all = [], fov, sc;
+    for (fov = 46; fov <= 98; fov += 2) { sc = score(fov); all.push(sc); if (sc > best) { best = sc; bf = fov; } }
+    all.sort(function (a, b) { return a - b; });
+    if (best < 0.5 || best - all[all.length >> 1] < 0.08 || bf <= 46 || bf >= 98) return null;
+    for (fov = bf - 1; fov <= bf + 1; fov += 2) { sc = score(fov); if (sc > best) { best = sc; bf = fov; } }
+    return bf;
+  }
+
+  var SkyMath = {
+    orientationMatrix: orientationMatrix, dirOf: dirOf, cameraAim: cameraAim, yawBetween: yawBetween, projectShot: projectShot,
+    scanTargets: scanTargets, stitchScan: stitchScan, estimateFov: estimateFov,
+    julianDay: julianDay, solarParams: solarParams, solarPosition: solarPosition,
+    dateFromSolarTime: dateFromSolarTime, dayLengthHours: dayLengthHours,
+    lensGeometry: lensGeometry, skyToPixel: skyToPixel, pixelToSky: pixelToSky, solveHeading: solveHeading,
+    sunHoursForDay: sunHoursForDay, monthlySunHours: monthlySunHours, seasonMonths: seasonMonths,
+    seasonAverage: seasonAverage, category: category, classifyPixels: classifyPixels,
+    parseExif: parseExif, parseLatLon: parseLatLon, fovFromFocal35: fovFromFocal35, mod: mod
+  };
+  g.SkyMath = SkyMath;
+
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+// Sun exposure for every spot in the yard. Pure math, no page access; needs SkyMath (sun position, sky picture geometry) and YardMath.
+// Feet throughout: x east, y south, z up. A "pass" value is the share of direct sun that gets through, 0 to 1.
+(function (g) {
+  'use strict';
+  var D = Math.PI / 180, K = g.SkyMath, Y = g.YardMath;
+  var LEAFY = 0.1, BARE = 0.6; // sun getting through a tree crown with and without leaves
+  var PLANT_Z = 1, PHONE_Z = 4.5; // height of a low plant, and of a phone held for a scan
+
+  function guessHeight(o) { return o.type === 'tree' ? Math.min(60, Math.max(10, o.r * 2 * 1.2)) : o.type === 'fence' ? o.tall : 18; }
+  function leafOn(month, south) { return south ? month >= 10 || month <= 5 : month >= 4 && month <= 11; }
+
+  // Things that cast shade, ready for fast testing. heights: id -> feet.
+  function solids(objs, heights) {
+    return objs.filter(function (o) { return o.type === 'tree' || o.type === 'house' || o.type === 'fence'; }).map(function (o) {
+      var h = o.type === 'fence' ? o.tall : o.tall || heights[o.id] || guessHeight(o);
+      if (o.type === 'tree') return { id: o.id, tree: true, green: !!o.evergreen, x: o.x, y: o.y, r: o.r, h: h, rad: o.r };
+      var x = 0, y = 0, rad = 0; o.pts.forEach(function (p) { x += p[0] / o.pts.length; y += p[1] / o.pts.length; });
+      o.pts.forEach(function (p) { rad = Math.max(rad, Math.hypot(p[0] - x, p[1] - y)); });
+      return { id: o.id, wall: true, open: o.type === 'fence', pts: o.pts, x: x, y: y, h: h, rad: rad };
+    });
+  }
+  // How much sun gets past one solid, from point (x, y, z) toward unit direction d = [east, south, up].
+  function passOne(s, x, y, z, d, leaves) {
+    var hx = d[0], hy = d[1], flat = Math.hypot(hx, hy), ox = s.x - x, oy = s.y - y;
+    if (flat < 1e-6) flat = 1e-6;
+    var ux = hx / flat, uy = hy / flat, along = ox * ux + oy * uy, side = Math.abs(ox * uy - oy * ux), up = d[2] / flat;
+    if (side > s.rad || along < -s.rad) return 1;
+    if (z + up * Math.max(0, along - s.rad) > s.h) return 1; // already above it by the time the ray gets there
+    if (s.tree) {
+      // crown: an egg from a quarter of the way up to the top
+      var c = s.h * 0.625, b = s.h * 0.375, k = s.r / b, dz = (c - z) * k, vz = d[2] * k;
+      var A = hx * hx + hy * hy + vz * vz, B = ox * hx + oy * hy + dz * vz, C = ox * ox + oy * oy + dz * dz - s.r * s.r, q = B * B - A * C;
+      if (q <= 0 || B + Math.sqrt(q) <= 0) return 1;
+      return s.green || leaves ? LEAFY : BARE;
+    }
+    var n = s.pts.length, m = s.open ? n - 1 : n, near = Infinity;
+    for (var i = 0; i < m; i++) {
+      var p = s.pts[i], w = s.pts[(i + 1) % n], ax = p[0] - x, ay = p[1] - y, ex = w[0] - p[0], ey = w[1] - p[1], den = ux * ey - uy * ex;
+      if (Math.abs(den) < 1e-9) continue;
+      var t = (ax * ey - ay * ex) / den, v = (ax * uy - ay * ux) / den;
+      if (t > 0 && v >= 0 && v <= 1 && t < near) near = t;
+    }
+    return near < Infinity && z + up * near < s.h ? 0 : 1;
+  }
+  function pass(list, x, y, z, d, leaves, skip) {
+    var p = 1;
+    for (var i = 0; i < list.length && p > 0.001; i++) if (i !== skip) p *= passOne(list[i], x, y, z, d, leaves);
+    return p;
+  }
+  function toward(alt, az) { var c = Math.cos(alt * D); return [c * Math.sin(az * D), -c * Math.cos(az * D), Math.sin(alt * D)]; }
+
+  // What a scan saw in a direction: 1 sky, 0 blocked, null not seen. eye = { W, H, px (brightness), cam }
+  function saw(eye, alt, az) {
+    var p = K.skyToPixel(alt, az, { W: eye.W, H: eye.H, heading: eye.cam.heading, mirror: eye.cam.mirror, lens: eye.cam.lens });
+    if (!p.inView) return null;
+    var v = eye.px[Math.floor(p.y) * eye.W + Math.floor(p.x)];
+    return v > 119 && v < 137 ? null : v > 128 ? 1 : 0;
+  }
+
+  // Heights nobody typed in, worked out from how high each thing reaches in the scans.
+  function fitHeights(objs, eyes) {
+    var fit = {}, dirs = [], a, z;
+    for (a = 2; a < 86; a += 3) for (z = 0; z < 360; z += 3) dirs.push({ alt: a, az: z, d: toward(a, z), w: Math.cos(a * D) });
+    var views = eyes.map(function (e) { return dirs.map(function (q) { return saw(e, q.alt, q.az); }); });
+    for (var round = 0; round < 2; round++) solids(objs, fit).forEach(function (s, k, list) {
+      var o = objs.find(function (q) { return q.id === s.id; });
+      if (o.type === 'fence' || o.tall) return;
+      var tests = [];
+      eyes.forEach(function (e, i) {
+        var dist = Math.hypot(s.x - e.x, s.y - e.y);
+        if (dist > 120 + s.rad || dist < s.rad * 0.6) return; // too far to matter, or standing under it
+        var to = Math.atan2(s.x - e.x, -(s.y - e.y)) / D, half = dist > s.rad ? Math.asin(s.rad / dist) / D : 90;
+        dirs.forEach(function (q, j) {
+          var off = Math.abs(((q.az - to) % 360 + 540) % 360 - 180);
+          if (off > half || views[i][j] == null) return;
+          tests.push({ e: e, q: q, v: views[i][j], rest: pass(list, e.x, e.y, PHONE_Z, q.d, e.leaves, k) });
+        });
+      });
+      if (tests.length < 25) return;
+      var start = guessHeight(o), best = null, score = Infinity, first = 0;
+      for (var h = o.type === 'house' ? 9 : 6; h <= (o.type === 'house' ? 40 : 80); h += h < 30 ? 1.5 : 3) {
+        var t = Object.assign({}, s, { h: h }), err = 0;
+        tests.forEach(function (c) { var m = c.rest * passOne(t, c.e.x, c.e.y, PHONE_Z, c.q.d, c.e.leaves) - c.v; err += m * m * c.q.w; });
+        err = err / tests.length + 0.02 * Math.pow(Math.log(h / start), 2); // lean gently toward an ordinary height
+        if (Math.abs(h - start) < 1.6) first = err;
+        if (err < score) { score = err; best = h; }
+      }
+      if (best != null && (!first || first - score > 0.002)) { fit[s.id] = best; s.h = best; }
+    });
+    return fit;
+  }
+
+  // Sun positions every 15 minutes on the 15th of each month.
+  function sunTimes(lat, lon, year) {
+    var out = [];
+    for (var m = 1; m <= 12; m++) for (var t = 7.5; t < 1440; t += 15) {
+      var p = K.solarPosition(K.dateFromSolarTime(year, m, 15, t / 60, lon), lat, lon);
+      if (p.altitude > 0) out.push({ m: m - 1, alt: p.altitude, az: p.azimuth, d: toward(p.altitude, p.azimuth), leaves: leafOn(m, lat < 0) });
+    }
+    return out;
+  }
+  // For each scan and each sun time: how far off the drawing alone was.
+  function misses(list, eyes, times) {
+    return eyes.map(function (e) { return times.map(function (t) { var v = saw(e, t.alt, t.az); return v == null ? null : v - pass(list, e.x, e.y, PHONE_Z, t.d, e.leaves); }); });
+  }
+  // Hours of sun in each month at one spot. leave: index of a scan to ignore, for checking the model against it.
+  // later: things planned but not there yet. The scans can't have seen them, so they shade the corrected answer.
+  function hoursAt(x, y, z, list, times, eyes, miss, leave, later) {
+    var h = new Float32Array(12), w = eyes.map(function (e, i) { return i === leave ? 0 : 1 / (Math.pow(e.x - x, 2) + Math.pow(e.y - y, 2) + 25); });
+    // skip solids that are too low from here to block even the lowest useful sun
+    var close = list.filter(function (s) { var d = Math.hypot(s.x - x, s.y - y) - s.rad; return d <= 0 || (s.h - z) / d > 0.02; });
+    for (var i = 0; i < times.length; i++) {
+      var t = times[i], p = pass(close, x, y, z, t.d, t.leaves), up = 0, down = 1 / 1600; // far from any scan the drawing decides
+      for (var k = 0; k < eyes.length; k++) { var r = miss[k][i]; if (w[k] && r != null) { up += w[k] * r; down += w[k]; } }
+      p = Math.min(1, Math.max(0, p + up / down));
+      if (later && later.length && p > 0) p *= pass(later, x, y, z, t.d, t.leaves);
+      h[t.m] += p * 0.25;
+    }
+    return h;
+  }
+  function average(h, months) { return months.reduce(function (n, m) { return n + h[m - 1]; }, 0) / months.length; }
+  function growing(south) { return south ? [10, 11, 12, 1, 2, 3] : [4, 5, 6, 7, 8, 9]; }
+
+  // Predict each scan's spot from the drawing and the other scans, then compare with what that scan measured.
+  function check(objs, eyes, times, list, miss, south) {
+    if (eyes.length < 2) return null;
+    var ms = growing(south), d = eyes.map(function (e, i) {
+      var real = new Float32Array(12); times.forEach(function (t) { var v = saw(e, t.alt, t.az); real[t.m] += (v == null ? 0 : v) * 0.25; });
+      return { name: e.name, off: average(hoursAt(e.x, e.y, PHONE_Z, list, times, eyes, miss, i), ms) - average(real, ms) };
+    });
+    return { mean: d.reduce(function (n, q) { return n + Math.abs(q.off); }, 0) / d.length, worst: d.reduce(function (a, b) { return Math.abs(b.off) > Math.abs(a.off) ? b : a; }), all: d };
+  }
+
+  // The part of the map to color: inside the property line if it goes all the way around, otherwise around what is in the yard.
+  function region(objs) {
+    var lot = objs.filter(function (o) { return o.type === 'line' && o.loop; }).map(function (o) { return o.pts; }), P = [];
+    if (lot.length) lot.forEach(function (p) { P = P.concat(p); });
+    else {
+      objs.forEach(function (o) { if (o.type === 'scan') P.push([o.x - 25, o.y - 25], [o.x + 25, o.y + 25]); else if (o.type === 'bed') P = P.concat(o.pts); else if (o.type === 'fence' || o.type === 'line' || o.type === 'patio') P = P.concat(o.pts); });
+      if (!P.length) objs.filter(function (o) { return o.type === 'house'; }).slice(0, 1).forEach(function (o) { P = P.concat(o.pts.map(function (p) { return [p[0] - 40, p[1] - 40]; }), o.pts.map(function (p) { return [p[0] + 40, p[1] + 40]; })); });
+      if (!P.length) return null;
+    }
+    var xs = P.map(function (p) { return p[0]; }), ys = P.map(function (p) { return p[1]; }), pad = lot.length ? 0 : 6;
+    var x0 = Math.min.apply(null, xs) - pad, y0 = Math.min.apply(null, ys) - pad, w = Math.max.apply(null, xs) + pad - x0, h = Math.max.apply(null, ys) + pad - y0;
+    var cell = Math.max(2, Math.sqrt(w * h / 11000));
+    return { x: x0, y: y0, cell: cell, nx: Math.max(1, Math.ceil(w / cell)), ny: Math.max(1, Math.ceil(h / cell)), lot: lot };
+  }
+
+  g.SunModel = { solids: solids, passOne: passOne, pass: pass, toward: toward, saw: saw, fitHeights: fitHeights, guessHeight: guessHeight, sunTimes: sunTimes, misses: misses, hoursAt: hoursAt, average: average, growing: growing, check: check, region: region, leafOn: leafOn, PLANT_Z: PLANT_Z, PHONE_Z: PHONE_Z };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 
@@ -320,7 +888,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   function mark() { past.push(JSON.stringify(doc.objs)); if (past.length > 100) past.shift(); future = []; }
   function step(from, to) { if (!from.length) return; to.push(JSON.stringify(doc.objs)); doc.objs = JSON.parse(from.pop()); selV = null; if (!get(sel)) sel = null; changed(); }
   var saveT;
-  function changed() { render(); panel(); clearTimeout(saveT); saveT = setTimeout(store, 300); }
+  function changed() { freshen(); render(); panel(); clearTimeout(saveT); saveT = setTimeout(store, 300); }
   function store() {
     try { localStorage.setItem(KEY, JSON.stringify(doc)); if ($('saveMsg').dataset.full) { msg('saveMsg', ''); delete $('saveMsg').dataset.full; } }
     catch (e) { msg('saveMsg', 'This browser couldn\'t save your map. Save a file so you don\'t lose it.', 'error'); $('saveMsg').dataset.full = '1'; }
@@ -334,6 +902,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     if (d.bg && img(d.bg.src) && num(d.bg.x, -B, B) && num(d.bg.y, -B, B) && num(d.bg.w, 0.1, B) && num(d.bg.h, 0.1, B)) out.bg = { src: d.bg.src, x: d.bg.x, y: d.bg.y, w: d.bg.w, h: d.bg.h, own: !!d.bg.own, from: String(d.bg.from || 'USGS').slice(0, 40), homes: String(d.bg.homes || '').slice(0, 40) };
     if (d.plain) out.plain = true;
     if (num(d.turn, -180, 180)) out.turn = d.turn;
+    if (d.sunOn) out.sunOn = true;
+    if (Object.prototype.hasOwnProperty.call(WHEN, d.sunWhen)) out.sunWhen = d.sunWhen;
     if (d.origin && num(d.origin.lat, -85, 85) && num(d.origin.lon, -180, 180)) out.origin = { lat: d.origin.lat, lon: d.origin.lon };
     d.objs.forEach(function (o) {
       if (!o || !Object.prototype.hasOwnProperty.call(NAMES, o.type)) return;
@@ -341,7 +911,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       if (o.type === 'tree' || o.type === 'scan') {
         if (!num(o.x, -B, B) || !num(o.y, -B, B)) return;
         n.x = o.x; n.y = o.y;
-        if (o.type === 'tree') { n.r = num(o.r, 0.5, 100) ? o.r : 10; n.evergreen = !!o.evergreen; }
+        if (o.type === 'tree') { n.r = num(o.r, 0.5, 100) ? o.r : 10; n.evergreen = !!o.evergreen; if (num(o.tall, 3, 150)) n.tall = o.tall; }
         else {
           if (!num(o.sun, 0, 24)) return;
           n.sun = o.sun; n.out = num(o.out, 0, 24) ? o.out : 0; n.placed = !!o.placed; n.south = !!o.south;
@@ -356,9 +926,11 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
         if (!Array.isArray(o.pts) || o.pts.length < (OPEN[o.type] && !o.loop ? 2 : 3) || o.pts.length > 500 || !o.pts.every(function (p) { return Array.isArray(p) && num(p[0], -B, B) && num(p[1], -B, B); })) return;
         n.pts = o.pts.map(function (p) { return [p[0], p[1]]; });
         if (o.type === 'line' && o.loop) n.loop = true;
+        if (o.type === 'house' && num(o.tall, 3, 150)) n.tall = o.tall;
         if (o.type === 'fence') n.tall = num(o.tall, 0, 40) ? o.tall : 6;
         if (o.type === 'bed') { n.mulch = num(o.mulch, 0, 48) ? o.mulch : 3; n.soil = num(o.soil, 0, 48) ? o.soil : 0; }
       }
+      if (o.planned && (o.type === 'tree' || o.type === 'house' || o.type === 'fence')) n.planned = true;
       if (o.locked) n.locked = true;
       out.objs.push(n);
     });
@@ -410,7 +982,11 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       for (x = Math.ceil(view.x / st) * st; x < view.x + W / view.s; x += st) f.appendChild(el('line', { x1: (x - view.x) * view.s, x2: (x - view.x) * view.s, y1: 0, y2: H, stroke: C('grid'), 'stroke-width': 0.5 }));
       for (y = Math.ceil(view.y / st) * st; y < view.y + H / view.s; y += st) f.appendChild(el('line', { y1: (y - view.y) * view.s, y2: (y - view.y) * view.s, x1: 0, x2: W, stroke: C('grid'), 'stroke-width': 0.5 }));
     }
-    var shaping = !!(get(sel) && get(sel).pts); // scan names step aside while a shape shows its lengths
+    if (doc.sunOn && sun && tool !== 'match' && tool !== 'scale') {
+      var pic = sunPicture(), at = sx([sun.reg.x, sun.reg.y]), G = sun.reg;
+      if (pic) f.appendChild(el('image', { id: 'sunPic', href: pic, x: at[0], y: at[1], width: G.nx * G.cell * view.s, height: G.ny * G.cell * view.s, preserveAspectRatio: 'none', opacity: doc.bg && !doc.plain ? 0.68 : 0.9, style: 'image-rendering:pixelated', 'pointer-events': 'none', transform: 'rotate(' + (doc.turn || 0) + ' ' + at[0] + ' ' + at[1] + ')' }));
+    }
+    var shaping = !!(get(sel) && get(sel).type !== 'scan'); // scan names step aside while something shows its measurements
     ['house', 'patio', 'bed', 'line', 'fence', 'tree', 'scan'].forEach(function (type) {
       doc.objs.forEach(function (o) {
         if (o.type !== type) return;
@@ -421,7 +997,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
           else g.appendChild(el('polygon', Object.assign({ points: path(o.pts), fill: C(type), 'fill-opacity': tool === 'match' ? 0.1 : type === 'bed' ? 0.6 : 0.55 }, line)));
           var c = sx(middle(o)); if (fence) c[1] += 16;
           if (on) edges(g, o.pts, ends, true);
-          if (fence ? !on : type !== 'house' || on) g.appendChild(el('text', { x: c[0], y: c[1] + 4, 'class': 'lab' }, short(o.name)));
+          if (fence ? !on && type !== 'line' : type !== 'house' || on) g.appendChild(el('text', { x: c[0], y: c[1] + 4, 'class': 'lab' }, short(o.name)));
           if (on && tool === 'select' && !o.locked) {
             o.pts.forEach(function (p, i) {
               if (ends && i === o.pts.length - 1) return;
@@ -433,14 +1009,14 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
           }
         } else if (type === 'tree') {
           var t = sx([o.x, o.y]);
-          g.appendChild(el('circle', Object.assign({ cx: t[0], cy: t[1], r: Math.max(6, o.r * view.s), fill: C('tree'), 'fill-opacity': 0.35 }, line, o.evergreen ? {} : { 'stroke-dasharray': '7 5' })));
+          g.appendChild(el('circle', Object.assign({ cx: t[0], cy: t[1], r: Math.max(6, o.r * view.s), fill: C('tree'), 'fill-opacity': doc.sunOn ? 0.06 : 0.35 }, line, o.evergreen ? {} : { 'stroke-dasharray': '7 5' })));
           g.appendChild(el('circle', { cx: t[0], cy: t[1], r: 5, fill: C('tree'), stroke: C('halo'), 'stroke-width': 2 }));
-          g.appendChild(el('text', { x: t[0], y: t[1] + 20, 'class': 'lab' }, short(o.name)));
+          g.appendChild(el('text', { x: t[0], y: t[1] + 20, 'class': 'lab' }, short(o.name) + (o.planned ? ' (planned)' : '')));
           if (on && tool === 'select' && !o.locked) { var R = Math.max(6, o.r * view.s); g.appendChild(el('text', { x: t[0], y: t[1] - 12, 'class': 'lab' }, r1(o.r * 2) + ' ft across')); g.appendChild(el('circle', { cx: t[0] + R, cy: t[1], r: 9, fill: C('halo'), stroke: C('sel'), 'stroke-width': 3, 'data-r': 1, style: 'cursor:ew-resize' })); }
         } else {
           var s = sx([o.x, o.y]);
           g.appendChild(el('circle', { cx: s[0], cy: s[1], r: 19, fill: C('halo'), stroke: on ? C('sel') : C('ink'), 'stroke-width': on ? 5 : 3, 'stroke-dasharray': o.placed ? 'none' : '5 4' }));
-          g.appendChild(el('text', { x: s[0], y: s[1] + 5, 'class': 'lab' }, r1(o.sun) + 'h'));
+          g.appendChild(el('text', { x: s[0], y: s[1] + 5, 'class': 'lab' }, r1(scanHours(o)) + 'h')); // the season showing, like the layer
           if (!shaping || !o.placed) g.appendChild(el('text', { x: s[0], y: s[1] + 36, 'class': 'lab' }, short(o.name) + (o.placed ? '' : ' (drag me)')));
         }
         f.appendChild(g);
@@ -468,7 +1044,79 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     $('credit').textContent = !doc.bg ? '' : [doc.bg.own || doc.plain ? '' : 'Photo: ' + (doc.bg.from || 'USGS'), doc.bg.homes ? 'Buildings: ' + doc.bg.homes : ''].filter(Boolean).join('. ');
     $('credit').hidden = !$('credit').textContent; $('picTools').hidden = !(doc.bg && doc.bg.own); $('picHide').hidden = !doc.bg; $('picHide').textContent = doc.plain ? 'Show picture' : 'Hide picture';
     $('matchGo').hidden = !doc.objs.some(function (o) { return o.pts; });
+    $('sunBtn').setAttribute('aria-pressed', !!doc.sunOn); $('sunCard').hidden = !doc.sunOn;
     $('undo').disabled = !past.length; $('redo').disabled = !future.length;
+  }
+
+  // ---------- sun layer ----------
+  var SM = window.SunModel, WHEN = { grow: null, spring: [3, 4, 5], summer: [6, 7, 8], fall: [9, 10, 11], winter: [12, 1, 2] };
+  var sun = null, sunKey = '', sunJob = 0, sunT = null, looks = {}, drawn = {};
+  function place() { return doc.origin || Y.parseLL($('loc').value); }
+  function sunMonths() { var south = place() && place().lat < 0, w = doc.sunWhen || 'grow'; return w === 'grow' ? SM.growing(south) : WHEN[w].map(function (m) { return south ? (m + 5) % 12 + 1 : m; }); }
+  function shapeKey() { return JSON.stringify([place(), doc.objs.map(function (o) { return [o.id, o.type, o.pts || [o.x, o.y], o.r, o.tall, o.evergreen, o.loop, o.placed, o.key, o.planned]; })]); }
+  function sunSay(t) { if ($('sunNote').textContent !== t) $('sunNote').textContent = t; }
+  function freshen() { // redo the layer a moment after anything that changes the shade
+    if (!doc.sunOn) return;
+    var k = shapeKey(); if (k === sunKey) return;
+    sunKey = k; sunJob++; clearTimeout(sunT); sunSay('Working out the sun...'); sunT = setTimeout(workOut, 500);
+  }
+  function look2(o) { // turn a scan's saved sky picture into something the model can read
+    if (looks[o.key] && o.key) return Promise.resolve(looks[o.key]);
+    var img = new Image(); img.src = o.mask;
+    return img.decode().then(function () {
+      var c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+      var d = x.getImageData(0, 0, c.width, c.height).data, px = new Uint8Array(c.width * c.height); for (var i = 0; i < px.length; i++) px[i] = d[i * 4];
+      var e = { W: c.width, H: c.height, px: px, cam: o.cam }; if (o.key) looks[o.key] = e; return e;
+    });
+  }
+  async function workOut() {
+    var job = ++sunJob, at = place(), stop = function (t) { sun = null; sunSay(t); render(); };
+    if (!at) { stop('Add your yard\'s location on the left first.'); return; }
+    var objs = JSON.parse(JSON.stringify(doc.objs, function (k, v) { return k === 'pic' ? undefined : v; })), reg = SM.region(objs);
+    if (!reg) { stop('Draw your house, a bed or a fence first, or add a scan.'); return; }
+    var eyes = [];
+    for (var i = 0; i < objs.length; i++) { var o = objs[i]; if (o.type !== 'scan' || !o.placed || !o.mask || !o.cam) continue; try { eyes.push(Object.assign({ x: o.x, y: o.y, name: o.name, leaves: SM.leafOn(+(o.date || '').slice(5, 7) || 1, at.lat < 0) }, await look2(o))); } catch (e) { /* unreadable scan: leave it out */ } }
+    if (job !== sunJob) return;
+    var here = objs.filter(function (q) { return !q.planned; }), later = SM.solids(objs.filter(function (q) { return q.planned; }), {});
+    var fit = SM.fitHeights(here, eyes), list = SM.solids(here, fit), times = SM.sunTimes(at.lat, at.lon, new Date().getFullYear()), miss = SM.misses(list, eyes, times);
+    var homes = objs.filter(function (q) { return q.type === 'house'; }), H = new Float32Array(reg.nx * reg.ny * 12).fill(-1), far = new Uint8Array(reg.nx * reg.ny), t0 = performance.now();
+    for (var y = 0; y < reg.ny; y++) {
+      for (var x = 0; x < reg.nx; x++) {
+        var p = [reg.x + (x + 0.5) * reg.cell, reg.y + (y + 0.5) * reg.cell], n = y * reg.nx + x;
+        if (reg.lot.length && !reg.lot.some(function (q) { return Y.inside(p, q); }) || homes.some(function (q) { return Y.inside(p, q.pts); })) continue;
+        H.set(SM.hoursAt(p[0], p[1], SM.PLANT_Z, list, times, eyes, miss, -1, later), n * 12);
+        far[n] = eyes.length && eyes.some(function (e) { return Math.hypot(e.x - p[0], e.y - p[1]) < 35; }) ? 0 : 1;
+      }
+      if (performance.now() - t0 > 30) { sunSay('Working out the sun... ' + Math.round(100 * y / reg.ny) + '%'); await new Promise(function (ok) { setTimeout(ok); }); if (job !== sunJob) return; t0 = performance.now(); }
+    }
+    sun = { reg: reg, H: H, far: far, fit: fit, scans: eyes.length, check: SM.check(here, eyes, times, list, miss, at.lat < 0) }; drawn = {};
+    var c = sun.check;
+    sunSay(!eyes.length ? 'An estimate from your drawing alone. Place a scan or two to make it more accurate.' : !c ? 'An estimate from your drawing and one scan. Add another scan so the map can check itself.' :
+      'Checked against your ' + eyes.length + ' scans: off by about ' + r1(c.mean) + ' h a day. Biggest miss: ' + c.worst.name + ', ' + r1(Math.abs(c.worst.off)) + ' h.');
+    render(); if (!$('detail').contains(document.activeElement)) panel();
+  }
+  function cellHours(n) { return sun.H[n * 12] < 0 ? -1 : sunMonths().reduce(function (a, m) { return a + sun.H[n * 12 + m - 1]; }, 0) / sunMonths().length; }
+  function sunPicture() {
+    var k = doc.sunWhen || 'grow'; if (drawn[k]) return drawn[k];
+    var css = getComputedStyle(document.documentElement), rgb = ['full', 'part', 'low', 'shade'].map(function (n) { var h = css.getPropertyValue('--sun-' + n).trim(); return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); });
+    var G = sun.reg, c = document.createElement('canvas'); c.width = G.nx; c.height = G.ny; var x = c.getContext('2d'), im = x.createImageData(G.nx, G.ny), ms = sunMonths();
+    for (var n = 0; n < G.nx * G.ny; n++) {
+      if (sun.H[n * 12] < 0) continue;
+      var h = 0; ms.forEach(function (m) { h += sun.H[n * 12 + m - 1] / ms.length; });
+      var q = rgb[h >= 6 ? 0 : h >= 4.5 ? 1 : h >= 3 ? 2 : 3]; im.data.set([q[0], q[1], q[2], sun.far[n] && sun.scans ? 120 : 255], n * 4);
+    }
+    x.putImageData(im, 0, 0); return drawn[k] = c.toDataURL();
+  }
+  function scanHours(o) { // a single photo misses low sun, so for those the layer's own answer is closer than the photo's
+    if (!doc.sunOn || !o.months) return o.sun;
+    if (o.out >= 1 && sun) { var G = sun.reg, x = Math.floor((o.x - G.x) / G.cell), y = Math.floor((o.y - G.y) / G.cell); if (x >= 0 && y >= 0 && x < G.nx && y < G.ny) { var h = cellHours(y * G.nx + x); if (h >= 0) return h; } }
+    return SM.average(o.months, sunMonths());
+  }
+  function bedEstimate(b) { // average over the bed's squares, for the season showing
+    if (!doc.sunOn || !sun) return null;
+    var G = sun.reg, t = 0, n = 0, lo = 99, hi = 0;
+    for (var y = 0; y < G.ny; y++) for (var x = 0; x < G.nx; x++) if (Y.inside([G.x + (x + 0.5) * G.cell, G.y + (y + 0.5) * G.cell], b.pts)) { var h = cellHours(y * G.nx + x); if (h >= 0) { t += h; n++; lo = Math.min(lo, h); hi = Math.max(hi, h); } }
+    return n ? { mean: t / n, lo: lo, hi: hi } : null;
   }
 
   // ---------- side panel ----------
@@ -482,8 +1130,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   }
   function vol(v) { return r1(v.cuft) + ' cu ft (' + (Math.round(v.cuyd * 100) / 100) + ' cu yd, or ' + v.bags + (v.bags === 1 ? ' bag' : ' bags') + ' of 2 cu ft)'; }
   function bedFacts(o) {
-    var a = Y.area(o.pts), s = sunText(o);
-    return '<dl><dt>Size</dt><dd>' + r1(a) + ' sq ft</dd><dt>Edging</dt><dd>' + r1(Y.perimeter(o.pts)) + ' ft</dd><dt>Sun</dt><dd>' + esc(s.text) + '</dd>' +
+    var a = Y.area(o.pts), s = sunText(o), e = bedEstimate(o), when = $('sunWhen').selectedOptions[0].textContent.toLowerCase();
+    return '<dl><dt>Size</dt><dd>' + r1(a) + ' sq ft</dd><dt>Edging</dt><dd>' + r1(Y.perimeter(o.pts)) + ' ft</dd><dt>Sun</dt><dd>' + esc(s.text) + '</dd>' + (e ? '<dt>Sun layer</dt><dd>about ' + r1(e.mean) + ' h, ' + Y.category(e.mean).toLowerCase() + (e.hi - e.lo > 1 ? ' (' + r1(e.lo) + ' to ' + r1(e.hi) + ' h across the bed)' : '') + ', ' + when + '</dd>' : '') +
       '<dt>Mulch</dt><dd>' + (o.mulch ? vol(Y.volume(a, o.mulch)) : 'None') + '</dd><dt>Soil</dt><dd>' + (o.soil ? vol(Y.volume(a, o.soil)) : 'None') + '</dd></dl><p class="hint">' + esc(s.note) + '</p>' +
       (Y.crosses(o.pts) ? '<div class="msg warn">This outline crosses itself, so its size is wrong. Drag a corner to untangle it.</div>' : '');
   }
@@ -500,7 +1148,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   function panel() {
     var inList = $('list').contains(document.activeElement) ? document.activeElement.dataset : null;
     var o = get(sel), d = $('detail'), had = d.contains(document.activeElement) ? document.activeElement.id : null;
-    d.hidden = !o; $('noSel').hidden = !!o; $('inspect').classList.toggle('none', !o);
+    d.hidden = !o; $('noSel').hidden = !!o; $('inspect').classList.toggle('none', !o && !doc.sunOn);
     if (o) {
       var h = '<div class="head"><h2 id="h-detail">' + esc(o.name) + '</h2><button id="f-lock" class="btn lock" type="button" aria-pressed="' + !!o.locked + '">' + (o.locked ? KEY_ON + 'Locked' : KEY_OFF + 'Lock') + '</button></div><label for="f-name">Name</label><input id="f-name" type="text" maxlength="60" value="' + esc(o.name) + '">';
       if (o.pts && !OPEN[o.type]) h += '<label for="f-type">What is it?</label><select id="f-type">' + options([['bed', 'Bed'], ['patio', 'Patio or path'], ['house', 'House or building']], o.type) + '</select>';
@@ -508,7 +1156,9 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       else if (o.type === 'line') h += '<dl><dt>Length</dt><dd>' + r1(long(o)) + ' ft</dd>' + (o.loop ? '<dt>Lot size</dt><dd>' + r1(Y.area(o.pts)) + ' sq ft (' + (Math.round(Y.area(o.pts) / 435.6) / 100) + ' acre)</dd>' : '') + '</dl><p class="hint">This is only as accurate as your drawing. Check your survey before you build near the line.</p>';
       else if (o.type === 'fence') h += '<label for="f-tall">How tall (ft)</label><input id="f-tall" type="number" min="0" max="40" step="0.5" value="' + o.tall + '"><dl><dt>Length</dt><dd>' + r1(run(o.pts)) + ' ft</dd></dl>';
       else if (o.pts) h += '<dl><dt>Size</dt><dd>' + r1(Y.area(o.pts)) + ' sq ft</dd></dl>';
+      if (o.type === 'house' || o.type === 'tree') { var est = sun && sun.fit[o.id]; h += '<label for="f-high">How tall (ft)</label><input id="f-high" type="number" min="3" max="150" step="1" value="' + (o.tall || '') + '" placeholder="about ' + Math.round(est || SM.guessHeight(o)) + '" aria-describedby="highHint"><p class="hint" id="highHint">' + (o.tall ? 'Clear this to go back to an estimate.' : est ? 'Estimated from your scans. Type a height if you know it.' : 'A guess. Type a height if you know it, since it sets how far the shade reaches.') + '</p>'; }
       if (o.type === 'tree') h += '<label for="f-wide">Branches spread (ft across)</label><input id="f-wide" type="number" min="1" max="200" step="1" value="' + o.r * 2 + '"><label class="check"><input id="f-ever" type="checkbox"' + (o.evergreen ? ' checked' : '') + '> Keeps its leaves in winter</label>';
+      if (o.type === 'tree' || o.type === 'house' || o.type === 'fence') h += '<label class="check"><input id="f-plan" type="checkbox"' + (o.planned ? ' checked' : '') + '> Not there yet</label><p class="hint">Tick this for something you\'re planning, so the sun layer adds its shade. For a tree, enter its full-grown size.</p>';
       if (o.type === 'scan') h += scanFacts(o);
       var dup = o.type === 'scan' ? '' : '<button id="f-dup" class="btn" type="button">Make a copy</button>';
       if (o.locked) d.innerHTML = h + '<div class="row">' + dup + '</div>'; else d.innerHTML = h + '<div class="row">' + dup + (o.pts && selV != null ? '<button id="f-corner" class="btn" type="button">Remove this corner</button>' : '') + '<button id="f-del" class="btn" type="button">Delete ' + NAMES[o.type].toLowerCase() + '</button></div>';
@@ -545,9 +1195,11 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     on('f-soil', 'change', function () { mark(); o.soil = n(this, 0, 48, o.soil); changed(); });
     on('f-wide', 'change', function () { mark(); o.r = n(this, 1, 200, o.r * 2) / 2; changed(); });
     on('f-tall', 'change', function () { mark(); o.tall = n(this, 0, 40, o.tall); changed(); });
+    on('f-high', 'change', function () { mark(); var v = parseFloat(this.value); if (isFinite(v)) o.tall = Math.min(150, Math.max(3, v)); else delete o.tall; changed(); });
+    on('f-plan', 'change', function () { mark(); if (this.checked) o.planned = true; else delete o.planned; changed(); });
     on('f-ever', 'change', function () { mark(); o.evergreen = this.checked; changed(); });
     on('f-ok', 'click', function () { mark(); o.placed = true; changed(); $('f-name').focus(); });
-    if (o.locked) ['f-type', 'f-wide'].forEach(function (id) { if ($(id)) $(id).disabled = true; });
+    if (o.locked) ['f-type', 'f-wide', 'f-high', 'f-ever', 'f-plan'].forEach(function (id) { if ($(id)) $(id).disabled = true; });
     on('f-lock', 'click', function () { setLock(o, !o.locked); });
     on('f-dup', 'click', function () { var was = clip, n = pasted; if (copyItem()) { pasteItem(); clip = was; pasted = n; svg.focus(); } });
     on('f-corner', 'click', dropCorner);
@@ -846,6 +1498,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   };
   $('square').onclick = squareUp; $('turnL').onclick = function () { turnTo((doc.turn || 0) - 90); }; $('turnR').onclick = function () { turnTo((doc.turn || 0) + 90); }; $('northUp').onclick = function () { turnTo(0); };
   $('turn').oninput = function () { turnTo(+this.value); };
+  $('sunBtn').onclick = function () { doc.sunOn = !doc.sunOn; sunKey = ''; changed(); };
+  $('sunWhen').onchange = function () { doc.sunWhen = this.value; changed(); };
   $('picHide').onclick = function () { doc.plain = !doc.plain; changed(); };
   $('zin').onclick = function () { zoom(1.3); }; $('zout').onclick = function () { zoom(1 / 1.3); }; $('fit').onclick = fit;
   $('air').onclick = loadAir; $('matchGo').onclick = startMatch; $('scaleAgain').onclick = function () { setTool('scale'); }; $('scaleGo').onclick = setScale;
@@ -868,7 +1522,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     if (!d) { msg('saveMsg', 'That isn\'t a saved yard map.', 'error'); return; }
     doc = d; sel = null; past = []; future = []; showLoc(); setTool('select'); changed(); fit(); msg('saveMsg', 'Map opened.', 'ok');
   };
-  function showLoc() { $('loc').value = doc.origin ? doc.origin.lat.toFixed(5) + ', ' + doc.origin.lon.toFixed(5) : ''; }
+  function showLoc() { $('sunWhen').value = doc.sunWhen || 'grow'; sun = null; sunKey = ''; drawn = {};  $('loc').value = doc.origin ? doc.origin.lat.toFixed(5) + ', ' + doc.origin.lon.toFixed(5) : ''; }
   var sure = 0;
   $('fresh').onclick = function () {
     var b = this;
@@ -881,7 +1535,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   try { var kept = clean(JSON.parse(localStorage.getItem(KEY))); if (kept) doc = kept; } catch (e) { /* start empty */ }
   showLoc();
   window.addEventListener('pagehide', store);
-  setTool('select'); fit();
+  $('loc').addEventListener('change', function () { if (doc.sunOn) changed(); });
+  setTool('select'); fit(); freshen();
   new ResizeObserver(render).observe(svg);
 })();
 </script>
