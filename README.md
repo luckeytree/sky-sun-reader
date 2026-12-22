@@ -1,7 +1,12 @@
-# Sky Sun Reader
+# Sky Sun Reader and Yard Bed Map
 
-A web page that measures how many hours of direct sun a garden spot gets each month. Stand in the spot, aim your phone at 17 dots, and it builds a picture of the whole sky and draws the sun's path across it.
+Two web pages for planning a garden.
 
-Everything runs in the browser. Pictures and location stay on your phone.
+- **[Sky Sun Reader](https://luckeytree.github.io/sky-sun-reader/)**, for your phone. Stand in a spot, aim at 17 dots, and see how many hours of direct sun it gets each month.
+- **[Yard Bed Map](https://luckeytree.github.io/sky-sun-reader/yard-map.html)**, for your laptop. See your yard from above, pin your scans, draw beds, and get each bed's size, sun, mulch and soil.
 
-Early version. It has been tested on a simulated phone and not yet checked against real sunlight.
+Your pictures and maps stay in your browser unless you save or send them. Loading an aerial photo sends the yard's location to the US Geological Survey and OpenStreetMap, and in and near Texas to the state's map office.
+
+Early version. The scan has been tried on one real phone, and its sun hours have not been checked against real sunlight yet.
+
+Aerial photos: USGS National Map and TxGIO. Building outlines: © OpenStreetMap contributors.

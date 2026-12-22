@@ -268,6 +268,9 @@ th:first-child, td:first-child { text-align: left; }
 #scan .btn { background: var(--scan-btn); color: var(--scan-ink); border-color: var(--scan-line); }
 #scan .btn.primary { background: var(--scan-go); color: var(--scan-go-ink); border-color: var(--scan-go); }
 #scan :focus-visible { outline-color: var(--scan-focus); }
+.spots { list-style: none; margin: 0; padding: 0; }
+.spots li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border); padding: 6px 0; }
+a.btn { text-decoration: none; }
 .btn.wide { width: 100%; min-height: 56px; font-size: 17px; margin: 12px 0 4px; }
 footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 24px; }
 </style>
@@ -428,6 +431,18 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
   <section class="step" aria-labelledby="s5">
     <div class="step-head"><span class="num" aria-hidden="true">5</span><h2 id="s5">Sun hours</h2></div>
     <div id="results" aria-live="polite"></div>
+    <div id="spotForm" hidden>
+      <label for="spotName">Name this spot</label>
+      <input id="spotName" type="text" maxlength="60" autocomplete="off" placeholder="By the back fence">
+      <button id="spotSave" class="btn primary wide" type="button">Save this spot</button>
+    </div>
+    <div id="spotMsg" class="msg" role="status" aria-live="polite"></div>
+    <div id="spots" hidden>
+      <h3>Saved spots</h3>
+      <ul id="spotList" class="spots"></ul>
+      <div class="row"><button id="spotSend" class="btn" type="button">Send to my laptop</button><a class="btn" href="yard-map.html">Open the bed map</a></div>
+      <p class="hint">Spots are saved in this browser only. Sending makes one file with each spot's sun hours, sky picture and location, so anyone you give it to can see where your yard is.</p>
+    </div>
   </section>
 
   <section class="step" aria-labelledby="s6">
@@ -440,7 +455,7 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
       <li><strong>Clouds are not counted.</strong> These are hours of direct sun on a clear day.</li>
     </ul>
   </section>
-  <footer>Your pictures stay on this device. Nothing is uploaded.</footer>
+  <footer>Your pictures stay on this device unless you send them. This page uploads nothing.</footer>
 </main>
 
 <div id="scan" role="dialog" aria-modal="true" aria-label="Guided sky scan" hidden>
@@ -1280,6 +1295,7 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
   // ---------- results ----------
   function renderResults() {
     var box = $('results');
+    $('spotForm').hidden = !S.photo || S.lat == null;
     var missing = [];
     if (!S.photo) missing.push('A sky photo (step 1)');
     if (S.lat == null) missing.push('A location (step 2)');
@@ -1332,6 +1348,52 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
     });
     table += '</tbody></table></div></details>';
     box.innerHTML = html + chart + table;
+  }
+
+  // ---------- saved spots, for the bed map ----------
+  function readSpots() { try { var a = JSON.parse(localStorage.getItem('skySpots') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function writeSpots(a) { try { localStorage.setItem('skySpots', JSON.stringify(a)); return true; } catch (e) { return false; } }
+  function showSpots() {
+    var a = readSpots(), ul = $('spotList'); $('spots').hidden = !a.length; ul.replaceChildren();
+    a.forEach(function (s) {
+      var li = document.createElement('li'), t = document.createElement('span'), b = document.createElement('button');
+      t.textContent = s.name + ', ' + fmt(s.sun) + ' h'; b.className = 'btn'; b.type = 'button'; b.textContent = 'Delete'; b.setAttribute('aria-label', 'Delete ' + s.name);
+      b.addEventListener('click', function () { writeSpots(readSpots().filter(function (q) { return q.key !== s.key; })); showSpots(); setMsg($('spotMsg'), s.name + ' deleted.', 'ok'); });
+      li.append(t, b); ul.append(li);
+    });
+  }
+  function shrink(src, side, type, q) {
+    var k = side / Math.max(S.W, S.H), c = document.createElement('canvas'); c.width = Math.round(S.W * k); c.height = Math.round(S.H * k);
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); return c.toDataURL(type, q);
+  }
+  function saveSpot() {
+    if (!S.photo || S.lat == null) return;
+    var a = readSpots(), c = cam(), months = M.monthlySunHours(new Date().getFullYear(), S.lat, S.lon, c, isSkyAt), se = M.seasonAverage(months, S.lat);
+    // white = sky, black = blocked, grey = not seen; kept so later versions can redo the sun without a new scan
+    var m = document.createElement('canvas'); m.width = S.W; m.height = S.H;
+    var mx = m.getContext('2d'), im = mx.createImageData(S.W, S.H);
+    for (var y = 0, i = 0; y < S.H; y++) for (var x = 0; x < S.W; x++, i++) {
+      im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = S.scan && !S.scan.seen[i] ? 128 : isSkyAt(x, y) ? 255 : 0; im.data[i * 4 + 3] = 255;
+    }
+    mx.putImageData(im, 0, 0);
+    var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }, r2 = function (n) { return Math.round(n * 100) / 100; };
+    var s = { key: d.getTime().toString(36) + Math.random().toString(36).slice(2, 7), name: $('spotName').value.trim() || 'Spot ' + (a.length + 1),
+      date: d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()), lat: S.lat, lon: S.lon, south: S.lat < 0,
+      sun: r2(se.sun), out: r2(se.out), months: months.map(function (q) { return r2(q.sun); }),
+      cam: { heading: c.heading, mirror: c.mirror, lens: c.lens }, pic: shrink(S.photo, 480, 'image/jpeg', 0.75), mask: shrink(m, 360, 'image/png') };
+    a.push(s);
+    if (!writeSpots(a)) { setMsg($('spotMsg'), 'This browser is out of room for saved spots. Send the ones you have to your laptop, then delete a few.', 'error'); return; }
+    $('spotName').value = ''; showSpots();
+    setMsg($('spotMsg'), s.name + ' saved. Go to the next spot and scan again, or send your spots to your laptop.', 'ok');
+  }
+  async function sendSpots() {
+    var f = new File([JSON.stringify({ app: 'sky-scans', v: 1, scans: readSpots() })], 'yard-scans.txt', { type: 'text/plain' });
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) {
+      try { await navigator.share({ files: [f] }); setMsg($('spotMsg'), 'Shared. On your laptop, open the bed map and choose Add scans from a file.', 'ok'); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; } // closed the share sheet
+    }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = 'yard-scans.txt'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    setMsg($('spotMsg'), 'Saved as yard-scans.txt in your downloads. Email it to yourself or put it in your cloud drive. On your laptop, open the bed map and choose Add scans from a file.', 'ok');
   }
 
   // ---------- guided scan ----------
@@ -1516,7 +1578,8 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
   }
 
   function init() {
-    loadPrefs(); syncLensUI(); initScan();
+    loadPrefs(); syncLensUI(); initScan(); showSpots();
+    $('spotSave').addEventListener('click', saveSpot); $('spotSend').addEventListener('click', sendSpots);
     $('file').addEventListener('change', function (e) { loadFile(e.target.files && e.target.files[0]); });
     $('latlon').addEventListener('change', function () { applyLocation(false); });
     $('geoBtn').addEventListener('click', useGeolocation);
