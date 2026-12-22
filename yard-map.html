@@ -109,6 +109,7 @@ input[type="checkbox"] { width: 20px; min-height: 20px; height: 20px; accent-col
 .bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--surface); }
 .bar .gap { flex: 1; }
 .grp { display: flex; gap: 6px; }
+#lockAll { margin-top: 10px; }
 #tip { padding: 6px 12px; font-size: 15px; background: var(--accent-soft); min-height: 36px; }
 #mapWrap { flex: 1; min-height: 0; position: relative; }
 #map { width: 100%; height: 100%; display: block; background: var(--m-ground); touch-action: none; cursor: grab; position: absolute; inset: 0; }
@@ -171,6 +172,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     <section aria-labelledby="h-list">
       <h2 id="h-list">On the map</h2>
       <div id="list"></div>
+      <button id="lockAll" class="btn" type="button" hidden>Lock everything in place</button>
       <details><summary>Add a rectangle by size</summary>
         <div class="row"><div><label for="rw">Wide (ft)</label><input id="rw" type="number" min="1" step="0.5" value="8"></div><div><label for="rh">Deep (ft)</label><input id="rh" type="number" min="1" step="0.5" value="4"></div></div>
         <label for="rt">What is it?</label><select id="rt"><option value="bed">Bed</option><option value="patio">Patio or path</option><option value="house">House or building</option></select>
@@ -265,7 +267,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   var Y = window.YardMath, $ = function (id) { return document.getElementById(id); }, svg = $('map'), NS = 'http://www.w3.org/2000/svg';
   var KEY = 'yardMap', AIR_FT = 400, NAMES = { bed: 'Bed', patio: 'Patio', house: 'House', tree: 'Tree', scan: 'Scan', fence: 'Fence' }, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var TIPS = {
-    select: 'Click something to change it. Drag it to move it, or drag the map to look around.', shape: 'Drag a corner to move it. Drag a small dot between corners to add one. To remove a corner, click it, then press Delete.', size: 'Drag the round handle on the edge to size the tree. Drag anywhere else on it to move it.',
+    select: 'Click something to change it. Drag it to move it, or drag the map to look around.', shape: 'Drag a corner to move it. Drag a small dot between corners to add one. To remove a corner, click it, then press Delete.', locked: 'This is locked in place. Dragging it moves the map. Unlock it in the side panel to change it.', size: 'Drag the round handle on the edge to size the tree. Drag anywhere else on it to move it.',
     bed: 'Click each corner of the bed. Click the first corner again, or press Enter, to finish.',
     patio: 'Click each corner. Click the first corner again, or press Enter, to finish.',
     house: 'Click each corner of the house. Click the first corner again, or press Enter, to finish.',
@@ -321,6 +323,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
         if (o.type === 'fence') n.tall = num(o.tall, 0, 40) ? o.tall : 6;
         if (o.type === 'bed') { n.mulch = num(o.mulch, 0, 48) ? o.mulch : 3; n.soil = num(o.soil, 0, 48) ? o.soil : 0; }
       }
+      if (o.locked) n.locked = true;
       out.objs.push(n);
     });
     return out;
@@ -366,7 +369,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
           var c = sx(middle(o)); if (fence) c[1] += 16;
           if (on) edges(g, o.pts, fence, true);
           if (fence ? !on : type !== 'house' || on) g.appendChild(el('text', { x: c[0], y: c[1] + 4, 'class': 'lab' }, short(o.name)));
-          if (on && tool === 'select') {
+          if (on && tool === 'select' && !o.locked) {
             o.pts.forEach(function (p, i) {
               if (fence && i === o.pts.length - 1) return;
               var a = sx(p), b = sx(o.pts[(i + 1) % o.pts.length]); if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 44) return;
@@ -380,7 +383,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
           g.appendChild(el('circle', Object.assign({ cx: t[0], cy: t[1], r: Math.max(6, o.r * view.s), fill: C('tree'), 'fill-opacity': 0.35 }, line, o.evergreen ? {} : { 'stroke-dasharray': '7 5' })));
           g.appendChild(el('circle', { cx: t[0], cy: t[1], r: 5, fill: C('tree'), stroke: C('halo'), 'stroke-width': 2 }));
           g.appendChild(el('text', { x: t[0], y: t[1] + 20, 'class': 'lab' }, short(o.name)));
-          if (on && tool === 'select') { var R = Math.max(6, o.r * view.s); g.appendChild(el('text', { x: t[0], y: t[1] - 12, 'class': 'lab' }, r1(o.r * 2) + ' ft across')); g.appendChild(el('circle', { cx: t[0] + R, cy: t[1], r: 9, fill: C('halo'), stroke: C('sel'), 'stroke-width': 3, 'data-r': 1, style: 'cursor:ew-resize' })); }
+          if (on && tool === 'select' && !o.locked) { var R = Math.max(6, o.r * view.s); g.appendChild(el('text', { x: t[0], y: t[1] - 12, 'class': 'lab' }, r1(o.r * 2) + ' ft across')); g.appendChild(el('circle', { cx: t[0] + R, cy: t[1], r: 9, fill: C('halo'), stroke: C('sel'), 'stroke-width': 3, 'data-r': 1, style: 'cursor:ew-resize' })); }
         } else {
           var s = sx([o.x, o.y]);
           g.appendChild(el('circle', { cx: s[0], cy: s[1], r: 19, fill: C('halo'), stroke: on ? C('sel') : C('ink'), 'stroke-width': on ? 5 : 3, 'stroke-dasharray': o.placed ? 'none' : '5 4' }));
@@ -450,7 +453,9 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       else if (o.pts) h += '<dl><dt>Size</dt><dd>' + r1(Y.area(o.pts)) + ' sq ft</dd></dl>';
       if (o.type === 'tree') h += '<label for="f-wide">Branches spread (ft across)</label><input id="f-wide" type="number" min="1" max="200" step="1" value="' + o.r * 2 + '"><label class="check"><input id="f-ever" type="checkbox"' + (o.evergreen ? ' checked' : '') + '> Keeps its leaves in winter</label>';
       if (o.type === 'scan') h += scanFacts(o);
-      d.innerHTML = h + '<div class="row">' + (o.pts && selV != null ? '<button id="f-corner" class="btn" type="button">Remove this corner</button>' : '') + '<button id="f-del" class="btn" type="button">Delete ' + NAMES[o.type].toLowerCase() + '</button></div>';
+      h += '<label class="check"><input id="f-lock" type="checkbox"' + (o.locked ? ' checked' : '') + '> Lock in place</label>';
+      var dup = o.type === 'scan' ? '' : '<button id="f-dup" class="btn" type="button">Make a copy</button>';
+      if (o.locked) d.innerHTML = h + '<div class="row">' + dup + '</div>'; else d.innerHTML = h + '<div class="row">' + dup + (o.pts && selV != null ? '<button id="f-corner" class="btn" type="button">Remove this corner</button>' : '') + '<button id="f-del" class="btn" type="button">Delete ' + NAMES[o.type].toLowerCase() + '</button></div>';
       wireDetail(o);
       if (had && $(had)) $(had).focus();
     } else d.innerHTML = '';
@@ -459,9 +464,12 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     else L.innerHTML = '<ul class="list">' + ['bed', 'scan', 'tree', 'fence', 'patio', 'house'].map(function (t) {
       return doc.objs.filter(function (q) { return q.type === t; }).map(function (q) {
         var r = t === 'bed' ? r1(Y.area(q.pts)) + ' sq ft, ' + sunText(q).text : t === 'scan' ? (q.placed ? r1(q.sun) + ' h' : 'needs placing') : t === 'tree' ? r1(q.r * 2) + ' ft across' : t === 'fence' ? r1(run(q.pts)) + ' ft long' : r1(Y.area(q.pts)) + ' sq ft';
+        if (q.locked) r += ', locked';
         return '<li><button type="button" data-pick="' + q.id + '"' + (q.id === sel ? ' aria-current="true"' : '') + '><span>' + esc(q.name) + '</span><span>' + esc(r) + '</span></button></li>';
       }).join('');
     }).join('') + '</ul>';
+    var loose = doc.objs.filter(function (q) { return !q.locked && (q.type !== 'scan' || q.placed); }).length;
+    $('lockAll').hidden = !doc.objs.length; $('lockAll').textContent = loose ? 'Lock everything in place' : 'Unlock everything';
     var beds = doc.objs.filter(function (q) { return q.type === 'bed'; }), T = $('totals');
     T.hidden = beds.length < 2;
     if (beds.length > 1) {
@@ -483,11 +491,28 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     on('f-tall', 'change', function () { mark(); o.tall = n(this, 0, 40, o.tall); changed(); });
     on('f-ever', 'change', function () { mark(); o.evergreen = this.checked; changed(); });
     on('f-ok', 'click', function () { mark(); o.placed = true; changed(); $('f-name').focus(); });
+    if (o.locked) ['f-type', 'f-wide'].forEach(function (id) { if ($(id)) $(id).disabled = true; });
+    on('f-lock', 'change', function () { mark(); if (this.checked) o.locked = true; else delete o.locked; if (o.type === 'scan' && o.locked) o.placed = true; selV = null; changed(); tip(); });
+    on('f-dup', 'click', function () { var was = clip, n = pasted; if (copyItem()) { pasteItem(); clip = was; pasted = n; svg.focus(); } });
     on('f-corner', 'click', dropCorner);
     on('f-del', 'click', remove);
   }
+  var clip = null, pasted = 0;
+  function copyItem() {
+    var o = get(sel); if (!o) return false;
+    if (o.type === 'scan') { $('tip').textContent = 'Scans can\'t be copied, since each one belongs to the spot where it was taken.'; return false; }
+    clip = JSON.stringify(o); pasted = 0; $('tip').textContent = o.name + ' copied. Press Ctrl+V to paste it.'; return true;
+  }
+  function pasteItem() {
+    if (!clip) return;
+    mark(); var o = JSON.parse(clip), by = 4 * ++pasted; // each paste lands a little farther over, so copies don't stack
+    o.id = nextId++; delete o.locked; o.name = new RegExp('^' + NAMES[o.type] + ' \\d+$').test(o.name) || o.type === 'house' ? freshName(o.type) : (o.name.replace(/ copy$/, '').slice(0, 55) + ' copy');
+    if (o.pts) o.pts = o.pts.map(function (p) { return [p[0] + by, p[1] + by]; }); else { o.x += by; o.y += by; }
+    doc.objs.push(o); setTool('select'); sel = o.id; changed(); $('tip').textContent = o.name + ' added. Drag it where you want it.';
+  }
+  function held(o) { if (o && o.locked) { $('tip').textContent = TIPS.locked; return true; } return false; }
   function remove() {
-    var o = get(sel); if (!o) return;
+    var o = get(sel); if (!o || held(o)) return;
     mark(); doc.objs = doc.objs.filter(function (q) { return q.id !== sel; }); sel = null; changed();
     $('tip').textContent = o.name + ' deleted. Undo brings it back.'; svg.focus();
   }
@@ -559,6 +584,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     var dx = e.clientX - drag.from[0], dy = e.clientY - drag.from[1];
     if (!drag.moved && Math.hypot(dx, dy) < 6) return;
     if (!drag.moved) {
+      if (drag.o && drag.o.locked) drag.o = null; // locked things let the map move instead
       drag.moved = true;
       if (drag.o) { if (drag.m == null) mark(); if (sel !== drag.o.id) selV = null; sel = drag.o.id; if (drag.m != null) { drag.v = addCorner(drag.o, +drag.m); drag.was = JSON.stringify(drag.o); } else if (drag.v != null) selV = +drag.v; }
     }
@@ -570,10 +596,10 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     else { o.x = w.x + fx; o.y = w.y + fy; if (o.type === 'scan') o.placed = true; }
     render();
   });
-  function tip() { var o = get(sel); $('tip').textContent = !o ? TIPS.select : o.pts ? TIPS.shape : o.type === 'tree' ? TIPS.size : TIPS.select; }
+  function tip() { var o = get(sel); $('tip').textContent = !o ? TIPS.select : o.locked ? TIPS.locked : o.pts ? TIPS.shape : o.type === 'tree' ? TIPS.size : TIPS.select; }
   function addCorner(o, i) { mark(); var a = o.pts[i], b = o.pts[(i + 1) % o.pts.length]; o.pts.splice(i + 1, 0, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]); selV = i + 1; return i + 1; }
   function dropCorner() {
-    var o = get(sel); if (!o || !o.pts || selV == null) return;
+    var o = get(sel); if (!o || !o.pts || selV == null || held(o)) return;
     if (o.pts.length <= (o.type === 'fence' ? 2 : 3)) { $('tip').textContent = o.type === 'fence' ? 'A fence needs at least two points.' : 'A shape needs at least three corners.'; return; }
     mark(); o.pts.splice(selV, 1); selV = null; changed(); $('tip').textContent = 'Corner removed. Undo brings it back.'; svg.focus();
   }
@@ -605,6 +631,11 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   document.addEventListener('keydown', function (e) {
     var typing = /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName);
     if ((e.ctrlKey || e.metaKey) && !typing && /^[zy]$/i.test(e.key)) { e.preventDefault(); if (e.key.toLowerCase() === 'y' || e.shiftKey) step(future, past); else step(past, future); return; }
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && !typing && /^[cv]$/i.test(e.key)) {
+      if (e.key.toLowerCase() === 'v') { if (clip) { e.preventDefault(); pasteItem(); } }
+      else if (!String(getSelection()) && get(sel)) { e.preventDefault(); copyItem(); } // leave ordinary text copying alone
+      return;
+    }
     if (e.key === 'Escape' && tool !== 'select') { setTool('select'); return; }
     if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Enter' && pts.length && e.target === svg || e.key === 'Enter' && pts.length && e.target === document.body) { e.preventDefault(); if (/^(bed|patio|house|fence)$/.test(tool)) finish(); return; }
@@ -614,6 +645,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     if (a && e.target === svg) {
       e.preventDefault(); var o = get(sel), k = e.shiftKey ? 5 : 1;
       if (!o) { view.x += a[0] * 40 / view.s; view.y += a[1] * 40 / view.s; render(); return; }
+      if (held(o)) return;
       if (!e.repeat) mark();
       if (o.pts) o.pts = o.pts.map(function (p, i) { return selV == null || i === selV ? [p[0] + a[0] * k, p[1] + a[1] * k] : p; }); else { o.x += a[0] * k; o.y += a[1] * k; if (o.type === 'scan') o.placed = true; }
       changed();
@@ -746,6 +778,11 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     render(); panel(); $('f-name').focus();
   });
   $('undo').onclick = function () { step(past, future); }; $('redo').onclick = function () { step(future, past); };
+  $('lockAll').onclick = function () {
+    var can = doc.objs.filter(function (q) { return !q.locked && (q.type !== 'scan' || q.placed); }); // scans still waiting to be placed stay loose
+    mark(); if (can.length) can.forEach(function (q) { q.locked = true; }); else doc.objs.forEach(function (q) { delete q.locked; });
+    selV = null; changed(); tip();
+  };
   $('zin').onclick = function () { zoom(1.3); }; $('zout').onclick = function () { zoom(1 / 1.3); }; $('fit').onclick = fit;
   $('air').onclick = loadAir; $('matchGo').onclick = startMatch; $('scaleAgain').onclick = function () { setTool('scale'); }; $('scaleGo').onclick = setScale;
   $('ownPic').onchange = function () { ownPicture(this.files[0]); this.value = ''; };
