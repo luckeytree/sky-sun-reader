@@ -1270,6 +1270,21 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
     }
     rebuildPaths(); scheduleDraw(); scheduleResults();
   }
+  // Every scan gets its own location: listen for the whole scan and keep the most accurate fix.
+  // A location the person typed is left alone.
+  var typed = false, watch = null;
+  function watchSpot() {
+    endWatch();
+    if (typed || !('geolocation' in navigator)) return;
+    var best = Infinity; // maximumAge 0 below: never reuse the last spot's fix
+    watch = navigator.geolocation.watchPosition(function (pos) {
+      if (typed || !(pos.coords.accuracy <= best)) return;
+      best = pos.coords.accuracy;
+      $('latlon').value = pos.coords.latitude.toFixed(6) + ', ' + pos.coords.longitude.toFixed(6);
+      applyLocation(true); setMsg($('locMsg'), 'Location set by your phone, good to about ' + Math.max(5, Math.round(best * 3.281)) + ' feet.', 'ok');
+    }, function (err) { if (S.lat == null) setMsg($('locMsg'), err && err.code === 1 ? 'Location permission was turned down. Type it in instead.' : 'Your location isn\'t available right now. Type it in instead.', 'error'); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 60000 });
+  }
+  function endWatch() { if (watch != null) navigator.geolocation.clearWatch(watch); watch = null; }
   var NEED_LOC = ' Next, add your location in step 2.';
   function useGeolocation(fromScan) {
     fromScan = fromScan === true;
@@ -1408,7 +1423,7 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
     if (scan.stream) scan.stream.getTracks().forEach(function (t) { t.stop(); });
     window.removeEventListener('deviceorientation', onOrient);
     window.removeEventListener('deviceorientationabsolute', onOrientAbs);
-    cancelAnimationFrame(scan.raf); clearTimeout(scan.sensorTimer);
+    cancelAnimationFrame(scan.raf); clearTimeout(scan.sensorTimer); endWatch();
     $('scanVideo').srcObject = null; $('scan').hidden = true; document.body.style.overflow = '';
     document.querySelector('main').inert = false;
     scan = null;
@@ -1431,7 +1446,7 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
       $('onePhoto').open = true; return;
     }
     if (scan !== me) { me.stream.getTracks().forEach(function (t) { t.stop(); }); return; }
-    if (S.lat == null) useGeolocation(true); // fills in step 2 while they scan
+    watchSpot(); // fills in step 2 while they scan
     var v = $('scanVideo'); v.srcObject = me.stream;
     $('scan').hidden = false; document.body.style.overflow = 'hidden'; document.querySelector('main').inert = true;
     try { await v.play(); } catch (e) { /* autoplay attribute covers it */ }
@@ -1528,7 +1543,7 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
   function finishScan() {
     if (!scan || scan.shots.length < 3) return;
     var shots = scan.shots, north = scan.north, missed = scan.targets.filter(function (t) { return !t.done; }).length;
-    closeScan();
+    closeScan(); if (S.lat == null && !typed) useGeolocation(true);
     setMsg($('scanMsg'), 'Putting the sky together...', '');
     setTimeout(function () {
       var f = M.estimateFov(shots);
@@ -1581,8 +1596,8 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
     loadPrefs(); syncLensUI(); initScan(); showSpots();
     $('spotSave').addEventListener('click', saveSpot); $('spotSend').addEventListener('click', sendSpots);
     $('file').addEventListener('change', function (e) { loadFile(e.target.files && e.target.files[0]); });
-    $('latlon').addEventListener('change', function () { applyLocation(false); });
-    $('geoBtn').addEventListener('click', useGeolocation);
+    $('latlon').addEventListener('change', function () { typed = !!this.value.trim(); applyLocation(false); });
+    $('geoBtn').addEventListener('click', function () { typed = false; useGeolocation(); });
     document.querySelectorAll('input[name="lens"]').forEach(function (r) {
       r.addEventListener('change', function () { S.lens.type = r.value; syncLensUI(); savePrefs(); onGeometryChange(); });
     });

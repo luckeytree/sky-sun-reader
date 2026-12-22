@@ -150,7 +150,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       <h2 id="h-photo">Your yard from above</h2>
       <label for="loc">Your yard's location (latitude, longitude)</label>
       <input id="loc" type="text" autocomplete="off" spellcheck="false" placeholder="40.71, -74.01" aria-describedby="locHint">
-      <p class="hint" id="locHint">Filled in when you add a scan. Load aerial photo sends this spot to the US Geological Survey for the photo and to OpenStreetMap for building outlines. In and near Texas it also goes to the state's map office. Nothing else leaves your browser.</p>
+      <p class="hint" id="locHint">Filled in when you add a scan. Load aerial photo sends this spot to the US Geological Survey for the photo and to Esri or OpenStreetMap for building outlines. In and near Texas it also goes to the state's map office. Nothing else leaves your browser.</p>
       <div class="row"><button id="air" class="btn primary" type="button">Load aerial photo</button><label class="btn" for="ownPic" style="margin:0">Use my own picture</label><input id="ownPic" class="hide" type="file" accept="image/*"></div>
       <div id="airMsg" class="msg" role="status" aria-live="polite"></div>
       <div id="scaleBox" hidden>
@@ -293,7 +293,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     function num(n, lo, hi) { return typeof n === 'number' && isFinite(n) && n >= lo && n <= hi; }
     function img(s) { return typeof s === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s); }
     if (!d || !Array.isArray(d.objs)) return null;
-    if (d.bg && img(d.bg.src) && num(d.bg.x, -B, B) && num(d.bg.y, -B, B) && num(d.bg.w, 0.1, B) && num(d.bg.h, 0.1, B)) out.bg = { src: d.bg.src, x: d.bg.x, y: d.bg.y, w: d.bg.w, h: d.bg.h, own: !!d.bg.own, from: String(d.bg.from || 'USGS').slice(0, 40) };
+    if (d.bg && img(d.bg.src) && num(d.bg.x, -B, B) && num(d.bg.y, -B, B) && num(d.bg.w, 0.1, B) && num(d.bg.h, 0.1, B)) out.bg = { src: d.bg.src, x: d.bg.x, y: d.bg.y, w: d.bg.w, h: d.bg.h, own: !!d.bg.own, from: String(d.bg.from || 'USGS').slice(0, 40), homes: String(d.bg.homes || '').slice(0, 40) };
     if (d.origin && num(d.origin.lat, -85, 85) && num(d.origin.lon, -180, 180)) out.origin = { lat: d.origin.lat, lon: d.origin.lon };
     d.objs.forEach(function (o) {
       if (!o || !Object.prototype.hasOwnProperty.call(NAMES, o.type)) return;
@@ -388,7 +388,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     }
     svg.replaceChildren(f);
     $('credit').hidden = !doc.bg || doc.bg.own;
-    $('credit').textContent = doc.bg ? 'Photo: ' + (doc.bg.from || 'USGS') + '. Buildings: © OpenStreetMap contributors' : '';
+    $('credit').textContent = doc.bg ? 'Photo: ' + (doc.bg.from || 'USGS') + (doc.bg.homes ? '. Buildings: ' + doc.bg.homes : '') : '';
     $('undo').disabled = !past.length; $('redo').disabled = !future.length;
   }
 
@@ -566,12 +566,13 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   function toData(blob) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = no; r.readAsDataURL(blob); }); }
   function timed(url, ms) { var c = new AbortController(), t = setTimeout(function () { c.abort(); }, ms); return fetch(url, { signal: c.signal }).finally(function () { clearTimeout(t); }); }
   // The national service can take a minute on a slow day, so Texas addresses also try the state's copy after a few seconds.
+  function inTexas(o) { return o.lat > 25.8 && o.lat < 36.6 && o.lon > -106.7 && o.lon < -93.5; }
   function airPhoto(o) {
     var q = '/exportImage?bbox=' + Y.airBox(o, AIR_FT).join(',') + '&bboxSR=3857&imageSR=3857&size=1400,1400&format=jpg&f=image';
     async function ask(base, from) { var r = await timed(base + q, 90000), b = await r.blob(); if (!r.ok || !/^image\//.test(b.type)) throw new Error('no photo'); return { b: b, from: from }; }
     var note = setTimeout(function () { msg('airMsg', 'The photo service is slow right now. This can take a minute or so.'); }, 12000);
     var tries = [ask('https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer', 'USGS')];
-    if (o.lat > 25.8 && o.lat < 36.6 && o.lon > -106.7 && o.lon < -93.5) tries.push(new Promise(function (ok) { setTimeout(ok, 5000); }).then(function () { return ask('https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer', 'TxGIO, 2022'); }).then(function (g) { if (g.b.size < 15000) throw new Error('blank'); return g; }));
+    if (inTexas(o)) tries.push(new Promise(function (ok) { setTimeout(ok, 5000); }).then(function () { return ask('https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer', 'TxGIO, 2022'); }).then(function (g) { if (g.b.size < 15000) throw new Error('blank'); return g; }));
     return Promise.any(tries).finally(function () { clearTimeout(note); });
   }
   async function loadAir() {
@@ -584,7 +585,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       var src = await toData(b), old = doc.origin;
       if (old && !(doc.bg && doc.bg.own)) { var sh = Y.llToFt(old.lat, old.lon, o); shift(sh[0], sh[1]); } // keep drawings over the same ground
       past = []; future = []; // earlier steps used the old position
-      doc.origin = o; doc.bg = { src: src, x: -AIR_FT / 2, y: -AIR_FT / 2, w: AIR_FT, h: AIR_FT, own: false, from: got.from };
+      doc.origin = o; doc.bg = { src: src, x: -AIR_FT / 2, y: -AIR_FT / 2, w: AIR_FT, h: AIR_FT, own: false, from: got.from, homes: doc.bg && !doc.bg.own && doc.bg.homes || '' };
       look(0, 0, 160, 160); changed();
       msg('airMsg', 'Photo loaded. Looking for building outlines...');
       var n = await buildings(o);
@@ -597,15 +598,27 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   async function buildings(o) {
     var have = doc.objs.filter(function (q) { return q.type === 'house'; }).length;
     if (have) return have;
+    if (o.lat > 18 && o.lat < 72 && o.lon > -180 && o.lon < -66) { // Microsoft's outlines cover the United States
+      try {
+        var k = 35 / 111320, kx = k / Math.cos(o.lat * Math.PI / 180);
+        var t = await timed('https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/MSBFP2/FeatureServer/0/query?where=1%3D1&geometry=' + [o.lon - kx, o.lat - k, o.lon + kx, o.lat + k].join(',') + '&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&f=json', 20000), tj = await t.json();
+        var rings = (tj.features || []).filter(function (f) { return f.geometry && f.geometry.rings && f.geometry.rings[0].length > 3; }).map(function (f) { return f.geometry.rings[0].slice(0, -1).map(function (q) { return Y.llToFt(q[1], q[0], o); }); });
+        if (rings.length) return addBuildings(rings, 'Microsoft (ODbL)');
+      } catch (e) { /* fall through to OpenStreetMap */ }
+    }
     try {
       var u = 'https://overpass-api.de/api/interpreter?data=' + encodeURIComponent('[out:json][timeout:20];way["building"](around:35,' + o.lat + ',' + o.lon + ');out geom;'), r = await timed(u, 25000);
       if (!r.ok) { await new Promise(function (ok) { setTimeout(ok, 4000); }); r = await timed(u, 25000); } // often busy for a moment
       if (!r.ok) return -1;
       var j = await r.json(), found = (j.elements || []).filter(function (w) { return w.geometry && w.geometry.length > 3; }).map(function (w) { return w.geometry.slice(0, -1).map(function (g) { return Y.llToFt(g.lat, g.lon, o); }); });
-      found.sort(function (a, b) { return Y.toPoly([0, 0], a) - Y.toPoly([0, 0], b); });
-      found.forEach(function (p, i) { doc.objs.push({ id: nextId++, type: 'house', name: i ? 'Building ' + (i + 1) : 'House', pts: p }); });
-      changed(); return found.length;
+      return addBuildings(found, '© OpenStreetMap contributors');
     } catch (e) { return -1; }
+  }
+  function addBuildings(found, from) {
+    found.sort(function (a, b) { return Y.toPoly([0, 0], a) - Y.toPoly([0, 0], b); });
+    found.forEach(function (p, i) { doc.objs.push({ id: nextId++, type: 'house', name: i ? 'Building ' + (i + 1) : 'House', pts: p }); });
+    if (found.length) doc.bg.homes = from;
+    changed(); return found.length;
   }
   async function ownPicture(file) {
     if (!file) return;
