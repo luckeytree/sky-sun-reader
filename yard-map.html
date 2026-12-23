@@ -242,7 +242,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     <section aria-labelledby="h-lawn">
       <h2 id="h-lawn">Your lawn</h2>
       <label for="lawn">Kind of grass</label><select id="lawn"></select>
-      <p class="hint">Shows in View. For a bare patch, draw it with Patio or path and choose Bare ground.</p>
+      <p class="hint">Shows in View. For ground with no grass, like wood chips under trees or a bare patch, draw a bed and set what it's covered with.</p>
     </section>
     <section aria-labelledby="h-list">
       <h2 id="h-list">On the map</h2>
@@ -1060,7 +1060,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   }
   // Accepts only what this page understands, so a damaged or hostile file can't break it.
   var LAWNS = { any: 'Not sure', bermuda: 'Bermuda', augustine: 'St. Augustine', zoysia: 'Zoysia', buffalo: 'Buffalograss', fescue: 'Fescue', none: 'No lawn, bare ground' };
-  var FLOORS = [['stone', 'Concrete or stone'], ['gravel', 'Gravel'], ['deck', 'Wood deck'], ['mulch', 'Mulch'], ['bare', 'Bare ground']], WALLS = [['brick', 'Brick'], ['siding', 'Siding'], ['stucco', 'Stucco'], ['stone', 'Stone']];
+  var FLOORS = [['stone', 'Concrete or stone'], ['gravel', 'Gravel'], ['granite', 'Decomposed granite'], ['rock', 'River rock'], ['deck', 'Wood deck'], ['chips', 'Wood chips'], ['mulch', 'Mulch'], ['bare', 'Bare ground']],
+    COVERS = [['mulch', 'Mulch'], ['chips', 'Wood chips'], ['gravel', 'Gravel'], ['granite', 'Decomposed granite'], ['rock', 'River rock'], ['compost', 'Compost'], ['bare', 'Bare soil']], WALLS = [['brick', 'Brick'], ['siding', 'Siding'], ['stucco', 'Stucco'], ['stone', 'Stone']];
   function has(L, k) { return L.some(function (q) { return q[0] === k; }); }
   function hex(c) { return typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c); }
   function clean(d) {
@@ -1106,6 +1107,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       if (o.type === 'tree' && (o.kind === 'other' || PL.TREES.some(function (t) { return t.key === o.kind; }))) n.kind = o.kind;
       if (o.type === 'tree' && hex(o.flower)) n.flower = o.flower;
       if (o.type === 'bed' && (o.kind === 'raised' || o.kind === 'pot')) { n.kind = o.kind; n.high = num(o.high, 3, 72) ? o.high : 12; }
+      if (o.type === 'bed' && has(COVERS, o.cover)) n.cover = o.cover;
       if (o.type === 'patio' && has(FLOORS, o.surface)) n.surface = o.surface;
       if (o.type === 'house' && has(WALLS, o.wall)) n.wall = o.wall;
       if ((o.type === 'house' || o.type === 'bed') && hex(o.wallColor)) n.wallColor = o.wallColor;
@@ -1309,7 +1311,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   var V = null, viewing = false, viewT = null, viewJob = 0, viewAsk = null, VTIP = matchMedia('(pointer: coarse)').matches ? 'Drag to turn your yard. Use two fingers to slide or zoom. Tap anything to change it.' : 'Drag to turn your yard, scroll to zoom. To slide it, drag with the right mouse button or hold Shift. Click anything to change it.';
   function south() { return !!place() && place().lat < 0; }
   function getViewer() { // the 3D code is big, so it only loads when someone opens View
-    return viewAsk = viewAsk || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'yard-view.js?v=fe55ef816a'; s.onload = ok; s.onerror = function () { viewAsk = null; s.remove(); no(new Error('load')); }; document.head.appendChild(s); });
+    return viewAsk = viewAsk || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'yard-view.js?v=a247d909fb'; s.onload = ok; s.onerror = function () { viewAsk = null; s.remove(); no(new Error('load')); }; document.head.appendChild(s); });
   }
   async function buildView(first) {
     var job = ++viewJob, at = place() || { lat: 40, lon: -90 }, objs = JSON.parse(JSON.stringify(doc.objs, function (k, v) { return k === 'pic' ? undefined : v; })), eyes = doc.noScans ? [] : await readScans(objs, at);
@@ -1378,7 +1380,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       var on = have.indexOf(p.key) >= 0, n = L.filter(function (q) { return q.k === p.key; }).length;
       return '<li><label><input type="checkbox" id="pl-' + p.key + '" data-plant="' + p.key + '"' + (on ? ' checked' : '') + '><img alt="" src="' + icon(p.key) + '"><span>' + esc(p.name) + '<small>' + p.needs + ', ' + Math.round(p.tall) + ' ft</small></span><b>' + (on ? n : '') + '</b></label></li>';
     }).join('') + '</ul>' + (odd.length ? ['shady', 'sunny'].map(function (w) { var L = odd.filter(function (p) { return (e.mean < p.sun[0]) === (w === 'shady'); }).map(function (p) { return esc(PL.plain(p.name)); }); return L.length ? '<div class="msg warn">The sun layer shows about ' + r1(e.mean) + ' h of direct sun here. That may be too ' + w + ' for ' + (L.length > 1 ? L.slice(0, -1).join(', ') + ' and ' : '') + L[L.length - 1] + '.</div>' : ''; }).join('') : '') +
-      '<p class="hint">' + (L.length ? 'About ' + L.length + ' plants, spaced for their full-grown size. ' : '') + (viewing ? '' : 'Switch to View to see them.') + '</p>';
+      '<p class="hint">' + (L.length ? 'About ' + L.length + ' plants, spaced for their full-grown size. ' : '') + (viewing ? '' : 'Switch to View to see them.') + '</p><p class="hint">Plant facts courtesy of the <a href="https://www.wildflower.org/plants/" target="_blank" rel="noopener">Lady Bird Johnson Wildflower Center</a> and <a href="https://plants.ces.ncsu.edu/" target="_blank" rel="noopener">NC State Extension</a>.</p>';
   }
 
   // ---------- side panel ----------
@@ -1391,10 +1393,11 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       : { text: t, note: 'Hours of direct sun a day in the growing season' + (s.n > 1 ? ', from ' + s.n + ' scans.' : '.') };
   }
   function vol(v) { return r1(v.cuft) + ' cu ft (' + (Math.round(v.cuyd * 100) / 100) + ' cu yd, or ' + v.bags + (v.bags === 1 ? ' bag' : ' bags') + ' of 2 cu ft)'; }
+  function coverName(o) { return COVERS.find(function (c) { return c[0] === (o.cover || 'mulch'); })[1]; }
   function bedFacts(o) {
     var a = Y.area(o.pts), s = sunText(o), e = bedEstimate(o), when = $('sunWhen').selectedOptions[0].textContent.toLowerCase();
     return '<dl><dt>Size</dt><dd>' + r1(a) + ' sq ft</dd><dt>Edging</dt><dd>' + r1(Y.perimeter(o.pts)) + ' ft</dd><dt>Sun</dt><dd>' + esc(s.text) + '</dd>' + (e ? '<dt>Sun layer</dt><dd>about ' + r1(e.mean) + ' h, ' + Y.category(e.mean).toLowerCase() + (e.hi - e.lo > 1 ? ' (' + r1(e.lo) + ' to ' + r1(e.hi) + ' h across the bed)' : '') + ', ' + when + '</dd>' : '') +
-      '<dt>Mulch</dt><dd>' + (o.mulch ? vol(Y.volume(a, o.mulch)) : 'None') + '</dd><dt>Soil</dt><dd>' + (o.soil ? vol(Y.volume(a, o.soil)) : 'None') + '</dd></dl><p class="hint">' + esc(s.note) + '</p>' +
+      (o.cover === 'bare' ? '' : '<dt>' + coverName(o) + '</dt><dd>' + (o.mulch ? vol(Y.volume(a, o.mulch)) : 'None') + '</dd>') + '<dt>Soil</dt><dd>' + (o.soil ? vol(Y.volume(a, o.soil)) : 'None') + '</dd></dl><p class="hint">' + esc(s.note) + '</p>' +
       (Y.crosses(o.pts) ? '<div class="msg warn">This outline crosses itself, so its size is wrong. Drag a corner to untangle it.</div>' : '');
   }
   function options(list, on) { return list.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === on ? ' selected' : '') + '>' + t[1] + '</option>'; }).join(''); }
@@ -1419,7 +1422,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       if (o.type === 'patio') h += '<label for="f-floor">Surface</label><select id="f-floor">' + options(FLOORS, o.surface || 'stone') + '</select>';
       if (o.type === 'house') { var w = o.wall || ((o.tall || 18) < 13 ? 'siding' : 'brick'); h += '<label for="f-wall">Walls</label><select id="f-wall">' + options(WALLS, w) + '</select><div class="row"><div><label for="f-wallc">Wall color</label><input id="f-wallc" type="color" value="' + (o.wallColor || PL.WALLS[w]) + '"></div><div><label for="f-roofc">Roof color</label><input id="f-roofc" type="color" value="' + (o.roofColor || '#6e665e') + '"></div></div>'; }
       if (o.type === 'tree') { var K = PL.treeKind(o); h += '<label for="f-kind">Kind of tree</label><select id="f-kind">' + options([['other', 'Not sure']].concat(PL.TREES.map(function (t) { return [t.key, t.name]; })), K ? K.key : 'other') + '</select>' + (K && K.key === 'crape' ? '<label for="f-flower">Flower color</label><input id="f-flower" type="color" value="' + (o.flower || K.bloom[2]) + '">' : ''); }
-      if (o.type === 'bed') h += '<div class="row"><div><label for="f-mulch">Mulch depth (in)</label><input id="f-mulch" type="number" min="0" max="48" step="0.5" value="' + o.mulch + '"></div><div><label for="f-soil">Soil to add (in)</label><input id="f-soil" type="number" min="0" max="48" step="0.5" value="' + o.soil + '"></div></div>' + bedFacts(o) + plantPicks(o);
+      if (o.type === 'bed') h += '<label for="f-cover">Covered with</label><select id="f-cover">' + options(COVERS, o.cover || 'mulch') + '</select>';
+      if (o.type === 'bed') h += '<div class="row"><div' + (o.cover === 'bare' ? ' hidden' : '') + '><label for="f-mulch">' + coverName(o) + ' depth (in)</label><input id="f-mulch" type="number" min="0" max="48" step="0.5" value="' + o.mulch + '"></div><div><label for="f-soil">Soil to add (in)</label><input id="f-soil" type="number" min="0" max="48" step="0.5" value="' + o.soil + '"></div></div>' + bedFacts(o) + plantPicks(o);
       else if (o.type === 'line') h += '<dl><dt>Length</dt><dd>' + r1(long(o)) + ' ft</dd>' + (o.loop ? '<dt>Lot size</dt><dd>' + r1(Y.area(o.pts)) + ' sq ft (' + (Math.round(Y.area(o.pts) / 435.6) / 100) + ' acre)</dd>' : '') + '</dl><p class="hint">This is only as accurate as your drawing. Check your survey before you build near the line.</p>';
       else if (o.type === 'fence') h += '<label for="f-tall">How tall (ft)</label><input id="f-tall" type="number" min="0" max="40" step="0.5" value="' + o.tall + '"><dl><dt>Length</dt><dd>' + r1(run(o.pts)) + ' ft</dd></dl>';
       else if (o.pts) h += '<dl><dt>Size</dt><dd>' + r1(Y.area(o.pts)) + ' sq ft</dd></dl>';
@@ -1447,7 +1451,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     T.hidden = beds.length < 2;
     if (beds.length > 1) {
       var sum = function (k) { return beds.reduce(function (n, b) { return n + Y.area(b.pts) * (k ? b[k] / 12 : 1); }, 0); }, v = function (cf) { return cf ? vol(Y.volume(cf, 12)) : 'None'; };
-      T.innerHTML = '<h2 id="h-tot">All ' + beds.length + ' beds</h2><dl><dt>Size</dt><dd>' + r1(sum()) + ' sq ft</dd><dt>Mulch</dt><dd>' + v(sum('mulch')) + '</dd><dt>Soil</dt><dd>' + v(sum('soil')) + '</dd></dl>';
+      T.innerHTML = '<h2 id="h-tot">All ' + beds.length + ' beds</h2><dl><dt>Size</dt><dd>' + r1(sum()) + ' sq ft</dd>' + COVERS.filter(function (c) { return c[0] !== 'bare'; }).map(function (c) { var t = beds.reduce(function (n, b) { return n + ((b.cover || 'mulch') === c[0] ? Y.area(b.pts) * b.mulch / 12 : 0); }, 0); return t ? '<dt>' + c[1] + '</dt><dd>' + v(t) + '</dd>' : ''; }).join('') + '<dt>Soil</dt><dd>' + v(sum('soil')) + '</dd></dl>';
     } else T.innerHTML = '';
   }
   function tallPicks(o) {
@@ -1476,6 +1480,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     on('f-kind', 'change', function () { mark(); o.kind = this.value; var K = PL.treeKind(o); if (K) o.evergreen = !!K.green; if (K && /^Tree \d+$/.test(o.name)) { var m = 1; while (doc.objs.some(function (q) { return q.name === K.name + ' ' + m; })) m++; o.name = K.name + ' ' + m; } changed(); });
     [['f-flower', 'flower'], ['f-wallc', 'wallColor'], ['f-roofc', 'roofColor']].forEach(function (q) { on(q[0], 'change', function () { mark(); o[q[1]] = this.value; changed(); }); });
     on('f-wall', 'change', function () { mark(); o.wall = this.value; delete o.wallColor; changed(); });
+    on('f-cover', 'change', function () { mark(); o.cover = this.value; changed(); });
     on('f-floor', 'change', function () { mark(); o.surface = this.value; changed(); });
     on('f-bed', 'change', function () { mark(); if (this.value) { o.kind = this.value; o.high = o.high || 12; o.soil = o.high; } else { delete o.kind; o.soil = 0; } changed(); });
     on('f-deep', 'change', function () { mark(); var was = o.high; o.high = n(this, 3, 72, o.high); if (o.soil === was) o.soil = o.high; changed(); });
