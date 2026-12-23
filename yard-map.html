@@ -149,7 +149,7 @@ h2 small { font-weight: 400; font-size: 14px; color: var(--muted); }
 .steps { list-style: none; margin: 0; padding: 0; } .steps button { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: center; width: 100%; text-align: left; font: inherit; font-size: 15px; min-height: 40px; padding: 6px 8px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--text); cursor: pointer; }
 .steps #noShade { display: inline; width: auto; min-height: 0; border: 0; margin: 2px 0 8px 44px; padding: 4px 0; font-size: 15px; color: var(--accent); text-decoration: underline; } .steps button:hover { background: var(--surface-2); } .steps i { font-style: normal; font-weight: 600; font-size: 14px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--muted); display: grid; place-items: center; } .steps i svg { width: 15px; height: 15px; }
 .steps .done { color: var(--muted); } .steps .done i { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); } .steps .now { background: var(--accent-soft); font-weight: 600; } .steps .now i { border-color: var(--accent); } .steps small { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
-.plants { list-style: none; margin: 4px 0; padding: 0; } .plants li { display: flex; align-items: center; } .plants label { flex: 1; min-width: 0; } .about { flex: none; width: 34px; height: 40px; padding: 9px 6px; border: 0; border-radius: 8px; background: none; color: var(--accent); cursor: pointer; } .about:hover { background: var(--surface-2); }
+.plants { list-style: none; margin: 4px 0; padding: 0; } .plants li { display: flex; align-items: center; } .plants label { flex: 1; min-width: 0; } .plants li { flex-wrap: wrap; } .never { flex: 0 0 100%; text-align: left; padding: 2px 0 10px 76px; font-size: 14px; } .skips h4 { margin: 12px 0 4px; } .skips ul { list-style: none; margin: 0 0 8px; padding: 0; } .skips li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 4px 0; } .skips .link { flex: none; font-size: 14px; } .plants .took { color: var(--accent); font-weight: 600; } .about { flex: none; width: 34px; height: 40px; padding: 9px 6px; border: 0; border-radius: 8px; background: none; color: var(--accent); cursor: pointer; } .about:hover { background: var(--surface-2); }
 #about { width: min(1180px, calc(100vw - 32px)); height: calc(100dvh - 48px); max-width: none; max-height: none; padding: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); color: var(--text); overflow: hidden; } #about::backdrop { background: rgba(0, 0, 0, 0.5); }
 #about .bar { position: static; justify-content: flex-end; align-items: center; } #about iframe { width: 100%; height: calc(100% - 57px); border: 0; display: block; }
 .plants label { display: grid; grid-template-columns: 20px 40px minmax(0, 1fr) auto; gap: 8px; align-items: center; margin: 0; min-height: 50px; padding: 5px 0; cursor: pointer; } .plants li + li { border-top: 1px solid var(--border); }
@@ -200,7 +200,7 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
 @media print { @page { margin: 14mm; } html, body { background: #fff; } body.reading .app, .paperBar { display: none; } #paper { position: static; overflow: visible; background: none; } #sheet { margin: 0; padding: 0; border: 0; max-width: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; } #sheet svg { max-height: 150mm; } .bedpage { break-inside: avoid; } #sheet tr, #sheet svg { break-inside: avoid; } #sheet h2 { break-after: avoid; } }
 @media (max-width: 1150px) { /* no room for three columns: the inspector floats over the map while something is selected */
   .app { grid-template: "bar bar" auto "side stage" minmax(0, 1fr) / 280px minmax(0, 1fr); }
-  .inspect { grid-area: stage; justify-self: end; align-self: start; width: 270px; max-height: calc(100% - 90px); margin: 48px 10px 0 0; border: 1px solid var(--border); border-radius: 12px; z-index: 2; }
+  .inspect { grid-area: stage; justify-self: end; align-self: start; width: 310px; max-height: calc(100% - 90px); margin: 48px 10px 0 0; border: 1px solid var(--border); border-radius: 12px; z-index: 2; }
   .inspect.none { display: none; }
   .viewing .inspect { max-height: calc(100% - 222px); } /* leaves the view's controls uncovered */
 }
@@ -2486,11 +2486,15 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
     var n = g.YardPlace.native(p, o.place).is; if (o.natives && (n !== 'yes' && n !== 'state')) why.push('not native here');
     if (o.safe && (p.tox || p.maybeTox)) why.push('toxic if eaten');
     if (o.tallest && p.tall > o.tallest) why.push('too tall');
+    if (o.skip && o.skip.indexOf(p.key) >= 0) why.push('you said not to suggest it');
     return why;
   }
-  function pick(o, wide) {
+  // have and gone: replace one plant. have are the kinds staying, gone is the one leaving, and only its replacement comes back.
+  function pick(o, wide, have, gone) {
     var area = Y.area(o.pts), want = area < 6 ? 1 : area < 20 ? 2 : area < 45 ? 3 : area < 90 ? 4 : area < 180 ? 5 : area < 350 ? 6 : 7, R = dice((o.roll || 0) * 101 + 17), got = [], months = {}, spots = o.spots && o.spots.length ? o.spots : null, open = spots ? spots.map(function () { return true; }) : null;
     var pool = o.list.filter(function (p) { return !p.vine && !p.adapted && !fits(p, o).length && p.gap <= Math.max(1.5, wide * 1.15); }).map(function (p) { return { p: p, luck: R() * (o.roll ? 3 : 0.4) }; });
+    function take(p) { got.push(p); if (spots) spots.forEach(function (h, i) { if (!off(p, h)) open[i] = false; }); if (form(p) !== 'grass') for (var m = p.bloom[0]; m <= p.bloom[1]; m++) months[m] = 1; }
+    if (have) { have.forEach(take); if (spots) open = spots.map(function () { return true; }); want = have.length + 1; pool = pool.filter(function (c) { return c.p !== gone && have.indexOf(c.p) < 0; }); }
     while (got.length < want && pool.length) {
       pool.forEach(function (c) {
         var p = c.p, f = form(p), same = got.filter(function (q) { return form(q) === f; }).length, n = g.YardPlace.native(p, o.place).is, fresh = 0;
@@ -2500,10 +2504,11 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
         if (n === 'unknown' && o.texas) c.score += (p.ntx === 'yes' ? 3 : 0) - (o.inGround && p.ground && p.ground.indexOf('clay') < 0 ? 2.5 : 0); // nothing looked up yet: lean toward North Texas natives that take clay
         if (spots) c.score += 4 * spots.filter(function (h, i) { return open[i] && !off(p, h); }).length / spots.length + 2 * share(p, spots); // cover the parts of the bed nothing suits yet
         else if (o.sun != null) c.score -= Math.max(0, p.sun[0] - o.sun + 0.5) * 2; // right at the edge of what it takes
+        if (gone) c.score += (f === form(gone) ? 3 : 0) - Math.abs(Math.log(p.gap / gone.gap)) * 3 - Math.abs(p.tall - gone.tall) * 0.8; // it has to fit the same spots
         got.forEach(function (q) { if ((q.pairs || []).some(function (r) { return r[0] === p.key; }) || (p.pairs || []).some(function (r) { return r[0] === q.key; })) c.score += 0.8; });
       });
       pool.sort(function (a, b) { return b.score - a.score || (a.p.key < b.p.key ? -1 : 1); });
-      var p = pool.shift().p; got.push(p); if (spots) spots.forEach(function (h, i) { if (!off(p, h)) open[i] = false; }); if (form(p) !== 'grass') for (var m = p.bloom[0]; m <= p.bloom[1]; m++) months[m] = 1;
+      take(pool.shift().p);
     }
     return got;
   }
@@ -2551,7 +2556,12 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
     var S = survey(o.pts, o.backs), kinds = pick(o, S.wide), own = arrange(o, kinds, S), used = kinds.filter(function (p) { return own.some(function (q) { return q.k === p.key; }); });
     return { own: own, plants: used.map(function (p) { return p.key; }), back: S.back, bloom: bloomMonths(used) };
   }
-  g.YardSuggest = { suggest: suggest, fits: fits, survey: survey, bloomMonths: bloomMonths, form: form };
+  // The best plant to take over from one that's leaving. at: where it stood, so the new one suits the light there.
+  function instead(o, have, gone, at) {
+    var q = Object.assign({}, o); if (o.sunAt && at.length) { q.spots = at.map(function (p) { return o.sunAt(p.x, p.y); }); q.sun = q.spots.reduce(function (n, h) { return n + h; }, 0) / q.spots.length; }
+    return pick(q, survey(o.pts, o.backs).wide, have, gone)[have.length] || null;
+  }
+  g.YardSuggest = { suggest: suggest, instead: instead, fits: fits, survey: survey, bloomMonths: bloomMonths, form: form };
 })(typeof window !== 'undefined' ? window : globalThis);
 // How to turn what's growing now into a new bed: one method, dated steps, what to buy, and what can go wrong. Pure rules, no page access.
 // Sources and the evidence behind each rule: research/bed-prep.json. "Hard" grasses regrow from bits of root or runner.
@@ -2804,6 +2814,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     if (d.noGuide) out.noGuide = true;
     if (typeof d.goal === 'string' && Object.prototype.hasOwnProperty.call(GOALS, d.goal)) out.goal = d.goal;
     if (d.blank) out.blank = true;
+    if (Array.isArray(d.skip)) out.skip = PL.LIST.map(function (p) { return p.key; }).filter(function (k) { return d.skip.indexOf(k) >= 0; });
     if (d.did) { out.did = {}; ['sun', 'view', 'house', 'list', 'swap', 'shade'].forEach(function (k) { if (d.did[k]) out.did[k] = true; }); }
     var pl = window.YardPlace.clean(d.place); if (pl) out.place = pl;
     if (num(d.turn, -180, 180)) out.turn = d.turn;
@@ -3157,14 +3168,14 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     return L.length > 3 ? { L: L, at: at } : null;
   }
   function northTexas() { var a = place(); return !region() && !!a && a.lat > 31.3 && a.lat < 34 && a.lon > -98.8 && a.lon < -95.3; } // worked out here, so nothing is sent anywhere
-  function wants(o) { var m = o.mix || {}, Q = sunSpots(o); return { spots: Q && Q.L, sunAt: Q && Q.at, texas: northTexas(), pts: o.pts, list: PL.LIST, sun: bedHours(o), place: doc.place || null, inGround: !o.kind, tallest: m.tallest || 0, fill: m.fill || '', natives: !!m.natives && !!region(), safe: !!m.safe, roll: m.roll || 0, backs: doc.objs.filter(function (q) { return q.type === 'house' || q.type === 'fence'; }).map(function (q) { return q.type === 'house' || q.loop ? q.pts.concat([q.pts[0]]) : q.pts; }) }; }
+  function wants(o) { var m = o.mix || {}, Q = sunSpots(o); return { spots: Q && Q.L, sunAt: Q && Q.at, texas: northTexas(), pts: o.pts, list: PL.LIST, sun: bedHours(o), place: doc.place || null, inGround: !o.kind, tallest: m.tallest || 0, fill: m.fill || '', natives: !!m.natives && !!region(), safe: !!m.safe, skip: doc.skip || [], roll: m.roll || 0, backs: doc.objs.filter(function (q) { return q.type === 'house' || q.type === 'fence'; }).map(function (q) { return q.type === 'house' || q.loop ? q.pts.concat([q.pts[0]]) : q.pts; }) }; }
   async function mixUp(o, same) { // same: redo this mix with a new choice, instead of rolling another
     if (Y.crosses(o.pts) || Y.area(o.pts) < 0.8) { msg('mixMsg', Y.crosses(o.pts) ? 'This bed\'s outline crosses itself. Drag a corner to untangle it, then try again.' : 'This bed is too small to plant. Drag a corner to make it bigger.', 'warn'); return; }
-    var again = !same && !!(o.mix && o.mix.roll != null && o.own), id = o.id;
+    var again = !same && !!(o.mix && o.mix.roll != null && o.own), id = o.id; took = null;
     if (place() && !(sun && sunKey === shapeKey())) { $('mixMsg').textContent = 'Working out the sun first...'; sunKey = shapeKey(); await workOut(); o = get(id); if (!o || sel !== id) return; }
     var m = Object.assign({ tallest: 0, natives: false, roll: 0 }, o.mix); if (again) m.roll++;
     mark(); o.mix = m; var w = wants(o), a = SG.suggest(w); if (!Y.crosses(o.pts)) listOpen = false;
-    if (!a.own.length) { past.pop(); o.mix = Object.assign({}, m, { made: false }); panel(); msg('mixMsg', 'Nothing on our list fits this bed yet' + (m.natives || m.tallest || m.safe ? '. Try loosening one of the choices below.' : (w.sun != null && w.sun < 2 ? ', since it gets very little sun' : '') + '. Check your soil setting, or pick plants yourself from the list.'), 'warn'); $('f-mix').focus(); return; }
+    if (!a.own.length) { past.pop(); o.mix = Object.assign({}, m, { made: false }); panel(); msg('mixMsg', 'Nothing on our list fits this bed yet' + ((doc.skip || []).length ? '. Under More choices, change a choice or let us suggest a plant again.' : m.natives || m.tallest || m.safe ? '. Try loosening one of the choices below.' : (w.sun != null && w.sun < 2 ? ', since it gets very little sun' : '') + '. Check your soil setting, or pick plants yourself from the list.'), 'warn'); $('f-mix').focus(); return; }
     o.own = a.own; o.plants = keysOf(a.own); m.made = true; m.back = a.back; m.sun = w.sun; m.lo = m.hi = null; if (w.spots) { var U = w.spots.slice().sort(function (a, b) { return a - b; }); m.lo = U[Math.floor(U.length * 0.1)]; m.hi = U[Math.floor(U.length * 0.9)]; } selQ = null; changed(); if ($('f-mix')) $('f-mix').focus();
     $('tip').textContent = (again ? 'Here\'s another mix. ' : '') + o.name + ' now has ' + a.own.length + (a.own.length === 1 ? ' plant. ' : ' plants. ') + 'Drag any of them to move it. Undo takes it back.';
   }
@@ -3189,16 +3200,16 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function region() { return doc.place && doc.place.region || null; }
   SHOW.here = [null, function (p) { var n = PLC.native(p, doc.place).is; return n === 'yes' || n === 'state' || n === 'unknown' && p.ntx === 'yes'; }];
   function plantPicks(o, line) {
-    var L = standing(o), have = o.plants || [], w = wants(o), m = o.mix || {}, hand = !!o.own, bad = {}, lock = o.locked ? ' disabled' : ''; w.natives = w.safe = false; w.tallest = 0; PL.LIST.forEach(function (p) { bad[p.key] = SG.fits(p, w); });
+    var L = standing(o), have = o.plants || [], w = wants(o), m = o.mix || {}, hand = !!o.own, bad = {}, lock = o.locked ? ' disabled' : ''; w.natives = w.safe = false; w.tallest = 0; w.skip = []; var skip = doc.skip || [], asked = m.roll != null; PL.LIST.forEach(function (p) { bad[p.key] = SG.fits(p, w); });
     var rest = PL.LIST.filter(function (p) { return have.indexOf(p.key) < 0 && SHOW[plantShow][1](p); }).sort(function (a, b) { return !!bad[a.key].length - !!bad[b.key].length; }), odd = have.filter(function (k) { return bad[k].length; });
     function row(p) {
       var on = have.indexOf(p.key) >= 0, n = L.filter(function (q) { return q.k === p.key; }).length;
-      return '<li><label><input type="checkbox" id="pl-' + p.key + '" data-plant="' + p.key + '"' + (on ? ' checked' : '') + lock + '><img alt="" src="' + icon(p.key) + '"><span>' + esc(p.name) + '<small>' + p.needs + ', ' + (p.vine ? 'climbs' : Math.max(1, Math.round(p.tall)) + '&nbsp;ft') + '</small><small>' + origin(p, o) + '</small>' + (!on && bad[p.key].length ? '<small class="bad">' + bad[p.key].join(', ').replace(/^./, function (c) { return c.toUpperCase(); }) + '</small>' : '') + '</span><b>' + (on ? n : '') + '</b></label>' + (on && hand && !o.locked ? '<button type="button" class="about" data-more="' + p.key + '" aria-label="Place another ' + esc(p.name) + '" title="Place another"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>' : '') + '<button type="button" class="about" data-about="' + p.key + '" aria-label="About ' + esc(p.name) + '" title="About this plant">' + INFO + '</button></li>';
+      return '<li><label><input type="checkbox" id="pl-' + p.key + '" data-plant="' + p.key + '"' + (on ? ' checked' : '') + lock + '><img alt="" src="' + icon(p.key) + '"><span>' + esc(p.name) + '<small>' + p.needs + ', ' + (p.vine ? 'climbs' : Math.max(1, Math.round(p.tall)) + '&nbsp;ft') + '</small><small>' + origin(p, o) + '</small>' + (!on && bad[p.key].length ? '<small class="bad">' + bad[p.key].join(', ').replace(/^./, function (c) { return c.toUpperCase(); }) + '</small>' : '') + (!on && skip.indexOf(p.key) >= 0 ? '<small>You said not to suggest this</small>' : '') + (on && took && took.id === o.id && took.k === p.key ? '<small class="took">Replaced ' + esc(took.from) + ', which we won\'t suggest again</small>' : '') + '</span><b>' + (on ? n : '') + '</b></label>' + (on && hand && !o.locked ? '<button type="button" class="about" data-more="' + p.key + '" aria-label="Place another ' + esc(p.name) + '" title="Place another"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>' : '') + '<button type="button" class="about" data-about="' + p.key + '" aria-label="About ' + esc(p.name) + '" title="About this plant">' + INFO + '</button>' + (on && asked && !o.locked && !p.vine && !p.adapted && skip.indexOf(p.key) < 0 ? '<button type="button" class="link never" id="nv-' + p.key + '" data-never="' + p.key + '" aria-label="Don\'t suggest this again: ' + esc(PL.plain(p.name)) + '">Don\'t suggest this again</button>' : '') + '</li>';
     }
     var mine = have.map(PL.get), wet = mine.filter(needsDrain), clay = PLC.soilHere(doc.place) === 'clay' && !o.kind;
     return line + '<h3 id="h-plants">Plants</h3><div class="mix"><button id="f-mix" class="btn primary" type="button"' + lock + '>' + (m.roll != null && hand ? 'Try another mix' : 'Suggest a planting') + '</button><div id="mixMsg" class="msg" role="status" aria-live="polite"></div>' +
       '<label for="f-fill">How many plants?</label><select id="f-fill"' + lock + '>' + options([['', 'Fill the bed'], ['open', 'Fewer, with wider gaps'], ['start', 'Just a few to start']], m.fill || '') + '</select>' +
-      '<details id="mixMore"' + (m.tallest || m.natives || m.safe ? ' open' : '') + '><summary>More choices</summary><label for="f-tallest">Keep it</label><select id="f-tallest"' + lock + '>' + options([['0', 'Any height'], ['2', 'Under 2 ft'], ['3', 'Under 3 ft'], ['4', 'Under 4 ft']], String(m.tallest || 0)) + '</select><label class="check"><input id="f-natives" type="checkbox"' + (m.natives && region() ? ' checked' : '') + (region() ? lock : ' disabled') + '> ' + (region() && region().state !== 'TX' ? 'Only plants that grow wild in ' + (PLC.STATES[region().state] || 'your state') : 'Only plants native here') + '</label>' + (!region() ? '<p class="hint">' + (doc.origin ? 'Look up your soil and native region on the left to use this.' : 'Add your address to use this.') + '</p>' : region().state !== 'TX' ? '<p class="hint">From USDA records, which can include garden escapes.</p>' : '') + '<label class="check"><input id="f-safe" type="checkbox"' + (m.safe ? ' checked' : '') + lock + '> Skip plants known to be toxic</label></details>' + (have.length ? '<p class="hint">A new suggestion replaces the plants in this bed. Undo brings them back.</p>' : '') + '</div>' +
+      '<details id="mixMore"' + (m.tallest || m.natives || m.safe || skip.length ? ' open' : '') + '><summary>More choices</summary><label for="f-tallest">Keep it</label><select id="f-tallest"' + lock + '>' + options([['0', 'Any height'], ['2', 'Under 2 ft'], ['3', 'Under 3 ft'], ['4', 'Under 4 ft']], String(m.tallest || 0)) + '</select><label class="check"><input id="f-natives" type="checkbox"' + (m.natives && region() ? ' checked' : '') + (region() ? lock : ' disabled') + '> ' + (region() && region().state !== 'TX' ? 'Only plants that grow wild in ' + (PLC.STATES[region().state] || 'your state') : 'Only plants native here') + '</label>' + (!region() ? '<p class="hint">' + (doc.origin ? 'Look up your soil and native region on the left to use this.' : 'Add your address to use this.') + '</p>' : region().state !== 'TX' ? '<p class="hint">From USDA records, which can include garden escapes.</p>' : '') + '<label class="check"><input id="f-safe" type="checkbox"' + (m.safe ? ' checked' : '') + lock + '> Skip plants known to be toxic</label>' + (skip.length ? '<div class="skips"><h4 id="h-skips">Plants we won\'t suggest in any bed</h4><ul aria-labelledby="h-skips">' + skip.map(function (k) { var p = PL.get(k); return '<li>' + esc(p.name) + ' <button type="button" class="link" data-again="' + k + '" aria-label="Suggest it again: ' + esc(PL.plain(p.name)) + '"' + lock + '>Suggest it again</button></li>'; }).join('') + '</ul></div>' : '') + '</details>' + (have.length ? '<p class="hint">A new suggestion replaces the plants in this bed. Undo brings them back.</p>' : '') + '</div>' +
       (have.length ? '<div class="yours"><h4>In this bed: ' + L.length + (L.length === 1 ? ' plant' : ' plants') + '</h4><div class="row"><button id="f-list" class="btn primary" type="button">Get the shopping list</button></div><ul class="plants">' + mine.map(row).join('') + '</ul>' +
         (PLC.toxic(mine) ? '<div class="msg warn">' + PLC.toxic(mine) + ' Read their pages before you plant near kids or animals.</div>' : '') +
         swaps(o, mine, bad) +
@@ -3244,16 +3255,28 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     return R.map(function (r) { var many = r[1].length > 1; return names(r[1]) + (/^needs/.test(r[0]) ? ' ' + (many ? r[0].replace(/^needs/, 'need') : r[0]) : ' may struggle, since ' + r[0]) + '.'; }).join(' ');
   }
   // Store plants with a Texas native that does the same job and suits this bed.
-  function swapFor(p, bad) { var L = (p.swap || []).filter(function (r) { return PL.get(r[0]); }); return L.find(function (r) { return !bad[r[0]].length; }) || null; }
+  function swapFor(p, bad) { var L = (p.swap || []).filter(function (r) { return PL.get(r[0]) && (doc.skip || []).indexOf(r[0]) < 0; }); return L.find(function (r) { return !bad[r[0]].length; }) || null; }
   function swaps(o, mine, bad) {
     var L = o.locked ? [] : mine.map(function (p) { return [p, swapFor(p, bad)]; }).filter(function (r) { return r[1]; }); if (!L.length) return '';
     return '<div class="swaps"><h4>Native plants that could do the same job</h4><ul>' + L.map(function (r) { var q = PL.get(r[1][0]); return '<li><img alt="" src="' + icon(q.key) + '"><span>' + esc(q.name) + ' for ' + esc(PL.plain(r[0].name)) + '<small>' + r[1][1].replace(/^./, function (c) { return c.toUpperCase(); }) + '</small></span><button type="button" class="btn" data-swap="' + r[0].key + ',' + q.key + '" aria-label="Swap ' + esc(PL.plain(r[0].name)) + ' for ' + esc(PL.plain(q.name)) + '">Swap</button></li>'; }).join('') + '</ul></div>';
   }
-  function swapIn(o, a, b) { // same spots, minus any that would be too close at the new plant's size
+  var took = null; // the plant that just took over from one someone ruled out, so its row can say so
+  function swapIn(o, a, b, quiet) { // same spots, minus any that would be too close at the new plant's size
     did('swap'); mark(); touched(o); var gap = PL.get(b).gap, was = o.own ? o.own.length : 0;
     if (o.own) { var keep = o.own.filter(function (q) { return q.k === b; }); o.own = o.own.filter(function (q) { if (q.k !== a) return true; if (keep.some(function (w) { return Y.dist([w.x, w.y], [q.x, q.y]) < gap * 0.8; })) return false; q.k = b; keep.push(q); return true; }); o.plants = keysOf(o.own); }
     else { var K = o.plants.filter(function (k) { return k !== a && k !== b; }).concat(b); o.plants = PL.LIST.map(function (p) { return p.key; }).filter(function (k) { return K.indexOf(k) >= 0; }); }
-    selQ = null; changed(); $('tip').textContent = 'Swapped ' + PL.plain(PL.get(a).name) + ' for ' + PL.plain(PL.get(b).name) + '. ' + (o.own && was > o.own.length ? 'It needs more room, so there ' + (was - o.own.length === 1 ? 'is 1 fewer plant. ' : 'are ' + (was - o.own.length) + ' fewer plants. ') : '') + 'Press Undo to change it back.'; if ($('f-list')) $('f-list').focus();
+    selQ = null; changed(); $('tip').textContent = 'Swapped ' + PL.plain(PL.get(a).name) + ' for ' + PL.plain(PL.get(b).name) + '. ' + (o.own && was > o.own.length ? 'It needs more room, so there ' + (was - o.own.length === 1 ? 'is 1 fewer plant. ' : 'are ' + (was - o.own.length) + ' fewer plants. ') : '') + 'Press Undo to change it back.'; if (!quiet && $('f-list')) $('f-list').focus();
+  }
+  function never(o, k) { // out of this bed, and out of every suggestion from now on. Its spots go to the next best fit.
+    var p = PL.get(k), made = !!(o.mix && o.mix.made), at = standing(o).filter(function (q) { return q.k === k; }), name = PL.plain(p.name), was = o.own ? o.own.length : 0; doc.skip = (doc.skip || []).filter(function (q) { return q !== k; }).concat(k);
+    var b = SG.instead(wants(o), (o.plants || []).filter(function (q) { return q !== k; }).map(PL.get), p, at);
+    took = b ? { id: o.id, k: b.key, from: name } : null;
+    if (b) swapIn(o, k, b.key, true);
+    else { mark(); if (o.own) { o.own = o.own.filter(function (q) { return q.k !== k; }); o.plants = keysOf(o.own); if (!o.own.length) delete o.own; } else o.plants = o.plants.filter(function (q) { return q !== k; }); selQ = null; }
+    if (made && o.mix && o.own) o.mix.made = true; changed(); // it's still our suggestion
+    var less = b && o.own ? was - o.own.length : 0;
+    $('tip').textContent = (b ? b.name + ' replaced ' + name + ' here. ' + (less > 0 ? 'It needs more room, so there ' + (less === 1 ? 'is 1 fewer plant. ' : 'are ' + less + ' fewer plants. ') : '') : 'We took out ' + name + '. Nothing else on our list fits there. ') + 'We won\'t suggest ' + name + ' in any bed. To change that, open More choices.';
+    var next = b && $('nv-' + b.key) || $('f-mix'); if (!next) return; next.focus({ preventScroll: true }); (next.closest('li') || next).scrollIntoView({ block: 'center' }); if (!b) msg('mixMsg', $('tip').textContent, 'ok'); // the tip bar can be off screen
   }
   var listOpen = null; // the full list stays the way it was left
   function placeOne(p) {
@@ -3321,8 +3344,14 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     $('quick').hidden = viewing || !one && !put && !ask && !mid; $('f-off').hidden = !one; $('f-done').hidden = !put; $('f-fits').hidden = !ask; $('f-end').hidden = !mid || pts.length < (OPEN[tool] ? 2 : 3); $('f-back').hidden = !mid;
     if (one) $('f-off').textContent = 'Remove this ' + PL.plain(one.name); if (put) $('f-done').textContent = 'Done placing ' + PL.plain(PL.get(plantKey).name);
   }
+  var shownFor = null;
+  function uncover() { // on middling screens the options float over the map, so slide the map until the picked item is clear of them
+    if (sel === shownFor) return; shownFor = sel; var o = get(sel); if (!o || viewing || innerWidth <= 800 || innerWidth > 1150) return;
+    var P = (o.pts || [[o.x, o.y]]).map(sx), hi = Math.max.apply(null, P.map(function (p) { return p[0]; })), lo = Math.min.apply(null, P.map(function (p) { return p[0]; })), room = svg.clientWidth - 335; if (hi <= room) return;
+    var by = Math.max(0, Math.min(hi - room, lo - 20)); if (by < 1) by = Math.max(0, (lo + hi) / 2 - room / 2); view.x += by / view.s; render();
+  }
   function panel() {
-    quick();
+    quick(); uncover();
     var inList = $('list').contains(document.activeElement) ? document.activeElement.dataset : null;
     var o = get(sel), d = $('detail'), had = d.contains(document.activeElement) ? document.activeElement.id : null;
     d.hidden = !o; $('noSel').hidden = !!o; $('inspect').classList.toggle('none', !o && !doc.sunOn);
@@ -3427,6 +3456,8 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     on('f-hand', 'click', function () { mark(); o.own = PL.layout(o).map(function (q) { return { k: q.k, x: q.x, y: q.y }; }); if (o.mix) o.mix.made = false; changed(); if (viewing) setMode(false); $('tip').textContent = 'Drag a plant to move it. To remove one, click it, then press Remove.'; });
     on('f-auto', 'click', function () { mark(); delete o.own; if (o.mix) o.mix.made = false; selQ = null; changed(); });
     document.querySelectorAll('[data-swap]').forEach(function (b) { b.onclick = function () { var k = b.dataset.swap.split(','); swapIn(o, k[0], k[1]); }; });
+    document.querySelectorAll('[data-never]').forEach(function (b) { b.onclick = function () { never(o, b.dataset.never); }; });
+    document.querySelectorAll('[data-again]').forEach(function (b) { b.onclick = function () { var k = b.dataset.again; doc.skip = doc.skip.filter(function (q) { return q !== k; }); changed(); $('tip').textContent = 'We can suggest ' + PL.plain(PL.get(k).name) + ' again.'; if ($('f-mix')) $('f-mix').focus({ preventScroll: true }); }; });
     document.querySelectorAll('[data-more]').forEach(function (b) { b.onclick = function () { startPlacing(b.dataset.more); }; });
     if ($('plantShow')) $('plantShow').onchange = function () { plantShow = this.value; panel(); $('plantShow').focus(); };
     document.querySelectorAll('[data-about]').forEach(function (b) { b.onclick = function () { about(b.dataset.about); }; });
