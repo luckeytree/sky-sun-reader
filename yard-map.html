@@ -251,6 +251,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       <label for="sunWhen">Time of year</label>
       <select id="sunWhen"><option value="grow">Growing season</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="fall">Fall</option><option value="winter">Winter</option></select>
       <ul><li><span class="chip" style="background:var(--sun-full)"></span><b>Full sun</b>6 h or more</li><li><span class="chip" style="background:var(--sun-part)"></span><b>Part sun</b>4.5 to 6 h</li><li><span class="chip" style="background:var(--sun-low)"></span><b>Part shade</b>3 to 4.5 h</li><li><span class="chip" style="background:var(--sun-shade)"></span><b>Full shade</b>under 3 h</li></ul>
+      <label class="check" id="useBox" hidden><input id="useScans" type="checkbox" checked> Use my scans</label>
       <p id="sunNote" role="status" aria-live="polite"></p>
       <p class="hint" id="sunHint">Direct sun on a clear day. Fainter areas are far from any scan.</p>
     </section>
@@ -833,12 +834,15 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   function average(h, months) { return months.reduce(function (n, m) { return n + h[m - 1]; }, 0) / months.length; }
   function growing(south) { return south ? [10, 11, 12, 1, 2, 3] : [4, 5, 6, 7, 8, 9]; }
 
-  // Predict each scan's spot from the drawing and the other scans, then compare with what that scan measured.
-  function check(objs, eyes, times, list, miss, south) {
-    if (eyes.length < 2) return null;
+  // Compare the map with what each scan measured, using only the sky that scan could see and the leaves on the trees that day.
+  // alone false: predict each scan's spot from the drawing and the other scans. alone true: from the drawing by itself.
+  function check(eyes, times, list, miss, south, alone) {
+    if (eyes.length < (alone ? 1 : 2)) return null;
     var ms = growing(south), d = eyes.map(function (e, i) {
-      var real = new Float32Array(12); times.forEach(function (t) { var v = saw(e, t.alt, t.az); real[t.m] += (v == null ? 0 : v) * 0.25; });
-      return { name: e.name, off: average(hoursAt(e.x, e.y, PHONE_Z, list, times, eyes, miss, i), ms) - average(real, ms) };
+      var real = new Float32Array(12), seen = [], T = [];
+      times.forEach(function (t, k) { var v = saw(e, t.alt, t.az); if (v == null) return; real[t.m] += v * 0.25; seen.push(k); T.push(Object.assign({}, t, { leaves: e.leaves })); });
+      var M = alone ? [] : miss.map(function (row) { return seen.map(function (k) { return row[k]; }); });
+      return { name: e.name, off: average(hoursAt(e.x, e.y, PHONE_Z, list, T, alone ? [] : eyes, M, i), ms) - average(real, ms) };
     });
     return { mean: d.reduce(function (n, q) { return n + Math.abs(q.off); }, 0) / d.length, worst: d.reduce(function (a, b) { return Math.abs(b.off) > Math.abs(a.off) ? b : a; }), all: d };
   }
@@ -903,6 +907,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     if (d.plain) out.plain = true;
     if (num(d.turn, -180, 180)) out.turn = d.turn;
     if (d.sunOn) out.sunOn = true;
+    if (d.noScans) out.noScans = true;
     if (Object.prototype.hasOwnProperty.call(WHEN, d.sunWhen)) out.sunWhen = d.sunWhen;
     if (d.origin && num(d.origin.lat, -85, 85) && num(d.origin.lon, -180, 180)) out.origin = { lat: d.origin.lat, lon: d.origin.lon };
     d.objs.forEach(function (o) {
@@ -1045,6 +1050,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     $('credit').hidden = !$('credit').textContent; $('picTools').hidden = !(doc.bg && doc.bg.own); $('picHide').hidden = !doc.bg; $('picHide').textContent = doc.plain ? 'Show picture' : 'Hide picture';
     $('matchGo').hidden = !doc.objs.some(function (o) { return o.pts; });
     $('sunBtn').setAttribute('aria-pressed', !!doc.sunOn); $('sunCard').hidden = !doc.sunOn;
+    $('useBox').hidden = !doc.objs.some(function (o) { return o.type === 'scan' && o.placed && o.mask && o.cam; }); $('useScans').checked = !doc.noScans; $('sunHint').textContent = 'Direct sun on a clear day.' + (sun && sun.scans ? ' Fainter areas are far from any scan.' : '');
     $('undo').disabled = !past.length; $('redo').disabled = !future.length;
   }
 
@@ -1053,7 +1059,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   var sun = null, sunKey = '', sunJob = 0, sunT = null, looks = {}, drawn = {};
   function place() { return doc.origin || Y.parseLL($('loc').value); }
   function sunMonths() { var south = place() && place().lat < 0, w = doc.sunWhen || 'grow'; return w === 'grow' ? SM.growing(south) : WHEN[w].map(function (m) { return south ? (m + 5) % 12 + 1 : m; }); }
-  function shapeKey() { return JSON.stringify([place(), doc.objs.map(function (o) { return [o.id, o.type, o.pts || [o.x, o.y], o.r, o.tall, o.evergreen, o.loop, o.placed, o.key, o.planned]; })]); }
+  function shapeKey() { return JSON.stringify([place(), !!doc.noScans, doc.objs.map(function (o) { return [o.id, o.type, o.pts || [o.x, o.y], o.r, o.tall, o.evergreen, o.loop, o.placed, o.key, o.planned]; })]); }
   function sunSay(t) { if ($('sunNote').textContent !== t) $('sunNote').textContent = t; }
   function freshen() { // redo the layer a moment after anything that changes the shade
     if (!doc.sunOn) return;
@@ -1078,6 +1084,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     for (var i = 0; i < objs.length; i++) { var o = objs[i]; if (o.type !== 'scan' || !o.placed || !o.mask || !o.cam) continue; try { eyes.push(Object.assign({ x: o.x, y: o.y, name: o.name, leaves: SM.leafOn(+(o.date || '').slice(5, 7) || 1, at.lat < 0) }, await look2(o))); } catch (e) { /* unreadable scan: leave it out */ } }
     if (job !== sunJob) return;
     var here = objs.filter(function (q) { return !q.planned; }), later = SM.solids(objs.filter(function (q) { return q.planned; }), {});
+    var south = at.lat < 0, taken = eyes; if (doc.noScans) eyes = []; // the scans still grade the drawing
     var fit = SM.fitHeights(here, eyes), list = SM.solids(here, fit), times = SM.sunTimes(at.lat, at.lon, new Date().getFullYear()), miss = SM.misses(list, eyes, times);
     var homes = objs.filter(function (q) { return q.type === 'house'; }), H = new Float32Array(reg.nx * reg.ny * 12).fill(-1), far = new Uint8Array(reg.nx * reg.ny), t0 = performance.now();
     for (var y = 0; y < reg.ny; y++) {
@@ -1089,9 +1096,9 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       }
       if (performance.now() - t0 > 30) { sunSay('Working out the sun... ' + Math.round(100 * y / reg.ny) + '%'); await new Promise(function (ok) { setTimeout(ok); }); if (job !== sunJob) return; t0 = performance.now(); }
     }
-    sun = { reg: reg, H: H, far: far, fit: fit, scans: eyes.length, check: SM.check(here, eyes, times, list, miss, at.lat < 0) }; drawn = {};
+    sun = { reg: reg, H: H, far: far, fit: fit, scans: eyes.length, check: taken !== eyes ? SM.check(taken, times, list, null, south, true) : SM.check(eyes, times, list, miss, south) }; drawn = {};
     var c = sun.check;
-    sunSay(!eyes.length ? 'An estimate from your drawing alone. Place a scan or two to make it more accurate.' : !c ? 'An estimate from your drawing and one scan. Add another scan so the map can check itself.' :
+    sunSay(taken !== eyes && c ? 'From your drawing alone. At the ' + (taken.length === 1 ? 'spot' : taken.length + ' spots') + ' you scanned, it\'s off by about ' + r1(c.mean) + ' h a day.' + (taken.length > 1 ? ' Biggest miss: ' + c.worst.name + ', ' + r1(Math.abs(c.worst.off)) + ' h.' : '') : !eyes.length ? 'An estimate from your drawing alone. Place a scan or two to make it more accurate.' : !c ? 'An estimate from your drawing and one scan. Add another scan so the map can check itself.' :
       'Checked against your ' + eyes.length + ' scans: off by about ' + r1(c.mean) + ' h a day. Biggest miss: ' + c.worst.name + ', ' + r1(Math.abs(c.worst.off)) + ' h.');
     render(); if (!$('detail').contains(document.activeElement)) panel();
   }
@@ -1109,7 +1116,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   }
   function scanHours(o) { // a single photo misses low sun, so for those the layer's own answer is closer than the photo's
     if (!doc.sunOn || !o.months) return o.sun;
-    if (o.out >= 1 && sun) { var G = sun.reg, x = Math.floor((o.x - G.x) / G.cell), y = Math.floor((o.y - G.y) / G.cell); if (x >= 0 && y >= 0 && x < G.nx && y < G.ny) { var h = cellHours(y * G.nx + x); if (h >= 0) return h; } }
+    if (o.out >= 1 && sun && sun.scans) { var G = sun.reg, x = Math.floor((o.x - G.x) / G.cell), y = Math.floor((o.y - G.y) / G.cell); if (x >= 0 && y >= 0 && x < G.nx && y < G.ny) { var h = cellHours(y * G.nx + x); if (h >= 0) return h; } }
     return SM.average(o.months, sunMonths());
   }
   function bedEstimate(b) { // average over the bed's squares, for the season showing
@@ -1156,7 +1163,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       else if (o.type === 'line') h += '<dl><dt>Length</dt><dd>' + r1(long(o)) + ' ft</dd>' + (o.loop ? '<dt>Lot size</dt><dd>' + r1(Y.area(o.pts)) + ' sq ft (' + (Math.round(Y.area(o.pts) / 435.6) / 100) + ' acre)</dd>' : '') + '</dl><p class="hint">This is only as accurate as your drawing. Check your survey before you build near the line.</p>';
       else if (o.type === 'fence') h += '<label for="f-tall">How tall (ft)</label><input id="f-tall" type="number" min="0" max="40" step="0.5" value="' + o.tall + '"><dl><dt>Length</dt><dd>' + r1(run(o.pts)) + ' ft</dd></dl>';
       else if (o.pts) h += '<dl><dt>Size</dt><dd>' + r1(Y.area(o.pts)) + ' sq ft</dd></dl>';
-      if (o.type === 'house' || o.type === 'tree') { var est = sun && sun.fit[o.id]; h += '<label for="f-high">How tall (ft)</label><input id="f-high" type="number" min="3" max="150" step="1" value="' + (o.tall || '') + '" placeholder="about ' + Math.round(est || SM.guessHeight(o)) + '" aria-describedby="highHint"><p class="hint" id="highHint">' + (o.tall ? 'Clear this to go back to an estimate.' : est ? 'Estimated from your scans. Type a height if you know it.' : 'A guess. Type a height if you know it, since it sets how far the shade reaches.') + '</p>'; }
+      if (o.type === 'house' || o.type === 'tree') { var est = sun && sun.fit[o.id]; h += '<label for="f-about">About how tall?</label><select id="f-about">' + tallPicks(o) + '</select><label for="f-high">Height (ft)</label><input id="f-high" type="number" min="3" max="150" step="1" value="' + (o.tall || '') + '" placeholder="about ' + Math.round(est || SM.guessHeight(o)) + '" aria-describedby="highHint"><p class="hint" id="highHint">' + (o.tall ? 'Clear this to go back to an estimate.' : est ? 'Estimated from your scans. Pick or type a height if you know it better.' : 'A guess. Pick the closest match or type a height, since it sets how far the shade reaches.') + '</p>'; }
       if (o.type === 'tree') h += '<label for="f-wide">Branches spread (ft across)</label><input id="f-wide" type="number" min="1" max="200" step="1" value="' + o.r * 2 + '"><label class="check"><input id="f-ever" type="checkbox"' + (o.evergreen ? ' checked' : '') + '> Keeps its leaves in winter</label>';
       if (o.type === 'tree' || o.type === 'house' || o.type === 'fence') h += '<label class="check"><input id="f-plan" type="checkbox"' + (o.planned ? ' checked' : '') + '> Not there yet</label><p class="hint">Tick this for something you\'re planning, so the sun layer adds its shade. For a tree, enter its full-grown size.</p>';
       if (o.type === 'scan') h += scanFacts(o);
@@ -1183,6 +1190,14 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       T.innerHTML = '<h2 id="h-tot">All ' + beds.length + ' beds</h2><dl><dt>Size</dt><dd>' + r1(sum()) + ' sq ft</dd><dt>Mulch</dt><dd>' + v(sum('mulch')) + '</dd><dt>Soil</dt><dd>' + v(sum('soil')) + '</dd></dl>';
     } else T.innerHTML = '';
   }
+  function tallPicks(o) {
+    var L = o.type === 'house' ? [[10, 'Shed'], [18, 'One-story house'], [28, 'Two-story house'], [38, 'Three-story house']] :
+      [[7, 'Small fruit tree or big shrub'], [15, 'Small tree, below a one-story roof'], [18, 'As tall as a one-story house'], [28, 'As tall as a two-story house'], [45, 'Taller than a two-story house'], [65, 'Very tall, like a big old shade tree']];
+    var near = doc.objs.filter(function (q) { return q.type === 'house' && q.tall && q.id !== o.id && !/^(House|Building)( \d+)?$/.test(q.name); }).slice(0, 4).map(function (q) { return [q.tall, 'Same as ' + esc(q.name)]; });
+    L = L.concat(o.type === 'tree' ? near : []);
+    var hit = L.findIndex(function (q) { return q[0] === o.tall; });
+    return '<option value="">' + (o.tall ? hit < 0 ? 'My own number' : 'Not sure, estimate it' : 'Not sure, estimate it') + '</option>' + L.map(function (q, i) { return '<option value="' + q[0] + '"' + (i === hit ? ' selected' : '') + '>' + q[1] + ' (' + r1(q[0]) + ' ft)</option>'; }).join('');
+  }
   function wireDetail(o) {
     function on(id, ev, fn) { var e = $(id); if (e) e.addEventListener(ev, fn); }
     function n(e, lo, hi, was) { var v = parseFloat(e.value); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : was; }
@@ -1196,10 +1211,11 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     on('f-wide', 'change', function () { mark(); o.r = n(this, 1, 200, o.r * 2) / 2; changed(); });
     on('f-tall', 'change', function () { mark(); o.tall = n(this, 0, 40, o.tall); changed(); });
     on('f-high', 'change', function () { mark(); var v = parseFloat(this.value); if (isFinite(v)) o.tall = Math.min(150, Math.max(3, v)); else delete o.tall; changed(); });
+    on('f-about', 'change', function () { mark(); if (this.value) o.tall = +this.value; else delete o.tall; changed(); });
     on('f-plan', 'change', function () { mark(); if (this.checked) o.planned = true; else delete o.planned; changed(); });
     on('f-ever', 'change', function () { mark(); o.evergreen = this.checked; changed(); });
     on('f-ok', 'click', function () { mark(); o.placed = true; changed(); $('f-name').focus(); });
-    if (o.locked) ['f-type', 'f-wide', 'f-high', 'f-ever', 'f-plan'].forEach(function (id) { if ($(id)) $(id).disabled = true; });
+    if (o.locked) ['f-type', 'f-wide', 'f-about', 'f-high', 'f-ever', 'f-plan'].forEach(function (id) { if ($(id)) $(id).disabled = true; });
     on('f-lock', 'click', function () { setLock(o, !o.locked); });
     on('f-dup', 'click', function () { var was = clip, n = pasted; if (copyItem()) { pasteItem(); clip = was; pasted = n; svg.focus(); } });
     on('f-corner', 'click', dropCorner);
@@ -1499,6 +1515,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   $('square').onclick = squareUp; $('turnL').onclick = function () { turnTo((doc.turn || 0) - 90); }; $('turnR').onclick = function () { turnTo((doc.turn || 0) + 90); }; $('northUp').onclick = function () { turnTo(0); };
   $('turn').oninput = function () { turnTo(+this.value); };
   $('sunBtn').onclick = function () { doc.sunOn = !doc.sunOn; sunKey = ''; changed(); };
+  $('useScans').onchange = function () { doc.noScans = !this.checked; changed(); };
   $('sunWhen').onchange = function () { doc.sunWhen = this.value; changed(); };
   $('picHide').onclick = function () { doc.plain = !doc.plain; changed(); };
   $('zin').onclick = function () { zoom(1.3); }; $('zout').onclick = function () { zoom(1 / 1.3); }; $('fit').onclick = fit;
