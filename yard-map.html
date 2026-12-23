@@ -81,7 +81,8 @@
 }
 
 
-:root { --m-house: #6b6f76; --m-patio: #b8ab93; --m-bed: #8a4b1f; --m-tree: #2f6b3a; --m-fence: #5b3a1e; --m-line: #8b1a4a; --m-plain: #eef0e6; --sun-full: #ffd84d; --sun-part: #e8944a; --sun-low: #8a6fb0; --sun-shade: #2f3a6e; --m-ink: #14201a; --m-halo: #ffffff; --m-sel: #0b57d0; --m-ground: #cfd8c4; --m-grid: #8fa085; }
+:root { --m-house: #6b6f76; --m-patio: #b8ab93; --m-bed: #8a4b1f; --m-tree: #2f6b3a; --m-fence: #5b3a1e; --m-line: #8b1a4a; --m-plain: #eef0e6; --sun-full: #ffd84d; --sun-part: #e8944a; --sun-low: #8a6fb0; --sun-shade: #2f3a6e; --m-ink: #14201a; --m-halo: #ffffff; --m-sel: #0b57d0; --m-ground: #cfd8c4; --m-grid: #8fa085; --v-sky: #bcd9e6; --v-low: #eaf1e4; }
+@media (prefers-color-scheme: dark) { :root { --v-sky: #22323f; --v-low: #36443c; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .app { display: grid; grid-template: "bar bar bar" auto "side stage inspect" minmax(0, 1fr) / 300px minmax(0, 1fr) 290px; height: 100vh; height: 100dvh; }
@@ -97,7 +98,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 syst
 .side { overflow-y: auto; padding: 16px; border-right: 1px solid var(--border); background: var(--surface); }
 .stage { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 h1 { font-size: 22px; line-height: 1.2; margin: 0 0 4px; }
-h2 { font-size: 17px; margin: 0 0 8px; }
+h2 { font-size: 17px; margin: 0 0 8px; } h3 { font-size: 15px; margin: 14px 0 0; }
 section { border-top: 1px solid var(--border); padding: 14px 0; }
 p { margin: 6px 0; }
 .small, .hint { font-size: 14px; color: var(--muted); }
@@ -131,6 +132,15 @@ input[type="checkbox"] { width: 20px; min-height: 20px; height: 20px; accent-col
 .sunCard label { margin-top: 6px; } .sunCard ul { list-style: none; margin: 10px 0 6px; padding: 0; }
 .sunCard li { display: flex; align-items: center; gap: 8px; padding: 2px 0; } .sunCard li b { flex: 1; } .sunCard p { margin: 6px 0; }
 .chip { width: 22px; height: 16px; border-radius: 4px; border: 1px solid var(--muted); flex: none; }
+#view { width: 100%; height: 100%; display: block; position: absolute; inset: 0; touch-action: none; cursor: grab; image-rendering: pixelated; background: linear-gradient(var(--v-sky), var(--v-low)); }
+#view.dusk { background: linear-gradient(#3d4a6d, #b98a78); }
+#view:focus-visible { outline-offset: -3px; }
+.viewBar { position: absolute; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; max-width: calc(100% - 24px); padding: 8px 12px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.viewBar[hidden], #view[hidden], .tools[hidden] { display: none; }
+.viewBar label { margin: 0 0 2px; } .viewBar input[type="range"] { width: 150px; min-height: 32px; display: block; } .viewBar select { width: auto; }
+.tools { display: contents; } .mode { display: flex; margin-right: 8px; } .mode .btn:first-child { border-radius: 9px 0 0 9px; border-right: 0; } .mode .btn:last-child { border-radius: 0 9px 9px 0; }
+.plants { list-style: none; margin: 4px 0; padding: 0; } .plants label { display: grid; grid-template-columns: 20px 44px 1fr auto; gap: 8px; align-items: center; margin: 0; min-height: 50px; cursor: pointer; }
+.plants img { width: 44px; height: 44px; image-rendering: pixelated; } .plants small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
 .credit { position: absolute; right: 0; bottom: 0; font-size: 12px; background: var(--surface); color: var(--text); padding: 2px 8px; }
 .msg { font-size: 14px; border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
 .msg:empty { display: none; }
@@ -159,11 +169,13 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   .app { grid-template: "bar bar" auto "side stage" minmax(0, 1fr) / 280px minmax(0, 1fr); }
   .inspect { grid-area: stage; justify-self: end; align-self: start; width: 270px; max-height: calc(100% - 90px); margin: 48px 10px 0 0; border: 1px solid var(--border); border-radius: 12px; z-index: 2; }
   .inspect.none { display: none; }
+  .viewing .inspect { max-height: calc(100% - 180px); } /* leaves the view's controls uncovered */
 }
 @media (max-width: 800px) {
   .app { display: flex; flex-direction: column; height: auto; }
   .stage { height: 70vh; }
-  .inspect { width: auto; max-height: none; margin: 0; border-width: 1px 0; border-radius: 0; align-self: stretch; }
+  .viewing .stage { height: 88vh; } .viewBar { gap: 6px 14px; } .viewBar input[type="range"] { width: 130px; } .viewBar .grp { order: -2; } .viewBar div:has(select) { order: -1; }
+  .inspect, .viewing .inspect { width: auto; max-height: none; margin: 0; border-width: 1px 0; border-radius: 0; align-self: stretch; }
   .side { border-right: 0; overflow: visible; }
 }
 </style>
@@ -171,6 +183,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
 <body>
 <div class="app">
   <div class="bar" role="toolbar" aria-label="Map tools">
+    <span class="mode" role="group" aria-label="Mode"><button class="btn" type="button" id="toPlan" aria-pressed="true">Plan</button><button class="btn" type="button" id="toView" aria-pressed="false">View</button></span>
+    <span class="tools" id="tools">
     <button class="btn" type="button" data-tool="select" aria-pressed="true">Select</button>
     <button class="btn" type="button" data-tool="bed" aria-pressed="false">Draw a bed</button>
     <button class="btn" type="button" data-tool="tree" aria-pressed="false">Tree</button>
@@ -179,9 +193,12 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     <button class="btn" type="button" data-tool="patio" aria-pressed="false">Patio or path</button>
     <button class="btn" type="button" data-tool="house" aria-pressed="false">House</button>
     <button class="btn" type="button" data-tool="measure" aria-pressed="false">Measure</button>
+    </span>
     <span class="gap"></span>
+    <span class="tools" id="tools2">
     <button class="btn" type="button" id="sunBtn" aria-pressed="false">Sun layer</button>
       <button class="btn" type="button" id="picHide" hidden>Hide picture</button>
+    </span>
     <span class="grp"><button class="btn" type="button" id="undo" disabled>Undo</button>
     <button class="btn" type="button" id="redo" disabled>Redo</button>
     <button class="btn" type="button" id="zout" aria-label="Zoom out">&minus;</button>
@@ -243,7 +260,14 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
 
   <div class="stage">
     <div class="tips"><div id="tip" role="status" aria-live="polite"></div></div>
-    <div id="mapWrap"><svg id="map" tabindex="0" role="application" aria-label="Map of your yard. Arrow keys move the selected item one foot, or the map when nothing is selected."></svg><div class="credit" id="credit" hidden></div></div>
+    <div id="mapWrap"><svg id="map" tabindex="0" role="application" aria-label="Map of your yard. Arrow keys move the selected item one foot, or the map when nothing is selected."></svg><div class="credit" id="credit" hidden></div>
+      <canvas id="view" tabindex="0" role="application" aria-label="View of your yard. Arrow keys slide it, Q and E turn it, plus and minus zoom." hidden></canvas>
+      <div class="viewBar" id="viewBar" hidden>
+        <span class="grp"><button class="btn" type="button" id="vLeft">Turn left</button><button class="btn" type="button" id="vRight">Turn right</button></span>
+        <div><label for="vTilt">Tilt</label><input id="vTilt" type="range" min="15" max="65" step="1" value="32"></div>
+        <div><label for="vWhen">Time of year</label><select id="vWhen"><option value="4">Spring</option><option value="7" selected>Summer</option><option value="10">Fall</option><option value="1">Winter</option></select></div>
+        <div><label for="vHour">Time of day: <span id="vClock"></span></label><input id="vHour" type="range" min="6" max="20" step="0.25" value="10"></div>
+      </div></div>
   </div>
   <aside class="inspect none" id="inspect" aria-label="Selected item">
     <section class="sunCard" id="sunCard" aria-labelledby="h-sun" hidden>
@@ -865,11 +889,126 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   g.SunModel = { solids: solids, passOne: passOne, pass: pass, toward: toward, saw: saw, fitHeights: fitHeights, guessHeight: guessHeight, sunTimes: sunTimes, misses: misses, hoursAt: hoursAt, average: average, growing: growing, check: check, region: region, leafOn: leafOn, PLANT_Z: PLANT_Z, PHONE_Z: PHONE_Z };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<script>
+// The native plants a bed can hold: facts, pixel drawings, and where each one goes in a bed. No page access beyond a canvas.
+// Heights, sun and bloom months: Lady Bird Johnson Wildflower Center. Spacing, and part shade for
+// black-eyed Susan: NC State Extension, except Turk's cap ("as broad as high").
+(function (g) {
+  'use strict';
+  var Y = g.YardMath, N = 64;
+  var LIST = [
+    { key: 'coneflower', name: 'Purple coneflower', tall: 3.3, gap: 2, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [4, 9] },
+    { key: 'susan', name: 'Black-eyed Susan', tall: 2.6, gap: 1.75, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [6, 10] },
+    { key: 'sage', name: 'Mealy blue sage', tall: 2.8, gap: 2, sun: [6, 24], needs: 'Sun', bloom: [4, 10] },
+    { key: 'bluestem', name: 'Little bluestem', tall: 3.4, gap: 2, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [8, 12], grass: true },
+    { key: 'oats', name: 'Inland sea oats', tall: 3, gap: 2, sun: [0, 6], needs: 'Part shade to shade', bloom: [6, 9], grass: true },
+    { key: 'turkscap', name: 'Turk\'s cap', tall: 3.2, gap: 3, sun: [0, 6], needs: 'Part shade to shade', bloom: [5, 11] }
+  ];
+  function get(k) { return LIST.find(function (p) { return p.key === k; }); }
+  function plain(n) { return n.replace(/^(Purple|Black|Mealy|Little|Inland)/, function (w) { return w.toLowerCase(); }); } // for the middle of a sentence
+  function dice(n) { n = (n * 7919 + 13) % 2147483647 || 7; return function () { return (n = (n * 16807) % 2147483647) / 2147483647; }; }
+
+  // Fill a bed with drifts: each plant gets a few patches, and stands at its own spacing inside them.
+  function layout(bed) {
+    var keys = (bed.plants || []).filter(get); if (!keys.length) return [];
+    var xs = bed.pts.map(function (p) { return p[0]; }), ys = bed.pts.map(function (p) { return p[1]; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var R = dice(Math.round(Y.area(bed.pts) * 10) + 1), seeds = [], want = keys.length * Math.max(1, Math.min(6, Math.round(Y.area(bed.pts) / keys.length / 45))), tries = 0;
+    while (seeds.length < want && tries++ < 4000) {
+      var p = [x0 + R() * (x1 - x0), y0 + R() * (y1 - y0)]; if (!Y.inside(p, bed.pts)) continue;
+      if (tries < 1500 && seeds.some(function (s) { return Y.dist(s.p, p) < 0.7 * Math.sqrt(Y.area(bed.pts) / want); })) continue;
+      seeds.push({ p: p, k: keys[seeds.length % keys.length] });
+    }
+    var out = [];
+    keys.forEach(function (k) {
+      var gap = get(k).gap, row = 0;
+      for (var y = y0 + gap * 0.4; y < y1; y += gap * 0.87, row++) for (var x = x0 + gap * (row % 2 ? 0.9 : 0.4); x < x1; x += gap) {
+        var q = [x + (R() - 0.5) * gap * 0.35, y + (R() - 0.5) * gap * 0.35]; if (!Y.inside(q, bed.pts)) continue;
+        var best = null, d = Infinity; seeds.forEach(function (s) { var e = Y.dist(s.p, q); if (e < d) { d = e; best = s; } });
+        if (best && best.k === k && !out.some(function (o) { return Y.dist([o.x, o.y], q) < (gap + get(o.k).gap) * 0.36; })) out.push({ k: k, x: q[0], y: q[1], v: Math.floor(R() * 3), flip: R() < 0.5, size: 0.88 + R() * 0.24 });
+      }
+    });
+    return out;
+  }
+
+  // ---------- drawings ----------
+  function look(k, month) { // month 1 to 12, northern hemisphere
+    var p = get(k), cold = month === 12 || month <= 2;
+    return cold ? 'winter' : month >= p.bloom[0] && month <= p.bloom[1] ? (p.grass && month >= 10 ? 'dry' : 'bloom') : p.grass && month >= 10 ? 'dry' : 'green';
+  }
+  function draw(k, state, v) {
+    var c = document.createElement('canvas'); c.width = c.height = N; var x = c.getContext('2d'), R = dice(v * 97 + k.length * 31 + 5), i;
+    function P(a, b, col, w, h) { x.fillStyle = col; x.fillRect(Math.round(a), Math.round(b), w || 1, h || 1); }
+    function any(L) { return L[Math.floor(R() * L.length)]; }
+    function stem(x0, x1, top, L, bend, w) { // from the ground at x0 to (x1, top); bend above 1 arches over
+      var n = Math.max(2, N - 2 - top) * 1.3; for (var t = 0; t <= 1; t += 1 / n) P(x0 + (x1 - x0) * Math.pow(t, bend || 1.6), N - 2 - (N - 2 - top) * (bend > 2 ? Math.sin(t * 1.75) : t), L[Math.min(L.length - 1, Math.floor(t * L.length))], w || 1);
+    }
+    function leaf(a, b, dir, len, L) { for (var j = 0; j < len; j++) { var h = j < 2 || j > len - 3 ? 1 : 2; P(a + dir * j, b - j * 0.55, L[j % 2 ? 0 : 1], 1, h + (j > 2 && j < len - 4 ? 1 : 0)); } }
+    function blade(L) { return R() < 0.4 ? [L[0], L[0], L[1]] : R() < 0.6 ? L : [L[0], L[1], L[1]]; }
+    var spread, tx, ty, brown = ['#6b4c2f', '#8a6642', '#a5805a'], G;
+    if (k === 'coneflower' || k === 'susan') {
+      var cone = k === 'coneflower', top = cone ? 6 : 12; G = state === 'winter' ? brown : cone ? ['#2c5a2a', '#3f7a36', '#57954a'] : ['#38652c', '#4d8238', '#6a9c4a'];
+      if (state === 'winter') { for (i = 0; i < 7; i++) { tx = 32 + (i - 3) * 6 + R() * 3; ty = top + 14 + R() * 14; stem(32 + (i - 3) * 2, tx, ty, brown); P(tx - 1, ty - 3, '#3b291c', 4, 3); } }
+      else {
+        for (i = 0; i < 16; i++) leaf(32 + (R() - 0.5) * 16, N - 3 - R() * (cone ? 20 : 15), R() < 0.5 ? -1 : 1, 9 + R() * 7, G);
+        var n = cone ? 7 : 9, order = []; for (i = 0; i < n; i++) order.push(i); order.sort(function (a, b) { return Math.abs(b - (n - 1) / 2) - Math.abs(a - (n - 1) / 2); });
+        order.forEach(function (i) {
+          tx = 32 + (i - (n - 1) / 2) * (cone ? 7.6 : 6.2) + (R() - 0.5) * 3; ty = top + Math.abs(i - (n - 1) / 2) * 3.2 + R() * 12; stem(32 + (i - n / 2) * 2, tx, ty + 2, G, 1.5, 1);
+          tx = Math.round(tx); ty = Math.round(ty);
+          if (state !== 'bloom') { P(tx - 1, ty, '#7fa65a', 3, 3); return; }
+          if (cone) { // petals droop under a round orange cone
+            [[-5, 3, 2, 3], [-3, 2, 2, 5], [-1, 3, 3, 5], [2, 2, 2, 5], [4, 3, 2, 3]].forEach(function (q, j) { P(tx + q[0], ty + q[1], ['#c45fa6', '#e08cc6', '#cf6fb3', '#e08cc6', '#b04f94'][j], q[2], q[3]); });
+            P(tx - 3, ty, '#8a3b14', 7, 3); P(tx - 2, ty - 2, '#b5531a', 5, 3); P(tx - 1, ty - 2, '#e58a35', 2, 1); P(tx + 1, ty - 1, '#e58a35');
+          } else { // flat yellow daisy, dark eye
+            P(tx - 5, ty + 1, '#f2b91d', 11, 2); P(tx - 4, ty - 1, '#ffd23f', 9, 6); P(tx - 2, ty - 2, '#ffd23f', 5, 8); P(tx - 3, ty + 3, '#d9940f', 2, 1); P(tx + 2, ty + 3, '#d9940f', 2, 1); P(tx - 1, ty, '#3a2114', 3, 3); P(tx - 1, ty, '#6b3f22', 1, 1);
+          }
+        });
+      }
+    } else if (k === 'sage') {
+      G = state === 'winter' ? ['#6f6a55', '#8b8468', '#a49c7d'] : ['#4f7358', '#6f9270', '#92ad8a'];
+      for (i = 0; i < 22; i++) leaf(32 + (R() - 0.5) * 22, N - 3 - R() * 24, R() < 0.5 ? -1 : 1, 6 + R() * 5, G);
+      for (i = 0; i < 10; i++) {
+        tx = Math.round(32 + (i - 4.5) * 5.2 + (R() - 0.5) * 3); ty = Math.round(6 + Math.abs(i - 4.5) * 2.4 + R() * 9); stem(32 + (i - 4.5) * 2.4, tx, ty, G, 1.4);
+        if (state === 'bloom') for (var j = 0; j < 17; j++) { var w = j < 3 ? 1 : j % 3 === 2 ? 2 : 3; P(tx - (w > 1 ? 1 : 0), ty + j, any(['#4a50c8', '#5d66e0', '#7f8af2', '#3a3da0']), w); }
+        else if (state === 'winter') P(tx, ty, '#5a523f', 1, 12);
+      }
+    } else if (k === 'bluestem') {
+      G = state === 'winter' ? ['#8a4a2c', '#b36f42', '#d3a06c'] : state === 'dry' ? ['#7d4a3a', '#b0613f', '#d98d5a'] : ['#4d7d78', '#6fa195', '#9cc2ac'];
+      for (i = 0; i < 46; i++) { spread = (R() - 0.5); stem(32 + spread * 24, 32 + spread * 44, 5 + Math.abs(spread) * 30 + R() * 20, R() < 0.25 && state === 'bloom' ? ['#6b6f8f', '#8f7f95', '#b58a86'] : blade(G), 1.7); }
+      if (state !== 'green') for (i = 0; i < 26; i++) { spread = R() - 0.5; P(32 + spread * 36, 6 + Math.abs(spread) * 24 + R() * 14, any(['#f3e8d6', '#e6d3b8']), 1, 2); }
+    } else if (k === 'oats') {
+      G = state === 'winter' ? ['#8f7a52', '#b39c6c', '#cdb988'] : state === 'dry' ? ['#7f7a3c', '#a89a55', '#cdb56e'] : ['#2f6e35', '#4a9147', '#74b463'];
+      for (i = 0; i < 40; i++) { spread = R() - 0.5; stem(32 + spread * 24, 32 + spread * 54, 22 + Math.abs(spread) * 22 + R() * 16, blade(G), 1.9); }
+      for (i = 0; i < 14; i++) leaf(32 + (R() - 0.5) * 20, N - 6 - R() * 26, R() < 0.5 ? -1 : 1, 8 + R() * 6, G);
+      if (state !== 'green') for (i = 0; i < 9; i++) { // flat seed heads hang from arching stems
+        spread = (i - 4) / 8; tx = Math.round(32 + spread * 50); ty = Math.round(9 + Math.abs(spread) * 16 + R() * 6); stem(32 + spread * 8, tx, ty, G, 1.9);
+        var S = state === 'bloom' ? ['#a9cf6a', '#d3e89b', '#7fae4a'] : ['#c79a55', '#ecca8b', '#9c7238'];
+        [[0, 1], [spread < 0 ? -4 : 4, 5], [spread < 0 ? 3 : -3, 8]].forEach(function (q) { var a = tx + q[0], b = ty + q[1]; P(a, b, S[2]); P(a - 1, b + 1, S[0], 3, 4); P(a, b + 1, S[1], 1, 4); P(a, b + 5, S[2]); });
+      }
+    } else { // Turk's cap: a round leafy shrub with small red turbans
+      if (state === 'winter') for (i = 0; i < 18; i++) { spread = R() - 0.5; stem(32 + spread * 10, 32 + spread * 46, 22 + R() * 18, brown, 1.3); }
+      else {
+        G = ['#235426', '#347236', '#4d934a', '#74b36a']; for (i = 0; i < 9; i++) stem(32 + (i - 4) * 2, 32 + (i - 4) * 5, 30, ['#4a3a26'], 1.3);
+        for (i = 0; i < 95; i++) { var a = R() * 6.28, r = Math.sqrt(R()), lx = 32 + Math.cos(a) * r * 25, ly = 33 + Math.sin(a) * r * 23, s = 4 + R() * 3, li = ly < 24 ? 3 : ly < 36 ? 2 : ly < 46 ? 1 : 0, col = G[Math.max(0, li - (R() < 0.35 ? 1 : 0))]; P(lx - s / 2, ly, col, s, s * 0.6); P(lx - s / 4, ly - 1, col, s / 2, s * 0.6 + 2); P(lx, ly, G[Math.min(3, li + 1)], 1, 2); }
+        if (state === 'bloom') for (i = 0; i < 13; i++) { a = i * 2.4; r = Math.sqrt((i + 0.5) / 13); lx = Math.round(32 + Math.cos(a) * r * 23); ly = Math.round(30 + Math.sin(a) * r * 19); P(lx, ly, '#d81f2a', 3, 5); P(lx + 1, ly, '#ff5a52', 1, 4); P(lx + 1, ly - 3, '#ffb3a0', 1, 3); P(lx, ly + 5, '#2c5a2a', 3, 1); }
+      }
+    }
+    // a dark edge keeps each plant readable against its neighbors
+    var im = x.getImageData(0, 0, N, N), D = im.data, A = new Uint8Array(N * N); for (i = 0; i < N * N; i++) A[i] = D[i * 4 + 3] > 40 ? 1 : 0;
+    for (var yy = 0; yy < N; yy++) for (var xx = 0; xx < N; xx++) {
+      i = yy * N + xx; if (A[i]) { D[i * 4 + 3] = 255; continue; }
+      var m = xx && A[i - 1] ? i - 1 : xx < N - 1 && A[i + 1] ? i + 1 : yy && A[i - N] ? i - N : yy < N - 1 && A[i + N] ? i + N : -1;
+      if (m >= 0) { for (var q = 0; q < 3; q++) D[i * 4 + q] = D[m * 4 + q] * 0.36; D[i * 4 + 3] = 255; }
+    }
+    x.putImageData(im, 0, 0); return c;
+  }
+  g.YardPlants = { LIST: LIST, plain: plain, get: get, layout: layout, look: look, draw: draw };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
 
 <script>
 (function () {
   'use strict';
-  var Y = window.YardMath, $ = function (id) { return document.getElementById(id); }, svg = $('map'), NS = 'http://www.w3.org/2000/svg';
+  var Y = window.YardMath, PL = window.YardPlants, $ = function (id) { return document.getElementById(id); }, svg = $('map'), NS = 'http://www.w3.org/2000/svg';
   var KEY = 'yardMap', AIR_FT = 400, NAMES = { bed: 'Bed', patio: 'Patio', house: 'House', tree: 'Tree', scan: 'Scan', fence: 'Fence', line: 'Property line' }, OPEN = { fence: 1, line: 1 }, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var TIPS = {
     select: 'Click something to change it. Drag it to move it, or drag the map to look around.', shape: 'Drag a corner to move it, or a small dot to add one. To remove one, click it and press Delete.', locked: 'This is locked in place. Dragging it moves the map. Unlock it to change it.', size: 'Drag the round handle on the edge to size the tree. Drag anywhere else on it to move it.',
@@ -892,7 +1031,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   function mark() { past.push(JSON.stringify(doc.objs)); if (past.length > 100) past.shift(); future = []; }
   function step(from, to) { if (!from.length) return; to.push(JSON.stringify(doc.objs)); doc.objs = JSON.parse(from.pop()); selV = null; if (!get(sel)) sel = null; changed(); }
   var saveT;
-  function changed() { freshen(); render(); panel(); clearTimeout(saveT); saveT = setTimeout(store, 300); }
+  function changed() { freshen(); render(); panel(); viewSoon(); clearTimeout(saveT); saveT = setTimeout(store, 300); }
   function store() {
     try { localStorage.setItem(KEY, JSON.stringify(doc)); if ($('saveMsg').dataset.full) { msg('saveMsg', ''); delete $('saveMsg').dataset.full; } }
     catch (e) { msg('saveMsg', 'This browser couldn\'t save your map. Save a file so you don\'t lose it.', 'error'); $('saveMsg').dataset.full = '1'; }
@@ -933,6 +1072,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
         if (o.type === 'line' && o.loop) n.loop = true;
         if (o.type === 'house' && num(o.tall, 3, 150)) n.tall = o.tall;
         if (o.type === 'fence') n.tall = num(o.tall, 0, 40) ? o.tall : 6;
+        if (o.type === 'bed' && Array.isArray(o.plants)) n.plants = PL.LIST.map(function (p) { return p.key; }).filter(function (k) { return o.plants.indexOf(k) >= 0; });
         if (o.type === 'bed') { n.mulch = num(o.mulch, 0, 48) ? o.mulch : 3; n.soil = num(o.soil, 0, 48) ? o.soil : 0; }
       }
       if (o.planned && (o.type === 'tree' || o.type === 'house' || o.type === 'fence')) n.planned = true;
@@ -1075,13 +1215,17 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       var e = { W: c.width, H: c.height, px: px, cam: o.cam }; if (o.key) looks[o.key] = e; return e;
     });
   }
+  async function readScans(objs, at) {
+    var eyes = [];
+    for (var i = 0; i < objs.length; i++) { var o = objs[i]; if (o.type !== 'scan' || !o.placed || !o.mask || !o.cam) continue; try { eyes.push(Object.assign({ x: o.x, y: o.y, name: o.name, leaves: SM.leafOn(+(o.date || '').slice(5, 7) || 1, at.lat < 0) }, await look2(o))); } catch (e) { /* unreadable scan: leave it out */ } }
+    return eyes;
+  }
   async function workOut() {
     var job = ++sunJob, at = place(), stop = function (t) { sun = null; sunSay(t); render(); };
     if (!at) { stop('Add your yard\'s location on the left first.'); return; }
     var objs = JSON.parse(JSON.stringify(doc.objs, function (k, v) { return k === 'pic' ? undefined : v; })), reg = SM.region(objs);
     if (!reg) { stop('Draw your house, a bed or a fence first, or add a scan.'); return; }
-    var eyes = [];
-    for (var i = 0; i < objs.length; i++) { var o = objs[i]; if (o.type !== 'scan' || !o.placed || !o.mask || !o.cam) continue; try { eyes.push(Object.assign({ x: o.x, y: o.y, name: o.name, leaves: SM.leafOn(+(o.date || '').slice(5, 7) || 1, at.lat < 0) }, await look2(o))); } catch (e) { /* unreadable scan: leave it out */ } }
+    var eyes = await readScans(objs, at);
     if (job !== sunJob) return;
     var here = objs.filter(function (q) { return !q.planned; }), later = SM.solids(objs.filter(function (q) { return q.planned; }), {});
     var south = at.lat < 0, taken = eyes; if (doc.noScans) eyes = []; // the scans still grade the drawing
@@ -1126,6 +1270,81 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     return n ? { mean: t / n, lo: lo, hi: hi } : null;
   }
 
+  // ---------- view mode: the same drawing as a small pixel-art model ----------
+  var V = null, viewing = false, viewT = null, viewJob = 0, viewAsk = null, VTIP = 'Drag to slide the view, scroll or pinch to zoom. Click a bed to pick its plants, or a plant to see its name.';
+  function south() { return !!place() && place().lat < 0; }
+  function getViewer() { // the 3D code is big, so it only loads when someone opens View
+    return viewAsk = viewAsk || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'yard-view.js?v=fa43d49fde'; s.onload = ok; s.onerror = function () { viewAsk = null; s.remove(); no(new Error('load')); }; document.head.appendChild(s); });
+  }
+  async function buildView(first) {
+    var job = ++viewJob, at = place() || { lat: 40, lon: -90 }, objs = JSON.parse(JSON.stringify(doc.objs, function (k, v) { return k === 'pic' ? undefined : v; })), eyes = doc.noScans ? [] : await readScans(objs, at);
+    if (job !== viewJob || !viewing || !V) return;
+    var heights = sun && sunKey === shapeKey() ? sun.fit : SM.fitHeights(objs.filter(function (q) { return !q.planned; }), eyes);
+    V.build({ objs: objs, turn: doc.turn || 0, heights: heights, lat: at.lat, lon: at.lon }); setTime(); if (first) V.fit();
+  }
+  function viewSoon() { if (!viewing) return; clearTimeout(viewT); viewT = setTimeout(function () { if (!modelable()) { setMode(false); return; } buildView(); }, 120); }
+  function modelable() { return doc.objs.some(function (o) { return o.type !== 'scan' && o.type !== 'line'; }); }
+  function setTime() {
+    var m = +$('vWhen').value; V.time(south() ? (m + 5) % 12 + 1 : m, +$('vHour').value);
+    $('view').classList.toggle('dusk', V.alt() < 10);
+    $('vClock').textContent = V.clock().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); $('vHour').setAttribute('aria-valuetext', $('vClock').textContent);
+  }
+  function setMode(on) {
+    viewing = on; viewJob++; document.querySelector('.app').classList.toggle('viewing', on); $('toPlan').setAttribute('aria-pressed', !on); $('toView').setAttribute('aria-pressed', on);
+    $('view').hidden = $('viewBar').hidden = !on; $('tools').hidden = $('tools2').hidden = on; svg.style.visibility = on ? 'hidden' : '';
+    render(); panel(); tip();
+  }
+  async function openView() {
+    if (viewing) return;
+    if (!modelable()) { $('tip').textContent = 'Draw something first, like your house, a bed or a tree. Then switch to View.'; return; }
+    setTool('select'); $('toView').disabled = true; $('tip').textContent = 'Building your yard…';
+    try {
+      await getViewer(); setMode(true); await new Promise(function (ok) { setTimeout(ok, 30); });
+      if (!V) { V = window.YardView.create($('view'), { lost: function () { V = null; setMode(false); $('tip').textContent = 'The view stopped working. Reload the page to open it again. Your drawing is saved.'; } }); wireView(); window.__yardView = V; V.tilt(+$('vTilt').value); }
+      await buildView(true); if (innerWidth <= 800) document.querySelector('.stage').scrollIntoView(); // the map sits below the side panel on a phone
+      $('tip').textContent = VTIP + (place() ? '' : ' Add your yard\'s location so the shadows match where you live.');
+    } catch (e) {
+      setMode(false); $('tip').textContent = e && e.message === 'load' ? 'The view couldn\'t load. Check your connection and try again.' : 'This browser couldn\'t open the view. Try Chrome or Edge on a computer.'; console.warn(e);
+    }
+    $('toView').disabled = false;
+  }
+  function wireView() {
+    var c = $('view'), P = new Map(), d = null;
+    c.addEventListener('pointerdown', function (e) { if (e.button > 1) return; c.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); d = P.size === 1 ? { x: e.clientX, y: e.clientY, far: false } : null; });
+    c.addEventListener('pointermove', function (e) {
+      var was = P.get(e.pointerId); if (!was) return;
+      if (P.size === 2) { var o = Array.from(P.entries()).find(function (q) { return q[0] !== e.pointerId; })[1], a = Math.hypot(was[0] - o[0], was[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if (a > 10) V.zoom(b / a, (e.clientX + o[0]) / 2, (e.clientY + o[1]) / 2); }
+      else if (d && (d.far || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 5)) { d.far = true; V.pan(e.clientX - was[0], e.clientY - was[1]); }
+      P.set(e.pointerId, [e.clientX, e.clientY]);
+    });
+    function up(e) {
+      P.delete(e.pointerId); if (!d || d.far || e.type !== 'pointerup') { d = null; return; } d = null;
+      var h = V.hit(e.clientX, e.clientY), o = h && get(h.id); sel = o ? o.id : null; selV = null; panel();
+      var p = h && h.plant && PL.get(h.plant); $('tip').textContent = p ? p.name + '. ' + p.needs + ', about ' + Math.round(p.tall) + ' ft tall.' : ''; if (!p) tip();
+    }
+    c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+    c.addEventListener('wheel', function (e) { e.preventDefault(); V.zoom(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+    c.addEventListener('keydown', function (e) {
+      var k = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] }[e.key];
+      if (k) V.pan(k[0], k[1]); else if (e.key === 'q' || e.key === 'Q') V.turn(-90); else if (e.key === 'e' || e.key === 'E') V.turn(90); else if (e.key === '+' || e.key === '=') V.zoom(1.3); else if (e.key === '-') V.zoom(1 / 1.3); else return;
+      e.preventDefault();
+    });
+    $('vLeft').onclick = function () { V.turn(-90); }; $('vRight').onclick = function () { V.turn(90); };
+    $('vTilt').oninput = function () { V.tilt(+this.value); }; $('vWhen').onchange = $('vHour').oninput = setTime;
+    new ResizeObserver(function () { if (viewing && V) V.ask(); }).observe(c);
+  }
+  var icons = {};
+  function icon(k) { return icons[k] = icons[k] || PL.draw(k, 'bloom', 1).toDataURL(); }
+  function plantPicks(o) {
+    var L = PL.layout(o), have = o.plants || [], e = bedEstimate(o);
+    var odd = !e ? [] : PL.LIST.filter(function (p) { return have.indexOf(p.key) >= 0 && (e.mean < p.sun[0] || e.mean >= p.sun[1]); });
+    return '<h3 id="h-plants">Plants</h3><ul class="plants" aria-labelledby="h-plants">' + PL.LIST.map(function (p) {
+      var on = have.indexOf(p.key) >= 0, n = L.filter(function (q) { return q.k === p.key; }).length;
+      return '<li><label><input type="checkbox" id="pl-' + p.key + '" data-plant="' + p.key + '"' + (on ? ' checked' : '') + '><img alt="" src="' + icon(p.key) + '"><span>' + esc(p.name) + '<small>' + p.needs + ', ' + Math.round(p.tall) + ' ft</small></span><b>' + (on ? n : '') + '</b></label></li>';
+    }).join('') + '</ul>' + (odd.length ? ['shady', 'sunny'].map(function (w) { var L = odd.filter(function (p) { return (e.mean < p.sun[0]) === (w === 'shady'); }).map(function (p) { return esc(PL.plain(p.name)); }); return L.length ? '<div class="msg warn">The sun layer shows about ' + r1(e.mean) + ' h of direct sun here. That may be too ' + w + ' for ' + (L.length > 1 ? L.slice(0, -1).join(', ') + ' and ' : '') + L[L.length - 1] + '.</div>' : ''; }).join('') : '') +
+      '<p class="hint">' + (L.length ? 'About ' + L.length + ' plants, spaced for their full-grown size. ' : '') + (viewing ? '' : 'Switch to View to see them.') + '</p>';
+  }
+
   // ---------- side panel ----------
   function sunText(b) {
     var s = Y.bedSun(b.pts, scans());
@@ -1159,7 +1378,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     if (o) {
       var h = '<div class="head"><h2 id="h-detail">' + esc(o.name) + '</h2><button id="f-lock" class="btn lock" type="button" aria-pressed="' + !!o.locked + '">' + (o.locked ? KEY_ON + 'Locked' : KEY_OFF + 'Lock') + '</button></div><label for="f-name">Name</label><input id="f-name" type="text" maxlength="60" value="' + esc(o.name) + '">';
       if (o.pts && !OPEN[o.type]) h += '<label for="f-type">What is it?</label><select id="f-type">' + options([['bed', 'Bed'], ['patio', 'Patio or path'], ['house', 'House or building']], o.type) + '</select>';
-      if (o.type === 'bed') h += '<div class="row"><div><label for="f-mulch">Mulch depth (in)</label><input id="f-mulch" type="number" min="0" max="48" step="0.5" value="' + o.mulch + '"></div><div><label for="f-soil">Soil to add (in)</label><input id="f-soil" type="number" min="0" max="48" step="0.5" value="' + o.soil + '"></div></div>' + bedFacts(o);
+      if (o.type === 'bed') h += '<div class="row"><div><label for="f-mulch">Mulch depth (in)</label><input id="f-mulch" type="number" min="0" max="48" step="0.5" value="' + o.mulch + '"></div><div><label for="f-soil">Soil to add (in)</label><input id="f-soil" type="number" min="0" max="48" step="0.5" value="' + o.soil + '"></div></div>' + bedFacts(o) + plantPicks(o);
       else if (o.type === 'line') h += '<dl><dt>Length</dt><dd>' + r1(long(o)) + ' ft</dd>' + (o.loop ? '<dt>Lot size</dt><dd>' + r1(Y.area(o.pts)) + ' sq ft (' + (Math.round(Y.area(o.pts) / 435.6) / 100) + ' acre)</dd>' : '') + '</dl><p class="hint">This is only as accurate as your drawing. Check your survey before you build near the line.</p>';
       else if (o.type === 'fence') h += '<label for="f-tall">How tall (ft)</label><input id="f-tall" type="number" min="0" max="40" step="0.5" value="' + o.tall + '"><dl><dt>Length</dt><dd>' + r1(run(o.pts)) + ' ft</dd></dl>';
       else if (o.pts) h += '<dl><dt>Size</dt><dd>' + r1(Y.area(o.pts)) + ' sq ft</dd></dl>';
@@ -1212,6 +1431,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     on('f-tall', 'change', function () { mark(); o.tall = n(this, 0, 40, o.tall); changed(); });
     on('f-high', 'change', function () { mark(); var v = parseFloat(this.value); if (isFinite(v)) o.tall = Math.min(150, Math.max(3, v)); else delete o.tall; changed(); });
     on('f-about', 'change', function () { mark(); if (this.value) o.tall = +this.value; else delete o.tall; changed(); });
+    d_plants(o);
     on('f-plan', 'change', function () { mark(); if (this.checked) o.planned = true; else delete o.planned; changed(); });
     on('f-ever', 'change', function () { mark(); o.evergreen = this.checked; changed(); });
     on('f-ok', 'click', function () { mark(); o.placed = true; changed(); $('f-name').focus(); });
@@ -1220,6 +1440,12 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     on('f-dup', 'click', function () { var was = clip, n = pasted; if (copyItem()) { pasteItem(); clip = was; pasted = n; svg.focus(); } });
     on('f-corner', 'click', dropCorner);
     on('f-del', 'click', remove);
+  }
+  function d_plants(o) {
+    document.querySelectorAll('[data-plant]').forEach(function (b) { b.addEventListener('change', function () {
+      mark(); var k = b.dataset.plant, L = (o.plants || []).filter(function (q) { return q !== k; }); if (b.checked) L.push(k);
+      o.plants = PL.LIST.map(function (p) { return p.key; }).filter(function (q) { return L.indexOf(q) >= 0; }); changed();
+    }); });
   }
   var clip = null, pasted = 0;
   function copyItem() {
@@ -1321,7 +1547,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     else { o.x = w.x + fx; o.y = w.y + fy; if (o.type === 'scan') o.placed = true; }
     render();
   });
-  function tip() { var o = get(sel); $('tip').textContent = !o ? TIPS.select : o.locked ? TIPS.locked : o.pts ? TIPS.shape : o.type === 'tree' ? TIPS.size : TIPS.select; }
+  function tip() { var o = get(sel); $('tip').textContent = viewing ? (o ? o.name + (o.type === 'bed' ? '. Pick its plants on the right.' : '. Edit it on the right.') : VTIP) : !o ? TIPS.select : o.locked ? TIPS.locked : o.pts ? TIPS.shape : o.type === 'tree' ? TIPS.size : TIPS.select; }
   function addCorner(o, i) { mark(); var a = o.pts[i], b = o.pts[(i + 1) % o.pts.length]; o.pts.splice(i + 1, 0, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]); selV = i + 1; return i + 1; }
   function dropCorner() {
     var o = get(sel); if (!o || !o.pts || selV == null || held(o)) return;
@@ -1518,7 +1744,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   $('useScans').onchange = function () { doc.noScans = !this.checked; changed(); };
   $('sunWhen').onchange = function () { doc.sunWhen = this.value; changed(); };
   $('picHide').onclick = function () { doc.plain = !doc.plain; changed(); };
-  $('zin').onclick = function () { zoom(1.3); }; $('zout').onclick = function () { zoom(1 / 1.3); }; $('fit').onclick = fit;
+  $('zin').onclick = function () { if (viewing) V.zoom(1.3); else zoom(1.3); }; $('zout').onclick = function () { if (viewing) V.zoom(1 / 1.3); else zoom(1 / 1.3); }; $('fit').onclick = function () { if (viewing) V.fit(); else fit(); };
+  $('toPlan').onclick = function () { if (viewing) setMode(false); }; $('toView').onclick = openView;
   $('air').onclick = loadAir; $('matchGo').onclick = startMatch; $('scaleAgain').onclick = function () { setTool('scale'); }; $('scaleGo').onclick = setScale;
   $('ownPic').onchange = function () { ownPicture(this.files[0]); this.value = ''; };
   $('scanFile').onchange = function () { scanFiles(Array.from(this.files)); this.value = ''; };
