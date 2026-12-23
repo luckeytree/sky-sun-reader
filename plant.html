@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Native plants</title>
-<meta name="description" content="Native plants for North Texas yards: size, sun, bloom, who depends on them, and what growers know.">
+<meta name="description" content="Native plants and trees for North Texas yards: size, sun, bloom, who depends on them, and what growers know.">
 <style>
 :root {
   --bg: #f6f5ef;
@@ -97,12 +97,13 @@ h2 { font-size: 21px; line-height: 1.25; margin: 0 0 10px; } .glance { display: 
 .eats { list-style: none; padding: 0 !important; margin: 0 0 14px !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 28px; max-width: none !important; } .eats li { padding: 6px 0; margin: 0; } .eats em { display: block; font-size: 15px; color: var(--muted); }
 .pairs { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; max-width: none !important; } .pairs a { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; text-decoration: none; color: inherit; border: 1px solid var(--border); border-radius: 10px; padding: 10px; height: 100%; } .pairs a:hover { border-color: var(--accent); } .pairs img { width: 56px; height: 56px; image-rendering: pixelated; } .pairs small { font-size: 15px; color: var(--muted); display: block; line-height: 1.35; }
 .src { font-size: 15px; } .src ol { margin: 0 0 12px; padding-left: 22px; } .src li { margin-bottom: 5px; }
-.grid { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; } .grid a { text-decoration: none; color: inherit; display: block; } .grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; } .grid strong { display: block; margin-top: 8px; font-size: 18px; } .grid a:hover strong { text-decoration: underline; } .grid small { font-size: 15px; color: var(--muted); }
+.intro { max-width: 68ch; } .jump { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; } .jump a { padding: 4px 0; } .group { margin: 34px 0 0; padding-top: 8px; font-size: 24px; }
+.grid { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; } .grid a { text-decoration: none; color: inherit; display: block; } .grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; } .grid strong { display: block; margin-top: 8px; font-size: 18px; } .grid a:hover strong { text-decoration: underline; } .grid small { font-size: 15px; color: var(--muted); }
 @media (max-width: 860px) { main { padding: 16px 16px 40px; } .top, .glance, .deep section { grid-template-columns: minmax(0, 1fr); gap: 20px; } .deep section { gap: 4px; } h1 { font-size: 30px; } .glance { gap: 26px; } .photos { gap: 10px; } }
 </style></head><body><main id="main"></main>
 <script>
 // Plant facts. Each {1} points at that plant's src list. Every fact here was read on the page it cites; research/plants holds the drafts.
-// tox: who it's known to be toxic to if eaten (people, pets or both), from its warn text. maybeTox: one weaker source calls it toxic, so "skip toxic" leaves it out. petal is the flower color when color is a berry or leaf. tall and gap (feet) size the plant in the yard; sun is the range of hours a day it accepts; bloom is Texas months.
+// tox: who it's known to be toxic to if eaten (people, pets, both or livestock), from its warn text. petsOk: a sourced line saying it isn't toxic. Vines: climbs is feet, bare means it dies back in winter. Trees (tree: true) go on the map with the Tree tool, and have wide, grows and room instead of gap. maybeTox: one weaker source calls it toxic, so "skip toxic" leaves it out. petal is the flower color when color is a berry or leaf. tall and gap (feet) size the plant in the yard; sun is the range of hours a day it accepts; bloom is Texas months.
 // ntx: yes = Blackland Prairie or Cross Timbers per the Native Plant Society of Texas, near = elsewhere in Texas.
 (function (g) {
   'use strict';
@@ -498,7 +499,177 @@ h2 { font-size: 21px; line-height: 1.25; margin: 0 0 10px; } .glance { display: 
       notes: ['<strong>It will travel.</strong> It spreads by underground stems and seed, and can make a dense patch.{3,5} It isn\'t for a small bed.', '<strong>It can fall over.</strong> Rich, moist soil makes it tall and top-heavy. Stake it if you need to.{3}', '<strong>Give small plants some distance.</strong> The USDA says it makes chemicals that hold back its neighbors.{3}', '<strong>Use it as a screen</strong>{3} or a tall backdrop along a fence.{1}', '<strong>Cut the old stems down by late winter.</strong>{5} New ones come up from the roots each year.{3}', '<strong>Give it two years.</strong> It may flower a little the first season, but most plants aren\'t full size until the second.{3}', '<strong>Protect it while it\'s young.</strong> Rabbits{3} and deer{5} eat the new growth. NC State says it tolerates deer.{2}'],
       pairs: [['bluestem', 'copper grass in front of the yellow'], ['lindheimer', 'silvery plumes on a grass big enough to stand up to it'], ['sumac', 'red and orange leaves in fall, and it can hold its own']], pairNote: 'The USDA says it grows wild with bluestem, switchgrass and Indiangrass.{3}',
       differ: ['<strong>Height:</strong> 5 to 10 ft from the Native Plant Society.{1} Texas Parks and Wildlife says it\'s usually 4 to 6.{4}', '<strong>Bloom:</strong> August to November from the Native Plant Society,{1} July to October from Texas Parks and Wildlife.{5}', '<strong>Clay:</strong> San Antonio calls it a good choice for poor clay.{6} The USDA says it does poorly in dense clay.{3}', '<strong>Cold:</strong> the USDA says zones 3 to 9.{3} NC State says 4 to 9.{2}'],
-      src: two('helianthus-maximiliani').concat([['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_hema2.pdf'], ['Texas Parks and Wildlife', 'https://tpwd.texas.gov/huntwild/wild/species/maxsunflower/'], ['Texas Parks and Wildlife, sunflowers for wildlife (PDF)', 'https://tpwd.texas.gov/landwater/land/private/agricultural_land/epxt2010/Appendix%20T%20SUNFLOWERS%20FOR%20WILDLIFE%20IN%20THE%20CROSS%20TIMBERS.pdf'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/maximilian-sunflower/']]) }
+      src: two('helianthus-maximiliani').concat([['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_hema2.pdf'], ['Texas Parks and Wildlife', 'https://tpwd.texas.gov/huntwild/wild/species/maxsunflower/'], ['Texas Parks and Wildlife, sunflowers for wildlife (PDF)', 'https://tpwd.texas.gov/landwater/land/private/agricultural_land/epxt2010/Appendix%20T%20SUNFLOWERS%20FOR%20WILDLIFE%20IN%20THE%20CROSS%20TIMBERS.pdf'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/maximilian-sunflower/']]) },
+
+    { key: 'crossvine', name: 'Crossvine', sci: 'Bignonia capreolata', kind: 'vine', vine: true, color: '#d9572b', tall: 8, climbs: 50, gap: 6, sun: [2, 24], needs: 'Sun to part shade', bloom: [3, 5], ntx: 'near', wf: 'BICA',
+      line: 'A big, fast vine covered in orange-red trumpets in spring. It grips walls and fences on its own, so choose where it goes.',
+      size: 'Climbs 30 to 50 ft on something tall, sometimes more, and 6 to 9 ft wide', light: 'Full sun to part shade, best flowers in sun', water: 'Low to medium', soil: 'Clay, loam, sand or limestone, best if it drains', life: 'Comes back every year in zones 5 to 9, and keeps some or all of its leaves in winter',
+      when: 'Red and yellow trumpets from March to May.{1} The leaves turn reddish purple in winter.{1,4}', native: 'Not quite. It\'s native to East Texas and the Edwards Plateau.{1} Texas Parks and Wildlife still lists it as a vine to plant in the Blackland Prairie.{6}',
+      wild: ['Hummingbirds and butterflies come for the nectar.{1,4} It flowers early, so it\'s an important first meal for hummingbirds.{2}', 'The University of Florida lists crossvine\'s genus among the plants that rustic sphinx moth caterpillars eat.{8} It doesn\'t say which species.'],
+      notes: ['<strong>Think before you plant it on the house.</strong> The tendrils end in sticky pads that hold on to walls.{1,3} Austin calls it a very aggressive climber.{5} A fence or a sturdy arbor is easier to live with.', '<strong>Pull the suckers.</strong> New shoots come up from the roots, and it can spread by seed too. Pull them when you see them.{2}', '<strong>Prune right after it flowers.</strong>{3} That\'s also how you keep it to the size you want.{1,5}', '<strong>Be patient in limestone soil.</strong> It may need a few years to settle in before it takes off.{7}', '<strong>Frozen to the ground?</strong> Wait for spring. The roots usually live and send up new growth.{2,3}', '<strong>Keep it away from the house if wildfire is a worry.</strong> NC State rates it highly flammable.{2}'],
+      fun: 'Cut a stem across and you\'ll see the shape of a cross inside. That\'s where the name comes from.{2,4}',
+      pairs: [['honeysuckle', 'another hummingbird vine, for a spot where 50 ft is too much'], ['turkscap', 'red flowers for the hummingbirds after this one stops']], pairNote: 'Texas Parks and Wildlife has crossvine, coral honeysuckle and Turk\'s cap on its Blackland Prairie plant list.{6}',
+      differ: ['<strong>Height:</strong> 60 to 70 ft from the Native Plant Society,{1} about 56 ft from the USDA,{4} and 30 to 50 ft from NC State and Missouri.{2,3}', '<strong>Bloom:</strong> March to May in Texas,{1} mid-March to mid-June from the USDA,{4} and May to June in Missouri.{3}', '<strong>Winter leaves:</strong> one Texas writer says it stays evergreen here.{7} The Native Plant Society and Austin say it only keeps some of them.{1,5}', '<strong>Deer:</strong> NC State says they eat the leaves, and also lists it as deer resistant.{2} Growers near Boerne, outside San Antonio, said theirs weren\'t interested.{7}'],
+      src: two('bignonia-capreolata').concat([['Missouri Botanical Garden', 'https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=242332'], ['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_bica.pdf'], ['City of Austin', 'https://www.austintexas.gov/watershed-protection/plant-guide/crossvine'], ['Texas Parks and Wildlife, Blackland Prairie plants', 'https://tpwd.texas.gov/wildlife/wildlife-diversity/wildscapes/wildscapes-plant-guidance-by-ecoregion/the-blackland-prairies/'], ['Bill Ward, Native Plant Society of Texas, Boerne Chapter', 'https://www.npsot.org/posts/crossvine-nice-evergreen-decoration-for-walls-and-fences-by-bill-ward/'], ['University of Florida Extension, rustic sphinx', 'https://ask.ifas.ufl.edu/publication/IN1134']]) },
+
+    { key: 'passionflower', bare: true, tox: 'both', name: 'Purple passionflower', sci: 'Passiflora incarnata', kind: 'vine', vine: true, color: '#9a6cc4', tall: 8, climbs: 20, gap: 5, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [5, 9], ntx: 'yes', wf: 'PAIN6',
+      line: 'Wild-looking purple flowers, and leaves that feed several kinds of butterfly caterpillar. It sends up new shoots well away from where you planted it.',
+      size: 'Climbs 6 to 25 ft, and the roots spread much farther', light: 'Full sun to part shade, with direct sun for at least half the day', water: 'Low to medium', soil: 'Clay, loam or sand, as long as it drains', life: 'Comes back every year in zones 5 to 9. It dies to the ground in a cold winter',
+      warn: '<strong>The leaves and stems are poisonous to people if eaten,</strong> and NC State lists the plant as a problem for dogs, cats and horses too. It can cause bad vomiting, drowsiness and an uneven heartbeat.{2} Don\'t use the leaves as a home remedy.{2} The ripe fruit is edible.{2,4}',
+      when: 'Fringed purple and white flowers in the warm months. NC State and the USDA put them between May and September.{2,3} In Texas they can run from March to November.{1} Fruit follows in summer and fall.{2,3}', native: 'Yes, in the Blackland Prairie.{1} The Native Plant Society doesn\'t list it for the Cross Timbers.',
+      eats: [['Gulf fritillary', 'Agraulis vanillae', 2], ['Variegated fritillary', 'Euptoieta claudia', 2], ['Zebra longwing', 'Heliconius charithonia', 2], ['Julia', '', 1], ['Crimson-patch longwing', '', 1]],
+      wild: ['Hummingbirds, butterflies and bees visit the flowers.{2} Songbirds and small mammals may eat the fruit.{2}', 'Birds like to hide nests in the tangle, so look before you cut.{1}'],
+      notes: ['<strong>It will travel.</strong> It spreads a long way by root suckers and can take over a small yard. It\'s reported to spread more in Blackland Prairie soil.{1}', '<strong>Mow or pull the extras.</strong> Either one works,{1} but you have to keep at it.{3} A spot with lawn around it makes that easy.', '<strong>Expect chewed leaves.</strong> That\'s the point of growing it. By late summer, Gulf fritillary caterpillars can strip a vine bare. They\'re orange with black spines, but they can\'t sting.{6}', '<strong>Give it a fence or trellis,</strong> or let it run along the ground.{1} It flowers either way.{2}', '<strong>Wet feet can rot the roots,</strong> especially in winter.{2,4}', '<strong>Keep it away from the house if wildfire is a worry.</strong> NC State rates it highly flammable.{2}'],
+      fun: 'It\'s also called maypop, because the hollow fruit pops when you crush it.{1}',
+      pairs: [['honeysuckle', 'red flowers in spring, on its own trellis'], ['mistflower', 'nectar for the butterflies once they\'re grown'], ['sunflower', 'another spreader, for a wild corner with room for both']],
+      differ: ['<strong>Height:</strong> 10 to 25 ft from the Native Plant Society,{1} about 6 to 20 ft from the USDA,{3} and only 6 to 8 ft in Missouri.{4}', '<strong>Bloom:</strong> March to November in Texas,{1} May to July from NC State,{2} June to September from the USDA,{3} and July to September in Missouri.{4}', '<strong>Native range:</strong> Austin says it isn\'t native to the Blackland Prairie.{7} The Native Plant Society lists it there.{1}', '<strong>Butterflies:</strong> NC State and the Florida Museum name three that use it as a caterpillar plant.{2,5} The Native Plant Society adds more.{1}'],
+      src: two('passiflora-incarnata').concat([['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_pain6.pdf'], ['Missouri Botanical Garden', 'https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=q280'], ['Florida Museum of Natural History', 'https://www.floridamuseum.ufl.edu/wildflowers/flowers/purple-passionflower/'], ['Mississippi State Extension, Gulf fritillary', 'https://extension.msstate.edu/newsletters/bugs-eye-view/2023/gulf-fritillary-vol-9-no-27'], ['City of Austin', 'https://www.austintexas.gov/plant-guide/passion-vine']]) },
+
+    { key: 'indiangrass', tox: 'livestock', name: 'Indiangrass', sci: 'Sorghastrum nutans', kind: 'grass', grass: true, color: '#c9983f', tall: 5, gap: 2, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [8, 10], ntx: 'yes', wf: 'SONU2',
+      line: 'A tall prairie grass with golden plumes in fall. It stays low most of the year, then shoots up just before it blooms.',
+      size: '3 to 7 ft tall, 1 to 2 ft wide', light: 'Best in full sun, takes part shade', water: 'Low to medium', soil: 'Clay, loam, sand or limestone, even poor soil', life: 'Comes back every year in zones 4 to 9',
+      warn: '<strong>Keep grazing animals off the new shoots.</strong> Kansas State says a solid stand under 8 inches tall can hold enough cyanide to kill livestock. Cattle and other animals that chew cud are most at risk.{5} We didn\'t find a source on dogs or cats.',
+      when: 'Golden plumes from August to October. The leaves turn deep orange to purple in fall.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}', bloomWord: 'When it has plumes',
+      eats: [['Pepper and salt skipper', 'Amblyscirtes hegon', 3]],
+      wild: ['Songbirds and small mammals eat the seeds.{2} Birds that nest on the ground use the clumps for cover, and native bees collect nesting material from it.{3}'],
+      notes: ['<strong>Leave it up through winter.</strong> Insects shelter in the dead stems. Cut it back in February, before the new growth.{1} Austin leaves about 8 inches.{4}', '<strong>Don\'t pamper it.</strong> In moist, rich soil it tends to open up and flop. It does well in poor, dry ground.{2}', '<strong>Plant several together,</strong> or mix it into a wildflower patch.{1}', '<strong>Expect some seedlings.</strong> It reseeds{4} where it\'s happy.{2}', '<strong>Deer rarely graze it.</strong>{2}', '<strong>Keep it away from the house if wildfire is a worry.</strong> NC State rates it highly flammable.{2}'],
+      pairs: [['bluestem', 'a shorter prairie grass, copper beside the gold'], ['sunflower', 'yellow flowers at the same height in the same season'], ['aster', 'purple flowers at its feet in fall']], pairNote: 'The USDA says it grows wild with little bluestem, big bluestem and switchgrass.{3}',
+      differ: ['<strong>Height:</strong> 3 to 6 ft from the Native Plant Society,{1} 3 to 5 ft from Austin,{4} 5 to 7 ft from NC State{2} and 3 to 8 ft from the USDA.{3}', '<strong>Width:</strong> 1 to 2 ft from the Native Plant Society and NC State.{1,2} Austin says up to 5 ft.{4}', '<strong>Sun:</strong> the Native Plant Society lists sun, part shade and shade.{1} NC State says full sun, and that it does poorly in full shade.{2}', '<strong>Livestock:</strong> the USDA calls it good grazing when it\'s managed well, and says to wait until it\'s at least a foot tall.{3}'],
+      src: two('sorghastrum-nutans').concat([['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_sonu2.pdf'], ['City of Austin', 'https://www.austintexas.gov/department/grow-green/plant-guide/indian-grass'], ['Kansas State Extension, prussic acid poisoning (PDF)', 'https://bookstore.ksre.ksu.edu/pubs/prussic-acid-poisoning_MF3040.pdf']]) },
+
+    { key: 'switchgrass', tox: 'livestock', name: 'Switchgrass', sci: 'Panicum virgatum', kind: 'grass', grass: true, color: '#b98a86', tall: 5, gap: 3, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [8, 11], ntx: 'yes', wf: 'PAVI2',
+      line: 'A big, upright prairie grass with a haze of tiny reddish seed heads. It\'s a good pick for a damp spot or a screen, but not near horses.',
+      size: '3 to 7 ft tall, 2 to 4 ft wide', light: 'Best in full sun, takes part shade', water: 'Medium, though it handles drought once it\'s settled in', soil: 'Clay, loam, sand or limestone, and damp is fine', life: 'Comes back every year in zones 3 to 9',
+      warn: '<strong>Don\'t plant it where horses, sheep or goats can eat it.</strong> It can damage their livers and make their skin burn in the sun.{3,5} Young, growing plants are the riskiest.{5} We didn\'t find a source on dogs or cats.',
+      when: 'Airy, reddish purple seed heads from August to November. The leaves turn pale yellow in fall.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}', bloomWord: 'When it has seed heads',
+      eats: [['Delaware skipper', 'Anatrytone logan', 3], ['Dotted skipper', 'Hesperia attalus', 3], ['Northern broken-dash', 'Wallengrenia egeremet', 3], ['Common wood-nymph', 'Cercyonis pegala', 2]],
+      wild: ['Songbirds and small mammals eat the seeds in winter.{2} The clumps shelter birds and rabbits, and some bees nest in the ground around it.{3}'],
+      notes: ['<strong>Flopping over?</strong> Too much shade or rich soil will do that,{6} and so can wind, rain or crowding.{3} Give it sun and skip the fertilizer. The tallest kinds flop most.{6}', '<strong>Know which kind you\'re buying.</strong> Garden varieties are picked for looks. \'Northwind\' stands very straight and gets about 5 ft tall. \'Cloud Nine\' can reach 8.{6}', '<strong>Planting a prairie patch?</strong> Ask for seed or plants from wild Texas stock near you. Some taller kinds from wetter places outgrow the local wild ones, drop more seed and may spread.{3} Prairie restorers sometimes use only local plants.{7}', '<strong>Don\'t save seed from a named variety.</strong> The seedlings often turn out very different from the parent. Divide the clump in spring instead.{6}', '<strong>Leave it up for winter.</strong> Birds use the seed. Cut it back hard in late winter, before new growth.{2} Austin leaves about 8 inches.{4}', '<strong>Keep it away from the house if wildfire is a worry.</strong> NC State rates it highly flammable.{2}'],
+      fun: 'One garden variety, \'Dallas Blues\', was found in Dallas. It has powdery blue leaves that turn copper in fall.{6}',
+      pairs: [['indiangrass', 'golden plumes beside the reddish haze'], ['coneflower', 'purple flowers in front of it in summer'], ['aster', 'purple flowers while the grass turns yellow']], pairNote: 'Wisconsin Extension suggests late asters and purple coneflower, and says it grows wild with Indiangrass and little bluestem.{6}',
+      differ: ['<strong>Height:</strong> 3 to 5 ft from the Native Plant Society,{1} 6 ft from Austin,{4} up to 7 ft from NC State{2} and up to 10 ft from the USDA.{3}', '<strong>Bloom:</strong> August to November in Texas,{1} June to October from NC State.{2}', '<strong>Cold:</strong> the USDA and Wisconsin say zones 3 to 9.{3,6} NC State says 5 to 9.{2}', '<strong>Spread:</strong> it creeps slowly by underground stems.{2,3} Austin says it reseeds.{4} Wisconsin says that\'s usually minor, but not always.{6}'],
+      src: two('panicum-virgatum').concat([['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_pavi2.pdf'], ['City of Austin', 'https://www.austintexas.gov/department/grow-green/plant-guide/switchgrass'], ['Merck Veterinary Manual', 'https://www.merckvetmanual.com/digestive-system/hepatic-disease-in-large-animals/hepatotoxins-in-large-animals'], ['Wisconsin Extension', 'https://hort.extension.wisc.edu/articles/switch-grass-panicum-virgatum/'], ['USDA East Texas Plant Materials Center (PDF)', 'https://webarchive.library.unt.edu/web/20170128031342/https://www.nrcs.usda.gov/Internet/FSE_PLANTMATERIALS/publications/etpmcsr12284.pdf']]) },
+
+    { key: 'coreopsis', petsOk: 'The ASPCA lists coreopsis as non-toxic to dogs, cats and horses.{6}', name: 'Plains coreopsis', sci: 'Coreopsis tinctoria', kind: 'flower', annual: true, color: '#efb21e', tall: 2, gap: 1, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [3, 7], ntx: 'yes', wf: 'COTI3',
+      line: 'Small yellow daisies with dark red centers, and lots of them. Let it drop its seed and it should come back on its own.',
+      size: '1 to 3 ft tall, sometimes 4, and 6 to 18 inches wide', light: 'Best in full sun, takes light shade', water: 'Medium', soil: 'Clay, loam or sand, even poor soil, if it drains', life: 'One season. It blooms, drops seed, then dies',
+      when: 'Yellow and dark red flowers from March to July,{5} and in other months if the weather suits it.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      wild: ['Bees, butterflies, wasps and beetles visit the flowers.{2} Birds eat the seeds.{1,4}'],
+      notes: ['<strong>Sow in fall.</strong> It sprouts in late summer or fall and spends the winter as a low ring of leaves.{3} Missed it? You can also sow after the last frost.{4}', '<strong>Give the seed bare soil.</strong> Clear off dead leaves and old stems, and keep the seed close to the surface.{3}', '<strong>Want it back next year?</strong> Let the seeds ripen before you mow or cut it down.{1} To keep it from spreading, snip off the old flowers.{2,4}', '<strong>Thinning out after a few years?</strong> It needs loosened soil to keep going. The USDA turns the ground every two or three years.{3} In a small bed, a rake should do.', '<strong>Plant it thick.</strong> It does best when it\'s crowded.{2} Tall plants may need support in a windy spot.{4}', '<strong>Deer tend to leave it alone.</strong>{2,4}'],
+      fun: 'The second half of its Latin name, tinctoria, means it was used for dye.{4} People got yellow and red from it.{2}',
+      pairs: [['bluebonnet', 'starts at the same time, blue against the yellow'], ['indianblanket', 'red and yellow daisies that carry on after this'], ['susan', 'bigger yellow daisies through the fall']], pairNote: 'The state highway department\'s Blackland Prairie seed mix has this one and all three below.{5}',
+      differ: ['<strong>Water:</strong> NC State says it handles drought and hates wet feet.{2} The USDA says it won\'t live on a very dry site.{3} The highway department says wet or dry is fine.{5}', '<strong>Height:</strong> 1 to 2 ft from the Native Plant Society,{1} 1 to 3 ft from the highway department{5} and 2 to 4 ft from NC State and Missouri.{2,4}', '<strong>Bloom:</strong> March to July from the highway department,{5} June to September in Missouri,{4} and summer to frost in North Carolina.{2}', '<strong>Lifespan:</strong> it\'s normally an annual. The Native Plant Society says it can live longer in some conditions.{1}'],
+      src: two('coreopsis-tinctoria').concat([['USDA fact sheet (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_coti3.pdf'], ['Missouri Botanical Garden', 'https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=277179'], ['Texas Department of Transportation seed list', 'https://www.txdot.gov/about/campaigns-outreach/bluebonnets-wildflowers/regional-seed-list/blackland-prairie.html'], ['ASPCA Poison Control', 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/coreopsis']]) },
+
+    // trees
+    { key: 'liveoak', tox: 'both', name: 'Live oak', sci: 'Quercus virginiana', kind: 'tree', tree: true, evergreen: true, color: '#6b4a2b', petal: '#c9c26a', tall: 45, wide: 70, sun: [6, 24], needs: 'Full sun', bloom: [9, 11], bloomWord: 'When the acorns drop', ntx: 'yes', wf: 'QUVI',
+      line: 'The big, low-limbed shade tree that stays green all winter. It ends up wider than it is tall, so it needs a big yard.',
+      size: '40 to 50 ft tall, 60 to 100 ft wide', grows: 'Fast when it\'s young, then slower', room: 'Half its width, 30 to 50 ft, from the house', light: 'Full sun', water: 'Medium, and it handles drought once it\'s settled in', soil: 'Clay, loam or sand', life: 'Evergreen in zones 8 to 10, and it can live more than 100 years',
+      warn: '<strong>Acorns and young leaves can poison horses, cattle, sheep, goats and dogs.</strong>{10} Texas A&M says live oak is seldom the cause.{10} Its vets say most dogs, but not all, would have to eat a lot of acorns to get sick. One swallowed whole can also choke a dog or block its gut, so call your vet if yours is choking, vomiting or not eating.{11} Raw acorns and young leaves can give people stomach pain and diarrhea.{2}',
+      when: 'Acorns ripen from September to November.{2} It keeps its leaves all winter. In spring it drops them and grows new ones right away,{1} though some trees stand bare for a few weeks.{6} Small yellow flowers hang down from March to May.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Horace\'s duskywing', 'Erynnis horatius', 1], ['Northern hairstreak', '', 1], ['White M hairstreak', 'Parrhasius m-album', 2], ['Banded hairstreak', 'Satyrium calanus', 2], ['Juvenal\'s duskywing', 'Erynnis juvenalis', 2], ['Imperial moth', 'Eacles imperialis', 2]],
+      wild: ['Woodpeckers, blue jays, wild turkeys, ducks and small mammals eat the acorns.{2}'],
+      notes: ['<strong>Don\'t prune from February through June.</strong> A fresh cut in those months is the easiest way to let oak wilt in. The coldest days of winter and the hot part of late summer are the least risky. Paint every cut right away, in any season.{5}', '<strong>Your neighbor\'s oak wilt can become yours.</strong> Live oaks often share roots, and the disease moves through them about 75 ft a year.{5}', '<strong>Plan for the full width.</strong> Dallas foresters say to plant at least half the grown width away from the roofline.{7} Roots can come to the surface{4} and damage sidewalks.{6}', '<strong>On clay, think about the foundation.</strong> An Extension expert told a Dallas County homeowner that roots don\'t lift the house. They dry out the clay, which shrinks and lets the foundation move.{13}', '<strong>Ask which live oak you\'re buying.</strong> Escarpment live oak (Quercus fusiformis) looks nearly the same and is native here too. It\'s hardier in the cold and takes drier ground,{8,9} and it stays smaller, at 20 to 40 ft.{9} Pick that one for thin, rocky soil.', '<strong>Keep it away from the house if wildfire is a worry.</strong> NC State rates it highly flammable.{2}', '<strong>Leaves falling in early spring?</strong> That\'s normal. Leaves with yellow or brown veins aren\'t. That pattern is a sign of oak wilt.{5}', '<strong>Water a new one for two growing seasons.</strong> Three times a week the first month, twice a week the second, weekly the third, then once or twice a month if it doesn\'t rain.{12}'],
+      pairs: [['turkscap', 'red flowers in the shade it casts'], ['cedarsage', 'red spring flowers in dry shade'], ['sedge', 'a low, grassy cover where lawn gives up']], pairNote: 'San Antonio\'s water utility says grass struggles in the deep shade of a grown escarpment live oak, and suggests shade plants instead.{14}',
+      differ: ['<strong>Native range:</strong> the Native Plant Society lists it in North Texas.{1} The USDA and NC State say it only reaches eastern Texas on its own.{2,6}', '<strong>Oak wilt:</strong> the Native Plant Society says escarpment live oak is less at risk than this one.{1,8} Texas A&M Forest Service puts both at the same middle level, but says live oaks are hit hardest because their roots connect.{5}', '<strong>Speed:</strong> Texas A&M Forest Service calls it fast on one page{4} and fairly slow on another, which also says up to 2.5 ft a year.{3}', '<strong>Cold:</strong> NC State says zones 8 to 10.{2} The USDA says it\'s hardy into zone 7, but a freeze that lasts for days can hurt it.{6}', '<strong>Dogs:</strong> the ASPCA lists oak as toxic to horses only.{15} Texas A&M AgriLife adds dogs.{10}'],
+      src: two('quercus-virginiana').concat([['Texas A&M Forest Service, live oak', 'https://tfsweb.tamu.edu/forest-land/forest-land-management/tree-planting-and-improvement-programs/texas-tested-texas-tough/texas-tested-texas-tough-live-oak/'], ['Texas A&M Forest Service, tree selector', 'https://texastreeplanting.tamu.edu/Display_Onetree.aspx?tid=88'], ['Texas A&M Forest Service, oak wilt guide (PDF)', 'https://agrilifeextension.tamu.edu/wp-content/uploads/2025/04/TFS_OakWilt_v4.pdf'], ['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_quvi.pdf'], ['City of Dallas Forestry', 'https://dallascityhall.com/projects/forestry/Pages/Planting-1.0.aspx'], ['Native Plant Society of Texas, escarpment live oak', 'https://www.npsot.org/posts/native-plant/quercus-fusiformis/'], ['Oklahoma State Extension, escarpment live oak', 'https://extension.okstate.edu/programs/oklahoma-proven/plant-profiles/escarpment-live-oak.html'], ['Texas A&M AgriLife, oak poisoning', 'https://rangeplants.tamu.edu/plant/oak/'], ['Texas A&M veterinary school', 'https://vetmed.tamu.edu/news/pet-talk/what-to-know-about-dogs-and-acorns/'], ['Texas A&M Forest Service, watering new trees (PDF)', 'https://tfsweb.tamu.edu/wp-content/uploads/2025/03/Watering-Newly-Planted-Trees.pdf'], ['Ask Extension, answer for Dallas County', 'https://ask.extension.org/kb/faq.php?id=164667'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/escarpment-live-oak/'], ['ASPCA Poison Control, oak', 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/oak']]) },
+
+    { key: 'shumard', tox: 'both', name: 'Shumard oak', sci: 'Quercus shumardii', kind: 'tree', tree: true, color: '#b23c26', petal: '#b9c46a', tall: 60, wide: 50, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [10, 11], bloomWord: 'When it turns red', ntx: 'yes', wf: 'QUSH',
+      line: 'A tall, fast oak grown for its red fall color. Oak wilt kills this one quickly, so when you prune matters.',
+      size: 'Usually 50 to 70 ft tall and 30 to 60 ft wide, taller in the wild', grows: 'Fast for an oak', room: 'At least 25 ft from the house, and 40 ft or more if you have it', light: 'Full sun, takes part shade', water: 'Medium, and it handles drought', soil: 'Clay, loam, sand or limestone, best where it\'s deep and drains', life: 'Drops its leaves in winter, in zones 5 to 9. It can live for centuries',
+      warn: '<strong>Acorns and young leaves can poison horses, cattle, sheep, goats and dogs.</strong>{10} Texas A&M vets say most dogs, but not all, would have to eat a lot of acorns to get sick. One swallowed whole can also choke a dog or block its gut, so call your vet if yours is choking, vomiting or not eating.{11} Eating acorns or young leaves can give people stomach pain and diarrhea too.{2}',
+      when: 'In North Texas, trees usually turn from late October to mid-November.{7} This one goes orange to deep red.{4} Some years are much better than others.{6} Small greenish flowers hang down from March to May.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Horace\'s duskywing', 'Erynnis horatius', 1], ['Juvenal\'s duskywing', 'Erynnis juvenalis', 2], ['Banded hairstreak', 'Satyrium calanus', 2], ['White M hairstreak', 'Parrhasius m-album', 2], ['Gray hairstreak', 'Strymon melinus', 2], ['Imperial moth', 'Eacles imperialis', 2]],
+      wild: ['Songbirds, wild turkeys, deer and squirrels eat the acorns.{3} A young tree won\'t have any. They start at about 25 years.{2,3}'],
+      notes: ['<strong>Don\'t prune from February through June.</strong> Paint every cut right away, in any season. Shumard is a red oak, and red oaks seldom survive oak wilt. They often die three to four weeks after the first signs.{5}', '<strong>Leaves turning red in summer is a warning.</strong> It can be oak wilt. A red oak that dies of it can spread it to other oaks, so have it cut down and burned, buried or chipped soon.{8}', '<strong>Wrap the trunk of a young one.</strong> Neil Sperry, a longtime Texas garden writer, says to use paper tree wrap for the first two or three years. Hot sun cracks the bare bark, and borers move in.{6}', '<strong>Make sure it isn\'t a pin oak.</strong> They look alike when they\'re young. Pin oak can\'t get enough iron from alkaline soil, and it can take 10 to 15 years to show.{6}', '<strong>Texas red oak is its smaller cousin.</strong> Quercus buckleyi suits dry, rocky limestone and grows 40 to 50 ft tall.{9} Shumard wants deeper soil, and grows taller and straighter. The two can cross.{1}', '<strong>Expect cleanup.</strong> Acorns drop in fall.{2,4}', '<strong>Plant from November to February</strong>{7} and water for two growing seasons. Start at three times a week, and taper to once or twice a month by the fourth month. Skip it when it rains.{12}'],
+      pairs: [['beautyberry', 'purple berries under it in fall'], ['oats', 'a shade grass for the ground beneath it'], ['coralberry', 'a low shrub that takes shade and dry spells']],
+      differ: ['<strong>Space:</strong> Dallas foresters say half the grown width from the roofline.{13} Neil Sperry says to keep it 40 to 60 ft from rooflines, power lines and other trees.{6}', '<strong>Width:</strong> NC State says 30 to 40 ft.{2} The Native Plant Society says 50 to 60.{1}', '<strong>Soil:</strong> NC State lists only acid soil.{2} Texas A&M Forest Service says it takes alkaline soil.{4}', '<strong>Dogs:</strong> the ASPCA lists oak as toxic to horses only.{14} Texas A&M AgriLife adds dogs.{10}'],
+      src: two('quercus-shumardii').concat([['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_qush.pdf'], ['Texas A&M Forest Service, tree selector', 'https://texastreeplanting.tamu.edu/Display_Onetree.aspx?tid=87'], ['Texas A&M Forest Service, oak wilt guide (PDF)', 'https://agrilifeextension.tamu.edu/wp-content/uploads/2025/04/TFS_OakWilt_v4.pdf'], ['Neil Sperry, Shumard red oak', 'https://neilsperry.com/2016/11/trees-for-fall-color-shumard-red-oak/'], ['Native Plant Society of Texas, Collin County', 'https://www.npsot.org/posts/top-7-north-texas-native-trees-for-fall-colors/'], ['Texas A&M Forest Service, oak wilt news', 'https://tfsweb.tamu.edu/prevent-the-spread-of-oak-wilt-this-spring-in-texas/'], ['Native Plant Society of Texas, Texas red oak', 'https://www.npsot.org/posts/native-plant/quercus-buckleyi/'], ['Texas A&M AgriLife, oak poisoning', 'https://rangeplants.tamu.edu/plant/oak/'], ['Texas A&M veterinary school', 'https://vetmed.tamu.edu/news/pet-talk/what-to-know-about-dogs-and-acorns/'], ['Texas A&M Forest Service, watering new trees (PDF)', 'https://tfsweb.tamu.edu/wp-content/uploads/2025/03/Watering-Newly-Planted-Trees.pdf'], ['City of Dallas Forestry', 'https://dallascityhall.com/projects/forestry/Pages/Planting-1.0.aspx'], ['ASPCA Poison Control, oak', 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/oak']]) },
+
+    { key: 'buroak', tox: 'both', name: 'Bur oak', sci: 'Quercus macrocarpa', kind: 'tree', tree: true, color: '#8a5a2e', petal: '#c4bf62', tall: 65, wide: 50, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [8, 11], bloomWord: 'When the acorns drop', ntx: 'yes', wf: 'QUMA2',
+      line: 'A tough, wide oak with huge, fringed acorns. It takes clay, lime and drought, and oak wilt rarely kills it.',
+      size: '50 to 80 ft tall, 30 to 50 ft wide or more', grows: 'Slow for the first three to five years, then moderate', room: 'Half its width, about 25 ft, from the house', light: 'Full sun, takes part shade', water: 'Medium while it\'s young, then very low', soil: 'Clay, loam, sand or limestone, best where it\'s deep', life: 'Drops its leaves in winter, in zones 3 to 8. It can live 200 to 300 years',
+      warn: '<strong>Acorns and young leaves can poison horses, cattle, sheep, goats and dogs.</strong>{10} Texas A&M vets say most dogs, but not all, would have to eat a lot of acorns to get sick. One swallowed whole can also choke a dog or block its gut, so call your vet if yours is choking, vomiting or not eating.{11} These acorns are extra large. Eating acorns or young leaves can give people stomach pain and diarrhea too.{2}',
+      when: 'Acorns fall any time from August to November.{4} A big crop comes every two or three years, and wild trees may take about 35 years to make their first.{3,4} Small yellow-green flowers hang down from March to May.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Edwards\' hairstreak', 'Satyrium edwardsii', 1], ['Horace\'s duskywing', 'Erynnis horatius', 1], ['Juvenal\'s duskywing', 'Erynnis juvenalis', 2], ['White M hairstreak', 'Parrhasius m-album', 2], ['Banded hairstreak', 'Satyrium calanus', 2], ['Imperial moth', 'Eacles imperialis', 2]],
+      wild: ['Deer, turkeys, squirrels, wood ducks and blue jays eat the acorns.{3,4} Hawks, screech owls and squirrels nest in big trees.{3}'],
+      notes: ['<strong>Buy it small and plant it once.</strong> It sends down a deep taproot early, so it\'s hard to move.{2,3} A young one from a container is the best bet.{3}', '<strong>The first years are slow.</strong> It\'s building roots. Keep grass and weeds away from the base, and protect it from deer and rabbits.{4}', '<strong>Watch where the acorns land.</strong> They can be as big as a golf ball,{1} and Texas A&M Forest Service calls the acorns and leaves a real cleanup job.{5} Think twice about a spot over a driveway or patio.', '<strong>It rarely dies of oak wilt,</strong> but it can catch it. Skip pruning from February through June, and paint every cut right away.{6}', '<strong>Leave extra room if you can.</strong> Dallas foresters say at least half the grown width from the roofline,{9} and NC State says this tree can reach 70 to 80 ft wide.{2}', '<strong>Water it until it\'s settled in.</strong>{1} That means two growing seasons. Start at three times a week, and taper to once or twice a month by the fourth month. Skip it when it rains.{12}'],
+      fun: 'Its acorns are the largest of any oak. The name comes from the fringed cup, which looks like the spiny bur on a chestnut.{1}',
+      pairs: [['turkscap', 'red hummingbird flowers from summer into fall'], ['lyreleaf', 'blue spring flowers before the shade fills in'], ['coralberry', 'a low shrub with winter berries']],
+      differ: ['<strong>Speed:</strong> Texas A&M Forest Service and San Antonio say slow.{5,7} The Native Plant Society says fairly fast for an oak.{1}', '<strong>Width:</strong> 30 to 50 ft in Texas.{1} NC State says 70 to 80.{2}', '<strong>Fall color:</strong> Texas A&M Forest Service calls it reliable.{5} NC State says there isn\'t any.{2}', '<strong>Pruning:</strong> San Antonio says only in winter.{7} Texas A&M Forest Service also allows the hot part of late summer, but says not to cut from February through June.{6}', '<strong>Water:</strong> medium from the Native Plant Society,{1} very low from Austin.{8}'],
+      src: two('quercus-macrocarpa').concat([['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_quma2.pdf'], ['USDA fact sheet (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_quma2.pdf'], ['Texas A&M Forest Service, tree selector', 'https://texastreeplanting.tamu.edu/Display_Onetree.aspx?tid=80'], ['Texas A&M Forest Service, oak wilt guide (PDF)', 'https://agrilifeextension.tamu.edu/wp-content/uploads/2025/04/TFS_OakWilt_v4.pdf'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/bur-oak/'], ['City of Austin', 'https://www.austintexas.gov/watershed-protection/plant-guide/oak-bur'], ['City of Dallas Forestry', 'https://dallascityhall.com/projects/forestry/Pages/Planting-1.0.aspx'], ['Texas A&M AgriLife, oak poisoning', 'https://rangeplants.tamu.edu/plant/oak/'], ['Texas A&M veterinary school', 'https://vetmed.tamu.edu/news/pet-talk/what-to-know-about-dogs-and-acorns/'], ['Texas A&M Forest Service, watering new trees (PDF)', 'https://tfsweb.tamu.edu/wp-content/uploads/2025/03/Watering-Newly-Planted-Trees.pdf']]) },
+
+    { key: 'cypress', name: 'Bald cypress', sci: 'Taxodium distichum', kind: 'tree', tree: true, color: '#b5622f', petal: '#8d6a8c', tall: 60, wide: 30, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [10, 11], bloomWord: 'When it turns copper', ntx: 'yes', wf: 'TADI2',
+      line: 'A tall, feathery tree for a wet spot or deep soil. It turns copper in fall and goes bare. Check your soil first, because alkaline soil can slowly kill it.',
+      size: '50 to 75 ft tall, 20 to 45 ft wide', grows: 'Slow to moderate', room: 'At least 15 to 23 ft from the house, and farther from pavement and pipes', light: 'Full sun to part shade', water: 'Medium to high', soil: 'Clay, loam or sand, deep or wet. It can turn yellow in alkaline soil', life: 'Drops its needles in winter, in zones 4 to 9. It can live for centuries',
+      when: 'The soft needles turn orange or copper brown and then drop.{2,5} North Texas trees usually turn from late October to mid-November.{10} Small purple flowers open in April.{1}', native: 'Yes, along streams and floodplains in the Blackland Prairie.{1} The Native Plant Society doesn\'t list it for the Cross Timbers.',
+      eats: [['Bald cypress sphinx', '', 1]],
+      wild: ['Wood ducks, wild turkeys and squirrels eat the seeds. Bald eagles, ospreys and herons nest in the tops of wild ones.{8}'],
+      notes: ['<strong>Test your soil before you buy.</strong> In alkaline soil it can\'t take up enough iron. The needles turn yellow, and a bad case can kill the tree. Neil Sperry, a longtime Texas garden writer, says it often struggles along and west of I-35. He names Dallas-Fort Worth as very alkaline, and says treating the soil for a tree this big isn\'t practical.{4}', '<strong>Ask where it was grown from.</strong> Austin says to buy trees from a western seed source.{7}', '<strong>You may get knees.</strong> These woody bumps come up from the roots, mostly in wet ground.{1,3} They can push up sidewalks, driveways and plumbing. The tree doesn\'t need them, so they can be cut flush with the ground.{4}', '<strong>Bare in August doesn\'t mean dead.</strong> It can drop all its needles in heat and drought, then grow back when things improve.{5} Hot, dry spots turn it brown.{1}', '<strong>Not for a small yard.</strong>{5} The roots can run 20 to 50 ft just under the surface.{8} Dallas foresters say to plant any tree at least half its grown width from the roofline.{9}', '<strong>Skip the pruning.</strong> It doesn\'t need any.{1,7} Check a young one for bagworms, which can strip it.{3}', '<strong>Don\'t let a new one dry out.</strong> Water it for two growing seasons. Start at three times a week, and taper to once or twice a month by the fourth month. Skip it when it rains.{11}'],
+      pairs: [['switchgrass', 'a tall prairie grass that takes the same damp clay'], ['oats', 'a shade grass that likes moist soil'], ['turkscap', 'red flowers under it from summer into fall']],
+      differ: ['<strong>Knees in a yard:</strong> The garden show Central Texas Gardener says they only form in swampy ground.{5} Neil Sperry says some trees make them in ordinary yards too.{4}', '<strong>Dry ground:</strong> Arkansas Extension says it handles drought once it\'s established.{6} Austin says to plant it only in moist, deep or poorly drained soil.{7}', '<strong>Speed:</strong> slow from the Native Plant Society,{1} moderate from Texas A&M Forest Service.{3}', '<strong>Height:</strong> Austin says it can reach 100 ft.{7} NC State says 50 to 70.{2}'],
+      src: two('taxodium-distichum').concat([['Texas A&M Forest Service, tree selector', 'https://texastreeplanting.tamu.edu/Display_Onetree.aspx?tid=95'], ['Neil Sperry, bald cypress problems', 'https://neilsperry.com/2021/07/question-of-the-week-number-2-july-8-2021/'], ['Central Texas Gardener', 'https://www.centraltexasgardener.org/resource/bald-cypress'], ['University of Arkansas Extension', 'https://uaex.uada.edu/yard-garden/resource-library/plant-database/trees/baldcypress.aspx'], ['City of Austin', 'https://www.austintexas.gov/watershed-protection/plant-guide/cypress-bald'], ['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_tadi2.pdf'], ['City of Dallas Forestry', 'https://dallascityhall.com/projects/forestry/Pages/Planting-1.0.aspx'], ['Native Plant Society of Texas, Collin County', 'https://www.npsot.org/posts/top-7-north-texas-native-trees-for-fall-colors/'], ['Texas A&M Forest Service, watering new trees (PDF)', 'https://tfsweb.tamu.edu/wp-content/uploads/2025/03/Watering-Newly-Planted-Trees.pdf']]) },
+
+    { key: 'cedarelm', name: 'Cedar elm', sci: 'Ulmus crassifolia', kind: 'tree', tree: true, color: '#d9b13c', petal: '#9c8f5a', tall: 55, wide: 35, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [10, 11], bloomWord: 'When it turns yellow', ntx: 'yes', wf: 'ULCR',
+      line: 'A tough shade tree that takes clay, drought and packed soil. The small leaves turn gold in fall and don\'t need raking.',
+      size: '45 to 75 ft tall, 25 to 40 ft wide', grows: 'Moderate to fairly fast', room: 'Half its width, about 18 ft, from the house', light: 'Full sun to part shade', water: 'Very low to low', soil: 'Clay, loam, sand or caliche, dry or poorly drained', life: 'Drops its leaves in winter, in zones 7 to 9',
+      when: 'The leaves turn golden yellow in fall, usually from late October to mid-November.{9} The tiny flowers are easy to miss. They open from July to October,{1} and the seeds follow a few weeks later.{5}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Mourning cloak', '', 1], ['Question mark', '', 1]],
+      wild: ['Wild turkeys and other birds eat the seeds, and squirrels eat the buds.{5}'],
+      notes: ['<strong>It can drop branches in high wind.</strong> San Antonio says to thin out dead, damaged and rubbing limbs, most of all near the house and cars. Don\'t take more than a quarter of the canopy in five years.{2} Drooping limbs may need a trim too.{4} Dallas foresters say to keep any tree at least half its grown width from the roofline.{12}', '<strong>Skip big trims in late summer.</strong> It\'s about to flower.{1}', '<strong>It can catch Dutch elm disease, but it\'s no American elm.</strong> The disease is in Dallas and Fort Worth. Texas A&M says cedar elm resists it better than any other native elm.{7}', '<strong>One branch wilting?</strong> A fungus called native elm wilt is common on this tree, mostly in long droughts. Cut the branch well below the dead part, clean the tool between cuts, and water the tree.{7}', '<strong>Allergies?</strong> It flowers in late summer, along with ragweed, and can add to hay fever.{5}', '<strong>Plant from November to February</strong>{9} and water for two growing seasons. Start at three times a week, and taper to once or twice a month by the fourth month. Skip it when it rains.{11}'],
+      fun: 'It has the smallest leaves of any native elm. It\'s also one of only two that wait until late in the year to flower.{5}',
+      pairs: [['pigeonberry', 'pink flowers and red berries in its shade'], ['coralberry', 'a low shrub with berries, for dry shade'], ['sedge', 'a low, grassy cover for dry shade']],
+      differ: ['<strong>Elm leaf beetles:</strong> Oklahoma State lists them as a problem.{10} Texas A&M AgriLife says they do much less damage to cedar elm than to Siberian and European elms.{8}', '<strong>Height:</strong> Texas Tech says 30 to 50 ft.{6} The Native Plant Society says 50 to 75.{1}', '<strong>Sun:</strong> the Native Plant Society lists full sun.{1} San Antonio and Austin allow part shade.{2,3}'],
+      src: [[T, NP + 'ulmus-crassifolia/'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/cedar-elm/'], ['City of Austin', 'https://www.austintexas.gov/watershed-protection/plant-guide/elm-cedar'], ['Texas A&M Forest Service, tree selector', 'https://texastreeplanting.tamu.edu/Display_Onetree.aspx?tid=100'], ['US Forest Service, Silvics of North America (PDF copy, Oklahoma Department of Agriculture)', 'https://ag.ok.gov/wp-content/uploads/2022/04/cedar-elm.pdf'], ['Texas Tech University', 'https://www.depts.ttu.edu/plantresources/Pages/directories/landscape-info-sheets/woody-info/Ulmus_crassifolia.php'], ['Texas A&M AgriLife, wilt diseases of elms (PDF)', 'https://texasforestinfo.tamu.edu/TreeMD/Content/PDF/Wilt_Diseases_of_Elms_in_Texas.pdf'], ['Texas A&M AgriLife, elm leaf beetle', 'https://agrilifeextension.tamu.edu/asset-external/elm-leaf-beetle'], ['Native Plant Society of Texas, Collin County', 'https://www.npsot.org/posts/top-7-north-texas-native-trees-for-fall-colors/'], ['Oklahoma State Extension', 'https://extension.okstate.edu/programs/plant-id/plant-profiles/cedar-elm'], ['Texas A&M Forest Service, watering new trees (PDF)', 'https://tfsweb.tamu.edu/wp-content/uploads/2025/03/Watering-Newly-Planted-Trees.pdf'], ['City of Dallas Forestry', 'https://dallascityhall.com/projects/forestry/Pages/Planting-1.0.aspx']] },
+
+    { key: 'pecan', maybeTox: true, name: 'Pecan', sci: 'Carya illinoinensis', kind: 'tree', tree: true, color: '#7a4e2c', petal: '#c6c465', tall: 70, wide: 60, sun: [6, 24], needs: 'Full sun', bloom: [11, 1], bloomWord: 'When the nuts drop', ntx: 'yes', wf: 'CAIL2',
+      line: 'The state tree of Texas, and a giant. It gives filtered shade and nuts, but it drops limbs and litter, so keep it away from the house.',
+      size: '60 to 100 ft tall, 40 to 75 ft wide', grows: 'Slow to moderate', room: 'At least 30 ft from the house, the driveway and anywhere people sit', light: 'Full sun, takes some shade', water: 'High. It wants deep, moist soil', soil: 'Clay, loam or sand, deep and well drained', life: 'Drops its leaves in winter, in zones 5 to 9, and it\'s long-lived',
+      warn: '<strong>Keep dogs away from the nuts.</strong> The American Kennel Club\'s chief vet says pecans are toxic to dogs, and to call a vet if yours eats even a few.{11} PetMD says fresh ones aren\'t toxic, but moldy ones off the ground can cause tremors and seizures, and nuts in the shell can choke a dog or block its gut.{12} We didn\'t find a source on cats.',
+      when: 'The husks split open when the nuts are ripe,{1} and Texas native pecans are picked from November to January.{10} Yellow-green flowers hang down from March to May.{1,2}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1} In the wild it grows along rivers and streams.{1,6}',
+      eats: [['Gray hairstreak', '', 1], ['Luna moth', '', 2], ['Hickory horndevil', 'Citheronia regalis', 2]],
+      wild: ['Birds, squirrels, raccoons and opossums eat the nuts. Deer browse the seedlings.{7}'],
+      notes: ['<strong>Don\'t park under it.</strong> The wood is weak, and big limbs can fall without warning. One Extension expert calls 20 to 30 ft the least you should leave between a pecan and a house.{8} San Antonio says it tends to drop large branches in wind.{3} Dallas County Master Gardeners also say not to plant it too close to the house.{9}', '<strong>For shade, plant a native or a seedling.</strong> Texas A&M says those can do well as landscape trees even in shallow soil or tight clay. Grafted, thin-shelled kinds need far more care, and planting them in poor soil is the most common reason pecans die in Texas.{6}', '<strong>Good nuts take spraying.</strong> Grafted trees need zinc on the leaves each spring, and kinds that get scab, a fungus, need fungicide. In a yard, use zinc nitrate, because zinc sulfate can burn the plants nearby.{5}', '<strong>Buy it small and plant it in winter.</strong> The long taproot makes it hard to move.{1,2} December through February is the best time.{7}', '<strong>It\'s messy all year.</strong> It sheds nuts, leaves and twigs.{13} Webworms, aphids and twig girdlers are common.{1,2}', '<strong>Be patient, and look for a second pecan nearby.</strong> A tree from seed can take most of ten years to bear well.{2} One pecan doesn\'t pollinate itself well,{2} but a native or seedling tree within sight can do the job.{5}'],
+      pairs: [['oats', 'a shade grass that likes the same moist soil'], ['turkscap', 'red flowers in its filtered shade'], ['beautyberry', 'purple berries at the edge of the canopy']],
+      differ: ['<strong>Height:</strong> 60 to 75 ft from the Native Plant Society,{1} 70 to 100 from NC State.{2} San Antonio says 40 to 50.{3}', '<strong>Speed:</strong> slow from the Native Plant Society,{1} moderate from Texas A&M Forest Service.{4}', '<strong>Drought:</strong> NC State and Texas A&M Forest Service say it handles it.{2,4} The Native Plant Society says it needs a lot of water.{1}'],
+      src: two('carya-illinoinensis').concat([['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/pecan/'], ['Texas A&M Forest Service, tree selector', 'https://texastreeplanting.tamu.edu/Display_Onetree.aspx?tid=10'], ['Texas A&M AgriLife, improved pecans (PDF)', 'https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/pecans_improved_2015.pdf'], ['Texas A&M AgriLife, pecan problems', 'https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/evaluating-pecan-problems'], ['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_cail2.pdf'], ['Ask Extension, answer for Fort Bend County', 'https://ask.extension.org/kb/faq.php?id=381921'], ['Dallas County Master Gardeners, Texas A&M AgriLife', 'https://www.dallascounty.org/departments/tx-agrilife/blog/smith/2025/native-trees.php'], ['Texas A&M AgriLife, native pecans', 'https://aggie-horticulture.tamu.edu/smallacreage/crops-guides/fruits-nuts/native-pecans/'], ['American Kennel Club', 'https://www.akc.org/expert-advice/nutrition/can-dogs-eat-pecans/'], ['PetMD', 'https://www.petmd.com/dog/nutrition/can-dogs-eat-pecans'], ['Texas Tech University', 'https://www.depts.ttu.edu/plantresources/Pages/directories/landscape-info-sheets/woody-info/Carya_illinoinensis.php']]) },
+
+    { key: 'redbud', name: 'Eastern redbud', sci: 'Cercis canadensis', kind: 'tree', tree: true, color: '#c94fa0', tall: 20, wide: 20, sun: [2, 24], needs: 'Sun to part shade', bloom: [3, 5], ntx: 'yes', wf: 'CECA4',
+      line: 'A small tree that covers its bare branches in pink early in spring. It likes some shade and can\'t stand soggy soil.',
+      size: '15 to 30 ft tall, 15 to 35 ft wide', grows: 'Fast', room: 'Half its width, about 10 ft, from the house', light: 'Part shade, or sun with enough water', water: 'Low to medium', soil: 'Clay, loam or sand that drains', life: 'Drops its leaves in winter, in zones 4 to 9. Short-lived for a tree, usually under 75 years',
+      when: 'Pink to purple flowers cover the bare branches and trunk between March and May, before the leaves.{1,3} Brown seed pods can hang on into winter.{2,5}', native: 'Yes, in the Blackland Prairie.{1} In the Cross Timbers, the native one is Texas redbud, a variety of the same species.{7}',
+      eats: [['Henry\'s elfin', '', 1], ['Redbud leaffolder', 'Fascista cercerisella', 11]],
+      wild: ['Bees work the flowers, including a specialist called Habropoda laboriosa.{2} Hummingbirds visit too. Quail and songbirds eat the seeds.{3}', '<strong>Folded, browning leaves?</strong> That\'s the leaffolder at work. It\'s a tiny caterpillar that only eats redbud.{11}'],
+      notes: ['<strong>For a hot, dry or rocky spot, buy Texas redbud.</strong> It\'s the same species, with thicker{9} and glossier leaves.{6} It takes drought and limestone soil.{6,7} Oklahoma and Texas White are two named kinds.{8}', '<strong>Drainage first.</strong> It doesn\'t grow in soggy or airless soil.{2,3} In heavy clay, a slope or a raised spot should help.', '<strong>Pick the spot for good.</strong> Older plants don\'t move well, so start with a young one.{4} Branches break easily, so choose a place out of the wind.{2}', '<strong>Go easy with weed killer.</strong> It\'s very sensitive to lawn chemicals.{2}', '<strong>It won\'t last like an oak.</strong> Cankers, which are dead spots in the bark, often cut its life short.{5} Regular water and pruning out dead branches help keep it going.{2}', '<strong>Prune after it flowers.</strong> The buds form the year before, so a late winter trim cuts them off.{7}', '<strong>Water a new one for two growing seasons, but don\'t drown it.</strong> Start at three times a week, and taper to once or twice a month by the fourth month. Skip it when it rains.{12}'],
+      fun: 'The flowers are edible, and taste a little like peas.{2}',
+      pairs: [['groundsel', 'yellow flowers at its feet in the same weeks'], ['lyreleaf', 'pale blue flowers under the pink'], ['beautyberry', 'takes over in fall with purple berries']],
+      differ: ['<strong>Heat and drought:</strong> NC State says it can\'t take either.{2} The USDA says it\'s very drought resistant.{4} Austin recommends Texas redbud there instead.{10}', '<strong>Sun:</strong> the Native Plant Society says part shade to shade.{1} NC State says full sun to part shade.{2}', '<strong>Size:</strong> 15 to 25 ft tall from the Native Plant Society,{1} 20 to 30 from NC State.{2}', '<strong>Bloom:</strong> March to May from the Native Plant Society.{1} San Antonio lists February and March for Texas redbud, and says the show lasts a couple of weeks.{9}'],
+      src: two('cercis-canadensis-var-canadensis', 'cercis-canadensis').concat([['USDA fact sheet (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_ceca4.pdf'], ['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_ceca4.pdf'], ['Texas A&M Forest Service, tree selector', 'https://texastreeplanting.tamu.edu/Display_Onetree.aspx?tid=15'], ['Texas A&M Forest Service, Texas redbud', 'https://texastreeplanting.tamu.edu/Display_Onetree.aspx?tid=17'], ['Native Plant Society of Texas, Texas redbud', 'https://www.npsot.org/posts/native-plant/cercis-canadensis-var-texensis/'], ['NC State Extension, Texas redbud', 'https://plants.ces.ncsu.edu/plants/cercis-canadensis-subsp-texensis/'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/texas-redbud/'], ['City of Austin', 'https://www.austintexas.gov/watershed-protection/plant-guide/redbud-texas'], ['NC State Extension, redbud leaffolder', 'https://content.ces.ncsu.edu/redbud-leaffolder'], ['Texas A&M Forest Service, watering new trees (PDF)', 'https://tfsweb.tamu.edu/wp-content/uploads/2025/03/Watering-Newly-Planted-Trees.pdf']]) },
+
+    { key: 'mexplum', tox: 'both', name: 'Mexican plum', sci: 'Prunus mexicana', kind: 'tree', tree: true, color: '#fdf6f2', tall: 20, wide: 20, sun: [2, 24], needs: 'Sun to part shade', bloom: [2, 4], ntx: 'yes', wf: 'PRME',
+      line: 'One of the first trees to flower, with sweet-smelling white blooms on bare branches. It fits a small yard, but it has thorns and drops fruit.',
+      size: '15 to 35 ft tall, 15 to 20 ft wide', grows: 'Slow to moderate', room: 'About 10 ft from the house, and away from paths and patios', light: 'Full sun to part shade', water: 'Low to medium', soil: 'Clay, loam or sand, deep and well drained', life: 'Drops its leaves in winter, in zones 6 to 8',
+      warn: '<strong>Plum leaves, stems and pits can release cyanide.</strong>{8,9} Texas A&M AgriLife warns that wild plums and cherries can kill livestock, most of all when the leaves are wilted.{8} The ASPCA lists garden plum as toxic to dogs, cats and horses.{9} It doesn\'t name this one, but treat it the same way. In people, one or two pits swallowed whole are unlikely to do harm. Pits that are chewed or crushed, or several swallowed at once, can cause cyanide poisoning, so call Poison Control.{10}',
+      when: 'White or pale pink flowers from February to April, before the leaves.{1} The plums ripen in late summer and fall,{2,7} and then the leaves turn yellow, orange or red.{11}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Tiger swallowtail', '', 1], ['Cecropia moth', '', 1]],
+      wild: ['Bees come for the early nectar. Birds and mammals eat the plums.{1,7}'],
+      notes: ['<strong>Keep it away from pavement.</strong> The plums drop and make a mess.{1,4}', '<strong>Mind the thorns.</strong> They\'re stout, so handle it with care when you prune.{2} Keep it back from where kids play.', '<strong>Clear away cut branches.</strong> Don\'t leave wilting leaves where pets or livestock can reach them.{8,9}', '<strong>Prune after it flowers.</strong> The buds form the year before, so a late winter trim costs you blooms.{1}', '<strong>Droopy leaves in late summer are normal.</strong>{2} Shade from the late afternoon sun can keep them from scorching.{1}', '<strong>Water a young one once a week</strong> for up to two years.{1}', '<strong>It stays put.</strong> Many wild plums spread into thickets. This one doesn\'t send up suckers.{6,7} Watch the trunk for borers.{4}'],
+      pairs: [['groundsel', 'yellow flowers under it in early spring'], ['redbud', 'pink flowers right behind the white'], ['pigeonberry', 'pink flowers and red berries in its shade']],
+      differ: ['<strong>Trunks:</strong> the Native Plant Society says it has one.{1} Virginia Tech says several.{6}', '<strong>Taste:</strong> San Antonio calls the plums tasty, if a bit sour.{2} Dallas County Master Gardeners say they\'re for jam, not for eating raw.{12}', '<strong>Height:</strong> up to 35 ft from the Native Plant Society.{1} San Antonio and Austin say 15 to 20.{2,3}', '<strong>Zones:</strong> Oklahoma State says 6 to 8.{5} It grows in San Antonio and Austin too, so don\'t read zone 8 as a hard limit.{2,3}'],
+      src: [[T, NP + 'prunus-mexicana/'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/mexican-plum/'], ['City of Austin', 'https://www.austintexas.gov/watershed-protection/plant-guide/plum-mexican'], ['Texas A&M Forest Service, tree selector', 'https://texastreeplanting.tamu.edu/Display_Onetree.aspx?tid=71'], ['Oklahoma State Extension', 'https://extension.okstate.edu/programs/plant-id/plant-profiles/mexican-plum'], ['Virginia Tech', 'https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=919'], ['Friends of Hagerman National Wildlife Refuge', 'https://friendsofhagermannwr.blogspot.com/2017/06/june-plant-of-month-mexican-plum-prunus.html'], ['Texas A&M AgriLife, wild plum and cherry poisoning', 'https://rangeplants.tamu.edu/plant/wild-plum-cherry-peach/'], ['ASPCA Poison Control, plum', 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/plum'], ['Poison Control', 'https://www.poison.org/articles/are-pear-plum-and-prune-seeds-toxic'], ['Native Plant Society of Texas, Collin County', 'https://www.npsot.org/posts/top-7-north-texas-native-trees-for-fall-colors/'], ['Dallas County Master Gardeners, Texas A&M AgriLife', 'https://www.dallascounty.org/departments/tx-agrilife/blog/smith/2025/native-trees.php']] },
+
+    { key: 'possumhaw', tox: 'people', name: 'Possumhaw', sci: 'Ilex decidua', kind: 'tree', tree: true, color: '#d8261c', petal: '#eef0dc', tall: 15, wide: 12, sun: [2, 24], needs: 'Sun to part shade', bloom: [9, 3], bloomWord: 'When it has berries', ntx: 'yes', wf: 'ILDE',
+      line: 'A small holly that drops its leaves, so the red berries stand out on bare branches all winter. Only female trees have them.',
+      size: '12 to 20 ft tall, 6 to 12 ft wide', grows: 'Slow to moderate', room: 'Half its width, about 6 ft, from the house', light: 'Full sun to part shade, most berries in sun', water: 'Low to medium', soil: 'Clay, loam, sand or caliche, wet or dry', life: 'Drops its leaves in winter, in zones 5 to 9',
+      warn: '<strong>The berries can make people sick,</strong> with vomiting and diarrhea. NC State rates it as minor.{2} The ASPCA lists several other hollies as toxic to dogs, cats and horses.{9} It doesn\'t name possumhaw, but it\'s safest to treat it the same way.',
+      when: 'Orange to red berries ripen in September and can last until mid-March.{2} The show is best once the leaves are down. Small white flowers open from March to May.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Henry\'s elfin', '', 1]],
+      wild: ['Cedar waxwings, robins and mockingbirds eat the berries in winter, and so do squirrels, raccoons and opossums.{6} Bees visit the flowers, including one that specializes in hollies.{2}'],
+      notes: ['<strong>Buy it with berries on it.</strong> That\'s the easy way to know it\'s female.{7,8} Warren\'s Red is a named female that sets a heavy crop.{2}', '<strong>A female needs a male nearby.</strong>{2,6} One may already be growing in the neighborhood.{7} If not, Red Escort is a named male.{2}', '<strong>Keep the mower and string trimmer away.</strong> The thin bark is easy to damage.{5}', '<strong>Good for a low, wet spot.</strong> It puts up with poor drainage{1} and some flooding.{2}', '<strong>One trunk or many?</strong> It can send up many stems and make a thicket. If you want a small tree, start pruning it to one trunk while it\'s young.{7}', '<strong>It fits near power lines.</strong> The Native Plant Society says it works near both overhead and buried lines.{1}', '<strong>It takes wet or dry soil later, but water a new one</strong> for two growing seasons. Start at three times a week, and taper to once or twice a month by the fourth month. Skip it when it rains.{10}'],
+      fun: 'The name comes from the opossums that eat the berries.{2,6}',
+      pairs: [['beautyberry', 'purple berries in fall, before the red ones take over'], ['yaupon', 'evergreen leaves to set off the bare, red branches'], ['oats', 'a shade grass that takes the same moist soil']],
+      differ: ['<strong>A male nearby:</strong> most sources say it\'s a must.{2,6} A column from the Native Plant Society\'s Boerne chapter, near San Antonio, says yards with only females still get berries every year, and that wild males are a likely reason.{7}', '<strong>Height:</strong> 12 to 20 ft from the Native Plant Society,{1} 7 to 15 from NC State.{2}', '<strong>Drainage:</strong> the Native Plant Society\'s plant page says it takes poor drainage.{1} Its Collin County chapter says it needs soil that drains well.{6}', '<strong>Sun:</strong> the Native Plant Society lists sun, but also calls it shade tolerant.{1} San Antonio and Austin say sun to part shade.{3,4}'],
+      src: two('ilex-decidua').concat([['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/possumhaw-holly/'], ['City of Austin', 'https://www.austintexas.gov/watershed-protection/plant-guide/holly-possumhaw'], ['Texas A&M Forest Service, tree selector', 'https://texastreeplanting.tamu.edu/Display_Onetree.aspx?tid=36'], ['Native Plant Society of Texas, Collin County', 'https://www.npsot.org/posts/get-a-dose-of-winter-brightness-with-possumhaw-holly'], ['Native Plant Society of Texas, Boerne', 'https://www.npsot.org/posts/possumhaw-ilex-decidua-native-holly-of-texas/'], ['Texas Tech University', 'https://www.depts.ttu.edu/plantresources/Pages/directories/landscape-info-sheets/woody-info/Ilex_decidua.php'], ['ASPCA Poison Control, holly', 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/holly'], ['Texas A&M Forest Service, watering new trees (PDF)', 'https://tfsweb.tamu.edu/wp-content/uploads/2025/03/Watering-Newly-Planted-Trees.pdf']]) }
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
 // Written by scripts/plant_ranges.py. tx: Texas level 3 ecoregions where it's native (Native Plant Society of Texas). states: states with
@@ -539,7 +710,21 @@ window.PlantRanges = {
  sideoats: {"tx": ["24", "25", "26", "27", "29", "30", "31", "32", "33", "34", "35"], "states": ["AL", "AR", "AZ", "CA", "CO", "CT", "DC", "FL", "GA", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NJ", "NM", "NY", "OH", "OK", "OR", "PA", "SC", "SD", "TN", "TX", "UT", "VA", "WA", "WI", "WV", "WY"], "zones": [4, 9], "ground": ["clay", "loam", "sand"]},
  lindheimer: {"tx": ["30", "31", "32"], "states": ["TX"], "zones": [6, 9], "ground": ["clay", "loam", "sand"]},
  indianblanket: {"tx": ["24", "25", "26", "27", "29", "30", "31", "32", "33", "34", "35"], "states": ["AL", "AR", "AZ", "CA", "CO", "CT", "DE", "FL", "GA", "IA", "IL", "IN", "KS", "LA", "MA", "ME", "MI", "MN", "MO", "MS", "NC", "NE", "NH", "NJ", "NM", "NV", "NY", "OH", "OK", "PA", "SC", "SD", "TN", "TX", "VA", "VT", "WI"], "ground": ["clay", "loam", "sand"]},
- sunflower: {"tx": ["24", "27", "29", "30", "32", "33", "34"], "states": ["AL", "AR", "CA", "CO", "CT", "IA", "ID", "IL", "IN", "KS", "KY", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NJ", "NM", "NY", "OH", "OK", "PA", "SC", "SD", "TN", "TX", "VA", "WA", "WI", "WV", "WY"], "zones": [3, 9], "ground": ["clay", "loam", "sand"]}
+ sunflower: {"tx": ["24", "27", "29", "30", "32", "33", "34"], "states": ["AL", "AR", "CA", "CO", "CT", "IA", "ID", "IL", "IN", "KS", "KY", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NJ", "NM", "NY", "OH", "OK", "PA", "SC", "SD", "TN", "TX", "VA", "WA", "WI", "WV", "WY"], "zones": [3, 9], "ground": ["clay", "loam", "sand"]},
+ crossvine: {"tx": ["30", "33", "35"], "states": ["AL", "AR", "FL", "GA", "IL", "IN", "KY", "LA", "MD", "MO", "MS", "NC", "OH", "OK", "SC", "TN", "TX", "VA", "WV"], "zones": [5, 9], "ground": ["clay", "loam", "sand"]},
+ passionflower: {"tx": ["32", "33", "34", "35"], "states": ["AL", "AR", "DC", "DE", "FL", "GA", "IL", "IN", "KS", "KY", "LA", "MD", "MO", "MS", "NC", "NJ", "OH", "OK", "PA", "SC", "TN", "TX", "VA", "WV"], "zones": [5, 9], "ground": ["clay", "loam", "sand"]},
+ indiangrass: {"tx": ["24", "25", "26", "27", "29", "30", "32", "33", "34", "35"], "states": ["AL", "AR", "AZ", "CO", "CT", "DC", "DE", "FL", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NY", "OH", "OK", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WI", "WV", "WY"], "zones": [4, 9], "ground": ["clay", "loam", "sand"]},
+ switchgrass: {"tx": ["24", "25", "26", "27", "29", "30", "31", "32", "33", "34", "35"], "states": ["AL", "AR", "AZ", "CO", "CT", "DC", "DE", "FL", "GA", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NV", "NY", "OH", "OK", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WI", "WV", "WY"], "zones": [3, 9], "ground": ["clay", "loam", "sand"]},
+ coreopsis: {"tx": ["24", "25", "26", "27", "29", "30", "31", "32", "33", "34", "35"], "states": ["AL", "AR", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NJ", "NM", "NY", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "VA", "VT", "WA", "WI", "WV", "WY"], "ground": ["clay", "loam", "sand"]},
+ liveoak: {"tx": ["29", "30", "32", "33", "34", "35"], "states": ["AL", "FL", "GA", "LA", "MS", "NC", "SC", "TX", "UT", "VA"], "zones": [8, 10], "ground": ["clay", "loam", "sand"]},
+ shumard: {"tx": ["29", "32", "33", "34", "35"], "states": ["AL", "AR", "FL", "GA", "IL", "IN", "KS", "KY", "LA", "MD", "MI", "MO", "MS", "NC", "NY", "OH", "OK", "PA", "SC", "TN", "TX", "VA", "WV"], "zones": [5, 9], "ground": ["clay", "loam", "sand"]},
+ buroak: {"tx": ["29", "30", "32", "33", "34"], "states": ["AL", "AR", "CT", "DC", "DE", "IA", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "ND", "NE", "NH", "NJ", "NM", "NY", "OH", "OK", "PA", "RI", "SD", "TN", "TX", "VA", "VT", "WI", "WV", "WY"], "zones": [3, 8], "ground": ["clay", "loam", "sand"]},
+ cypress: {"tx": ["30", "32", "33", "34", "35"], "states": ["AL", "AR", "DE", "FL", "GA", "IL", "IN", "KY", "LA", "MD", "MO", "MS", "NC", "NJ", "NY", "OH", "OK", "PA", "SC", "TN", "TX", "VA", "WV"], "zones": [4, 9], "ground": ["clay", "loam", "sand"]},
+ cedarelm: {"tx": ["29", "30", "31", "32", "33", "34", "35"], "states": ["AR", "FL", "LA", "MO", "MS", "OK", "TN", "TX"], "zones": [7, 9], "ground": ["clay", "loam", "sand"]},
+ pecan: {"tx": ["24", "26", "27", "29", "30", "32", "33", "34", "35"], "states": ["AL", "AR", "FL", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MD", "MO", "MS", "NC", "OH", "OK", "SC", "TN", "TX", "VA"], "zones": [5, 9], "ground": ["clay", "loam", "sand"]},
+ redbud: {"tx": ["32", "33", "35"], "states": ["AL", "AR", "CT", "DC", "DE", "FL", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "MI", "MO", "MS", "NC", "NE", "NJ", "NM", "NY", "OH", "OK", "PA", "SC", "TN", "TX", "VA", "WI", "WV"], "zones": [4, 9], "ground": ["clay", "loam", "sand"]},
+ mexplum: {"tx": ["29", "30", "32", "33", "34", "35"], "states": ["AL", "AR", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MO", "MS", "NC", "NE", "OH", "OK", "SC", "SD", "TN", "TX", "WI"], "zones": [6, 8], "ground": ["clay", "loam", "sand"]},
+ possumhaw: {"tx": ["29", "30", "32", "33", "34", "35"], "states": ["AL", "AR", "DC", "FL", "GA", "IL", "IN", "KS", "KY", "LA", "MD", "MO", "MS", "NC", "OK", "SC", "TN", "TX", "VA"], "zones": [5, 9], "ground": ["clay", "loam", "sand"]}
 };
 window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.key]); });
 // Photo credits, written by scripts/plant_photos.py. Photos are cropped and resized.
@@ -1479,6 +1664,370 @@ window.PlantPhotos = {
    "lurl": "https://creativecommons.org/licenses/by/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:HelianthusmaximilianiI.jpg"
   }
+ ],
+ "liveoak": [
+  {
+   "alt": "A wide Texas live oak (Quercus fusiformis) in full leaf beside a country road",
+   "cap": "Escarpment live oak, a close relative that looks nearly the same",
+   "who": "Larry D. Moore",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Matrimonial_Oak_San_Saba_County_Texas.jpg"
+  },
+  {
+   "alt": "Glossy leathery leaves of a southern live oak (Quercus virginiana)",
+   "cap": "Evergreen leaves, southern live oak",
+   "who": "josh jackson",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Quercus_virginiana_1_(nautical2k).jpg"
+  },
+  {
+   "alt": "Deeply furrowed gray bark of a southern live oak (Quercus virginiana)",
+   "cap": "Bark, southern live oak",
+   "who": "PumpkinSky",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Quercus_virginiana_bark_2_LR.jpg"
+  }
+ ],
+ "shumard": [
+  {
+   "alt": "A mature Shumard oak in full leaf beside a park path",
+   "cap": "",
+   "who": "Bruce Kirchoff",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Quercus_shumardii_(23513729304).jpg"
+  },
+  {
+   "alt": "Two deeply lobed Shumard oak leaves with bristle tips",
+   "cap": "Leaves with pointed lobes",
+   "who": "Douglas Goldman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Quercus_shumardii10.jpg"
+  },
+  {
+   "alt": "Shumard oak branches with deep red fall leaves against the sky",
+   "cap": "Red fall color",
+   "who": "David J. Stang",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Quercus_shumardii_14zz.jpg"
+  }
+ ],
+ "buroak": [
+  {
+   "alt": "A large bur oak with a broad crown in a Texas state park",
+   "cap": "",
+   "who": "Larry D. Moore",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Oak_Tree_Lake_Tawakoni_State_Park_Texas_2023.jpg"
+  },
+  {
+   "alt": "Large lobed bur oak leaves with an acorn and its fringed cup",
+   "cap": "Leaves and acorn with a fringed cup",
+   "who": "USDA",
+   "lic": "public domain",
+   "lurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Quercus_macrocarpa_USDA.jpg"
+  },
+  {
+   "alt": "A broad bur oak bare of leaves and dusted with snow",
+   "cap": "Winter form",
+   "who": "Cemx86",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:BurrOakWinter.JPG"
+  }
+ ],
+ "cypress": [
+  {
+   "alt": "A bald cypress in orange and gold fall color beside a creek",
+   "cap": "",
+   "who": "Chris M Morris",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bald_Cypress_(5175662662).jpg"
+  },
+  {
+   "alt": "A bald cypress with a flared trunk and exposed roots at the edge of a river",
+   "cap": "Flared trunk and roots on a Texas river",
+   "who": "Alexander Hatley",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:USA_-_Texas_-_Pedernales_Falls_State_Park_-_52432794432.jpg"
+  },
+  {
+   "alt": "Bald cypress trunks and knees rising from a duckweed-covered swamp",
+   "cap": "Trunks and knees in shallow water",
+   "who": "Agnieszka Kwiecien",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Taxodium_distichum_2018-07-19_Orlando_04.jpg"
+  }
+ ],
+ "cedarelm": [
+  {
+   "alt": "A cedar elm with a wide, dense crown in leaf in a park",
+   "cap": "",
+   "who": "Sam Kieschnick",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://www.inaturalist.org/observations/327158740"
+  },
+  {
+   "alt": "Gray, flaking, ridged bark on a cedar elm trunk",
+   "cap": "Bark",
+   "who": "jeanhm",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/94140306"
+  },
+  {
+   "alt": "Cedar elm trunks and canopy glowing yellow in fall at a Texas state park",
+   "cap": "Fall color",
+   "who": "Larry D. Moore",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cedar_Elm_Color_Change_McKinney_Falls_State_Park_2022.jpg"
+  }
+ ],
+ "pecan": [
+  {
+   "alt": "A tall, rounded pecan tree in full leaf on an arboretum lawn",
+   "cap": "",
+   "who": "James St. John",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Carya_illinoinensis_(pecan_tree)_1_(24790682337).jpg"
+  },
+  {
+   "alt": "Pecan branch with long compound leaves and a green nut in its husk",
+   "cap": "Compound leaves and a young nut",
+   "who": "Krzysztof Ziarnek, Kenraiz",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Carya_illinoinensis_kz3.jpg"
+  },
+  {
+   "alt": "Looking up the furrowed trunk of a large bare pecan into its branches",
+   "cap": "Bark and winter branching",
+   "who": "U.S. Capitol Architect",
+   "lic": "public domain",
+   "lurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Pecan_(Carya_illinionsis)_(29016188701).jpg"
+  }
+ ],
+ "redbud": [
+  {
+   "alt": "A redbud covered in magenta flowers before its leaves open",
+   "cap": "",
+   "who": "Roz Hunter",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://www.inaturalist.org/observations/71620482"
+  },
+  {
+   "alt": "A hand holding a cluster of dry brown redbud seed pods",
+   "cap": "Seed pods in late fall",
+   "who": "Linda Jo Conn",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://www.inaturalist.org/observations/340530683"
+  },
+  {
+   "alt": "Large glossy rounded redbud leaves lying over mulch",
+   "cap": "Rounded, glossy leaves",
+   "who": "Annika Lindqvist",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://www.inaturalist.org/observations/274013164"
+  }
+ ],
+ "mexplum": [
+  {
+   "alt": "A Mexican plum tree starting to bloom in a Texas state park",
+   "cap": "",
+   "who": "Larry D. Moore",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mexican_Plum_Palmetto_State_Park_Texas_2023.jpg"
+  },
+  {
+   "alt": "White Mexican plum blossoms in clusters on a dark branch",
+   "cap": "Spring blossoms",
+   "who": "Michelle W.",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://www.inaturalist.org/observations/341183793"
+  },
+  {
+   "alt": "A hand holding pink Mexican plum fruits among serrated leaves",
+   "cap": "Pink fruits",
+   "who": "Sam Kieschnick",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://www.inaturalist.org/observations/232748235"
+  }
+ ],
+ "possumhaw": [
+  {
+   "alt": "A possumhaw holly arching over water, loaded with orange-red berries",
+   "cap": "",
+   "who": "Michelle W.",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://www.inaturalist.org/observations/147307293"
+  },
+  {
+   "alt": "Dense clusters of bright red possumhaw berries on bare twigs",
+   "cap": "Berries on bare winter twigs",
+   "who": "pynklynx",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/18721892"
+  },
+  {
+   "alt": "Several gray, smooth stems of a possumhaw rising from the ground",
+   "cap": "Many trunks from one plant",
+   "who": "Douglas Goldman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:IlexD1.jpg"
+  }
+ ],
+ "crossvine": [
+  {
+   "alt": "A crossvine climbing a pine trunk covered with red and yellow flowers",
+   "cap": "",
+   "who": "Susan Adams",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bignonia_capreolata.jpg"
+  },
+  {
+   "alt": "Close view of red and yellow trumpet-shaped crossvine flowers",
+   "cap": "Flowers up close",
+   "who": "Great Smoky Mountains National Park",
+   "lic": "public domain",
+   "lurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Bignonia_capreolata_(40155835025).jpg"
+  },
+  {
+   "alt": "Crossvine flowers among glossy paired leaves",
+   "cap": "Paired leaves and flowers",
+   "who": "Melissa McMasters",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bignonia_capreolata_(17789722662).jpg"
+  }
+ ],
+ "passionflower": [
+  {
+   "alt": "A purple passionflower with fringed petals and a green center",
+   "cap": "",
+   "who": "Christina Butler",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Purple_Passionflower_-_Passiflora_incarnata_(48067628851).jpg"
+  },
+  {
+   "alt": "A carpenter bee dusted with pollen on a passionflower",
+   "cap": "Carpenter bee visiting the flower",
+   "who": "Judy Gallagher",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Passionflower_-_Passiflora_incarnata_and_Carpenter_Bee,_Jones_Preserve,_Washington,_Virginia.jpg"
+  },
+  {
+   "alt": "A passionflower vine climbing with a lavender flower and a green fruit",
+   "cap": "Vine with flower and green fruit",
+   "who": "Steffen Bauer",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Passiflora_incarnata_(maypop),_climbing_vine_with_lavender_passion_flowers_(SaatPilot).jpg"
+  }
+ ],
+ "indiangrass": [
+  {
+   "alt": "Tall golden Indiangrass plumes in a meadow at sunset",
+   "cap": "",
+   "who": "Robert Creech",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/92608048"
+  },
+  {
+   "alt": "Close view of an Indiangrass flower head with orange anthers",
+   "cap": "Flowers with orange anthers",
+   "who": "Robert Creech",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/92608048"
+  },
+  {
+   "alt": "A clump of tawny Indiangrass seed plumes in autumn",
+   "cap": "Autumn seed plumes",
+   "who": "Robert H. Mohlenbrock, USDA SCS",
+   "lic": "public domain",
+   "lurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Sorghastrum_nutans_NRCS-3.jpg"
+  }
+ ],
+ "switchgrass": [
+  {
+   "alt": "A dense clump of switchgrass with airy seed plumes",
+   "cap": "",
+   "who": "Jebulon",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Panicum_virgatum_JdP.jpg"
+  },
+  {
+   "alt": "A fine, airy switchgrass seed head held up to the camera",
+   "cap": "A seed head up close",
+   "who": "Sam Kieschnick",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://www.inaturalist.org/observations/98812738"
+  },
+  {
+   "alt": "Clumps of switchgrass standing in a green meadow",
+   "cap": "Clumps in a Texas meadow",
+   "who": "Suanne Pyle",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://www.inaturalist.org/observations/161343681"
+  }
+ ],
+ "coreopsis": [
+  {
+   "alt": "Plains coreopsis with yellow and red-brown flowers on thin stems",
+   "cap": "",
+   "who": "Vicki Miller",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/76422099"
+  },
+  {
+   "alt": "A meadow filled with yellow-and-red coreopsis flowers",
+   "cap": "A whole meadow in bloom",
+   "who": "Texas Bird Family",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://www.inaturalist.org/observations/215094171"
+  },
+  {
+   "alt": "A single plains coreopsis flower with maroon center and two buds",
+   "cap": "Flower and buds",
+   "who": "Jason Hollinger",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Coreopsis_tinctoria_(1034760895).jpg"
+  }
  ]
 };
 // The native plants a bed can hold: facts, pixel drawings, and where each one goes in a bed. No page access beyond a canvas.
@@ -1486,21 +2035,25 @@ window.PlantPhotos = {
 (function (g) {
   'use strict';
   var Y = g.YardMath, N = 64;
-  var LIST = g.PlantData; // facts and sources live in plant-data.js
+  var ALL = g.PlantData, LIST = ALL.filter(function (p) { return !p.tree; }); // facts and sources live in plant-data.js. LIST can go in a bed; trees go on the map with the Tree tool.
 
-  // Kinds of tree. leaf and fall are leaf colors, bloom is [first month, last month, color], fruit the same.
+  // Kinds of tree. A kind whose key is also in plant-data.js has its own page. leaf and fall are leaf colors, bloom is [first month, last month, color],
+  // fruit the same (it can run past December). early kinds flower on bare branches.
   var TREES = [
-    { key: 'liveoak', name: 'Live oak', green: true, leaf: '#56743a', re: /live ?oak/i }, { key: 'oak', name: 'Other oak', leaf: '#63873c', fall: '#a8502c', re: /oak/i },
+    { key: 'liveoak', name: 'Live oak', green: true, leaf: '#56743a', re: /live ?oak/i }, { key: 'shumard', name: 'Shumard oak', leaf: '#5d8a3f', fall: '#b23c26', re: /shumard|red oak/i }, { key: 'buroak', name: 'Bur oak', leaf: '#5b7d3e', fall: '#b8923f', re: /\bburr? oak/i },
+    { key: 'oak', name: 'Other oak', leaf: '#63873c', fall: '#a8502c', re: /oak/i }, { key: 'mexplum', name: 'Mexican plum', early: true, leaf: '#6f9a4e', fall: '#d08a3c', bloom: [3, 4, '#fdf6f2'], re: /mexican plum/i },
+    { key: 'possumhaw', name: 'Possumhaw', leaf: '#6b9450', fall: '#cdb24c', fruit: [9, 3, '#d8261c'], heavy: true, re: /possum ?haw|deciduous holly/i },
     { key: 'cypress', name: 'Bald cypress', leaf: '#86a552', fall: '#b5622f', re: /cypress/i }, { key: 'crape', name: 'Crape myrtle', leaf: '#5f8b42', fall: '#d0672e', bloom: [6, 9, '#e0559a'], re: /myrtle/i },
     { key: 'fruit', name: 'Small fruit tree', leaf: '#6f9c48', fall: '#d3a640', bloom: [3, 4, '#fbeef0'], fruit: [6, 9, '#e8772e'], re: /fruit|peach|plum|apple|pear|fig|citrus|persimmon/i },
-    { key: 'elm', name: 'Elm', leaf: '#628c40', fall: '#d9b13c', re: /\belm/i }, { key: 'pecan', name: 'Pecan', leaf: '#6d9443', fall: '#cfae45', re: /pecan/i },
-    { key: 'redbud', name: 'Redbud', leaf: '#76a052', fall: '#d8bd4a', bloom: [3, 4, '#c94fa0'], re: /redbud/i }, { key: 'cedar', name: 'Cedar or juniper', green: true, leaf: '#4d6e4a', re: /cedar|juniper/i },
+    { key: 'cedarelm', name: 'Cedar elm', leaf: '#5f8a40', fall: '#d9b13c', re: /cedar elm/i }, { key: 'elm', name: 'Other elm', leaf: '#628c40', fall: '#d9b13c', re: /\belm/i }, { key: 'pecan', name: 'Pecan', leaf: '#6d9443', fall: '#cfae45', re: /pecan/i },
+    { key: 'redbud', name: 'Redbud', early: true, leaf: '#76a052', fall: '#d8bd4a', bloom: [3, 4, '#c94fa0'], re: /redbud/i }, { key: 'cedar', name: 'Cedar or juniper', green: true, leaf: '#4d6e4a', re: /cedar|juniper/i },
     { key: 'pine', name: 'Pine', green: true, leaf: '#577a44', re: /\bpine/i }, { key: 'magnolia', name: 'Southern magnolia', green: true, leaf: '#41693a', bloom: [5, 6, '#fbf6e6'], re: /magnolia/i }
   ];
   var WALLS = { brick: '#a9674e', siding: '#d9d2c0', stucco: '#d8c7a8', stone: '#b9ab95' }; // starting colors
   function treeKind(o) { return TREES.find(function (t) { return t.key === o.kind; }) || (o.kind ? null : TREES.find(function (t) { return t.re.test(o.name); })) || null; }
-  function get(k) { return LIST.find(function (p) { return p.key === k; }); }
-  function plain(n) { return /^(Gulf|Turk|Texas|American|Gregg|Lindheimer|Indian|Maximilian)/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); } // for the middle of a sentence; names of people and places keep their capital
+  function get(k) { return LIST.find(function (p) { return p.key === k; }); } // a plant a bed can hold
+  function any(k) { return ALL.find(function (p) { return p.key === k; }); } // that, or a tree
+  function plain(n) { return /^(Gulf|Turk|Texas|American|Gregg|Lindheimer|Indian |Maximilian|Mexican|Shumard)/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); } // for the middle of a sentence; names of people and places keep their capital
   function dice(n) { n = (n * 7919 + 13) % 2147483647 || 7; return function () { return (n = (n * 16807) % 2147483647) / 2147483647; }; }
 
   // Fill a bed with drifts: each plant gets a few patches, and stands at its own spacing inside them.
@@ -1543,26 +2096,52 @@ window.PlantPhotos = {
     acanthus: { leaf: ['#4a7a36', '#639646', '#82b45c', '#acd284'], rx: 25, ry: 28, n: 170, w: 4.4, thin: 1, up: 1, show: { bloom: { n: 24, is: 'tubes', c: ['#e2401c', '#ff6a34'] } } }
   };
   function look(k, month) { // month 1 to 12, northern hemisphere
-    var p = get(k), cold = month === 12 || month <= 2;
+    var p = any(k), cold = month === 12 || month <= 2;
+    if (p.tree) { var K = TREES.find(function (t) { return t.key === k; }), has = K.fruit && (K.fruit[0] <= K.fruit[1] ? month >= K.fruit[0] && month <= K.fruit[1] : month >= K.fruit[0] || month <= K.fruit[1]);
+      return K.green ? 'green' : K.bloom && month >= K.bloom[0] && month <= K.bloom[1] ? (K.early && month === 3 ? 'winter' : 'green') + '-bloom' : (cold || month === 3 ? 'winter' : month >= 10 ? 'fall' : 'green') + (has ? '-fruit' : ''); }
     if (p.annual) return month >= p.bloom[0] && month <= p.bloom[1] ? 'bloom' : month > p.bloom[1] && month < 10 ? 'gone' : 'green';
     if (SHRUB[k]) return (cold ? 'winter' : month >= p.bloom[0] && month <= p.bloom[1] ? 'bloom' : 'green') + (month >= 9 && month <= 11 ? '-fall' : '');
     if (k === 'lyreleaf' || k === 'groundsel') return month >= p.bloom[0] && month <= p.bloom[1] ? 'bloom' : 'green';
-    if (p.vine && cold) return 'green';
+    if (p.vine && cold) return p.bare ? 'winter' : 'green';
     return cold ? 'winter' : month >= p.bloom[0] && month <= p.bloom[1] ? (p.grass && month >= 10 && p.bloom[0] < 10 ? 'dry' : 'bloom') : p.grass && month >= 10 ? 'dry' : 'green';
   }
-  function best(k) { return k === 'beautyberry' || k === 'coralberry' ? 'bloom-fall' : 'bloom'; } // the look it's known for
+  function best(k) { if (TREE[k]) return TREE[k].best || 'green'; return k === 'beautyberry' || k === 'coralberry' ? 'bloom-fall' : 'bloom'; } // the look it's known for
+  // Trees share one drawing. rx and ry are half the canopy's width and height, cy its middle, w the leaf size, stems the number of trunks.
+  var TREE = {
+    liveoak: { rx: 30, ry: 17, cy: 25, w: 4, trunk: 5, stems: 1 }, shumard: { rx: 25, ry: 23, cy: 25, w: 5, trunk: 4, stems: 1, best: 'fall' }, buroak: { rx: 28, ry: 22, cy: 24, w: 6, trunk: 5, stems: 1 },
+    cypress: { rx: 17, ry: 27, cy: 30, w: 4, trunk: 5, stems: 1, cone: 1, best: 'fall' }, cedarelm: { rx: 21, ry: 25, cy: 27, w: 3.4, trunk: 4, stems: 1 }, pecan: { rx: 27, ry: 24, cy: 26, w: 5, trunk: 5, stems: 1 },
+    redbud: { rx: 28, ry: 20, cy: 26, w: 5, trunk: 3, stems: 3, best: 'winter-bloom' }, mexplum: { rx: 27, ry: 21, cy: 26, w: 4, trunk: 3, stems: 1, best: 'winter-bloom' }, possumhaw: { rx: 25, ry: 23, cy: 29, w: 3.6, trunk: 2, stems: 5, best: 'winter-fruit' }
+  };
+  function mix(a, b, t) { var A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16), o = '#'; [16, 8, 0].forEach(function (s) { o += ('0' + Math.round((A >> s & 255) + ((B >> s & 255) - (A >> s & 255)) * t).toString(16)).slice(-2); }); return o; }
   function draw(k, state, v) { // state can carry the season too, like 'green-fall'
-    var month = /-fall$/.test(state) ? 'fall' : ''; state = state.replace('-fall', '');
+    var extra = (state.match(/-(bloom|fruit)$/) || [])[1]; state = state.replace(/-(bloom|fruit)$/, ''); var month = /-fall$/.test(state) ? 'fall' : ''; state = state.replace('-fall', '');
     var c = document.createElement('canvas'); c.width = c.height = N; var x = c.getContext('2d'), R = dice(v * 97 + k.length * 31 + 5), i;
     function P(a, b, col, w, h) { x.fillStyle = col; x.fillRect(Math.round(a), Math.round(b), w || 1, h || 1); }
-    function any(L) { return L[Math.floor(R() * L.length)]; }
+    function any(L) { return L[Math.floor(R() * L.length)]; } var any1 = any;
     function stem(x0, x1, top, L, bend, w) { // from the ground at x0 to (x1, top); bend above 1 arches over
       var n = Math.max(2, N - 2 - top) * 1.3; for (var t = 0; t <= 1; t += 1 / n) P(x0 + (x1 - x0) * Math.pow(t, bend || 1.6), N - 2 - (N - 2 - top) * (bend > 2 ? Math.sin(t * 1.75) : t), L[Math.min(L.length - 1, Math.floor(t * L.length))], w || 1);
     }
     function leaf(a, b, dir, len, L) { for (var j = 0; j < len; j++) { var h = j < 2 || j > len - 3 ? 1 : 2; P(a + dir * j, b - j * 0.55, L[j % 2 ? 0 : 1], 1, h + (j > 2 && j < len - 4 ? 1 : 0)); } }
     function blade(L) { return R() < 0.4 ? [L[0], L[0], L[1]] : R() < 0.6 ? L : [L[0], L[1], L[1]]; }
     var spread, tx, ty, brown = ['#6b4c2f', '#8a6642', '#a5805a'], G;
-    if (k === 'coneflower' || k === 'susan') {
+    if (TREE[k]) {
+      var t = TREE[k], K = TREES.find(function (q) { return q.key === k; }), base = state === 'fall' ? K.fall : K.leaf, bark = k === 'cypress' ? ['#7a5642', '#97705a', '#b48c74'] : ['#5a4a3c', '#776554', '#978470'], twigs = []; G = [mix(base, '#16241a', 0.42), mix(base, '#16241a', 0.2), base, mix(base, '#fff3b0', 0.3)];
+      var bareT = state === 'winter', low = Math.min(N - 8, t.cy + t.ry * 0.7);
+      function limb(x0, y0, x1, y1, w) { var n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 1.4 + 1; for (var j = 0; j <= n; j++) { var f = j / n, z = Math.max(1, Math.round(w * (1 - f * 0.75))); P(x0 + (x1 - x0) * f - z / 2, y0 + (y1 - y0) * Math.pow(f, 0.85), bark[Math.min(2, Math.floor(f * 2 + R()))], z, 1); } }
+      for (i = 0; i < t.stems; i++) { var so1 = i - (t.stems - 1) / 2, fx1 = 32 + so1 * (t.stems > 1 ? 7 : 0); for (var yt = N - 2; yt > low - 4; yt--) { var f2 = (N - 2 - yt) / (N - low + 2), tw = t.trunk + (yt > N - 5 && t.stems < 2 ? 2 : 0) + (t.cone && yt > N - 9 ? 2 : 0); P(32 + so1 * 2 + (fx1 - 32 - so1 * 2) * f2 - tw / 2, yt, bark[1], tw, 1); P(32 + so1 * 2 + (fx1 - 32 - so1 * 2) * f2 - tw / 2, yt, bark[0], Math.max(1, tw * 0.35), 1); } }
+      var many = t.cone ? 34 : bareT && !extra ? 25 : 38; for (i = 0; i < many; i++) { // limbs reach the canopy's edge, and carry flowers or berries when it's bare
+        var ex, ey, sy; if (t.cone) { ey = t.cy + t.ry - 4 - (i / many) * (t.ry * 2 - 5); var half = t.rx * Math.pow((ey - (t.cy - t.ry)) / (2 * t.ry), 0.8); ex = 32 + (i % 2 ? 1 : -1) * half * (0.7 + R() * 0.3); sy = Math.min(low + 4, ey + 5); limb(32, sy, ex, ey, 1.6); }
+        else { a2 = 0.12 + (i + R() * 0.5) / many * 2.9; r2 = i % 3 ? 0.9 + R() * 0.1 : 0.5 + R() * 0.3; ex = 32 + Math.cos(a2) * r2 * t.rx; ey = t.cy + t.ry * 0.45 - Math.sin(a2) * r2 * t.ry * 1.4; var from = 32 + (ex - 32) * 0.12 + (t.stems > 1 ? (i % t.stems - (t.stems - 1) / 2) * 5 : 0); limb(from, low - 2, (from + ex) / 2 + (R() - 0.5) * 5, (low + ey) / 2, 2.4); limb((from + ex) / 2, (low + ey) / 2, ex, ey, 1.4); twigs.push([(from + ex) / 2, (low + ey) / 2]); }
+        twigs.push([ex, ey], [ex * 0.85 + 32 * 0.15, ey * 0.85 + (t.cone ? ey : low) * 0.15]);
+      }
+      if (t.cone) for (var yc = low + 4; yc > t.cy - t.ry; yc--) P(31, yc, bark[1], yc > t.cy ? 3 : 2, 1);
+      if (!bareT) { // clumps of leaves, lit from the upper left
+        var clumps = []; for (i = 0; i < (t.cone ? 30 : 26); i++) { a2 = i * 2.4; r2 = Math.sqrt((i + 0.5) / 26); if (t.cone) { var f3 = (i + 0.5) / 30, hw = t.rx * Math.pow(f3, 0.75); clumps.push([32 + (i % 2 ? 1 : -1) * hw * (i % 4 < 2 ? 0.75 : 0.3) * (0.8 + R() * 0.3), t.cy - t.ry + 3 + f3 * (t.ry * 2 - 8), 4 + f3 * 5]); } else clumps.push([32 + Math.cos(a2) * r2 * (t.rx - 6), t.cy + Math.sin(a2) * r2 * (t.ry - 5), 7 + R() * 2]); }
+        clumps.sort(function (a, b) { return b[1] - a[1]; }).forEach(function (c) { for (var j = 0; j < 26; j++) { var a = R() * 6.283, r = Math.sqrt(R()), dx = Math.cos(a) * r, dy = Math.sin(a) * r, li = -dy * 0.7 - dx * 0.35 + (t.cy - c[1]) / t.ry * 0.45, col = G[li > 0.62 ? 3 : li > 0.1 ? 2 : li > -0.5 ? 1 : 0]; P(c[0] + dx * c[2], c[1] + dy * c[2] * 0.8, col, t.w * (0.5 + R() * 0.5), Math.max(1, t.w * 0.45)); } });
+      }
+      if (extra === 'bloom') { var B2 = K.bloom[2], two = [mix(B2, '#3a1030', 0.25), B2, mix(B2, '#ffffff', 0.45)]; twigs.forEach(function (q) { for (var j = 0; j < 9; j++) P(q[0] + (R() - 0.5) * 9, q[1] + (R() - 0.5) * 7, any1(two), 2, 2); }); }
+      if (extra === 'fruit') twigs.forEach(function (q) { for (var j = 0; j < (bareT ? 4 : 1); j++) { var bx = q[0] + (R() - 0.5) * 8, by = q[1] + (R() - 0.5) * 6; P(bx, by, K.fruit[2], 2, 2); P(bx, by, mix(K.fruit[2], '#ffffff', 0.5)); } });
+    } else if (k === 'coneflower' || k === 'susan') {
       var cone = k === 'coneflower', top = cone ? 6 : 12; G = state === 'winter' ? brown : cone ? ['#2c5a2a', '#3f7a36', '#57954a'] : ['#38652c', '#4d8238', '#6a9c4a'];
       if (state === 'winter') { for (i = 0; i < 7; i++) { tx = 32 + (i - 3) * 6 + R() * 3; ty = top + 14 + R() * 14; stem(32 + (i - 3) * 2, tx, ty, brown); P(tx - 1, ty - 3, '#3b291c', 4, 3); } }
       else {
@@ -1637,6 +2216,27 @@ window.PlantPhotos = {
         P(tx, ty, '#f2f4ff', 1, 2); P(tx - 1, ty + 2, '#e4e8ff', 3, 2); // white tip, then rings of small pea flowers
         for (var j2 = 0; j2 < 7; j2++) { var y2 = ty + 4 + j2 * 3, w2 = j2 < 1 ? 2 : j2 < 3 ? 3 : 4, o2 = j2 % 2; for (var x2 = -w2; x2 <= w2; x2 += 2) { P(tx + x2 + (o2 ? 0 : 1) - 1, y2 + (Math.abs(x2) > 2 ? 1 : 0), any(['#3d52c6', '#5569e0', '#2f3fa3']), 2, 2); } P(tx + (o2 ? -1 : 1), y2, '#eef0ff', 1, 1); }
       }
+    } else if (k === 'crossvine' || k === 'passionflower') { // two more vines on the same trellis
+      var cv = k === 'crossvine'; for (i = 0; i < 4; i++) P(17 + i * 10, 3, '#9a7a54', 2, N - 5); for (i = 0; i < 6; i++) P(14, 7 + i * 10, '#86683f', 37, 2);
+      if (state === 'winter' && !cv) for (i = 0; i < 6; i++) stem(26 + i * 2.4, 18 + i * 5.6, 26 + R() * 18, brown, 1.2);
+      else {
+        G = cv ? (state === 'winter' || state === 'dry' ? ['#4b3f3a', '#6b4c48', '#5c6b44'] : ['#2c5a35', '#3f7746', '#6ba464']) : ['#35682f', '#4c8a40', '#7fb762'];
+        for (i = 0; i < 118; i++) { tx = 32 + (R() - 0.5) * 38; ty = 5 + Math.pow(R(), 0.9) * 52; if (R() < (ty > 44 ? 0.4 : 0)) continue; if (cv) { P(tx - 1, ty - 3, G[1], 2, 7); P(tx, ty - 3, G[2], 1, 5); P(tx + 2, ty - 1, G[0], 2, 5); } else { P(tx - 3, ty, G[1], 7, 2); P(tx - 1, ty - 3, G[2], 2, 5); P(tx - 2, ty + 1, G[0], 1, 2); P(tx + 2, ty + 1, G[0], 1, 2); } }
+        if (state === 'bloom') for (i = 0; i < (cv ? 20 : 11); i++) { tx = Math.round(32 + ((i * 0.618) % 1 - 0.5) * 36); ty = Math.round(8 + i / (cv ? 20 : 11) * 40 + R() * 4);
+          if (cv) { P(tx - 1, ty - 3, '#b8371f', 3, 4); P(tx - 2, ty + 1, '#d9512a', 5, 2); P(tx - 3, ty + 3, '#f0a53a', 7, 2); P(tx - 1, ty + 3, '#ffd873', 3, 2); }
+          else { P(tx - 4, ty - 1, '#a98bdc', 9, 3); P(tx - 1, ty - 4, '#a98bdc', 3, 9); P(tx - 3, ty - 3, '#c3adf0', 7, 7); P(tx - 2, ty - 2, '#6d3fa8', 5, 5); P(tx - 1, ty - 1, '#f3f0dc', 3, 3); P(tx, ty, '#7c9a4a', 1, 1); } }
+      }
+    } else if (k === 'indiangrass' || k === 'switchgrass') { // two tall grasses: gold plumes, or an airy haze
+      var ig = k === 'indiangrass'; G = state === 'winter' ? ['#9a6f3c', '#bd9155', '#d9b67c'] : state === 'dry' ? (ig ? ['#9a6a34', '#c08a48', '#dcb06c'] : ['#a88a34', '#cbab4a', '#e6cf7c']) : ig ? ['#47746a', '#639386', '#8fb8a4'] : ['#3f7548', '#5a9458', '#8abb74'];
+      for (i = 0; i < 52; i++) { spread = R() - 0.5; stem(32 + spread * 16, 32 + spread * (ig ? 48 : 40), 24 + Math.abs(spread) * 30 + R() * 14, blade(G), ig ? 1.8 : 1.5); }
+      if (state !== 'green') for (i = 0; i < (ig ? 9 : 13); i++) { var og = i - (ig ? 4 : 6); tx = 32 + og * (ig ? 4.8 : 3.4) + (R() - 0.5) * 2; ty = 3 + Math.abs(og) * 1.5 + R() * 5; stem(32 + og * 1.6, tx, ty, [G[0], G[1]], 1.4);
+        if (ig) for (var g1 = 0; g1 < 15; g1++) P(tx - (g1 > 2 ? 1 : 0) + (R() - 0.5), ty + g1, any(state === 'bloom' ? ['#c98a2e', '#e3ab48', '#f3cd7a'] : ['#b98d56', '#d6b27c']), g1 > 2 && g1 < 12 ? 3 : 1, 1);
+        else for (g1 = 0; g1 < 26; g1++) { var gy = R() * 20; P(tx + (R() - 0.5) * gy * 0.7, ty + gy, any(state === 'bloom' ? ['#b57f86', '#d3a3a0', '#e8c8b8'] : ['#dcc68c', '#efe0b0']), 1, 1); } }
+    } else if (k === 'coreopsis') { // thin branching stems under a cloud of small gold and maroon daisies
+      if (state === 'gone') return c; G = ['#41713a', '#5a8e4a', '#85b468'];
+      if (state === 'green') for (i = 0; i < 46; i++) { spread = R() - 0.5; stem(32 + spread * 12, 32 + spread * 44, N - 12 - R() * 10 + Math.abs(spread) * 8, blade(G), 1.8); }
+      else { for (i = 0; i < 26; i++) { spread = (i + 0.5) / 26 - 0.5; stem(32 + spread * 14, 32 + spread * 50, 14 + Math.abs(spread) * 22 + R() * 12, G, 1.4); } for (i = 0; i < 46; i++) leaf(32 + (R() - 0.5) * 34, N - 4 - R() * 26, R() < 0.5 ? -1 : 1, 4 + R() * 4, G);
+        for (i = 0; i < 26; i++) { a2 = i * 2.4; r2 = Math.sqrt((i + 0.5) / 26); tx = Math.round(32 + Math.cos(a2) * r2 * 27); ty = Math.round(21 + Math.sin(a2) * r2 * 14 + Math.abs(Math.cos(a2) * r2) * 6); P(tx - 3, ty, '#f3b61a', 7, 2); P(tx - 2, ty - 1, '#ffcf33', 5, 4); P(tx - 1, ty - 2, '#ffcf33', 3, 6); P(tx - 1, ty - 1, '#8c2318', 3, 3); P(tx, ty, '#4a140e', 1, 1); } }
     } else if (k === 'honeysuckle') { // a vine on a simple trellis
       for (i = 0; i < 4; i++) P(17 + i * 10, 3, '#9a7a54', 2, N - 5); for (i = 0; i < 6; i++) P(14, 7 + i * 10, '#86683f', 37, 2);
       G = ['#3b6b45', '#4f8a58', '#86b98a'];
@@ -1726,7 +2326,7 @@ window.PlantPhotos = {
     }
     x.putImageData(im, 0, 0); return c;
   }
-  g.YardPlants = { WALLS: WALLS, TREES: TREES, treeKind: treeKind, LIST: LIST, plain: plain, get: get, layout: layout, look: look, best: best, draw: draw };
+  g.YardPlants = { WALLS: WALLS, TREES: TREES, treeKind: treeKind, LIST: LIST, ALL: ALL, plain: plain, get: get, any: any, layout: layout, look: look, best: best, draw: draw, shape: function (k) { return TREE[k]; }, early: function (k) { return TREES.some(function (t) { return t.key === k && t.early; }); } };
 })(typeof window !== 'undefined' ? window : globalThis);
 // Where the yard is, and what that means for plants: hardiness zone, frost dates, rain, native region, soil. United States only.
 // Every lookup is a public service that a browser can ask directly. Each part can fail alone, and the page says which.
@@ -1856,7 +2456,7 @@ window.PlantPhotos = {
   // One sentence naming the plants known to be toxic if eaten. Silence about the rest isn't a promise that they're safe.
   function toxic(L) {
     var T = L.filter(function (p) { return p.tox; }); if (!T.length) return '';
-    return 'Toxic if eaten: ' + T.map(function (p) { return p.name + ' (' + (p.tox === 'both' ? 'people and pets' : p.tox) + ')'; }).join(', ') + '.';
+    return 'Toxic if eaten: ' + T.map(function (p) { return p.name + ' (' + (p.tox === 'both' ? 'people and pets' : p.tox === 'livestock' ? 'livestock, pets unknown' : p.tox) + ')'; }).join(', ') + '.';
   }
   function soilHere(place) { return place && (place.mySoil || place.soil && place.soil.kind) || ''; }
   // Reasons this plant could struggle here. inGround is false for pots and raised beds, which get their own soil.
@@ -1882,10 +2482,12 @@ window.PlantPhotos = {
   var TW = { yes: 'Native to North Texas', near: 'Native elsewhere in Texas' };
   if (!p) {
     document.title = 'Native plants';
-    M.innerHTML = '<p class="nav"><a href="yard-map.html">Back to the yard map</a></p><h1>Native plants</h1><p>The plants you can add to a bed in the yard map. "Adapted" means it isn\'t native where you are, but your zone and soil should suit it. More are on the way.</p><ul class="grid">' + D.map(function (x) { return '<li><a href="' + link(x.key) + '"><img loading="lazy" src="' + img(x.key, 1) + '" alt="' + F[x.key][0].alt + '"><strong>' + x.name + '</strong><small>' + x.needs + '. ' + where(x) + '.</small></a></li>'; }).join('') + '</ul>';
+    var G = [['flowers', 'Flowers', function (x) { return x.kind === 'flower' || x.kind === 'annual'; }], ['grasses', 'Grasses', function (x) { return x.grass; }], ['shrubs', 'Shrubs', function (x) { return x.kind === 'shrub'; }], ['vines', 'Vines', function (x) { return x.vine; }], ['trees', 'Trees', function (x) { return x.tree; }]];
+    M.innerHTML = '<p class="nav"><a href="yard-map.html">Back to the yard map</a></p><h1>Native plants</h1><p class="intro">Everything here is native to Texas. In the yard map, trees go in with the Tree tool and the rest go in beds. "Adapted" means a plant isn\'t native where you are, but your zone and soil should suit it.</p><p class="jump">' + G.map(function (g) { return '<a href="#' + g[0] + '">' + g[1] + ' (' + D.filter(g[2]).length + ')</a>'; }).join('') + '</p>' + G.map(function (g) { return '<h2 class="group" id="' + g[0] + '">' + g[1] + '</h2><ul class="grid">' + D.filter(g[2]).map(function (x) { return '<li><a href="' + link(x.key) + '"><img loading="lazy" src="' + img(x.key, 1) + '" alt="' + F[x.key][0].alt + '"><strong>' + x.name + '</strong><small>' + (x.tree ? 'About ' + x.tall + ' ft tall, ' + x.wide + ' ft wide. ' : '') + x.needs + '. ' + where(x) + '.</small></a></li>'; }).join('') + '</ul>'; }).join('');
+    if (location.hash) { var at = document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView(); }
     return;
   }
-  document.title = p.name + ', a native plant for Texas yards';
+  document.title = p.name + ', a native ' + (p.tree ? 'tree' : 'plant') + ' for Texas yards';
   function refs(t) { return t.replace(/\{([\d,]+)\}/g, function (_, n) { return '<sup>' + n.split(',').map(function (i) { return '<a href="#s' + i + '" aria-label="Source ' + i + '">' + i + '</a>'; }).join(', ') + '</sup>'; }); }
   function yours() { var L = window.YardPlace.doubts(p, place, true), n = window.YardPlace.native(p, place); if (!n.text && !L.length) return ''; return '<br><strong>For your yard:</strong> ' + (n.text ? n.text + (L.length ? ', but ' : '.') : '') + (L.length ? L.join(' and ') + '.' : ''); }
   function sec(h, body, cls) { return body ? '<section' + (cls ? ' class="' + cls + '"' : '') + '><h2>' + h + '</h2><div>' + body + '</div></section>' : ''; }
@@ -1893,25 +2495,33 @@ window.PlantPhotos = {
   function art(k, st) { return P.draw(k, st, 1).toDataURL(); }
   // the plant beside a person, to scale
   function scale() {
+    if (p.tree) return treeScale();
     var top = p.vine ? 12 : Math.max(6, Math.ceil(p.tall)), u = 170 / top, G = 182, s = '', i, st = top > 7 ? 2 : 1, h = 5.5 * u, w = h * 0.3, x = 46, sz = p.tall * u * 64 / 58;
     for (i = 0; i <= top; i += st) s += '<path d="M24 ' + (G - i * u) + 'h6" stroke="var(--muted)"/><text x="18" y="' + (G - i * u + 4) + '" text-anchor="end">' + i + '</text>';
     s += '<path d="M30 ' + (G - top * u) + 'V' + G + 'H300" fill="none" stroke="var(--muted)"/><g fill="var(--muted)" opacity="0.55" transform="translate(' + x + ' ' + (G - h) + ') scale(' + h / 100 + ')"><circle cx="16" cy="8" r="7.5"/><path d="M8 18h16q7 0 7 7v27q0 3 -3 3t-3 -3V29h-1.5v67q0 4 -4 4t-4 -4V58h-1v38q0 4 -4 4t-4 -4V29H7v23q0 3 -3 3t-3 -3V25q0 -7 7 -7z"/></g>';
     var n = p.vine ? 1 : 3, first = x + w + 16, step = Math.min(p.gap * u, (300 - first - sz) / Math.max(1, n - 1)); for (i = 0; i < n; i++) s += '<image href="' + P.draw(p.key, P.best(p.key), i).toDataURL() + '" x="' + (first + i * step) + '" y="' + (G - sz * 0.97) + '" width="' + sz + '" height="' + sz + '"/>';
-    if (p.vine) { var cx = first + sz / 2, ty = G - sz - 4; s += '<path d="M' + cx + ' ' + ty + 'v-22m-6 7l6 -7l6 7" fill="none" stroke="var(--muted)" stroke-width="2"/><text x="' + (cx + 14) + '" y="' + (ty - 8) + '">can climb to 20 ft</text>'; }
+    if (p.vine) { var cx = first + sz / 2, ty = G - sz - 4; s += '<path d="M' + cx + ' ' + ty + 'v-22m-6 7l6 -7l6 7" fill="none" stroke="var(--muted)" stroke-width="2"/><text x="' + (cx + 14) + '" y="' + (ty - 8) + '">can climb to ' + (p.climbs || 20) + ' ft</text>'; }
     return '<svg class="scale" viewBox="0 0 310 200" role="img" aria-label="' + p.name + ', about ' + Math.round(p.tall) + ' feet tall, beside a person five and a half feet tall"><text x="37" y="21">feet</text>' + s + '</svg>';
   }
-  var MO = 'JFMAMJJASOND'.split(''), year = '<div class="year" role="img" aria-label="' + MON(p.bloom[0]) + ' to ' + MON(p.bloom[1]) + '">' + MO.map(function (_, i) { return '<span' + (i + 1 >= p.bloom[0] && i + 1 <= p.bloom[1] ? ' style="background:' + (p.petal || p.color) + ';border-color:var(--muted)"' : '') + '></span>'; }).join('') + MO.map(function (m) { return '<b>' + m + '</b>'; }).join('') + '</div>';
+  function treeScale() { // feet up the side; the tree is stretched to its true width
+    var top = Math.ceil((p.tall + 1) / 10) * 10, G = 182, u = Math.min(170 / top, 236 / p.wide), st = top > 30 ? 10 : 5, s = '', i, h = 5.5 * u, T = P.shape(p.key), H = p.tall * u * 64 / (62 - T.cy + T.ry), W = p.wide * u * 64 / (2 * T.rx), cx = 60 + p.wide * u / 2;
+    for (i = 0; i <= top; i += st) s += '<path d="M24 ' + (G - i * u) + 'h6" stroke="var(--muted)"/><text x="18" y="' + (G - i * u + 4) + '" text-anchor="end">' + i + '</text>';
+    s += '<path d="M30 ' + (G - top * u) + 'V' + G + 'H300" fill="none" stroke="var(--muted)"/><image preserveAspectRatio="none" href="' + P.draw(p.key, P.best(p.key), 1).toDataURL() + '" x="' + (cx - W / 2) + '" y="' + (G - H * 0.97) + '" width="' + W + '" height="' + H + '"/><g fill="var(--text)" transform="translate(38 ' + (G - h) + ') scale(' + h / 100 + ')"><circle cx="16" cy="8" r="7.5"/><path d="M8 18h16q7 0 7 7v27q0 3 -3 3t-3 -3V29h-1.5v67q0 4 -4 4t-4 -4V58h-1v38q0 4 -4 4t-4 -4V29H7v23q0 3 -3 3t-3 -3V25q0 -7 7 -7z"/></g>';
+    return '<svg class="scale" viewBox="0 ' + (G - top * u - 26) + ' 310 ' + (top * u + 44) + '" role="img" aria-label="' + p.name + ', about ' + p.tall + ' feet tall and ' + p.wide + ' feet wide, beside a person five and a half feet tall"><text x="37" y="' + (G - top * u - 9) + '">feet</text>' + s + '</svg>';
+  }
+  var MO = 'JFMAMJJASOND'.split(''), year = '<div class="year" role="img" aria-label="' + MON(p.bloom[0]) + ' to ' + MON(p.bloom[1]) + '">' + MO.map(function (_, i) { return '<span' + (on(i + 1) ? ' style="background:' + (!p.bloomWord && p.petal || p.color) + ';border-color:var(--muted)"' : '') + '></span>'; }).join('') + MO.map(function (m) { return '<b>' + m + '</b>'; }).join('') + '</div>';
+  function on(m) { return p.bloom[0] <= p.bloom[1] ? m >= p.bloom[0] && m <= p.bloom[1] : m >= p.bloom[0] || m <= p.bloom[1]; } // berries can last past December
   function MON(n) { return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][n - 1]; }
-  var looks = '<div class="looks">' + [['Spring', 4], ['Summer', 7], ['Fall', 10], ['Winter', 1]].map(function (s) { var st = P.look(p.key, s[1]); return '<div><span>' + (st === 'gone' ? '' : '<img alt="" src="' + art(p.key, st) + '">') + '</span>' + s[0] + (st === 'gone' ? ' (gone)' : '') + '</div>'; }).join('') + '</div>';
+  var looks = '<div class="looks">' + [['Spring', P.early(p.key) ? 3 : 4], ['Summer', 7], ['Fall', 10], ['Winter', 1]].map(function (s) { var st = P.look(p.key, s[1]); return '<div><span>' + (st === 'gone' ? '' : '<img alt="" src="' + art(p.key, st) + '">') + '</span>' + s[0] + (st === 'gone' ? ' (gone)' : '') + '</div>'; }).join('') + '</div>';
   var ph = F[p.key], eats = p.eats ? '<p>Caterpillars that eat it:</p><ul class="eats">' + p.eats.map(function (e) { return '<li><strong>' + e[0] + '</strong>' + refs('{' + e[2] + '}') + (e[1] ? '<em>' + e[1] + '</em>' : '') + '</li>'; }).join('') + '</ul>' : '';
   M.innerHTML = '<p class="nav"><a href="yard-map.html">Back to the yard map</a><a href="plant.html">All plants</a></p>' +
-    '<div class="top"><img class="hero" src="' + img(p.key, 1) + '" alt="' + ph[0].alt + '"><div><h1>' + p.name + '</h1><p class="sci"><em>' + p.sci + '</em></p><p class="line">' + p.line + '</p><dl class="facts">' + [['Size', p.size], ['Sun', p.light], ['Water', p.water], ['Soil', p.soil], ['Lifespan', p.life]].map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl></div></div>' +
+    '<div class="top"><figure><img class="hero" src="' + img(p.key, 1) + '" alt="' + ph[0].alt + '">' + (ph[0].cap ? '<figcaption>' + ph[0].cap + '</figcaption>' : '') + '</figure><div><h1>' + p.name + '</h1><p class="sci"><em>' + p.sci + '</em></p><p class="line">' + p.line + '</p><dl class="facts">' + [['Size', p.size], ['Growth', p.grows], ['Space', p.room], ['Sun', p.light], ['Water', p.water], ['Soil', p.soil], ['Lifespan', p.life]].filter(function (f) { return f[1]; }).map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl></div></div>' +
     (p.warn ? '<p class="warn">' + refs(p.warn) + '</p>' : '') +
     '<div class="glance"><div><h2>How big it gets</h2>' + scale() + '</div><div><h2>' + (p.bloomWord || 'When it blooms') + '</h2>' + year + '<p>' + refs(p.when) + '</p></div><div><h2>Native to North Texas?</h2><p style="margin:0 0 20px">' + refs(p.native) + (place ? yours() : '') + '</p><h2>In your yard through the year</h2>' + looks + '</div></div>' +
     '<div class="deep">' + sec('Photos', '<div class="photos">' + ph.slice(1).map(function (f, i) { return '<figure><img loading="lazy" src="' + img(p.key, i + 2) + '" alt="' + f.alt + '"><figcaption>' + f.cap + '</figcaption></figure>'; }).join('') + '</div>') +
     sec('Who depends on it', eats + (p.wild || []).map(function (t) { return '<p>' + refs(t) + '</p>'; }).join('')) + sec('What growers know', list(p.notes)) + sec('Fun fact', p.fun ? '<p>' + refs(p.fun) + '</p>' : '') +
-    sec('What to plant with it', (p.pairNote ? '<p>' + refs(p.pairNote) + '</p>' : '') + '<p>' + (p.pairNote ? 'Our picks from this list:' : 'Our picks, based on what each one needs:') + '</p><ul class="pairs">' + p.pairs.map(function (r) { var o = P.get(r[0]); return '<li><a href="' + link(r[0]) + '"><img alt="" src="' + art(r[0], P.best(r[0])) + '"><span><strong>' + o.name + '</strong><small>' + r[1] + '</small></span></a></li>'; }).join('') + '</ul>') +
+    sec('What to plant with it', (p.pairNote ? '<p>' + refs(p.pairNote) + '</p>' : '') + '<p>' + (p.pairNote ? 'Our picks from this list:' : 'Our picks, based on what each one needs:') + '</p><ul class="pairs">' + p.pairs.map(function (r) { var o = P.any(r[0]); return '<li><a href="' + link(r[0]) + '"><img alt="" src="' + art(r[0], P.best(r[0])) + '"><span><strong>' + o.name + '</strong><small>' + r[1] + '</small></span></a></li>'; }).join('') + '</ul>') +
     sec('Where the sources disagree', list(p.differ)) +
-    sec('Sources', '<ol>' + p.src.map(function (s, i) { return '<li id="s' + (i + 1) + '"><a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a></li>'; }).join('') + '</ol><p>Size, sun, water, soil and zones come from these too.' + (p.warn ? '' : ' We haven\'t found a reliable source on whether it\'s safe for pets.') + '</p><p>Read more at the <a href="https://www.wildflower.org/plants/result.php?id_plant=' + p.wf + '" target="_blank" rel="noopener">Lady Bird Johnson Wildflower Center</a>.</p><p>Photos, cropped: ' + ph.map(function (f) { return '<a href="' + f.page + '" target="_blank" rel="noopener">' + (f.cap || 'main photo').replace(/^./, function (c) { return c.toLowerCase(); }) + '</a> by ' + f.who + ', ' + (f.lurl ? '<a href="' + f.lurl + '" target="_blank" rel="noopener">' + f.lic + '</a>' : f.lic); }).join('; ') + '.</p>', 'src') + '</div>';
+    sec('Sources', '<ol>' + p.src.map(function (s, i) { return '<li id="s' + (i + 1) + '"><a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a></li>'; }).join('') + '</ol><p>Size, sun, water, soil and zones come from these too.' + (p.warn ? '' : p.petsOk ? ' ' + refs(p.petsOk) : ' We haven\'t found a reliable source on whether it\'s safe for pets.') + '</p><p>Read more at the <a href="https://www.wildflower.org/plants/result.php?id_plant=' + p.wf + '" target="_blank" rel="noopener">Lady Bird Johnson Wildflower Center</a>.</p><p>Photos, cropped: ' + ph.map(function (f) { return '<a href="' + f.page + '" target="_blank" rel="noopener">' + (f.cap || 'main photo').replace(/^./, function (c) { return c.toLowerCase(); }) + '</a> by ' + f.who + ', ' + (f.lurl ? '<a href="' + f.lurl + '" target="_blank" rel="noopener">' + f.lic + '</a>' : f.lic); }).join('; ') + '.</p>', 'src') + '</div>';
 })();
 </script></body></html>
