@@ -102,14 +102,14 @@ h2 { font-size: 21px; line-height: 1.25; margin: 0 0 10px; } .glance { display: 
 </style></head><body><main id="main"></main>
 <script>
 // Plant facts. Each {1} points at that plant's src list. Every fact here was read on the page it cites; research/plants holds the drafts.
-// tall and gap (feet) size the plant in the yard; sun is the range of hours a day it accepts; bloom is Texas months.
+// tox: who it's known to be toxic to if eaten (people, pets or both), from its warn text. maybeTox: one weaker source calls it toxic, so "skip toxic" leaves it out. petal is the flower color when color is a berry or leaf. tall and gap (feet) size the plant in the yard; sun is the range of hours a day it accepts; bloom is Texas months.
 // ntx: yes = Blackland Prairie or Cross Timbers per the Native Plant Society of Texas, near = elsewhere in Texas.
 (function (g) {
   'use strict';
   var NP = 'https://www.npsot.org/posts/native-plant/', NC = 'https://plants.ces.ncsu.edu/plants/', T = 'Native Plant Society of Texas', N = 'NC State Extension';
   function two(np, nc) { return [[T, NP + np + '/'], [N, NC + (nc || np) + '/']]; }
   g.PlantData = [
-    { key: 'milkweed', name: 'Butterfly milkweed', sci: 'Asclepias tuberosa', kind: 'flower', color: '#f26a0f', tall: 1.8, gap: 1.5, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [5, 9], ntx: 'yes', wf: 'ASTU',
+    { key: 'milkweed', tox: 'both', name: 'Butterfly milkweed', sci: 'Asclepias tuberosa', kind: 'flower', color: '#f26a0f', tall: 1.8, gap: 1.5, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [5, 9], ntx: 'yes', wf: 'ASTU',
       line: 'A small, tough plant for a dry, sunny spot. Pick the place carefully, because it doesn\'t like being moved.',
       size: '1 to 2 ft tall and wide, sometimes 3 ft tall', light: 'Full sun to part shade', water: 'Low, and it handles drought', soil: 'Sand, loam or clay, as long as it drains', life: 'Comes back every year in zones 3 to 9',
       warn: '<strong>Milkweeds are toxic to dogs, cats and horses.</strong>{3} This one can also make people sick if they eat enough of it, and the sap can irritate skin and eyes, so wear gloves.{2}',
@@ -213,7 +213,7 @@ h2 { font-size: 21px; line-height: 1.25; margin: 0 0 10px; } .glance { display: 
       pairs: [['oats', 'a soft grass around it in the same shade']],
       differ: ['<strong>Size:</strong> 2 to 6 ft in Texas.{1} NC State says it can reach 10 ft.{2}'], src: two('malvaviscus-arboreus-var-drummondii') },
 
-    { key: 'bluebonnet', name: 'Texas bluebonnet', sci: 'Lupinus texensis', kind: 'annual', annual: true, color: '#3f56c4', tall: 1.3, gap: 1, sun: [6, 24], needs: 'Full sun', bloom: [3, 5], ntx: 'yes', wf: 'LUTE',
+    { key: 'bluebonnet', tox: 'both', name: 'Texas bluebonnet', sci: 'Lupinus texensis', kind: 'annual', annual: true, color: '#3f56c4', tall: 1.3, gap: 1, sun: [6, 24], needs: 'Full sun', bloom: [3, 5], ntx: 'yes', wf: 'LUTE',
       line: 'The state flower. Sow it in fall, water it lightly, and let winter do the rest.',
       size: '1 to 3 ft tall and wide', light: 'Full sun', water: 'Low. Too much can kill it', soil: 'Most soils that drain, not soggy clay', life: 'One season. It sprouts in fall, blooms in spring, then dies',
       warn: '<strong>The plants and seeds are toxic to people,</strong>{1} and Texas Parks and Wildlife says they can be toxic to animals too, especially the seeds.{2}',
@@ -232,9 +232,316 @@ h2 { font-size: 21px; line-height: 1.25; margin: 0 0 10px; } .glance { display: 
       eats: [['Spring azure', '', 1], ['Snowberry clearwing moth', '', 1]], wild: ['Hummingbirds pollinate it. Songbirds eat the red berries, and deer may eat the leaves.{2}'],
       notes: ['<strong>Give it something to climb.</strong> It twines, so it needs a trellis, arbor or fence. Without one it sprawls as a ground cover.{2}', '<strong>Prune after it flowers,</strong> not before.{2}', '<strong>Water it while it\'s young.</strong> It handles drought once it\'s established.{1}', '<strong>Keep the roots shaded.</strong> To head off powdery mildew, give it moving air and good drainage.{1}', '<strong>Not against the house if wildfire is a worry.</strong> NC State rates it highly flammable.{2}', '<strong>All leaves, no flowers?</strong> It flowers best in full sun, and high-nitrogen fertilizer gives you leaves instead of blooms.{2}'],
       pairs: [['turkscap', 'hummingbird flowers again in summer and fall, after this one stops']],
-      src: two('lonicera-sempervirens') }
+      src: two('lonicera-sempervirens') },
+{ key: 'beautyberry', name: 'American beautyberry', sci: 'Callicarpa americana', kind: 'shrub', color: '#a044b4', petal: '#f0bfd6', tall: 5, gap: 5, sun: [2, 24], needs: 'Sun to part shade', bloom: [5, 7], ntx: 'yes', wf: 'CAAM2',
+      line: 'A loose, arching shrub for the edge of the trees, with bright purple berries in fall.',
+      size: '4 to 6 ft tall and wide, sometimes 8 ft tall', light: 'Part shade, or full sun with enough water', water: 'Low to medium', soil: 'Clay, loam or sand, best where it\'s deep and moist but drains', life: 'Comes back every year in zones 7 to 10',
+      when: 'Small pink or white flowers from May to July.{1} The berries are the real show. They turn purple in August or September{3} and can last into early winter.{2}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      wild: ['More than 40 kinds of songbirds eat the berries, including robins and brown thrashers.{3} So do raccoons, foxes, opossums and squirrels.{2,3}', 'Butterflies use it too.{1}'],
+      notes: ['<strong>Give it room.</strong> The long, arching stems need space. The Native Plant Society only trims stray branches.{1}', '<strong>Need it smaller?</strong> Cut it back in late winter, even to a foot tall. It flowers and fruits on new growth, so you\'ll still get berries.{2}', '<strong>Plant more than one for a bigger show.</strong> They seem to make more fruit in company.{2}', '<strong>Water it through a long drought.</strong> It can drop its leaves and berries in a dry summer.{1}', '<strong>Deer love the leaves.</strong>{1}', '<strong>Skip the deep shade.</strong> It doesn\'t do well there.{2,3}'],
+      fun: 'Farmers once tucked the crushed leaves under horse and mule harnesses to keep mosquitoes away. USDA researchers later found two compounds in the leaves that repel them.{2,3}',
+      pairs: [['turkscap', 'red flowers in the same part shade while the berries form'], ['groundsel', 'yellow flowers at its feet in early spring'], ['coralberry', 'a second shrub with winter berries, for a bigger spot']],
+      differ: ['<strong>Height:</strong> 4 to 6 ft in Texas,{1} 5 to 8 ft from the USDA.{3} Clemson says it can reach 10.{4}', '<strong>Cold:</strong> Clemson says zones 7 to 11.{4} NC State says 6 to 10.{2}', '<strong>Deer:</strong> NC State lists it as deer resistant.{2} Texas calls it a favorite of theirs.{1}'],
+      src: two('callicarpa-americana').concat([['USDA fact sheet (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_caam2.pdf'], ['Clemson Extension', 'https://hgic.clemson.edu/factsheet/beautyberry/']]) },
+
+    { key: 'coralberry', tox: 'people', name: 'Coralberry', sci: 'Symphoricarpos orbiculatus', kind: 'shrub', color: '#c43d6b', petal: '#dfe8bd', tall: 4.5, gap: 3, sun: [0, 24], needs: 'Shade or sun', bloom: [4, 9], ntx: 'yes', wf: 'SYOR',
+      line: 'A tough thicket for shade or a slope, with pink-red berries most of the winter. It spreads, so don\'t squeeze it in.',
+      size: '4 to 6 ft tall in Texas, 2 to 5 ft elsewhere, and it spreads into a patch', light: 'Shade, part shade or sun', water: 'Low to medium', soil: 'Clay, loam, sand or rocky, if it drains', life: 'Comes back every year in zones 2 to 7, and in North Texas, where it\'s native',
+      warn: '<strong>The berries are mildly poisonous to people.</strong> They can cause vomiting and diarrhea.{2}',
+      when: 'Tiny greenish flowers from April to September.{1} They\'re easy to miss.{2} The berries are the show. They ripen in fall and last most of the winter.{3}', native: 'Yes, in the Blackland Prairie.{1} The Native Plant Society doesn\'t list it for the Cross Timbers.',
+      eats: [['Various moths', '', 2]],
+      wild: ['Bees, wasps and flies visit the flowers. Songbirds, ground birds and small mammals use it for food, cover and nesting.{2}'],
+      notes: ['<strong>It will travel.</strong> It spreads by runners and underground stems and makes a thicket.{1,2,3} Pull or dig out what you don\'t want.', '<strong>No berries?</strong> It may need a partner that isn\'t a clone of it.{2} Buy two that weren\'t grown as cuttings from the same shrub.', '<strong>Good on a slope.</strong> It holds soil in place.{1,2,3}', '<strong>Getting leggy?</strong> Cut it back in winter.{1}', '<strong>Bring some inside.</strong> The winter stems look good in arrangements while they\'re covered in berries.{3}'],
+      pairs: [['beautyberry', 'purple berries beside the pink-red ones'], ['turkscap', 'red flowers in the same shade, and it can hold its own']],
+      differ: ['<strong>Size:</strong> 4 to 6 ft tall and only 1 to 2 ft wide in Texas.{1} NC State says 2 to 4 ft tall and 3 to 6 wide,{2} and Missouri says up to 8 ft wide.{3} The narrow number may be for one plant before it spreads.', '<strong>Deer:</strong> NC State says they browse it heavily.{2} Missouri lists it as deer tolerant.{3}', '<strong>Heat:</strong> Missouri stops at zone 7.{3} It grows wild farther south than that in Texas.{1}'],
+      src: two('symphoricarpos-orbiculatus').concat([['Missouri Botanical Garden', 'https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=f730']]) },
+
+    { key: 'sumac', name: 'Aromatic sumac', sci: 'Rhus aromatica', kind: 'shrub', color: '#dcbf3a', tall: 7, gap: 5, sun: [0, 24], needs: 'Shade or sun', bloom: [4, 5], ntx: 'yes', wf: 'RHAR4',
+      line: 'An easy, spreading shrub for a dry bank or a wild corner, with red and orange leaves in fall.',
+      size: '6 to 12 ft tall in Texas, 2 to 8 ft elsewhere, and 4 to 10 ft wide', light: 'Sun, part shade or shade', water: 'Low', soil: 'Clay, loam, limestone, caliche or rocky, but not soggy', life: 'Comes back every year in zones 3 to 9',
+      when: 'Small yellow flowers in April and May,{1} before the leaves come out.{1,2,3} The leaves turn orange, red, purple and yellow in fall.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Red-banded hairstreak', '', 1]],
+      wild: ['The flowers are an early source of nectar.{1} Turkeys, robins, flickers and small mammals eat the berries,{2,3} and the thickets give them cover.{3}'],
+      notes: ['<strong>It makes a thicket.</strong> New stems come up from the roots. That\'s good on a slope. In a small bed, keep removing them.{1}', '<strong>Want berries?</strong> Only female plants make them,{1} so plant a few.', '<strong>Don\'t shear it.</strong> It has a soft natural shape and shouldn\'t be pruned hard.{1}', '<strong>Wear gloves.</strong> The Native Plant Society says touching it gives some people a rash.{1}', '<strong>Give small plants some distance.</strong> NC State lists it as a plant that can hold back its neighbors.{2}', '<strong>Got a walnut tree?</strong> This can grow near it.{2}'],
+      fun: 'Crush a leaf and it smells a little like lemon.{2}',
+      pairs: [['bluestem', 'copper grass beside the red leaves in fall'], ['aster', 'purple flowers while the leaves turn'], ['sedge', 'a low green edge where it\'s shady']],
+      differ: ['<strong>Height:</strong> 6 to 12 ft in Texas,{1} where the source counts a relative, <em>Rhus trilobata</em>, as the same plant. NC State says 2 to 6 ft.{2} The USDA says it seldom gets past 6 or 7.{3}', '<strong>Male and female:</strong> Texas says they\'re separate plants.{1} The USDA says both kinds of flowers grow on one plant,{3} and NC State says it can go either way.{2}', '<strong>Bloom:</strong> the USDA has it starting in March.{3}'],
+      src: two('rhus-aromatica').concat([['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_rhar4.pdf']]) },
+
+    { key: 'yaupon', tox: 'people', name: 'Dwarf yaupon', sci: 'Ilex vomitoria \'Nana\'', kind: 'shrub', color: '#4a7a4c', petal: '#eef0dc', tall: 3, gap: 4, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [4, 5], ntx: 'yes', wf: 'ILVO',
+      line: 'A tidy, rounded evergreen that holds a bed together in winter. Plant it for the leaves, not the berries.',
+      size: '2 to 5 ft tall, 3 to 6 ft wide', light: 'Full sun to part shade', water: 'Medium, and it handles drought', soil: 'Clay, loam or sand, as long as it drains', life: 'Evergreen in zones 7 to 9',
+      warn: '<strong>The berries can make people sick,</strong> with nausea, vomiting and diarrhea.{2,3} The ASPCA lists several other hollies as toxic to dogs, cats and horses.{6} It doesn\'t name yaupon, but it\'s safest to treat it the same way.',
+      when: 'Small white flowers in April and May.{1} Wild yaupon is known for its red berries, but this dwarf form rarely makes them.{2}', native: 'The wild plant is, in the Blackland Prairie.{1} This is a compact garden form that came from wild seedlings found in Louisiana.{2}',
+      eats: [['Henry\'s elfin', '', 1], ['Holly azure', '', 3]],
+      wild: ['Bees visit the flowers, including one that specializes in hollies.{2} The caterpillar records are for wild yaupon. We didn\'t find any for the dwarf form.'],
+      notes: ['<strong>Don\'t count on berries.</strong> Only female yaupons fruit, and they need a male nearby.{1,5} Even then, this one isn\'t a good choice if berries are what you want.{2} Look for a full-size female yaupon instead.', '<strong>Wet clay is what kills it.</strong> Heavy, soggy soil is the most common cause of death, often where construction packed the ground down.{4} Planting it a little high should help.', '<strong>Put the shears away.</strong> It makes a neat mound without them.{4} If you do need to prune, it can take it.{2}', '<strong>Remove suckers</strong> when they come up around the base.{5}', '<strong>Not against the house if wildfire is a worry.</strong> NC State rates it highly flammable.{2}', '<strong>Is it really a yaupon?</strong> Japanese holly looks almost the same. Its young twigs are green, and yaupon\'s are purplish or gray.{4}'],
+      fun: 'The USDA says yaupon is the only plant native to North America that has caffeine.{7}',
+      pairs: [['autumnsage', 'months of red flowers against the green'], ['muhly', 'a pink cloud beside it in October'], ['lyreleaf', 'low and blue in front of it in spring']],
+      differ: ['<strong>Size:</strong> Arkansas says about 2 ft tall and 4 to 5 wide.{4} NC State and Missouri say 3 to 5 ft tall.{2,5}', '<strong>Wet soil:</strong> the Native Plant Society says wild yaupon puts up with poor drainage.{1} Arkansas says good drainage is critical for the dwarf form.{4}', '<strong>Shade:</strong> wild yaupon grows in shade too.{1,3} The sources for the dwarf form say sun to part shade.{2,5}'],
+      src: two('ilex-vomitoria', 'ilex-vomitoria-dwarf').concat([['NC State Extension, wild yaupon', NC + 'ilex-vomitoria/'], ['University of Arkansas Extension', 'https://www.uaex.uada.edu/yard-garden/resource-library/plant-database/shrubs/dwarf-yaupon-holly.aspx'], ['Missouri Botanical Garden', 'https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=249167'], ['ASPCA Poison Control, holly', 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/holly'], ['USDA fact sheet (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_ilvo.pdf']]) },
+
+    { key: 'autumnsage', name: 'Autumn sage', sci: 'Salvia greggii', kind: 'shrub', color: '#d3263f', tall: 2.5, gap: 2.5, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [3, 11], ntx: 'near', wf: 'SAGR4',
+      line: 'A small, airy shrub that feeds hummingbirds from spring to fall.',
+      size: '2 to 3 ft tall and wide', light: 'Best in full sun, takes a little shade', water: 'Low', soil: 'Sandy, rocky or loam. It has to drain', life: 'Comes back every year in zones 7 to 9, and keeps its leaves where winters are mild',
+      when: 'Red flowers from March to November.{1} You can also find it in pink, white, salmon and purple.{3}', native: 'No. It\'s a Texas native from farther south and west, though it\'s popular in gardens across the state.{1}',
+      wild: ['Hummingbirds, bees and butterflies visit the flowers.{1} Birds eat the seeds.{2}'],
+      notes: ['<strong>Trim it twice a year.</strong> Take off a third to a half in early spring and again in late summer to keep it tidy.{3}', '<strong>Drainage comes first.</strong>{1,2,3} It comes from rocky slopes,{1} so in heavy clay, a raised bed or a slope should help.', '<strong>Keep it away from the path.</strong> The stems are brittle and don\'t hold up to foot traffic.{3}', '<strong>Plant in spring or early summer,</strong> and water in long hot, dry spells.{3}', '<strong>Deer mostly leave it alone.</strong>{2,4}', '<strong>It may need extra care here,</strong> because it\'s outside its natural range.{1}'],
+      pairs: [['zexmenia', 'orange-yellow daisies all summer in the same dry soil'], ['sage', 'blue spikes beside the red'], ['redyucca', 'another hummingbird plant, with a bold shape']], pairNote: 'A retired senior horticulturist from the Fort Worth Botanic Garden suggests it with zexmenia.{5}',
+      differ: ['<strong>Cold:</strong> Denton County\'s Master Gardeners say zones 7 to 9.{3} NC State says 6 to 9,{2} and Grayson County\'s say 5 to 9.{4}', '<strong>Sun:</strong> the Native Plant Society says full sun.{1} Denton and Grayson counties allow some shade.{3,4}'],
+      src: two('salvia-greggii').concat([['Denton County Master Gardeners, Texas A&M AgriLife (PDF)', 'https://www.dcmga.com/wp-content/uploads/docs/plant-facts-trees-shrubs/pf-autumn-sage.pdf'], ['Grayson County Master Gardeners, Texas A&M AgriLife', 'https://txmg.org/grayson/salvia-greggii/'], ['Steve Huddleston, Neil Sperry\'s Gardens', 'https://neilsperry.com/2025/10/zexmenia-shines-in-texas-landscapes-by-steve-huddleston/']]) },
+
+    { key: 'cenizo', name: 'Texas sage', sci: 'Leucophyllum frutescens', kind: 'shrub', color: '#b27cc9', tall: 6, gap: 5, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [3, 11], ntx: 'near', wf: 'LEFR3',
+      line: 'A silver shrub that bursts into purple after rain. It needs a dry spot, and wet clay can kill it.',
+      size: '5 to 8 ft tall, 4 to 5 ft wide', light: 'Best in full sun, takes part shade', water: 'Low. Too much can rot the roots', soil: 'Dry, rocky or limestone soil that drains fast', life: 'Comes back every year in zones 8 to 11, and keeps most of its silver leaves in winter',
+      when: 'Purple flowers in short bursts after rain, from spring to fall,{1} but mostly from summer on.{2,3}', native: 'No. It\'s a Texas native from farther south and west.{1}',
+      eats: [['Theona checkerspot', '', 1], ['Calleta silkmoth', '', 1]],
+      wild: ['Butterflies and other insects drink from the flowers.{1}'],
+      notes: ['<strong>Keep its feet dry.</strong> Wet roots lead to cotton root rot.{1,2} If your soil is heavy or it rains a lot, plant it in a raised bed.{2,3}', '<strong>Don\'t feed it, and don\'t overwater it.</strong>{1,2,3}', '<strong>Muggy weather is hard on it.</strong> Humidity and hot nights can be a problem.{2}', '<strong>Prune an older one to fill it out.</strong>{1} It can sprawl with age.{3} The flowers come on new growth.{2}', '<strong>Plant a few for a screen.</strong> The Native Plant Society suggests it in place of Japanese ligustrum.{1}'],
+      fun: 'It\'s also called barometer bush, because rain sets off the flowers.{3}',
+      pairs: [['redyucca', 'coral flower stalks against the silver'], ['acanthus', 'orange flowers in the same dry sun'], ['autumnsage', 'red flowers in front, with the same need for good drainage']],
+      differ: ['<strong>Size:</strong> 5 to 8 ft in Texas{1} and Missouri.{3} NC State says 6 to 12 ft tall and wide.{2}', '<strong>Clay:</strong> NC State lists clay if it drains well.{2} Missouri calls sharp drainage essential.{3}'],
+      src: two('leucophyllum-frutescens').concat([['Missouri Botanical Garden', 'https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=287024']]) },
+
+    { key: 'redyucca', name: 'Red yucca', sci: 'Hesperaloe parviflora', kind: 'shrub', color: '#e2585c', tall: 3, gap: 3, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [2, 7], ntx: 'near', wf: 'HEPA8',
+      line: 'A spiky evergreen clump with tall coral flowers that hummingbirds love. Good for a hot, dry spot.',
+      size: '2 to 4 ft tall, 2 to 3 ft wide, with flower stalks up to 6 ft', light: 'Best in full sun, takes part shade', water: 'Very low to low', soil: 'Sand, loam, limestone or rocky. It has to drain', life: 'Evergreen in zones 6 to 10',
+      when: 'Coral flowers on tall stalks from February to July.{1}', native: 'Not quite. The Native Plant Society maps it on the Edwards Plateau and in the Limestone Cut Plain, farther south and west, and says it\'s rare in the wild.{1}',
+      wild: ['Hummingbirds and moths visit the flowers.{1} Butterflies do too.{2}'],
+      notes: ['<strong>Heavy, damp soil can rot the roots.</strong>{2} In clay, a raised bed or a slope should help.', '<strong>Give it full sun for the most flowers.</strong> It lives in part shade but blooms less.{1}', '<strong>Set it back from the path.</strong> The leaves are stiff. Trim leaves and stalks that reach a sidewalk or patio.{1}', '<strong>Leave the old stalks if you can.</strong> You can cut them for a neater look, but wildlife uses them.{1}', '<strong>It may spread into a colony.</strong>{1}', '<strong>It does fine in a pot.</strong>{1,2}'],
+      fun: 'It isn\'t a yucca. It\'s in the asparagus family, in a group of its own.{1}',
+      pairs: [['cenizo', 'silver leaves behind the coral stalks'], ['autumnsage', 'keeps feeding hummingbirds after this stops'], ['muhly', 'soft pink plumes beside the spiky leaves in fall']],
+      differ: ['<strong>Bloom:</strong> February to July in Texas.{1} NC State says summer into fall where winters are cooler.{2}', '<strong>Deer:</strong> Texas says they eat the flowers and leave the leaves.{1} NC State says they browse it.{2}', '<strong>Size:</strong> NC State says 3 to 5 ft tall and 4 to 6 ft wide.{2}'],
+      src: two('hesperaloe-parviflora') },
+
+    { key: 'acanthus', name: 'Flame acanthus', sci: 'Anisacanthus quadrifidus var. wrightii', kind: 'shrub', color: '#ea5a24', tall: 4, gap: 3.5, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [6, 11], ntx: 'near', wf: 'ANQUW',
+      line: 'Orange flowers for hummingbirds from June into fall, even in clay. It can look dead in winter, so give it time in spring.',
+      size: '3 to 5 ft tall, 3 to 4 ft wide', light: 'Best in full sun, takes part shade', water: 'Low', soil: 'Clay, loam, sand, caliche or rocky, if it drains', life: 'Comes back every year in zones 7 to 10',
+      when: 'Orange to red flowers from June to November. Rain can set off more.{1}', native: 'No. It\'s a Texas native from the south and west, though it\'s popular in gardens all over the state.{1}',
+      eats: [['Janais patch', '', 1], ['Texas crescentspot', '', 1]],
+      wild: ['Hummingbirds and butterflies come to the flowers.{1,2}'],
+      notes: ['<strong>Don\'t dig it up in spring.</strong> As far north as Dallas, only the roots live through winter. It comes back from the ground.{1}', '<strong>Want it fuller?</strong> Cut it back by a third in early winter.{1}', '<strong>Clay is fine.</strong> It adapts to heavy clay and to poor, rocky soil.{2}', '<strong>Deer tend to avoid it.</strong>{2}', '<strong>It does well in a pot.</strong>{1,2}'],
+      pairs: [['cenizo', 'silver leaves next to the orange'], ['sage', 'blue spikes through the same months'], ['bluestem', 'keeps the bed standing when this dies back']],
+      differ: ['<strong>Bloom:</strong> June to November in Texas,{1} June to September in Missouri.{2}', '<strong>Pruning:</strong> Missouri says it doesn\'t need any, though you can cut it back hard every few years.{2}', '<strong>Sun:</strong> Missouri says full sun.{2} Texas allows part shade.{1}'],
+      src: [[T, NP + 'anisacanthus-quadrifidus-var-wrightii/'], ['Missouri Botanical Garden', 'https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=275348']] },
+
+    { key: 'pigeonberry', tox: 'people', name: 'Pigeonberry', sci: 'Rivina humilis', kind: 'flower', color: '#d8344a', petal: '#f3c6d6', tall: 1.3, gap: 1.5, sun: [0, 6], needs: 'Part shade to shade', bloom: [3, 10], ntx: 'yes', wf: 'RIHU2',
+      line: 'A low plant for shade that has flowers and red berries at the same time. Birds love it.',
+      size: '1 to 1.5 ft tall, 1 to 2 ft wide', light: 'Shade to part shade', water: 'Low to medium', soil: 'Clay, loam, sand or rocky, moist or dry', life: 'Comes back every year in zones 7 to 11',
+      warn: '<strong>The berries and leaves are toxic to people.</strong>{3,4} Keep small children away from the red berries. Our sources don\'t say how it affects pets, so play it safe with them too.',
+      when: 'Small pink and white flowers from spring to fall.{2,3} The red berries are the show, and they come along with the flowers for most of the season.{3}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Goodson\'s greenstreak', 'Cyanophrys goodsoni', 1]],
+      wild: ['Many kinds of birds eat the berries.{3} Bees and butterflies use the flowers.{1}'],
+      notes: ['<strong>It can spread fast.</strong>{1,2} It also drops seed, so expect some new plants.{3}', '<strong>It may vanish in a drought.</strong> It goes dormant and comes back when it rains.{3}', '<strong>Water weekly the first year</strong> if it doesn\'t rain. After that it needs very little.{3}', '<strong>Getting leggy?</strong> Give it a light trim.{1}', '<strong>It can be hard to find.</strong>{2}'],
+      pairs: [['turkscap', 'taller, with red flowers in the same shade'], ['sedge', 'fine green leaves around it, and some green in winter'], ['beautyberry', 'purple berries above the red']],
+      differ: ['<strong>Sun:</strong> Henderson County\'s Master Gardeners say to keep it out of full sun,{3} and Austin lists it for shade.{2} The Native Plant Society lists sun too, and says members grow it there without extra water.{1}', '<strong>Spreading:</strong> the Native Plant Society and Austin say it spreads fast.{1,2} Henderson County says it doesn\'t overdo it.{3}', '<strong>Bloom:</strong> the Native Plant Society says it can flower in any month if conditions are right.{1} A federal guide to Louisiana plants says March to October.{4}'],
+      src: [[T, NP + 'rivina-humilis/'], ['City of Austin Grow Green', 'https://www.austintexas.gov/department/grow-green/plant-guide/pigeonberry'], ['Henderson County Master Gardeners, Texas A&M AgriLife', 'https://txmg.org/hendersonmg/plant-library/pigeonberry/'], ['US Geological Survey, Plants of Louisiana', 'https://warcapps.usgs.gov/PlantID/Species/Details/1563']] },
+
+    { key: 'lyreleaf', name: 'Lyreleaf sage', sci: 'Salvia lyrata', kind: 'flower', color: '#8f86d0', tall: 1.5, gap: 1, sun: [0, 24], needs: 'Shade or sun', bloom: [3, 6], ntx: 'yes', wf: 'SALY2',
+      line: 'A flat ring of leaves with blue spring flowers. You can walk on it and even mow it.',
+      size: '1 to 2 ft tall in flower, 6 to 12 inches wide', light: 'Shade, part shade or sun', water: 'Low to medium', soil: 'Clay, loam, sand or rocky, moist or dry', life: 'Comes back every year in zones 5 to 8, and keeps its low leaves in winter',
+      when: 'Blue to purple flowers from March to June.{1}', native: 'Yes, in the Blackland Prairie.{1} The Native Plant Society doesn\'t list it for the Cross Timbers.',
+      wild: ['Bees, butterflies and hummingbirds visit the flowers.{1,3} Goldfinches eat the seeds.{2}'],
+      notes: ['<strong>It seeds itself around,</strong> most of all in moist spots. If you don\'t want more, cut off the faded flowers.{1}', '<strong>Try it where grass won\'t grow.</strong> It handles dry shade, mowing and some foot traffic.{1}', '<strong>It takes wet and dry.</strong> It can handle drought and the occasional flood.{1,2}', '<strong>Leave some dead stems.</strong> Native bees nest in them. Cut to 12 to 24 inches and let them stand.{2}', '<strong>Deer eat the flower stalks</strong> but tend to leave the low leaves.{2}'],
+      fun: 'The flower has a built-in lever. When a bee lands on the lower lip, it swings down and dusts the bee with pollen.{3}',
+      pairs: [['groundsel', 'yellow flowers at the same time in part shade'], ['sedge', 'fine leaves between the flat rosettes'], ['turkscap', 'takes over in summer when this is just leaves']],
+      differ: ['<strong>Winter:</strong> Texas and Florida say it\'s evergreen.{1,3} NC State says it drops its leaves.{2}', '<strong>Bloom:</strong> March to June in Texas,{1} April to May in North Carolina.{2} Florida says it often blooms again in fall.{3}'],
+      src: two('salvia-lyrata').concat([['University of Florida Extension, Escambia County', 'https://blogs.ifas.ufl.edu/escambiaco/2021/04/14/weekly-what-is-it-lyreleaf-sage/']]) },
+
+    { key: 'sedge', name: 'Cedar sedge', sci: 'Carex planostachys', kind: 'grass', grass: true, color: '#8c9a55', tall: 0.8, gap: 1.25, sun: [0, 6], needs: 'Part shade to shade', bloom: [3, 5], ntx: 'yes', wf: 'CAPL3',
+      line: 'A small, fine-leaved, grassy clump for dry shade, even under cedars.',
+      size: '6 to 12 inches tall, 1 to 2 ft wide', light: 'Part shade to shade', water: 'Low', soil: 'Clay, loam, limestone or caliche that drains', life: 'Comes back every year in North Texas, and stays mostly green in winter',
+      when: 'Small brown flower spikes from March to May.{1} The fine green leaves are what you\'ll notice.', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}', bloomWord: 'When it has flower spikes',
+      eats: [['Butterflies and moths', '', 1]],
+      wild: ['Grasshoppers, leafhoppers and beetles eat the leaves too.{1} The Native Plant Society doesn\'t say which butterflies and moths.'],
+      notes: ['<strong>It\'s a clump, not a lawn.</strong>{3} Plant several close together if you want to cover the ground. It can take a little foot traffic and a mow now and then.{1}', '<strong>Made for the spot under a cedar.</strong> It grows wild in the rich, loose soil under junipers.{1,3}', '<strong>Leave the dead stems through winter</strong> for insects. Cut them back in February, before it starts growing.{1}', '<strong>Already have it? Keep it.</strong> It\'s not widely sold.{3}', '<strong>Deer tend to leave it alone.</strong>{3}'],
+      pairs: [['pigeonberry', 'red berries over the green'], ['lyreleaf', 'blue flowers in spring in the same dry shade'], ['sumac', 'a tall shrub behind it for the same dry soil']], pairNote: 'San Antonio\'s water utility suggests cedar sage and horseherb with it, for a native ground cover.{3}',
+      differ: ['<strong>Height:</strong> the Native Plant Society\'s plant page says up to a foot,{1} but its guide to North Texas sedges says about 6 inches.{2}', '<strong>Winter:</strong> the Native Plant Society calls it semi-evergreen.{1} San Antonio calls it evergreen.{3}'],
+      src: [[T, NP + 'carex-planostachys/'], ['Native Plant Society of Texas, North Texas sedges', 'https://www.npsot.org/posts/hardy-and-humble-gems-of-north-texas-native-sedges/'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/cedar-sedge/']] },
+
+    { key: 'groundsel', tox: 'both', name: 'Golden groundsel', sci: 'Packera obovata', kind: 'flower', color: '#f3cb1d', tall: 1, gap: 1, sun: [0, 6], needs: 'Part shade to shade', bloom: [2, 6], ntx: 'yes', wf: 'PAOB6',
+      line: 'Bright yellow flowers in the shade as early as February, then a low green carpet. Skip it if you have small kids or a pet that chews plants.',
+      size: '3 to 18 inches tall in flower, 6 to 12 inches wide', light: 'Part shade to shade', water: 'Low to medium. It likes some moisture', soil: 'Clay, loam or limestone, rich and moist but drained', life: 'Comes back every year in zones 3 to 8, and keeps its low leaves in winter',
+      warn: '<strong>Toxic to people and animals if eaten.</strong>{4} The ASPCA lists ragworts as toxic to dogs, cats and horses,{3} and this is one of them.{2,4} NC State says a close relative can irritate skin.{5}',
+      when: 'Yellow daisies from February to June.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Northern metalmark', 'Calephelis borealis', 4], ['The gem moth', 'Orthonama obstipata', 4]],
+      wild: ['Bees, butterflies, flies and beetles visit the flowers.{1,4} The northern metalmark is rare or in decline everywhere it lives,{4} and that record comes from Missouri, so don\'t count on seeing one.'],
+      notes: ['<strong>It spreads.</strong> It fills in by runners{1} and by seed, and can make a big patch.{2} That\'s good under trees, but not in a small, tidy bed.', '<strong>Plant a group.</strong> The yellow shows best in a mass.{1}', '<strong>Cut the stalks after it blooms</strong> and enjoy the leaves.{2} Or leave the seed heads for wildlife.{1}', '<strong>Water it in summer.</strong> The leaves make a good ground cover as long as they get steady moisture.{2}', '<strong>Deer and rabbits tend to avoid it.</strong>{4}', '<strong>It can be hard to find,</strong> but the Native Plant Society says it\'s worth the hunt.{1}'],
+      pairs: [['beautyberry', 'arching branches over the green carpet'], ['lyreleaf', 'blue flowers beside the yellow in spring'], ['turkscap', 'red flowers in summer in the same shade']],
+      differ: ['<strong>Sun:</strong> part shade to shade in Texas.{1} Missouri says full sun to part shade, and that it blooms well in shade.{2}', '<strong>Bloom:</strong> February to June in Texas,{1} April to June in Missouri.{2}'],
+      src: [[T, NP + 'packera-obovata/'], ['Missouri Botanical Garden', 'https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=292089&isprofile=1&basic=packera+obovata'], ['ASPCA Poison Control, ragwort', 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/ragwort'], ['Missouri Department of Conservation', 'https://mdc.mo.gov/discover-nature/field-guide/ragworts-groundsels'], ['NC State Extension, golden ragwort', NC + 'packera-aurea/']] },
+{ key: 'mistflower', name: 'Gregg\'s mistflower', sci: 'Conoclinium dissectum', kind: 'flower', color: '#93a3e0', tall: 1.5, gap: 2, sun: [2, 24], needs: 'Sun to part shade', bloom: [3, 11], ntx: 'near', wf: 'COGR10',
+      line: 'Fluffy blue flowers that pull in butterflies, most of all in fall. It spreads fast, so don\'t squeeze it in.',
+      size: '1 to 2 ft tall, sometimes 3 ft, and it spreads into a patch', light: 'Full sun to part shade, more flowers in sun', water: 'Low to medium', soil: 'Clay, loam or sand, as long as it drains', life: 'Comes back every year in zones 7 to 10',
+      when: 'Purple-blue flowers from March to November,{1} with the best show in fall.{4} It may turn brown in winter.{4}', native: 'No. It\'s a Texas native from farther west and south, though it\'s popular in gardens across the state.{1}',
+      eats: [['Rawson\'s metalmark', '', 1]],
+      wild: ['Queens and monarchs are drawn to the flowers,{1} especially in fall.{4} Bees use them too.{1}'],
+      notes: ['<strong>It will travel.</strong> It spreads by underground stems{2} and can take over a bed.{4} Regular watering makes it spread harder.{5}', '<strong>It\'s easy to move.</strong> After the last frost, cut out a chunk with roots and plant it somewhere else.{4}', '<strong>Clip it back in early spring,</strong> to the ground or to green leaves.{4} Left alone, it gets leggy.{1}', '<strong>Soggy soil can rot the roots.</strong>{1} In heavy clay, a slope or a raised spot should help.', '<strong>Deer often eat it.</strong>{2}', '<strong>It may need extra care here,</strong> because it\'s outside its natural range.{1}'],
+      pairs: [['aster', 'purple daisies beside the blue in fall'], ['zexmenia', 'orange-yellow against the blue for months'], ['sideoats', 'an upright grass behind the patch']],
+      differ: ['<strong>Name:</strong> the Native Plant Society calls it <em>Conoclinium dissectum</em>.{1} NC State and Missouri call it <em>Conoclinium greggii</em>,{2,3} so you may see either on a label.', '<strong>Height:</strong> 1 to 2 ft from the Native Plant Society,{1} 2 to 3 ft in San Antonio.{5}', '<strong>Bloom:</strong> San Antonio says May to October.{5} NC State and Missouri say July to October.{2,3}'],
+      src: two('conoclinium-dissectum', 'conoclinium-greggii').concat([['Missouri Botanical Garden', 'https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=277414'], ['Central Texas Gardener', 'https://centraltexasgardener.org/resource/greggs-blue-mist-flower/'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/gregg-mistflower/']]) },
+
+    { key: 'frogfruit', maybeTox: true, name: 'Frogfruit', sci: 'Phyla nodiflora', kind: 'flower', color: '#dccbe8', tall: 0.4, gap: 2, sun: [2, 24], needs: 'Sun to part shade', bloom: [3, 11], ntx: 'yes', wf: 'PHNO2',
+      line: 'A flat green mat with tiny flowers that takes some foot traffic and mowing. It spreads fast, so give it an area to fill, not a small bed.',
+      size: '3 to 6 inches tall, 2 to 4 ft wide, and wider as it runs', light: 'Full sun to part shade', water: 'Low to medium', soil: 'Clay, loam, sand or limestone, wet or dry', life: 'Comes back every year in zones 7 to 11',
+      when: 'Tiny white and purple flowers from March to November. It can stay green through a warm winter, and goes dormant in a cold one.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Phaon crescent', '', 1], ['Buckeye', '', 1], ['White peacock', '', 1]],
+      wild: ['Bees, small butterflies and flower flies feed at the flowers.{5}'],
+      notes: ['<strong>It will travel.</strong> It spreads by runners{1} that root as they go.{2,3} San Antonio\'s water utility says it spreads by seed too.{4}', '<strong>Have small kids or pets?</strong> A Houston nursery says parts of it are toxic to people and animals.{6} We didn\'t find a stronger source either way, so play it safe.', '<strong>Tired of lawn?</strong> It works in place of grass{3,5} or mixed in with it.{3,4}', '<strong>Mow it high, if you mow at all.</strong> Florida says 4 inches or higher.{3} Skip it while the flowers are open.{1}', '<strong>Good in a low spot.</strong> It handles both drought and flooding,{1,2} and San Antonio suggests it for the floor of a rain garden.{4}', '<strong>Looks dead?</strong> It can go dormant in winter or in a drought. It comes back with steady warm weather.{3}'],
+      pairs: [['turkscap', 'tall enough to stay above the mat, in sun or part shade'], ['penstemon', 'purple spring spikes for the same damp spot']],
+      differ: ['<strong>Height:</strong> 3 to 6 inches from NC State.{2} Florida and San Antonio say 6 to 12.{3,4}', '<strong>Foot traffic:</strong> Florida says it holds up to frequent traffic.{3} Missouri says low to moderate.{5}', '<strong>Cold:</strong> NC State says zones 7 to 11.{2} Florida and Missouri start at zone 8.{3,5}', '<strong>Width:</strong> 2 to 4 ft in Texas,{1} 1 to 2 ft in North Carolina.{2} Florida says one plant can run 8 to 10 ft.{3}'],
+      src: two('phyla-nodiflora').concat([['University of Florida Extension', 'https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/frogfruit/'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/frogfruit/'], ['Missouri Botanical Garden', 'https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=456898'], ['Buchanan\'s Native Plants, a Houston nursery', 'https://buchanansplants.com/plant-library/texas-native-perennials/texas-frogfruit/']]) },
+
+    { key: 'penstemon', name: 'Gulf Coast penstemon', sci: 'Penstemon tenuis', kind: 'flower', color: '#9a74c6', tall: 1.4, gap: 1, sun: [2, 24], needs: 'Sun to part shade', bloom: [3, 6], ntx: 'near', wf: 'PETE3',
+      line: 'Purple bells in spring for a spot that stays damp. It reseeds freely, so expect more next year.',
+      size: '1 to 2 ft tall, 6 to 18 inches wide', light: 'Full sun to part shade', water: 'Medium', soil: 'Clay, loam or sand, and it puts up with poor drainage', life: 'Comes back every year in zones 7 to 9',
+      when: 'Purple flowers from March to June, and sometimes again in fall.{1}', native: 'No. It\'s a Texas native from the prairies and marshes of the Gulf Coast, and it\'s fairly rare in the wild.{1}',
+      wild: ['Bees, butterflies and hummingbirds visit the flowers.{1,2} Wildlife eats the seeds if you leave the stalks up.{1}'],
+      notes: ['<strong>It seeds itself around.</strong>{3} One Master Gardener page calls it aggressive.{4} Pull the seedlings you don\'t want.', '<strong>Want more of it?</strong> Leave the seed on the stalks.{1}', '<strong>Good for a rain garden.</strong>{4} In the wild it grows in coastal prairies and marshes.{1,3}', '<strong>Keep watering after it blooms.</strong> With water, it may make a thick green mat in summer.{1}', '<strong>Cut some for a vase.</strong>{1,3}', '<strong>It may need extra care here,</strong> because it\'s outside its natural range.{1}'],
+      pairs: [['groundsel', 'yellow flowers at the same time in part shade'], ['turkscap', 'red flowers in summer, after this one finishes'], ['frogfruit', 'a low mat for the same damp spot']],
+      differ: ['<strong>Cold:</strong> the Grayson County Master Gardeners have two pages on it. One says zones 7 to 9{2} and the other says 9 to 11.{4} Fine Gardening says 7 to 10.{3}', '<strong>Drainage:</strong> one Grayson County page asks for soil that drains.{2} The Native Plant Society and Fine Gardening say it takes poor drainage.{1,3}', '<strong>Height:</strong> 1 to 1.5 ft from the Native Plant Society,{1} 1.5 to 2 ft in Grayson County.{2}'],
+      src: [[T, NP + 'penstemon-tenuis/'], ['Grayson County Master Gardeners, Texas A&M AgriLife', 'https://txmg.org/grayson/gulf-coast-penstemon/'], ['Karen Beaty, Fine Gardening', 'https://www.finegardening.com/article/penstemons-thrive-southern-plains'], ['Grayson County Master Gardeners, Brazos penstemon', 'https://txmg.org/grayson/screenshot-2024-03-28-at-5-49-58-pm/']] },
+
+    { key: 'cedarsage', name: 'Cedar sage', sci: 'Salvia roemeriana', kind: 'flower', color: '#cf2b2d', tall: 1.5, gap: 1.25, sun: [0, 6], needs: 'Part shade to shade', bloom: [3, 8], ntx: 'near', wf: 'SARO3',
+      line: 'Bright red flowers for dry shade, even under cedars. Each plant can be short-lived, but it reseeds, sometimes a lot.',
+      size: '1 to 2 ft tall and wide', light: 'Part shade to shade', water: 'Very low to low', soil: 'Clay, loam, sand or rocky, as long as it drains', life: 'Comes back in zones 7 to 10. Each plant can be short-lived, but it reseeds',
+      when: 'Red flowers from March to August,{1} with the most in March. In winter it tends to die back to a low ring of leaves.{3}', native: 'No. It\'s a Texas native from the Hill Country and farther west.{3}',
+      wild: ['Hummingbirds and some butterflies visit the flowers.{3} Goldfinches and purple finches eat the seeds.{2}'],
+      notes: ['<strong>Go light on the mulch.</strong> Too much mulch, too much water or poor drainage can rot the crown.{1} It also needs bare ground to reseed well.{4}', '<strong>Clear fallen leaves off the bed</strong> so the seedlings can grow.{1}', '<strong>Expect seedlings.</strong> It can spread quickly by seed, but they\'re easy to spot and pull.{2}', '<strong>Want it somewhere else?</strong> Take the seed heads after it flowers and scatter them there.{5}', '<strong>Made for the spot under a cedar.</strong> It grows wild in the fine litter under junipers.{1,3}'],
+      fun: 'Some of its flower buds never open, and they still make good seed.{2}',
+      pairs: [['sedge', 'fine green leaves in the same dry shade'], ['lyreleaf', 'blue flowers beside the red in spring'], ['pigeonberry', 'red berries for months in the same shade']], pairNote: 'San Antonio\'s water utility suggests it with cedar sedge and horseherb, for a native ground cover.{6}',
+      differ: ['<strong>Sun:</strong> the Native Plant Society says part shade,{1} and Texas Parks and Wildlife\'s magazine says shade for at least half the day.{3} NC State says it blooms best in full sun or part shade.{2}', '<strong>Lifespan:</strong> NC State says it\'s short-lived and often grown as an annual.{2} The Texas sources just call it a perennial.{1,3}'],
+      src: two('salvia-roemeriana').concat([['Texas Parks and Wildlife magazine, June 2015', 'https://tpwmagazine.com/archive/2015/jun/scout3_florafact_cedarsage'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/cedar-sage/'], ['City of Austin', 'https://www.austintexas.gov/watershed-protection/plant-guide/sage-cedar'], ['Garden Style San Antonio, cedar sedge', 'https://www.gardenstylesanantonio.com/plants/cedar-sedge/']]) },
+
+    { key: 'winecup', name: 'Winecup', sci: 'Callirhoe involucrata', kind: 'flower', color: '#b51a62', tall: 0.8, gap: 2.5, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [3, 6], ntx: 'yes', wf: 'CAIN2',
+      line: 'Magenta cups on long, trailing stems in spring. It needs good drainage, and it often disappears in summer.',
+      size: '6 to 12 inches tall, 2 to 3 ft wide', light: 'Full sun to part shade', water: 'Medium, though it handles drought', soil: 'Clay, loam, sand or gravel, as long as it drains', life: 'Comes back every year in zones 4 to 8, and can keep some low leaves in winter',
+      when: 'Magenta flowers from March to June,{3} and in other months if conditions are right.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Gray hairstreak', '', 1], ['Painted lady', '', 1]],
+      wild: ['Bees and butterflies use the flowers.{1} Rabbits like the leaves.{4}'],
+      notes: ['<strong>Gone in summer? It may not be dead.</strong> It goes dormant without extra water.{1,3}', '<strong>Plant it once.</strong> Its long taproot makes it hard to move.{2,4,5}', '<strong>Wet winters are the danger.</strong> It\'s sensitive to soggy roots,{3} and the crown can rot.{2} In heavy clay, a slope or a raised spot should help.', '<strong>Let it wander.</strong> It weaves between other plants without smothering them,{4} and looks good spilling over a wall.{2,4,5}', '<strong>Cut it back in winter</strong> to the low ring of leaves.{1,3}', '<strong>It can seed itself around.</strong>{2,5}', '<strong>Rust can show up in a wet season.</strong>{1}'],
+      fun: 'The flowers close every evening and open again in the morning. Once they\'re pollinated, they stay shut.{1,4}',
+      pairs: [['sideoats', 'a short grass for it to weave through'], ['fournerve', 'yellow beside the magenta'], ['sage', 'keeps the color going after this goes dormant']], pairNote: 'University of Wisconsin Extension suggests planting it among short grasses.{4}',
+      differ: ['<strong>Bloom:</strong> March to June in San Antonio,{3} May to August in Missouri.{5}', '<strong>Sun:</strong> NC State and Missouri say full sun.{2,5} The Texas sources allow part shade.{1,3}', '<strong>Winter:</strong> the Texas sources say it keeps some leaves.{1,3} Wisconsin says it dies back completely.{4}'],
+      src: two('callirhoe-involucrata').concat([['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/perennial-winecup/'], ['University of Wisconsin Extension', 'https://hort.extension.wisc.edu/articles/winecups-callirhoe-involucrata/'], ['Missouri Botanical Garden', 'https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=282616']]) },
+
+    { key: 'rockrose', name: 'Rock rose', sci: 'Pavonia lasiopetala', kind: 'shrub', color: '#e27398', tall: 3, gap: 3, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [4, 11], ntx: 'near', wf: 'PALA13',
+      line: 'A small, loose shrub with pink flowers like a tiny hibiscus. Each one lasts only a few years, but it reseeds.',
+      size: '2 to 4 ft tall, 3 to 4 ft wide', light: 'Full sun to part shade', water: 'Low', soil: 'Clay, loam, sand or caliche, if it drains', life: 'Comes back in zones 8 to 11, often for just 3 to 6 years',
+      when: 'Rose-pink flowers from April to November.{1} In high heat they open in the morning and close by early afternoon.{2}', native: 'No. It\'s a Texas native from the Edwards Plateau{1} and farther south and west.{3}',
+      wild: ['Bees, butterflies and hummingbirds visit the flowers.{2} Birds and small mammals eat the seeds and use it for cover.{3}'],
+      notes: ['<strong>Leave a few seedlings.</strong> It\'s short-lived, but it reseeds easily and replaces itself.{2,4,5}', '<strong>Expect some mildew.</strong> It\'s hard to avoid.{1,2} It\'s worse in shade,{6} and more sun sometimes clears it up.{1,2}', '<strong>Cut it back by a third in late winter.</strong>{6} Light trims after that keep it from getting leggy.{1,5}', '<strong>Water it through its first growing season</strong> so it grows deep roots.{2} After that it handles drought, though it blooms better with some water.{4}'],
+      pairs: [['sage', 'blue spikes beside the pink'], ['zexmenia', 'a lower orange-yellow mound in front'], ['bluestem', 'keeps the bed standing when this drops its leaves']],
+      differ: ['<strong>Bloom:</strong> April to November from the Native Plant Society,{1} May to September from San Antonio and Neil Sperry.{4,5} Austin says very few flowers after spring.{6}', '<strong>Deer:</strong> Henderson County and San Antonio call it deer resistant.{2,5} The USDA says deer browse it.{3}', '<strong>Winter:</strong> the Native Plant Society says it drops its leaves.{1} Neil Sperry says it keeps some in South Texas and loses them where it\'s colder.{4}'],
+      src: [[T, NP + 'pavonia-lasiopetala/'], ['Henderson County Master Gardeners, Texas A&M AgriLife', 'https://txmg.org/hendersonmg/plant-library/rock-rose-texas/'], ['USDA fact sheet (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_pala13.pdf'], ['Neil Sperry\'s Gardens', 'https://neilsperry.com/2022/07/rock-rose-pavonia-native-and-nice/'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/rock-rose/'], ['City of Austin', 'https://www.austintexas.gov/watershed-protection/plant-guide/rock-rose']] },
+
+    { key: 'blackfoot', name: 'Blackfoot daisy', sci: 'Melampodium leucanthum', kind: 'flower', color: '#f5f2e8', tall: 0.9, gap: 1.5, sun: [6, 24], needs: 'Full sun', bloom: [3, 11], ntx: 'yes', wf: 'MELE2',
+      line: 'A low mound of small white daisies for a hot, gravelly spot. In heavy clay it may not last long.',
+      size: '6 to 18 inches tall, 1 to 2 ft wide', light: 'Full sun', water: 'Low', soil: 'Sandy, rocky or limestone. It has to drain', life: 'Comes back every year in zones 4 to 11, but not for long in wet or heavy soil',
+      when: 'White daisies with yellow centers from March to November.{1}', native: 'Yes, in the Cross Timbers.{1} The Native Plant Society doesn\'t list it for the Blackland Prairie.',
+      wild: ['Bees and butterflies visit the flowers,{1} and birds eat the seeds.{1,2}'],
+      notes: ['<strong>Clay is the problem.</strong> In San Antonio\'s clay it can be extremely short-lived.{3} A raised bed with gritty soil should help.', '<strong>Don\'t spoil it.</strong> It doesn\'t like fertilizer or wet feet.{1} Rich soil and extra water can mean more flowers but a shorter life.{2,4}', '<strong>It can be tricky to get started.</strong> After that, rain is usually enough.{1}', '<strong>Cut it back by half in late winter</strong> to keep it compact.{2,4}', '<strong>You don\'t have to snip off old flowers.</strong> It keeps blooming anyway. Snip them if you don\'t want seedlings.{2}', '<strong>Muggy weather can bring mildew.</strong>{2}'],
+      fun: 'Lean in close. The flowers smell like honey.{1}',
+      pairs: [['fournerve', 'yellow daisies the same size, with the same need for good drainage'], ['redyucca', 'tall coral stalks behind the low white mound'], ['autumnsage', 'red flowers behind it in the same dry soil']],
+      differ: ['<strong>Sun:</strong> the Native Plant Society and NC State say full sun.{1,2} Santa Fe says it grows in part shade in the wild too.{4}', '<strong>Width:</strong> up to 2 ft from the Native Plant Society and NC State,{1,2} up to 3 ft in San Antonio.{3}'],
+      src: two('melampodium-leucanthum').concat([['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/blackfoot-daisy/'], ['Santa Fe Botanical Garden', 'https://santafebotanicalgarden.gardenexplorer.org/taxon-497.aspx']]) },
+
+    { key: 'fournerve', name: 'Four-nerve daisy', sci: 'Tetraneuris scaposa', kind: 'flower', color: '#f4c622', tall: 0.8, gap: 1, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [3, 10], ntx: 'yes', wf: 'TESC2',
+      line: 'A neat silver-green tuft with yellow daisies on bare stalks. Give it a dry spot and don\'t overwater it.',
+      size: '6 to 12 inches tall and wide', light: 'Best in full sun, takes a bit of shade', water: 'Very low to low', soil: 'Clay, sand, limestone or rocky. It has to drain', life: 'Comes back every year in zones 4 to 10, and keeps most of its leaves in winter',
+      when: 'Yellow daisies from March to October,{3} and all year in some places.{1} Denton County lists May and June, then September and October.{2}', native: 'Yes, in the Cross Timbers.{1} The Native Plant Society doesn\'t list it for the Blackland Prairie.',
+      wild: ['Butterflies{3} and other nectar insects{1} visit the flowers.'],
+      notes: ['<strong>Water it until it settles in,</strong>{2} then back off. Too much water makes it leggy.{1}', '<strong>It can take our alkaline soil.</strong> Denton County says it grows well in some of the more alkaline soils in North Texas.{2} In heavy clay, a slope or a raised spot should help it drain.', '<strong>Snip off the old flower stalks</strong> to keep it neat.{4}', '<strong>Deer mostly leave it alone.</strong>{2,3}', '<strong>It does well in a pot</strong> or a hanging basket.{1}', '<strong>Have sheep or other livestock?</strong> It\'s sometimes called bitterweed.{1,2} Some other plants with that name are toxic to livestock, sheep most of all.{5} We didn\'t find a good source on whether this one is.'],
+      fun: 'Look closely at a petal. Each one has four purple veins, just like the name says.{2}',
+      pairs: [['blackfoot', 'white daisies the same size in the same dry soil'], ['winecup', 'magenta trailing around it in spring'], ['sage', 'blue spikes behind the yellow']],
+      differ: ['<strong>Bloom:</strong> the Native Plant Society says any month,{1} San Antonio says March to October,{3} and Denton County says late spring and again in fall.{2}', '<strong>Winter:</strong> the Native Plant Society calls it semi-evergreen.{1} Denton County and Austin call it evergreen.{2,4}'],
+      src: [[T, NP + 'tetraneuris-scaposa/'], ['Denton County Master Gardeners, Texas A&M AgriLife (PDF)', 'https://www.dcmga.com/wp-content/uploads/docs/plant-facts-flowering-plants/pf-four-nerve-daisy.pdf'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/four-nerve-daisy/'], ['City of Austin', 'https://www.austintexas.gov/watershed-protection/plant-guide/hymenoxys-four-nerve-daisy'], ['New Mexico State University, bitterweed', 'https://navajorange.nmsu.edu/detail.php?id=220']] },
+
+    { key: 'sideoats', name: 'Sideoats grama', sci: 'Bouteloua curtipendula', kind: 'grass', grass: true, color: '#b58a5e', tall: 2.3, gap: 1.5, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [6, 11], ntx: 'yes', wf: 'BOCU',
+      line: 'The state grass of Texas. It\'s easy, handles drought, and stays short in spring, so it mixes well with wildflowers.',
+      size: '1 to 3 ft tall, 1 to 2 ft wide', light: 'Full sun, takes part shade', water: 'Low to medium', soil: 'Clay, loam, sand or limestone, if it drains', life: 'Comes back every year in zones 4 to 9',
+      when: 'Seed heads from June to November. The leaves turn tan in fall, and sometimes purple or red.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}', bloomWord: 'When it has seed heads',
+      eats: [['Dotted skipper', '', 1], ['Green skipper', '', 1], ['Range caterpillar moth', '', 1], ['Veined ctenucha', 'Ctenucha venosa', 1]],
+      wild: ['Birds use it for seeds and nesting material.{1} Wild turkeys eat the seeds too.{3}'],
+      notes: ['<strong>Cut it back in late winter,</strong> before new growth starts. Austin and San Antonio say to leave about 6 inches.{4,5}', '<strong>It\'s easy from seed.</strong>{1,5} It may also seed itself around.{2}', '<strong>Good in a wildflower patch.</strong> It stays short in spring.{4}', '<strong>Heavy, packed clay isn\'t its favorite.</strong> It grows in most soils, but does worst in dense clay and loose sand.{3}', '<strong>You can mow it.</strong> Missouri says it can be grown as turf and kept at 2 to 4 inches.{2}', '<strong>Got a black walnut tree?</strong> Many plants struggle near one. Missouri says this one tolerates it.{2}'],
+      fun: 'The name comes from the seed heads. They look like oats, and they all hang from one side of the stem.{2,3}',
+      pairs: [['bluestem', 'a taller grass it grows with in the wild'], ['winecup', 'magenta flowers weaving through it in spring'], ['indianblanket', 'red and yellow flowers in early summer']], pairNote: 'San Antonio\'s water utility says it\'s often found with little bluestem, and calls it a good addition to a wildflower mix.{4}',
+      differ: ['<strong>Clay:</strong> Missouri says it takes heavy clay.{2} The USDA says dense clay is one of its worst soils.{3}', '<strong>Native range:</strong> Austin\'s plant list says it isn\'t native to the Blackland Prairie.{5} The Native Plant Society lists it there.{1}', '<strong>Sun:</strong> Missouri says full sun.{2} The Texas sources allow part shade.{1,4,5}', '<strong>Bloom:</strong> June to November in Texas,{1} July to August in Missouri.{2}'],
+      src: [[T, NP + 'bouteloua-curtipendula/'], ['Missouri Botanical Garden', 'https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=g730'], ['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_bocu.pdf'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/sideoats-grama/'], ['City of Austin', 'https://www.austintexas.gov/watershed-protection/plant-guide/sideoats-grama']] },
+
+    { key: 'lindheimer', name: 'Lindheimer muhly', sci: 'Muhlenbergia lindheimeri', kind: 'grass', grass: true, color: '#c8c2cb', tall: 4.5, gap: 3.5, sun: [6, 24], needs: 'Full sun', bloom: [8, 11], ntx: 'yes', wf: 'MULI',
+      line: 'A big fountain of blue-green grass with silvery plumes. It\'s large enough to work as a screen.',
+      size: '3 to 6 ft tall, 3 to 4 ft wide', light: 'Full sun', water: 'Medium, though it handles drought', soil: 'Clay, loam, sand or limestone, if it drains', life: 'Comes back every year in zones 6 to 9, and keeps its leaves standing in winter',
+      when: 'Silvery plumes in late summer and fall,{3,4} though they can start as early as May.{1,2}', native: 'Yes, in the Blackland Prairie.{1} The Native Plant Society doesn\'t list it for the Cross Timbers.', bloomWord: 'When it has plumes',
+      wild: ['Birds eat the seeds, and the leaves give wildlife nesting material.{1,2}'],
+      notes: ['<strong>Don\'t cut it to the ground.</strong> It\'s slow to recover.{1,3} Leave it standing through winter,{1} then snap off the dead parts and comb it out with a rake.{2,3}', '<strong>Flopping over?</strong> Too much shade, too much water or rich soil will do that.{2}', '<strong>Plant a few for a screen.</strong>{1,2,3} The Native Plant Society suggests it in place of pampas grass, which isn\'t native.{1}', '<strong>Wet, packed soil can rot the roots.</strong>{2} In heavy clay, planting it a little high should help.', '<strong>Deer mostly leave it alone.</strong>{2,3}'],
+      pairs: [['zexmenia', 'an orange-yellow mound at its feet'], ['aster', 'purple flowers in front of the plumes'], ['sunflower', 'tall yellow flowers in the same season']], pairNote: 'A retired senior horticulturist from the Fort Worth Botanic Garden suggests it with zexmenia.{5}',
+      differ: ['<strong>Cutting back:</strong> Austin says you can rake it or cut it back in winter.{4} The Native Plant Society says it doesn\'t recover well from a cut.{1}', '<strong>Bloom:</strong> San Antonio says August to December{3} and Austin says fall.{4} The Native Plant Society and NC State say May to November.{1,2}', '<strong>Width:</strong> the Native Plant Society says 1 to 2 ft.{1} The other three say 3 to 4 ft.{2,3,4}', '<strong>Sun:</strong> San Antonio and Austin allow part shade.{3,4} The Native Plant Society says full sun,{1} and NC State says shade costs you flowers.{2}', '<strong>Native range:</strong> Austin lists only the Edwards Plateau.{4}'],
+      src: two('muhlenbergia-lindheimeri').concat([['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/lindheimer-muhly/'], ['City of Austin', 'https://www.austintexas.gov/watershed-protection/plant-guide/muhly-big'], ['Steve Huddleston, Neil Sperry\'s Gardens', 'https://neilsperry.com/2025/10/zexmenia-shines-in-texas-landscapes-by-steve-huddleston/']]) },
+
+    { key: 'indianblanket', name: 'Indian blanket', sci: 'Gaillardia pulchella', kind: 'flower', annual: true, color: '#d9452b', tall: 1.5, gap: 1, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [5, 8], ntx: 'yes', wf: 'GAPU',
+      line: 'Red and yellow daisies that pick up as the bluebonnets finish. Let it go to seed and it should come back on its own.',
+      size: '1 to 2 ft tall and wide', light: 'Best in full sun, takes light shade', water: 'Low to medium', soil: 'Clay, loam or sand, as long as it drains', life: 'One season. It blooms, drops seed, then dies',
+      when: 'Red flowers tipped with yellow from May to August, and longer in a rainy year.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      wild: ['Bees and butterflies use the flowers.{1} Goldfinches eat the seeds if you leave the heads on.{2,5}'],
+      notes: ['<strong>Sow in fall,</strong> at least two weeks before the first freeze, so it can grow a strong taproot for winter. Rake the seed into loose soil.{3} Keep it moist until it sprouts.{2}', '<strong>Want it back next year?</strong> Wait until the seeds have dropped before you mow.{3} It reseeds readily.{1}', '<strong>Rich soil can make it flop.</strong> So can heavy spring rain. Trim it back to tidy it up.{1}', '<strong>Snip old flowers and water in summer</strong> to stretch the bloom.{1,3} Leave the last ones for seed.', '<strong>It won\'t live in waterlogged soil.</strong>{2}', '<strong>Deer may eat it.</strong> The USDA says white-tailed deer eat the leaves.{6} San Antonio calls it deer resistant.{3}'],
+      pairs: [['bluebonnet', 'blooms first, then hands off to this'], ['susan', 'yellow daisies in the same sun'], ['sideoats', 'a short grass that carries on after this fades']], pairNote: 'The state highway department\'s Blackland Prairie seed mix has this, bluebonnets and black-eyed Susan.{4}',
+      differ: ['<strong>Bloom:</strong> May to August from the Native Plant Society,{1} May to July from the highway department,{4} and June to frost in Missouri.{5}', '<strong>Sun:</strong> the highway department and Missouri say full sun.{4,5} The Native Plant Society allows part shade,{1} and NC State says light shade.{2}', '<strong>Lifespan:</strong> it\'s normally an annual, but some plants can live longer where winters are warm.{1,3}'],
+      src: two('gaillardia-pulchella').concat([['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/indian-blanket/'], ['Texas Department of Transportation seed list', 'https://www.txdot.gov/about/campaigns-outreach/bluebonnets-wildflowers/regional-seed-list/blackland-prairie.html'], ['Missouri Botanical Garden', 'https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=a578'], ['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_gapu.pdf']]) },
+
+    { key: 'sunflower', name: 'Maximilian sunflower', sci: 'Helianthus maximiliani', kind: 'flower', color: '#f5c71c', tall: 6, gap: 3, sun: [6, 24], needs: 'Full sun', bloom: [8, 11], ntx: 'yes', wf: 'HEMA2',
+      line: 'A towering prairie sunflower that\'s covered in yellow flowers in fall and comes back every year. It spreads, so give it the back fence.',
+      size: '5 to 10 ft tall, 2 to 4 ft wide, and it spreads into a patch', light: 'Full sun', water: 'Low to medium', soil: 'Clay, loam, sand or limestone, if it drains', life: 'Comes back every year in zones 3 to 9',
+      when: 'Bright yellow flowers from August to November.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Silvery checkerspot', 'Chlosyne nycteis', 2]],
+      wild: ['Bees, butterflies and beetles visit the flowers.{2,3} Songbirds and small mammals eat the seeds.{5}'],
+      notes: ['<strong>It will travel.</strong> It spreads by underground stems and seed, and can make a dense patch.{3,5} It isn\'t for a small bed.', '<strong>It can fall over.</strong> Rich, moist soil makes it tall and top-heavy. Stake it if you need to.{3}', '<strong>Give small plants some distance.</strong> The USDA says it makes chemicals that hold back its neighbors.{3}', '<strong>Use it as a screen</strong>{3} or a tall backdrop along a fence.{1}', '<strong>Cut the old stems down by late winter.</strong>{5} New ones come up from the roots each year.{3}', '<strong>Give it two years.</strong> It may flower a little the first season, but most plants aren\'t full size until the second.{3}', '<strong>Protect it while it\'s young.</strong> Rabbits{3} and deer{5} eat the new growth. NC State says it tolerates deer.{2}'],
+      pairs: [['bluestem', 'copper grass in front of the yellow'], ['lindheimer', 'silvery plumes on a grass big enough to stand up to it'], ['sumac', 'red and orange leaves in fall, and it can hold its own']], pairNote: 'The USDA says it grows wild with bluestem, switchgrass and Indiangrass.{3}',
+      differ: ['<strong>Height:</strong> 5 to 10 ft from the Native Plant Society.{1} Texas Parks and Wildlife says it\'s usually 4 to 6.{4}', '<strong>Bloom:</strong> August to November from the Native Plant Society,{1} July to October from Texas Parks and Wildlife.{5}', '<strong>Clay:</strong> San Antonio calls it a good choice for poor clay.{6} The USDA says it does poorly in dense clay.{3}', '<strong>Cold:</strong> the USDA says zones 3 to 9.{3} NC State says 4 to 9.{2}'],
+      src: two('helianthus-maximiliani').concat([['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_hema2.pdf'], ['Texas Parks and Wildlife', 'https://tpwd.texas.gov/huntwild/wild/species/maxsunflower/'], ['Texas Parks and Wildlife, sunflowers for wildlife (PDF)', 'https://tpwd.texas.gov/landwater/land/private/agricultural_land/epxt2010/Appendix%20T%20SUNFLOWERS%20FOR%20WILDLIFE%20IN%20THE%20CROSS%20TIMBERS.pdf'], ['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/maximilian-sunflower/']]) }
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
+// Written by scripts/plant_ranges.py. tx: Texas level 3 ecoregions where it's native (Native Plant Society of Texas). states: states with
+// wild records (USDA PLANTS, public domain; these can include garden escapes). zones: where it comes back each year. ground: soils it takes.
+window.PlantRanges = {
+ milkweed: {"tx": ["24", "26", "27", "29", "32", "33", "35"], "states": ["AL", "AR", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "NC", "NE", "NH", "NJ", "NM", "NY", "OH", "OK", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WI", "WV"], "zones": [3, 9], "ground": ["clay", "loam", "sand"]},
+ coneflower: {"tx": ["35"], "states": ["AL", "AR", "CO", "CT", "FL", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MD", "MI", "MO", "MS", "NC", "NJ", "NY", "OH", "OK", "PA", "SC", "TN", "TX", "VA", "WI", "WV"], "zones": [3, 8], "ground": ["clay", "loam", "sand"]},
+ susan: {"tx": ["29", "30", "31", "32", "33", "34", "35"], "states": ["AL", "AR", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NY", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WA", "WI", "WV", "WY"], "zones": [3, 8], "ground": ["clay", "loam", "sand"]},
+ sage: {"tx": ["24", "27", "29", "30", "31", "32", "33", "34", "35"], "states": ["CT", "FL", "LA", "NM", "OH", "OK", "TX"], "zones": [8, 10], "ground": ["clay", "loam", "sand"]},
+ zexmenia: {"tx": ["24", "30", "31", "34"], "states": ["TX"], "zones": [8, 10], "ground": ["clay", "loam", "sand"]},
+ aster: {"tx": ["27", "29", "30"], "states": ["AL", "AR", "CO", "DC", "IA", "IL", "IN", "KS", "KY", "MD", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NJ", "NM", "NY", "OH", "OK", "PA", "SD", "TN", "TX", "VA", "WI", "WV", "WY"], "zones": [3, 8]},
+ bluestem: {"tx": ["24", "25", "26", "27", "29", "30", "31", "32", "33", "34", "35"], "states": ["AL", "AR", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NY", "OH", "OK", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WA", "WI", "WV", "WY"], "zones": [3, 9], "ground": ["clay", "loam", "sand"]},
+ muhly: {"tx": ["32", "33", "34", "35"], "states": ["AL", "AR", "CT", "DC", "DE", "FL", "GA", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "MO", "MS", "NC", "NJ", "NY", "OH", "OK", "PA", "SC", "TN", "TX", "VA", "WV"], "zones": [5, 9], "ground": ["clay", "loam", "sand"]},
+ oats: {"tx": ["29", "30", "31", "32", "33", "34", "35"], "states": ["AL", "AR", "AZ", "DC", "DE", "FL", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MD", "MI", "MO", "MS", "NC", "NJ", "NM", "OH", "OK", "PA", "SC", "TN", "TX", "VA", "WI", "WV"], "zones": [5, 9], "ground": ["clay", "loam", "sand"]},
+ turkscap: {"tx": ["30", "32", "33", "34", "35"], "states": ["AL", "AR", "FL", "GA", "LA", "MS", "NC", "SC", "TX"], "zones": [7, 10], "ground": ["clay", "loam", "sand"]},
+ bluebonnet: {"tx": ["24", "29", "30", "31", "32", "33", "34"], "states": ["FL", "LA", "OK", "TX"], "ground": ["clay", "loam", "sand"]},
+ honeysuckle: {"tx": ["29", "30", "32", "33", "34", "35"], "states": ["AL", "AR", "CT", "DC", "DE", "FL", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MO", "MS", "NC", "NH", "NJ", "NY", "OH", "OK", "PA", "RI", "SC", "TN", "TX", "VA", "VT", "WV"], "zones": [4, 9], "ground": ["clay", "loam", "sand"]},
+ beautyberry: {"tx": ["29", "30", "32", "33", "34", "35"], "states": ["AL", "AR", "FL", "GA", "LA", "MD", "MO", "MS", "NC", "OK", "SC", "TN", "TX", "VA"], "zones": [7, 10], "ground": ["clay", "loam", "sand"]},
+ coralberry: {"tx": ["30", "32", "33", "34", "35"], "states": ["AL", "AR", "CT", "DC", "DE", "FL", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "MI", "MN", "MO", "MS", "NC", "NE", "NJ", "NY", "OH", "OK", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WI", "WV"], "ground": ["clay", "loam", "sand"]},
+ sumac: {"tx": ["24", "25", "26", "27", "29", "30", "31", "32", "33", "34", "35"], "states": ["AL", "AR", "CT", "DC", "FL", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "MI", "MN", "MO", "MS", "NC", "NE", "NH", "NJ", "NY", "OH", "OK", "PA", "SC", "SD", "TN", "TX", "VA", "VT", "WI", "WV"], "zones": [3, 9], "ground": ["clay", "loam", "sand"]},
+ yaupon: {"tx": ["30", "32", "33", "34", "35"], "states": ["AL", "AR", "FL", "GA", "LA", "MS", "NC", "OK", "SC", "TX", "VA"], "zones": [7, 9], "ground": ["clay", "loam", "sand"]},
+ autumnsage: {"tx": ["24", "30", "33"], "states": ["TX"], "zones": [7, 9], "ground": ["loam", "sand"]},
+ cenizo: {"tx": ["24", "30", "31", "34"], "states": ["TX"], "zones": [8, 11], "ground": ["loam", "sand"]},
+ redyucca: {"tx": ["30"], "states": ["TX"], "zones": [6, 10], "ground": ["loam", "sand"]},
+ acanthus: {"tx": ["24", "30", "31"], "states": ["TX"], "zones": [7, 10], "ground": ["clay", "loam", "sand"]},
+ pigeonberry: {"tx": ["24", "27", "29", "30", "31", "32", "33", "34", "35"], "states": ["AR", "AZ", "FL", "LA", "NM", "OK", "TX"], "zones": [7, 11], "ground": ["clay", "loam", "sand"]},
+ lyreleaf: {"tx": ["32", "33", "34", "35"], "states": ["AL", "AR", "CT", "DC", "DE", "FL", "GA", "IL", "IN", "KS", "KY", "LA", "MD", "MO", "MS", "NC", "NJ", "NY", "OH", "OK", "PA", "SC", "TN", "TX", "VA", "WV"], "zones": [5, 8], "ground": ["clay", "loam", "sand"]},
+ sedge: {"tx": ["24", "27", "29", "30", "31", "32", "33", "34"], "states": ["AR", "AZ", "NM", "OK", "TX"], "ground": ["clay", "loam"]},
+ groundsel: {"tx": ["29", "30", "32", "35"], "states": ["AL", "AR", "CT", "DC", "FL", "GA", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "MI", "MO", "MS", "NC", "NH", "NJ", "NM", "NY", "OH", "OK", "PA", "RI", "SC", "TN", "TX", "VA", "VT", "WV"], "zones": [3, 8], "ground": ["clay", "loam"]},
+ mistflower: {"tx": ["24", "31"], "states": ["AZ", "NM", "TX"], "zones": [7, 10], "ground": ["clay", "loam", "sand"]},
+ frogfruit: {"tx": ["24", "25", "26", "27", "29", "30", "31", "32", "33", "34", "35"], "states": ["AL", "AR", "AZ", "CA", "CO", "FL", "GA", "KS", "KY", "LA", "MD", "MO", "MS", "NC", "NJ", "NM", "NV", "OK", "OR", "PA", "SC", "TX", "UT", "VA"], "zones": [7, 11], "ground": ["clay", "loam", "sand"]},
+ penstemon: {"tx": ["34"], "states": ["AR", "LA", "MS", "TX"], "zones": [7, 9], "ground": ["clay", "loam", "sand"]},
+ cedarsage: {"tx": ["24", "30"], "states": ["TX"], "zones": [7, 10], "ground": ["clay", "loam", "sand"]},
+ winecup: {"tx": ["24", "25", "26", "27", "29", "30", "31", "32", "33", "34", "35"], "states": ["AR", "AZ", "CO", "FL", "IA", "IL", "IN", "KS", "KY", "LA", "MI", "MN", "MO", "ND", "NE", "NM", "OK", "OR", "PA", "TX", "VA", "WY"], "zones": [4, 8], "ground": ["clay", "loam", "sand"]},
+ rockrose: {"tx": ["30"], "states": ["TX"], "zones": [8, 11], "ground": ["clay", "loam", "sand"]},
+ blackfoot: {"tx": ["24", "25", "26", "27", "29", "30", "31"], "states": ["AZ", "CO", "KS", "NM", "OK", "TX"], "zones": [4, 11], "ground": ["sand"]},
+ fournerve: {"tx": ["24", "25", "26", "27", "29", "30", "31"], "states": ["AR", "CO", "KS", "NM", "OK", "TX"], "zones": [4, 10], "ground": ["clay", "sand"]},
+ sideoats: {"tx": ["24", "25", "26", "27", "29", "30", "31", "32", "33", "34", "35"], "states": ["AL", "AR", "AZ", "CA", "CO", "CT", "DC", "FL", "GA", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NJ", "NM", "NY", "OH", "OK", "OR", "PA", "SC", "SD", "TN", "TX", "UT", "VA", "WA", "WI", "WV", "WY"], "zones": [4, 9], "ground": ["clay", "loam", "sand"]},
+ lindheimer: {"tx": ["30", "31", "32"], "states": ["TX"], "zones": [6, 9], "ground": ["clay", "loam", "sand"]},
+ indianblanket: {"tx": ["24", "25", "26", "27", "29", "30", "31", "32", "33", "34", "35"], "states": ["AL", "AR", "AZ", "CA", "CO", "CT", "DE", "FL", "GA", "IA", "IL", "IN", "KS", "LA", "MA", "ME", "MI", "MN", "MO", "MS", "NC", "NE", "NH", "NJ", "NM", "NV", "NY", "OH", "OK", "PA", "SC", "SD", "TN", "TX", "VA", "VT", "WI"], "ground": ["clay", "loam", "sand"]},
+ sunflower: {"tx": ["24", "27", "29", "30", "32", "33", "34"], "states": ["AL", "AR", "CA", "CO", "CT", "IA", "ID", "IL", "IN", "KS", "KY", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NJ", "NM", "NY", "OH", "OK", "PA", "SC", "SD", "TN", "TX", "VA", "WA", "WI", "WV", "WY"], "zones": [3, 9], "ground": ["clay", "loam", "sand"]}
+};
+window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.key]); });
 // Photo credits, written by scripts/plant_photos.py. Photos are cropped and resized.
 window.PlantPhotos = {
  "coneflower": [
@@ -548,6 +855,630 @@ window.PlantPhotos = {
    "lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "page": "https://commons.wikimedia.org/wiki/File:Danaus_plexippus_-_Monarch_Caterpillar.jpg"
   }
+ ],
+ "beautyberry": [
+  {
+   "alt": "Purple berries in tight clusters along a leafy beautyberry stem",
+   "cap": "",
+   "who": "Forest and Kim Starr",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Callicarpa_americana_(24976139485).jpg"
+  },
+  {
+   "alt": "A beautyberry branch with purple berries among green leaves",
+   "cap": "Berries ring the stem in fall",
+   "who": "Virginia State Parks",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:CPSP_DSC_3785_(15803067600).jpg"
+  },
+  {
+   "alt": "Beautyberry stem with small pale pink flower clusters between the leaves",
+   "cap": "Summer flowers come before the berries",
+   "who": "Michelle W. （鍾偉瑋）",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Callicarpa_americana_75602305.jpg"
+  }
+ ],
+ "coralberry": [
+  {
+   "alt": "Clusters of pink-red coralberry fruit on a branch in fall",
+   "cap": "",
+   "who": "John Severns",
+   "lic": "CC BY 2.5",
+   "lurl": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Coralberry.jpg"
+  },
+  {
+   "alt": "Coralberry with red berries standing out against dry winter grass",
+   "cap": "Berries last into winter",
+   "who": "Dehaan",
+   "lic": "CC BY 3.0",
+   "lurl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Coral_berries_in_prairie.JPG"
+  },
+  {
+   "alt": "A small cluster of red coralberry fruit on a bare twig in snow",
+   "cap": "Bright fruit on a snowy day",
+   "who": "Dehaan",
+   "lic": "CC BY-SA 3.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Coralberries.JPG"
+  }
+ ],
+ "sumac": [
+  {
+   "alt": "Orange-red hairy fruit clusters and lobed leaves on a fragrant sumac",
+   "cap": "",
+   "who": "Ryan Hodnett",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Fragrant_Sumac_(Rhus_aromatica)_-_Kitchener,_Ontario_2026-07-13_(02).jpg"
+  },
+  {
+   "alt": "A leafy fragrant sumac shrub with red fruit clusters",
+   "cap": "A tidy, spreading shrub",
+   "who": "Ryan Hodnett",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Fragrant_Sumac_(Rhus_aromatica)_-_Kitchener,_Ontario_2026-07-13_(01).jpg"
+  },
+  {
+   "alt": "Close view of glossy three-part fragrant sumac leaves",
+   "cap": "Three-part leaves",
+   "who": "Salicyna",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Rhus_aromatica_2016-07-19_3273.jpg"
+  }
+ ],
+ "yaupon": [
+  {
+   "alt": "Yaupon holly branches with bright red berries and small glossy leaves",
+   "cap": "",
+   "who": "Luteus",
+   "lic": "CC BY 3.0",
+   "lurl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ilex_vomitoria.jpg"
+  },
+  {
+   "alt": "Yaupon branch loaded with red berries on pale gray bark",
+   "cap": "Berries on female plants",
+   "who": "sonnia hill",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ilex_vomitoria_(2020).jpg"
+  },
+  {
+   "alt": "Dark green yaupon leaves with small unripe green berries",
+   "cap": "Small, dark evergreen leaves",
+   "who": "David J. Stang",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ilex_vomitoria_3zz.jpg"
+  }
+ ],
+ "autumnsage": [
+  {
+   "alt": "Bright red autumn sage flowers on a leafy plant in a garden bed",
+   "cap": "",
+   "who": "Krzysztof Ziarnek",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Salvia_greggii_kz1.jpg"
+  },
+  {
+   "alt": "A mounded autumn sage shrub with small red flowers beside a paved path",
+   "cap": "A rounded, low shrub",
+   "who": "ZumaiaHE10",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Salvia_greggii_in_Zumaia.jpg"
+  },
+  {
+   "alt": "A cluster of bright pink autumn sage flowers",
+   "cap": "It comes in pink too",
+   "who": "Consultaplantas",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Salvia_greggii_1c.JPG"
+  }
+ ],
+ "cenizo": [
+  {
+   "alt": "Purple-pink cenizo flowers among small silvery-green leaves",
+   "cap": "",
+   "who": "sonnia hill",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Leucophyllum_frutescens_-_52769275305.jpg"
+  },
+  {
+   "alt": "A silvery cenizo shrub growing in a garden lawn",
+   "cap": "Upright, silvery shrub",
+   "who": "Krzysztof Golik",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Leucophyllum_frutescens_in_Jardin_des_plantes_de_Montpellier_02.jpg"
+  },
+  {
+   "alt": "A clearwing moth resting on silvery cenizo leaves",
+   "cap": "Soft, felted leaves",
+   "who": "Didier Descouens",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:(MHNT)_Bembecia_ichneumoniformis_on_Leucophyllum_frutescens.jpg"
+  }
+ ],
+ "redyucca": [
+  {
+   "alt": "A red yucca clump with tall pink-red flower stalks in a gravel bed",
+   "cap": "",
+   "who": "Stan Shebs",
+   "lic": "CC BY-SA 3.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hesperaloe_parviflora_whole.jpg"
+  },
+  {
+   "alt": "A large clump of arching red yucca leaves in dry ground",
+   "cap": "Evergreen, grass-like clump",
+   "who": "Krzysztof Ziarnek",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hesperaloe_parviflora_kz02.jpg"
+  },
+  {
+   "alt": "Close view of coral-orange red yucca flowers on a flower stalk",
+   "cap": "Flowers on tall stalks",
+   "who": "Fritz Hochstätter",
+   "lic": "CC BY-SA 3.0 de",
+   "lurl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Hesperaloe_(Agavaceae)_Hesperaloe_parviflora_Bl%C3%BCtenansicht_fh.jpg"
+  }
+ ],
+ "acanthus": [
+  {
+   "alt": "A red tubular flower of Anisacanthus with long stamens on a leafy stem",
+   "cap": "",
+   "who": "Krzysztof Ziarnek",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Anisacanthus_quadrifidus_kz4.jpg"
+  },
+  {
+   "alt": "A shrubby Anisacanthus plant with small red flowers among narrow leaves",
+   "cap": "Airy, upright shrub",
+   "who": "Krzysztof Ziarnek",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Anisacanthus_quadrifidus_kz2.jpg"
+  },
+  {
+   "alt": "A group of red Anisacanthus flowers with narrow, flared petals",
+   "cap": "Flowers on slender stems",
+   "who": "Miwasatoshi",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Anisacanthus-quadrifidus-20070927.JPG"
+  }
+ ],
+ "pigeonberry": [
+  {
+   "alt": "A hanging string of bright red pigeonberry berries on a leafy stem",
+   "cap": "",
+   "who": "Srimuralim",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Rivina_humilis-2.jpg"
+  },
+  {
+   "alt": "A low mat of pigeonberry plants beside rocks with a name sign",
+   "cap": "Low, spreading groundcover",
+   "who": "Daderot",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Rivina_humilis_-_Zilker_Botanical_Garden_-_Austin,_Texas_-_DSC08780.jpg"
+  },
+  {
+   "alt": "Pigeonberry stem with a small white flower cluster, red berries and pointed leaves",
+   "cap": "Flowers and berries together",
+   "who": "阿宏",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Rivina_humilis_-_Blutbeere_192085374.jpg"
+  }
+ ],
+ "lyreleaf": [
+  {
+   "alt": "A tall lyreleaf sage flower spike with pale blue-white flowers",
+   "cap": "",
+   "who": "Kaldari",
+   "lic": "public domain",
+   "lurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Salvia_lyrata_Kaldari-2x3.jpg"
+  },
+  {
+   "alt": "Lyreleaf sage in bloom above a rosette of leaves in a woodland",
+   "cap": "Flower stalk above low leaves",
+   "who": "Fritzflohrreynolds",
+   "lic": "CC BY-SA 3.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Salvia_lyrata_-_Lyreleaf_Sage_2.jpg"
+  },
+  {
+   "alt": "Close view of a lyreleaf sage leaf with purple-brown veins",
+   "cap": "Leaves often have purple veins",
+   "who": "Alex Abair",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Salvia_lyrata_basal_leaf.jpg"
+  }
+ ],
+ "groundsel": [
+  {
+   "alt": "A patch of small yellow roundleaf groundsel flowers on thin stems",
+   "cap": "",
+   "who": "SB_Johnny",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Packera_obovata_001.JPG"
+  },
+  {
+   "alt": "Roundleaf groundsel leaves and a flower stalk among fallen leaves",
+   "cap": "Round basal leaves, cut stem leaves",
+   "who": "sonnia hill",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Packera_obovata_(2023).jpg"
+  },
+  {
+   "alt": "Close view of a yellow roundleaf groundsel flower with buds below",
+   "cap": "Yellow daisy-like flowers",
+   "who": "sonnia hill",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Packera_obovata_-_52725921074.jpg"
+  }
+ ],
+ "sedge": [
+  {
+   "alt": "A clump of fine, arching green sedge leaves among fallen leaves",
+   "cap": "",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Carex_planostachys_-_Turner_Brockman_-_707469515.jpeg"
+  },
+  {
+   "alt": "A Texas sedge clump with narrow green leaves in leaf litter",
+   "cap": "A soft, grass-like clump",
+   "who": "karenkwilson",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/355946648"
+  },
+  {
+   "alt": "Pale green sedge seed spikes lying on a hand",
+   "cap": "Seed spikes",
+   "who": "sambiology",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/353628998"
+  }
+ ],
+ "mistflower": [
+  {
+   "alt": "Fluffy lavender-blue mistflower heads above fine green leaves",
+   "cap": "",
+   "who": "Stickpen",
+   "lic": "public domain",
+   "lurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Eupatoriumgreggii1.jpg"
+  },
+  {
+   "alt": "A small orange butterfly on mistflower among deeply cut leaves",
+   "cap": "Deeply cut leaves",
+   "who": "MK Fain",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Conoclinium_greggii_(Gregg%27s_mistflower)_Coastal_Prairie_Conservancy_Indian_Grass_Preserve_2026-12-11.jpg"
+  },
+  {
+   "alt": "A monarch butterfly feeding on mistflower",
+   "cap": "Monarchs feed on it",
+   "who": "USDA NRCS",
+   "lic": "public domain",
+   "lurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:20201009-NRCS-RAM-001_Monarch_on_Conoclinium_greggii_Payne_County_OK_732_(51001287117).jpg"
+  }
+ ],
+ "frogfruit": [
+  {
+   "alt": "Frogfruit flower head with white and pink petals around a purple center",
+   "cap": "",
+   "who": "Bob Peterson",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Frogfruit_(Phyla_nodiflora)_(5762136031).jpg"
+  },
+  {
+   "alt": "A low mat of frogfruit leaves covered in small pink and white flowers",
+   "cap": "Spreads as a low mat",
+   "who": "Rebeca Quetglas",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Phyla_nodiflora_317837786.jpg"
+  },
+  {
+   "alt": "A flower fly feeding on a frogfruit flower",
+   "cap": "A fly visiting the flowers",
+   "who": "Bob Peterson",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Frog_Fruit_%26_Flower_Fly_(5936607532).jpg"
+  }
+ ],
+ "penstemon": [
+  {
+   "alt": "Purple trumpet flowers of gulf coast penstemon on a reddish stem",
+   "cap": "",
+   "who": "Laura Clark",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Penstemon_tenuis_-_Laura_Clark_01.jpg"
+  },
+  {
+   "alt": "A tall gulf coast penstemon plant with purple flowers and green leaves",
+   "cap": "Upright, leafy stems",
+   "who": "Catsincaves",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gulf_penstemon_flower.jpg"
+  },
+  {
+   "alt": "A white-flowered form of gulf coast penstemon with many small blooms",
+   "cap": "White form",
+   "who": "Eric Hunt",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pentsemon_tenuis.jpg"
+  }
+ ],
+ "cedarsage": [
+  {
+   "alt": "Bright red tubular flowers on a cedar sage flower spike",
+   "cap": "",
+   "who": "Jo Roberts",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Salvia_roemeriana_266398164.jpg"
+  },
+  {
+   "alt": "Cedar sage with a red flower spike growing among limestone rocks",
+   "cap": "Grows in rocky shade",
+   "who": "Jo Roberts",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Salvia_roemeriana_266398064.jpg"
+  },
+  {
+   "alt": "Rounded, fuzzy cedar sage leaves between rocks",
+   "cap": "Soft, scalloped leaves",
+   "who": "Jo Roberts",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Salvia_roemeriana_266398110.jpg"
+  }
+ ],
+ "winecup": [
+  {
+   "alt": "A deep magenta winecup flower with a pale center",
+   "cap": "",
+   "who": "Stan Shebs",
+   "lic": "CC BY-SA 3.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Callirhoe_involucrata_1.jpg"
+  },
+  {
+   "alt": "A sprawling winecup plant covered in magenta flowers",
+   "cap": "Trails and sprawls",
+   "who": "peganum",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Callirhoe_involucrata_(20107857120).jpg"
+  },
+  {
+   "alt": "A winecup flower with deeply lobed leaves on a rocky bank",
+   "cap": "Lobed leaves",
+   "who": "Jean-Pol GRANDMONT",
+   "lic": "CC BY-SA 3.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:0_Callirhoe_involucrata_-_Samo%C3%ABns.JPG"
+  }
+ ],
+ "rockrose": [
+  {
+   "alt": "A pink rock rose flower with five petals and a green leaf",
+   "cap": "",
+   "who": "Salem De La Luna",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://www.inaturalist.org/observations/387167519"
+  },
+  {
+   "alt": "A leafy rock rose plant with several pink flowers",
+   "cap": "Shrubby plant in bloom",
+   "who": "Theo Summer",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/386686907"
+  },
+  {
+   "alt": "A heart-shaped, toothed rock rose leaf",
+   "cap": "Heart-shaped leaf",
+   "who": "Trevor Hollister",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/378857582"
+  }
+ ],
+ "blackfoot": [
+  {
+   "alt": "White daisy flowers with yellow centers on a low blackfoot daisy plant",
+   "cap": "",
+   "who": "Sue in az",
+   "lic": "public domain",
+   "lurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Melampodium-leucanthum.jpg"
+  },
+  {
+   "alt": "A mounded blackfoot daisy plant covered in white flowers on a rock ledge",
+   "cap": "A tidy mound in bloom",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Melampodium_leucanthum_-_Turner_Brockman_-_598312172.jpeg"
+  },
+  {
+   "alt": "The back of a blackfoot daisy flower with pinkish veins on the petals",
+   "cap": "Petals are veined on the back",
+   "who": "Alex Abair",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Melampodium_leucanthum_involucres.jpg"
+  }
+ ],
+ "fournerve": [
+  {
+   "alt": "A yellow four-nerve daisy flower with an orange center",
+   "cap": "",
+   "who": "Patrick Alexander",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Tetraneuris_scaposa_var._scaposa_-_Flickr_-_aspidoscelis_(1).jpg"
+  },
+  {
+   "alt": "A clump of four-nerve daisies with many yellow flowers on slender stems",
+   "cap": "A tufted clump",
+   "who": "Krzysztof Ziarnek, Kenraiz",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tetraneuris_scaposa_kz02.jpg"
+  },
+  {
+   "alt": "A small grassy four-nerve daisy tuft with one flower on rocky ground",
+   "cap": "Tough on rocky ground",
+   "who": "sonnia hill",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tetraneuris_scaposa.jpg"
+  }
+ ],
+ "sideoats": [
+  {
+   "alt": "A sideoats grama seed stalk with oat-like spikelets hanging along one side against blue sky",
+   "cap": "",
+   "who": "Alex Abair",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bouteloua_curtipendula_12693001.jpg"
+  },
+  {
+   "alt": "A tidy green clump of sideoats grama",
+   "cap": "Grows in a clump",
+   "who": "Daderot",
+   "lic": "CC0 1.0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bouteloua_curtipendula_-_Botanical_Garden_in_Kaisaniemi,_Helsinki_-_DSC03559.JPG"
+  },
+  {
+   "alt": "Close-up of sideoats grama spikes with orange anthers hanging down",
+   "cap": "Tiny orange flower parts in bloom",
+   "who": "Erutuon",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bouteloua_curtipendula_closeup_of_spikes_in_bloom.jpg"
+  }
+ ],
+ "lindheimer": [
+  {
+   "alt": "Tall clumps of Lindheimer muhly with feathery pinkish plumes",
+   "cap": "",
+   "who": "Jane Weeden",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://www.inaturalist.org/observations/413225393"
+  },
+  {
+   "alt": "A fine-leaved blue-green clump of Lindheimer muhly",
+   "cap": "Fine, arching clump",
+   "who": "Cody Stricker",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Muhlenbergia_lindheimeri.jpg"
+  },
+  {
+   "alt": "A field of Lindheimer muhly clumps, mostly dry and tan with some green",
+   "cap": "Older clumps in the wild",
+   "who": "Larry D. Moore",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Grassland_Honey_Creek_SNA_Texas_2023.jpg"
+  }
+ ],
+ "indianblanket": [
+  {
+   "alt": "A red and yellow Indian blanket flower in a field",
+   "cap": "",
+   "who": "gurdonark",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Firewheel.jpg"
+  },
+  {
+   "alt": "Indian blanket plants with several red and yellow flowers",
+   "cap": "Red petals tipped with yellow",
+   "who": "Ebyabe",
+   "lic": "CC BY 2.5",
+   "lurl": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Crystal_River_gaillardia01.jpg"
+  },
+  {
+   "alt": "A Gulf fritillary butterfly on an Indian blanket flower",
+   "cap": "Butterfly visitor",
+   "who": "Ebyabe",
+   "lic": "CC BY 2.5",
+   "lurl": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Crystal_River_gaillardia_butterfly01.jpg"
+  }
+ ],
+ "sunflower": [
+  {
+   "alt": "A yellow Maximilian sunflower flower with narrow petals",
+   "cap": "",
+   "who": "USFWS Mountain-Prairie",
+   "lic": "public domain",
+   "lurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Helianthus_maximiliani_(21064370090).jpg"
+  },
+  {
+   "alt": "Tall Maximilian sunflower stems with several yellow flowers",
+   "cap": "Tall, upright stems",
+   "who": "NPS Photo",
+   "lic": "public domain",
+   "lurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:File-Helianthus_maximiliani_-_native;-Alternate_names-_Max_sunflower;-Blooms_August_-_November;-More_info-_(a50c680d-155d-4519-3e7e-6bab4f61b076).jpg"
+  },
+  {
+   "alt": "A bee on the center of a Maximilian sunflower flower",
+   "cap": "Bees visit the flowers",
+   "who": "Abderitestatos",
+   "lic": "CC BY 3.0",
+   "lurl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:HelianthusmaximilianiI.jpg"
+  }
  ]
 };
 // The native plants a bed can hold: facts, pixel drawings, and where each one goes in a bed. No page access beyond a canvas.
@@ -574,6 +1505,7 @@ window.PlantPhotos = {
 
   // Fill a bed with drifts: each plant gets a few patches, and stands at its own spacing inside them.
   function layout(bed) {
+    if (bed.own) return bed.own.filter(function (q) { return get(q.k); }).map(function (q, i) { return { k: q.k, x: q.x, y: q.y, v: i % 3, flip: i % 2 === 1, size: 0.9 + (i * 7 % 5) * 0.05 }; }); // placed by hand or suggested
     var keys = (bed.plants || []).filter(get); if (!keys.length) return [];
     var xs = bed.pts.map(function (p) { return p[0]; }), ys = bed.pts.map(function (p) { return p[1]; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
     var R = dice(Math.round(Y.area(bed.pts) * 10) + 1), seeds = [], want = keys.length * Math.max(1, Math.min(6, Math.round(Y.area(bed.pts) / keys.length / 45))), tries = 0;
@@ -599,13 +1531,28 @@ window.PlantPhotos = {
   }
 
   // ---------- drawings ----------
+  // Shrubs share one drawing. leaf runs dark to light, rx and ry are half the width and height, w is leaf size; show is what each state carries.
+  var SHRUB = {
+    beautyberry: { leaf: ['#3a7030', '#4f8f3c', '#6cab4e', '#97cc6c'], rx: 28, ry: 27, n: 105, w: 8, arch: 2.1, show: { bloom: { n: 12, is: 'dots', c: ['#e3b6d2', '#f8e4ee'] }, fall: { n: 34, is: 'berries', c: ['#7a2a94', '#b04cc6', '#e8a6f2'] } } },
+    coralberry: { leaf: ['#40663a', '#578450', '#76a268', '#a3c48c'], fall: ['#6c6a34', '#8b8440', '#a99a54', '#c9b878'], rx: 28, ry: 24, n: 150, w: 5, arch: 2.2, show: { bloom: { n: 14, is: 'dots', c: ['#dfe6c6', '#fbfbe8'] }, fall: { n: 34, is: 'berries', c: ['#b0244e', '#db4470', '#ffa9bd'] }, winter: { n: 26, is: 'berries', c: ['#a0244a', '#c93d68', '#f29bb0'] } } },
+    sumac: { leaf: ['#33652f', '#47813c', '#62a04e', '#8cc270'], fall: ['#8f2f1f', '#bd4a26', '#dd7434', '#f2a552'], rx: 29, ry: 27, n: 120, w: 7, show: { bloom: { n: 18, is: 'dots', c: ['#dcd45c', '#f6f29a'] } } },
+    yaupon: { green: true, leaf: ['#22462c', '#30603a', '#457c4a', '#6d9f66'], rx: 28, ry: 27, n: 300, w: 3.6, show: {} },
+    autumnsage: { green: true, leaf: ['#3d6638', '#527f47', '#6f9c5c', '#97bd7c'], cold: ['#4d5f3f', '#647650', '#7f9068', '#a3b088'], rx: 27, ry: 25, n: 240, w: 3.6, show: { bloom: { n: 24, is: 'flower', c: ['#c4163a', '#e8304e', '#ff8a92'] } } },
+    cenizo: { green: true, leaf: ['#7d8f86', '#98a99e', '#b4c2b4', '#d3dccd'], rx: 26, ry: 28, n: 260, w: 4.2, up: 1, show: { bloom: { n: 28, is: 'flower', c: ['#a45cc0', '#c583da', '#eccdf5'] } } },
+    rockrose: { leaf: ['#4a6e3e', '#62894f', '#80a666', '#a9c88c'], rx: 27, ry: 25, n: 150, w: 5, show: { bloom: { n: 15, is: 'disc', c: ['#e0569a', '#f58fc0', '#ffe07a'] } } },
+    acanthus: { leaf: ['#4a7a36', '#639646', '#82b45c', '#acd284'], rx: 25, ry: 28, n: 170, w: 4.4, thin: 1, up: 1, show: { bloom: { n: 24, is: 'tubes', c: ['#e2401c', '#ff6a34'] } } }
+  };
   function look(k, month) { // month 1 to 12, northern hemisphere
     var p = get(k), cold = month === 12 || month <= 2;
     if (p.annual) return month >= p.bloom[0] && month <= p.bloom[1] ? 'bloom' : month > p.bloom[1] && month < 10 ? 'gone' : 'green';
+    if (SHRUB[k]) return (cold ? 'winter' : month >= p.bloom[0] && month <= p.bloom[1] ? 'bloom' : 'green') + (month >= 9 && month <= 11 ? '-fall' : '');
+    if (k === 'lyreleaf' || k === 'groundsel') return month >= p.bloom[0] && month <= p.bloom[1] ? 'bloom' : 'green';
     if (p.vine && cold) return 'green';
     return cold ? 'winter' : month >= p.bloom[0] && month <= p.bloom[1] ? (p.grass && month >= 10 && p.bloom[0] < 10 ? 'dry' : 'bloom') : p.grass && month >= 10 ? 'dry' : 'green';
   }
-  function draw(k, state, v) {
+  function best(k) { return k === 'beautyberry' || k === 'coralberry' ? 'bloom-fall' : 'bloom'; } // the look it's known for
+  function draw(k, state, v) { // state can carry the season too, like 'green-fall'
+    var month = /-fall$/.test(state) ? 'fall' : ''; state = state.replace('-fall', '');
     var c = document.createElement('canvas'); c.width = c.height = N; var x = c.getContext('2d'), R = dice(v * 97 + k.length * 31 + 5), i;
     function P(a, b, col, w, h) { x.fillStyle = col; x.fillRect(Math.round(a), Math.round(b), w || 1, h || 1); }
     function any(L) { return L[Math.floor(R() * L.length)]; }
@@ -695,6 +1642,73 @@ window.PlantPhotos = {
       G = ['#3b6b45', '#4f8a58', '#86b98a'];
       for (i = 0; i < 125; i++) { tx = 32 + (R() - 0.5) * 38; ty = 5 + Math.pow(R(), 0.85) * 52; if (R() < (ty > 40 ? 0.35 : 0)) continue; P(tx - 2, ty, any(G), 5, 3); P(tx - 1, ty - 1, G[2], 2, 1); }
       if (state === 'bloom') for (i = 0; i < 17; i++) { tx = Math.round(32 + (R() - 0.5) * 36); ty = Math.round(6 + R() * 36); [-2, 0, 2].forEach(function (q) { P(tx + q, ty + Math.abs(q), '#d8433b', 1, 5); P(tx + q, ty + 5 + Math.abs(q), '#ffc861', 1, 1); }); P(tx - 1, ty - 1, '#b52f2f', 3, 2); }
+    } else if (SHRUB[k]) { // rounded leafy shrubs that differ in leaf, outline and what they carry
+      var H = SHRUB[k], up = H.up || 0, bare = state === 'winter' && !H.green; G = state === 'winter' && H.cold ? H.cold : month === 'fall' && H.fall ? H.fall : H.leaf;
+      var tips = []; if (bare) for (i = 0; i < 30; i++) { spread = (i + 0.5) / 30 - 0.5; tx = 32 + spread * H.rx * 2.1; ty = N - 6 - H.ry * 1.95 * (0.5 + R() * 0.45) + Math.abs(spread) * 12; stem(32 + spread * 15, tx, ty, brown, H.arch || 1.3); if (i % 3 === 0) stem(32 + spread * 18, tx + (R() - 0.5) * 12, ty + 6 + R() * 8, [brown[1], brown[2]], 1.6); for (var u = 0.55; u < 1; u += 0.2) tips.push([32 + spread * 15 + (tx - 32 - spread * 15) * Math.pow(u, H.arch || 1.3), N - 2 - (N - 2 - ty) * u]); }
+      else {
+        for (i = 0; i < 7; i++) stem(32 + (i - 3) * 2, 32 + (i - 3) * H.rx / 4, N - 6 - H.ry * 1.2, ['#4a3a26', '#5f4b33'], 1.2);
+        for (i = 0; i < H.n; i++) {
+          var a3 = R() * 6.283, r3 = Math.sqrt(R()), h3 = Math.sin(a3) * r3, lx3 = 32 + Math.cos(a3) * r3 * H.rx * (up ? 1 - 0.35 * Math.max(0, h3) : 1), ly3 = N - 4 - H.ry - h3 * H.ry, t3 = Math.max(0, Math.min(3, Math.floor((h3 + 1) * 1.7 + R() * 0.8))), w3 = H.w * (0.8 + R() * 0.4), c3 = G[t3];
+          if (H.thin) { P(lx3 - 1, ly3, c3, 1, w3); P(lx3, ly3 - 1, c3, 1, w3); } else { P(lx3 - w3 / 2, ly3, c3, w3, Math.max(1, w3 * 0.55)); P(lx3 - w3 / 4, ly3 - 1, c3, w3 / 2, Math.max(2, w3 * 0.55 + 2)); if (w3 > 4) P(lx3, ly3, G[Math.min(3, t3 + 1)], 1, 2); }
+        }
+      }
+      var show = H.show[state === 'bloom' && month === 'fall' && H.show.fall ? 'fall' : month === 'fall' && H.show.fall ? 'fall' : state]; if (show) for (i = 0; i < show.n; i++) {
+        a3 = i * 2.4 + 0.3; r3 = Math.sqrt((i + 0.6) / show.n); lx3 = Math.round(32 + Math.cos(a3) * r3 * (H.rx - 1)); ly3 = Math.round(N - 6 - H.ry - Math.sin(a3) * r3 * (H.ry - 1)); if (bare) { var at3 = tips[Math.floor(R() * tips.length)]; lx3 = Math.round(at3[0]); ly3 = Math.round(at3[1]); }
+        if (show.is === 'berries') { P(lx3 - 1, ly3 - 1, show.c[0], 4, 4); P(lx3, ly3, show.c[1], 2, 2); P(lx3, ly3 - 1, show.c[2], 1, 1); }
+        else if (show.is === 'dots') { P(lx3, ly3, show.c[0], 2, 2); P(lx3, ly3, show.c[1], 1, 1); }
+        else if (show.is === 'disc') { P(lx3 - 3, ly3 - 1, show.c[0], 7, 3); P(lx3 - 1, ly3 - 3, show.c[0], 3, 7); P(lx3 - 2, ly3 - 2, show.c[1], 5, 5); P(lx3, ly3, show.c[2], 1, 2); }
+        else if (show.is === 'tubes') { P(lx3, ly3 - 2, show.c[0], 1, 5); P(lx3 - 1, ly3 - 3, show.c[1], 3, 2); P(lx3 + 1, ly3 - 1, show.c[0], 1, 2); }
+        else { P(lx3 - 2, ly3 - 1, show.c[0], 5, 3); P(lx3 - 1, ly3 - 2, show.c[1], 3, 4); P(lx3, ly3, show.c[2], 1, 2); }
+      }
+    } else if (k === 'redyucca') { // an evergreen fountain with tall coral stalks
+      G = ['#3f5a45', '#5b7a5c', '#86a27c']; for (i = 0; i < 58; i++) { spread = R() - 0.5; stem(32 + spread * 12, 32 + spread * 54, 34 + Math.abs(spread) * 30 + R() * 8, blade(G), 1.7); }
+      for (i = 0; i < 5; i++) { tx = Math.round(32 + (i - 2) * 9 + (R() - 0.5) * 4); ty = Math.round(3 + Math.abs(i - 2) * 4 + R() * 5); if (state !== 'bloom') { if (i % 2) stem(32 + (i - 2) * 3, tx, ty + 6, brown, 1.3); continue; }
+        stem(32 + (i - 2) * 3, tx, ty, ['#8c4a46', '#b5605a'], 1.3); for (var j3 = 0; j3 < 8; j3++) { var o3 = j3 % 2 ? 1 : -3; P(tx + o3, ty + 1 + j3 * 3, any(['#e0604f', '#ee7d68', '#c94b45']), 3, 2); P(tx + o3 + 1, ty + 2 + j3 * 3, '#ffc9a0', 1, 1); } }
+    } else if (k === 'sedge') { // a low, soft mop of fine green blades
+      G = state === 'winter' ? ['#4c6a35', '#678746', '#8aa562'] : ['#3f6d2f', '#5a8f3f', '#86b85c']; for (i = 0; i < 110; i++) { spread = R() - 0.5; stem(32 + spread * 26, 32 + spread * 60, 20 + Math.abs(spread) * 46 + R() * 16, blade(G), 2); }
+      if (state === 'bloom') for (i = 0; i < 9; i++) { spread = R() - 0.5; tx = Math.round(32 + spread * 34); ty = Math.round(14 + Math.abs(spread) * 30 + R() * 6); P(tx, ty, '#c9b46a', 1, 5); P(tx + 1, ty + 1, '#e6d694', 1, 3); }
+    } else if (k === 'pigeonberry') { // a loose, low mat with hanging red beads and pale pink spikes
+      G = state === 'winter' ? brown : ['#2f6433', '#44824a', '#6aa762']; if (state === 'winter') { for (i = 0; i < 14; i++) { spread = R() - 0.5; stem(32 + spread * 16, 32 + spread * 56, 42 + R() * 12, brown, 1.5); } }
+      else { for (i = 0; i < 120; i++) { a2 = R() * 3.1416; r2 = Math.sqrt(R()); leaf(32 + Math.cos(a2) * r2 * 27, N - 4 - Math.sin(a2) * r2 * 42, R() < 0.5 ? -1 : 1, 5 + R() * 4, Math.sin(a2) * r2 > 0.55 ? [G[1], G[2]] : [G[0], G[1]]); }
+        if (state === 'bloom') for (i = 0; i < 13; i++) { a2 = 0.3 + (i + R() * 0.6) / 13 * 2.6; r2 = 0.5 + R() * 0.48; tx = Math.round(32 + Math.cos(a2) * r2 * 25); ty = Math.round(N - 8 - Math.sin(a2) * r2 * 44); if (i % 3) for (var b3 = 0; b3 < 4; b3++) { P(tx + (b3 % 2), ty + b3 * 3, '#d3202c', 2, 2); P(tx + (b3 % 2), ty + b3 * 3, '#ff7a6c', 1, 1); } else P(tx, ty - 5, '#f6d3df', 2, 8); } }
+    } else if (k === 'lyreleaf' || k === 'groundsel') { // a flat rosette with bare stems of flowers above it
+      var ly = k === 'lyreleaf'; G = ly ? ['#3f6b3c', '#588a4c', '#7f5a72'] : ['#2f6436', '#45844a', '#6faa62'];
+      for (i = 0; i < 26; i++) { var d5 = i % 2 ? 1 : -1, len5 = 9 + R() * 16, up5 = 2 + R() * 12, w5 = ly ? 3 : 4, x5, y5; for (var j5 = 0; j5 < len5; j5++) { var t5 = j5 / len5; x5 = 32 + d5 * (j5 + 1); y5 = N - 3 - up5 * Math.sin(t5 * 2.1); var fat = Math.max(1, Math.round(w5 * Math.sin(Math.min(1, t5 * 1.15 + 0.12) * 2.9))); P(x5, y5 - fat / 2, i < 13 ? G[0] : G[1], 1, fat + 1); if (fat > 1) P(x5, y5 - fat / 2, i < 13 ? G[1] : ly ? '#7ba765' : G[2], 1, 1); if (ly && j5 % 3 === 1) P(x5, y5, G[2], 1, Math.max(1, fat - 1)); } }
+      if (state === 'bloom') for (i = 0; i < (ly ? 7 : 8); i++) { tx = Math.round(32 + (i - 3.5) * 6 + (R() - 0.5) * 4); ty = Math.round(5 + Math.abs(i - 3.5) * 2.6 + R() * 7); stem(32 + (i - 3.5) * 3, tx, ty, ly ? ['#5b4a52', '#6f7a4c'] : G, 1.3);
+        if (ly) for (var j4 = 0; j4 < 5; j4++) { P(tx - 3, ty + j4 * 5, '#a9b4ec', 3, 2); P(tx + 1, ty + j4 * 5 + 1, '#c3ccf6', 3, 2); P(tx - 1, ty + j4 * 5, '#6b4a63', 2, 2); }
+        else [[0, 0], [-4, 3], [4, 3], [-1, 5]].forEach(function (q) { P(tx + q[0] - 2, ty + q[1], '#f4c21c', 5, 2); P(tx + q[0] - 1, ty + q[1] - 1, '#ffd640', 3, 4); P(tx + q[0], ty + q[1], '#c27a10', 1, 2); }); }
+    } else if (k === 'mistflower' || k === 'penstemon' || k === 'cedarsage' || k === 'indianblanket' || k === 'sunflower') { // leafy stems, told apart by what's on top
+      if (state === 'gone') return c;
+      var U = { mistflower: { G: ['#4a7a34', '#64984a', '#8dbb68'], h: 26, n: 11, top: 10 }, penstemon: { G: ['#2f5f38', '#447a48', '#69a062'], h: 30, n: 7, top: 5 }, cedarsage: { G: ['#3d6b45', '#558758', '#7da877'], h: 20, n: 6, top: 6 }, indianblanket: { G: ['#4c7446', '#668f58', '#8bb076'], h: 24, n: 9, top: 9 }, sunflower: { G: ['#3f6a34', '#58864a', '#7ca868'], h: 44, n: 7, top: 3 } }[k]; G = U.G;
+      if (state === 'winter') { if (k === 'penstemon' || k === 'cedarsage') for (i = 0; i < 34; i++) { a2 = R() * 3.1416; r2 = Math.sqrt(R()); P(32 + Math.cos(a2) * r2 * 17 - 3, N - 4 - Math.sin(a2) * r2 * 8, G[i % 3], 6, 2); P(32 + Math.cos(a2) * r2 * 17 - 2, N - 5 - Math.sin(a2) * r2 * 8, G[2], 3, 1); } else for (i = 0; i < 13; i++) { tx = 32 + (i - 6) * 4.4 + R() * 3; ty = U.top + 12 + R() * 14; stem(32 + (i - 6) * 1.8, tx, ty, brown); P(tx - 1, ty - 2, brown[0], 3, 3); } }
+      else {
+        for (i = 0; i < 9; i++) stem(32 + (i - 4) * 2.4, 32 + (i - 4) * (k === 'sunflower' ? 4 : 5.4), N - 2 - U.h * (1 - Math.abs(i - 4) * 0.1), G, 1.4);
+        for (i = 0; i < (k === 'sunflower' ? 90 : 80); i++) { a2 = R() * 3.1416; r2 = Math.sqrt(R()); tx = 32 + Math.cos(a2) * r2 * (k === 'sunflower' ? 17 : 23); ty = N - 3 - Math.sin(a2) * r2 * U.h; leaf(tx, ty, tx > 32 ? -1 : 1, 5 + R() * 6, Math.sin(a2) * r2 > 0.55 ? [G[1], G[2]] : [G[0], G[1]]); }
+        if (state === 'bloom') for (i = 0; i < U.n; i++) { var off = i - (U.n - 1) / 2; tx = Math.round(32 + off * (54 / U.n) + (R() - 0.5) * 3); ty = Math.round(U.top + Math.abs(off) * (k === 'sunflower' ? 2.4 : 2.2) + R() * (k === 'mistflower' ? 16 : 9)); stem(32 + off * 2.6, tx, ty + 2, G, 1.4);
+          if (k === 'mistflower') { for (var m1 = 0; m1 < 26; m1++) P(tx - 4 + R() * 9, ty - 3 + R() * 6, any(['#8f86d8', '#a9a0ec', '#c9c3fa', '#7a70c4']), 1, 2); }
+          else if (k === 'penstemon') { for (var m2 = 0; m2 < 5; m2++) { var sd = m2 % 2 ? 1 : -4; P(tx + sd, ty + m2 * 5, '#b277d6', 4, 3); P(tx + sd + (sd > 0 ? 3 : 0), ty + m2 * 5 + 1, '#e2c1f4', 2, 2); } }
+          else if (k === 'cedarsage') { for (var m3 = 0; m3 < 5; m3++) { P(tx - 4, ty + m3 * 5, '#d8202c', 4, 2); P(tx + 1, ty + m3 * 5 + 2, '#f04a42', 4, 2); P(tx, ty + m3 * 5, '#7a2a30', 1, 3); } }
+          else if (k === 'indianblanket') { P(tx - 4, ty, '#f4b92a', 9, 3); P(tx - 1, ty - 3, '#f4b92a', 3, 9); P(tx - 3, ty - 2, '#f4b92a', 7, 7); P(tx - 2, ty - 1, '#d8402c', 5, 5); P(tx - 3, ty + 1, '#d8402c', 7, 1); P(tx - 1, ty, '#7a2318', 3, 3); }
+          else for (var m4 = 0; m4 < 4; m4++) { var fx = tx + (m4 % 2 ? 3 : -3) * (m4 > 0 ? 1 : 0), fy = ty + m4 * 6; P(fx - 3, fy, '#f2bd1c', 7, 2); P(fx - 2, fy - 2, '#ffd63e', 5, 6); P(fx, fy, '#7a5316', 2, 2); }
+        }
+      }
+    } else if (k === 'frogfruit' || k === 'winecup') { // flat, spreading mats
+      if (state === 'gone') return c; var wc = k === 'winecup'; G = state === 'winter' ? (wc ? ['#5c6f46', '#788b5c', '#97a878'] : ['#7d6a4a', '#998461', '#b5a17c']) : wc ? ['#3f6d3a', '#5a8c4e', '#82b06e'] : ['#4b7440', '#669454', '#8fb874'];
+      for (i = 0; i < (state === 'winter' ? 60 : 120); i++) { a2 = R() * 3.1416; r2 = Math.sqrt(R()); tx = 32 + Math.cos(a2) * r2 * 29; ty = N - 3 - Math.sin(a2) * r2 * (wc ? 26 : 24); if (wc) { P(tx - 2, ty, G[1], 5, 1); P(tx, ty - 2, G[2], 1, 4); P(tx - 2, ty - 2, G[0], 1, 1); P(tx + 2, ty - 2, G[0], 1, 1); } else { P(tx - 2, ty, any(G), 4, 2); P(tx - 1, ty - 1, G[2], 2, 1); } }
+      if (state === 'bloom') for (i = 0; i < (wc ? 11 : 16); i++) { a2 = 0.2 + (i + R() * 0.7) / (wc ? 11 : 16) * 2.75; r2 = 0.45 + R() * 0.6; tx = Math.round(32 + Math.cos(a2) * r2 * 26); ty = Math.round(N - 8 - Math.sin(a2) * r2 * 27); if (ty < N - 14) stem(tx, tx, ty + 3, G, 1);
+        if (wc) { P(tx - 3, ty - 2, '#c2247e', 7, 5); P(tx - 2, ty - 3, '#d8409a', 5, 5); P(tx - 1, ty - 1, '#f3d6ea', 3, 2); } else { P(tx - 2, ty - 1, '#f4e8f2', 5, 3); P(tx - 1, ty - 2, '#fffafd', 3, 1); P(tx - 1, ty - 1, '#7a3f6e', 3, 2); } }
+    } else if (k === 'blackfoot' || k === 'fournerve') { // small daisies: white on a mound, or yellow on bare stems over a tuft
+      var bf = k === 'blackfoot'; G = bf ? (state === 'winter' ? ['#6d6f58', '#88896c', '#a5a586'] : ['#56704e', '#718b64', '#97ae86']) : ['#5f7f66', '#7d9c80', '#a6bf a2'.replace(' ', '')];
+      if (bf) for (i = 0; i < 170; i++) { a2 = R() * 3.1416; r2 = Math.sqrt(R()); P(32 + Math.cos(a2) * r2 * 27, N - 4 - Math.sin(a2) * r2 * 38, Math.sin(a2) * r2 > 0.55 ? G[2] : any(G), 1 + R() * 3, 2); }
+      else for (i = 0; i < 70; i++) { spread = R() - 0.5; stem(32 + spread * 18, 32 + spread * 46, N - 10 - R() * 14 + Math.abs(spread) * 12, blade(G), 1.6); }
+      if (state === 'bloom') for (i = 0; i < (bf ? 26 : 9); i++) { if (bf) { a2 = i * 2.4; r2 = Math.sqrt((i + 0.5) / 26); tx = Math.round(32 + Math.cos(a2) * r2 * 25); ty = Math.round(N - 22 - Math.sin(a2) * r2 * 18); } else { tx = Math.round(32 + (i - 4) * 6 + (R() - 0.5) * 3); ty = Math.round(7 + Math.abs(i - 4) * 2.5 + R() * 10); stem(32 + (i - 4) * 2.6, tx, ty + 2, G, 1.4); }
+        if (bf) { P(tx - 3, ty, '#ffffff', 7, 2); P(tx - 1, ty - 2, '#ffffff', 4, 6); P(tx - 2, ty - 1, '#f2f3ea', 5, 4); P(tx, ty, '#f0b41e', 2, 2); } else { P(tx - 4, ty, '#f4b91a', 9, 2); P(tx - 1, ty - 3, '#f4b91a', 3, 8); P(tx - 3, ty - 2, '#ffd238', 7, 6); P(tx - 1, ty - 1, '#e08e12', 3, 3); } }
+    } else if (k === 'sideoats' || k === 'lindheimer') {
+      var so = k === 'sideoats'; G = state === 'winter' ? ['#a48a58', '#c2a974', '#ddc898'] : so ? (state === 'dry' ? ['#8a7a42', '#ab9753', '#cbb677'] : ['#4d7a4a', '#6a965c', '#97b983']) : ['#5b7f78', '#7a9f93', '#a5c2b2'];
+      for (i = 0; i < (so ? 44 : 74); i++) { spread = R() - 0.5; stem(32 + spread * (so ? 14 : 20), 32 + spread * 56, (so ? 30 : 24) + Math.abs(spread) * 34 + R() * 10, blade(G), 1.9); }
+      if (state !== 'green') for (i = 0; i < (so ? 9 : 15); i++) { var o6 = i - (so ? 4 : 7); tx = 32 + o6 * (so ? 5.6 : 3.7) + (R() - 0.5) * 3; ty = 4 + Math.abs(o6) * 1.6 + R() * 6; stem(32 + o6 * 1.4, tx, ty, so ? [G[1], '#a98a5a'] : [G[1], '#b9aa86'], 1.6);
+        if (so) for (var q6 = 0; q6 < 8; q6++) { P(tx + (o6 < 0 ? 1 : -2), ty + 2 + q6 * 3, state === 'bloom' ? any(['#b5563c', '#c9774e', '#8d6a62']) : '#cdb27a', 2, 2); } // seeds hang down one side
+        else for (q6 = 0; q6 < 20; q6++) P(tx - 1 + (R() - 0.5) * 2, ty + q6, state === 'bloom' ? any(['#cbbfb6', '#e2d8cc', '#b5a7a4']) : any(['#e6d8b4', '#d2c196']), 1 + (q6 > 4 && q6 < 15 ? 1 : 0), 1); }
     } else { // Turk's cap: a round leafy shrub with small red turbans
       if (state === 'winter') for (i = 0; i < 18; i++) { spread = R() - 0.5; stem(32 + spread * 10, 32 + spread * 46, 22 + R() * 18, brown, 1.3); }
       else {
@@ -712,7 +1726,148 @@ window.PlantPhotos = {
     }
     x.putImageData(im, 0, 0); return c;
   }
-  g.YardPlants = { WALLS: WALLS, TREES: TREES, treeKind: treeKind, LIST: LIST, plain: plain, get: get, layout: layout, look: look, draw: draw };
+  g.YardPlants = { WALLS: WALLS, TREES: TREES, treeKind: treeKind, LIST: LIST, plain: plain, get: get, layout: layout, look: look, best: best, draw: draw };
+})(typeof window !== 'undefined' ? window : globalThis);
+// Where the yard is, and what that means for plants: hardiness zone, frost dates, rain, native region, soil. United States only.
+// Every lookup is a public service that a browser can ask directly. Each part can fail alone, and the page says which.
+(function (g) {
+  'use strict';
+  var DAY = 864e5, MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var STATES = 'AL Alabama,AZ Arizona,AR Arkansas,CA California,CO Colorado,CT Connecticut,DE Delaware,DC District of Columbia,FL Florida,GA Georgia,ID Idaho,IL Illinois,IN Indiana,IA Iowa,KS Kansas,KY Kentucky,LA Louisiana,ME Maine,MD Maryland,MA Massachusetts,MI Michigan,MN Minnesota,MS Mississippi,MO Missouri,MT Montana,NE Nebraska,NV Nevada,NH New Hampshire,NJ New Jersey,NM New Mexico,NY New York,NC North Carolina,ND North Dakota,OH Ohio,OK Oklahoma,OR Oregon,PA Pennsylvania,RI Rhode Island,SC South Carolina,SD South Dakota,TN Tennessee,TX Texas,UT Utah,VT Vermont,VA Virginia,WA Washington,WV West Virginia,WI Wisconsin,WY Wyoming'.split(',').reduce(function (o, s) { o[s.slice(0, 2)] = s.slice(3); return o; }, {});
+  function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  var SOILS = { clay: 'Clay', loam: 'Loam', sand: 'Sand' };
+
+  function timed(url, ms, opt) { var c = new AbortController(), t = setTimeout(function () { c.abort(); }, ms); return fetch(url, Object.assign({ signal: c.signal }, opt)).then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); }).finally(function () { clearTimeout(t); }); }
+  function mid(L) { L = L.slice().sort(function (a, b) { return a - b; }); var n = L.length, h = n >> 1; return n % 2 ? L[h] : (L[h - 1] + L[h]) / 2; }
+
+  // The Census Bureau's address search only answers by running a script, so it runs in a frame that can't reach this page.
+  function census(text) {
+    return new Promise(function (ok, no) {
+      var f = document.createElement('iframe'), t = setTimeout(function () { end(); no(new Error('slow')); }, 15000);
+      function end() { clearTimeout(t); removeEventListener('message', got); f.remove(); }
+      function got(e) { if (e.source !== f.contentWindow) return; end(); try { ok(readCensus(JSON.parse(e.data))); } catch (x) { no(x); } }
+      addEventListener('message', got); f.hidden = true; f.title = 'Address search'; f.setAttribute('sandbox', 'allow-scripts');
+      f.srcdoc = '<script>function cb(d){parent.postMessage(JSON.stringify(d),"*")}<\/script><script src="https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=jsonp&callback=cb&address=' + encodeURIComponent(text).replace(/'/g, '%27') + '"><\/script>';
+      document.body.appendChild(f);
+    });
+  }
+  function readCensus(d) {
+    var m = d && d.result && d.result.addressMatches && d.result.addressMatches[0]; if (!m) return null;
+    var c = m.coordinates, a = m.addressComponents || {}, lat = +c.y, lon = +c.x; if (!isFinite(lat) || !isFinite(lon)) return null;
+    return { lat: lat, lon: lon, zip: /^\d{5}$/.test(a.zip) ? a.zip : '', label: String(m.matchedAddress || '').slice(0, 120), near: false };
+  }
+  function osm(text) {
+    return timed('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&countrycodes=us&q=' + encodeURIComponent(text), 15000).then(function (L) {
+      var m = L[0]; if (!m) return null; var a = m.address || {};
+      return { lat: +m.lat, lon: +m.lon, zip: (String(a.postcode || '').match(/^\d{5}/) || [''])[0], label: String(m.display_name || '').slice(0, 120), near: !!a.house_number, credit: 'OpenStreetMap' };
+    });
+  }
+  // An address or "lat, lon" to a spot. near is false when only a street or town was found.
+  async function find(text) {
+    var ll = g.YardMath.parseLL(text); if (ll) return { lat: ll.lat, lon: ll.lon, zip: '', label: '', near: true };
+    // OpenStreetMap knows the exact building for some addresses. The Census knows nearly all of them, but only to the street.
+    var got = await Promise.allSettled([osm(text), census(text)]), a = got[0].value || null, b = got[1].value || null;
+    if (got[0].status === 'rejected' && got[1].status === 'rejected') throw new Error('down');
+    if (a && a.near) { if (!a.zip && b) a.zip = b.zip; return a; }
+    var hit = b || a;
+    return hit;
+  }
+
+  // ---------- frost and rain, from 20 years of daily weather (PRISM, through the Applied Climate Information System) ----------
+  function span(now) { var y = now.getFullYear() - (now.getMonth() < 6 ? 1 : 0); return [(y - 20) + '-07-01', y + '-06-30']; }
+  function climate(rows) { // rows: [date, low in F, rain in inches], July to June
+    var W = {}, R = {}, n = 0;
+    rows.forEach(function (r) {
+      var y = +r[0].slice(0, 4), m = +r[0].slice(5, 7), w = m >= 7 ? y : y - 1, low = +r[1], rain = +r[2];
+      if (low > -90) { n++; var q = W[w] = W[w] || { min: 999, first: null, last: null }, d = Math.round((Date.parse(r[0]) - Date.parse(w + '-07-01')) / DAY); q.min = Math.min(q.min, low); if (low <= 32) { if (q.first == null) q.first = d; q.last = d; } }
+      if (rain >= 0) R[w] = (R[w] || 0) + rain;
+    });
+    var L = Object.keys(W).map(function (k) { return W[k]; }); if (L.length < 10 || n < 3000) return null;
+    var F = L.filter(function (q) { return q.first != null; }), rains = Object.keys(R).map(function (k) { return R[k]; });
+    var out = { low: L.reduce(function (a, q) { return a + q.min; }, 0) / L.length, rain: Math.round(rains.reduce(function (a, b) { return a + b; }, 0) / rains.length), first: null, last: null };
+    if (F.length >= L.length / 2) { // days after July 1: usual, and what 9 winters in 10 beat
+      var a = F.map(function (q) { return q.first; }).sort(function (x, y) { return x - y; }), b = F.map(function (q) { return q.last; }).sort(function (x, y) { return x - y; }), k = Math.floor(F.length / 10);
+      out.first = Math.round(mid(a)); out.early = a[k]; out.last = Math.round(mid(b)); out.late = b[b.length - 1 - k];
+    }
+    return out;
+  }
+  function zoneFor(low) { var z = Math.max(1, Math.min(13.5, Math.floor((low + 60) / 5) / 2 + 1)); return Math.floor(z) + (z % 1 ? 'b' : 'a'); }
+  function dayName(n) { var d = new Date(Date.UTC(2025, 6, 1) + n * DAY); return MON[d.getUTCMonth()] + ' ' + d.getUTCDate(); }
+
+  // ---------- soil, from the national soil survey ----------
+  function soil(rows) { // rows from SDA, biggest share first, top layer first
+    var r = rows.find(function (q) { return q.clay != null && q.sand != null; }); if (!r) return null;
+    var clay = +r.clay, sand = +r.sand, ph = r.ph == null ? null : +r.ph, k = clay >= 35 ? 'clay' : sand >= 70 && clay < 15 ? 'sand' : 'loam';
+    return { kind: k, word: clay >= 40 ? 'heavy clay' : clay >= 35 ? 'clay' : clay >= 27 ? 'clay loam' : k === 'sand' ? 'sandy soil' : sand >= 52 ? 'sandy loam' : 'loam', name: String(r.name || '').slice(0, 60), ph: ph, drain: String(r.drain || '').slice(0, 40).toLowerCase(), city: rows.some(function (q) { return /urban/i.test(q.name || ''); }) };
+  }
+  function soilText(s) {
+    var d = /very poorly|^poorly|somewhat poorly/.test(s.drain) ? 'It drains slowly.' : /excessively/.test(s.drain) ? 'Water runs through it fast.' : '';
+    if (!d && s.kind === 'clay') d = 'Clay soaks up water slowly and holds it.';
+    return 'Likely ' + s.word + (s.ph == null ? '' : s.ph >= 7.4 ? ', on the alkaline side' : s.ph < 6 ? ', on the acidic side' : '') + '. ' + d;
+  }
+  var SQL = 'SELECT c.compname, c.comppct_r, c.drainagecl, h.claytotal_r, h.sandtotal_r, h.ph1to1h2o_r FROM component c LEFT JOIN chorizon h ON h.cokey=c.cokey WHERE c.mukey IN (SELECT mukey FROM SDA_Get_Mukey_from_intersection_with_WktWgs84(\'point(LON LAT)\')) ORDER BY c.comppct_r DESC, h.hzdept_r';
+  function askSoil(o) {
+    return timed('https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest', 30000, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ format: 'JSON', query: SQL.replace('LON', o.lon.toFixed(5)).replace('LAT', o.lat.toFixed(5)) }) })
+      .then(function (d) { return soil((d.Table || []).map(function (r) { return { name: r[0], drain: r[2], clay: r[3], sand: r[4], ph: r[5] }; })); });
+  }
+  function askRegion(o) {
+    return timed('https://geodata.epa.gov/arcgis/rest/services/ORD/USEPA_Ecoregions_Level_III_and_IV/MapServer/7/query?geometry=' + o.lon.toFixed(4) + ',' + o.lat.toFixed(4) + '&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=US_L4NAME,US_L3CODE,US_L3NAME,STATE_NAME&returnGeometry=false&f=json', 25000)
+      .then(function (d) { var a = d.features && d.features[0] && d.features[0].attributes; if (!a) return null; var st = Object.keys(STATES).find(function (k) { return STATES[k].toLowerCase() === String(a.STATE_NAME).toLowerCase(); }); return { l3: String(a.US_L3CODE), name: String(a.US_L3NAME).slice(0, 60), part: String(a.US_L4NAME).slice(0, 60), state: st || '' }; });
+  }
+  function askWeather(o) {
+    var s = span(new Date());
+    return timed('https://data.rcc-acis.org/GridData', 45000, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'params=' + encodeURIComponent(JSON.stringify({ loc: o.lon.toFixed(3) + ',' + o.lat.toFixed(3), grid: '21', sdate: s[0], edate: s[1], elems: [{ name: 'mint' }, { name: 'pcpn' }] })) }).then(function (d) { return climate(d.data || []); });
+  }
+  function askZone(zip) { return !zip ? Promise.resolve(null) : timed('https://phzmapi.org/' + zip + '.json', 12000).then(function (d) { return /^\d{1,2}[ab]$/.test(d.zone) ? d.zone : null; }); }
+
+  // All of it at once. Whatever didn't answer is named in "missing".
+  async function look(o) {
+    var got = await Promise.allSettled([askRegion(o), askWeather(o), askSoil(o), askZone(o.zip)]), v = got.map(function (r) { return r.status === 'fulfilled' ? r.value : null; }), p = { at: [+o.lat.toFixed(4), +o.lon.toFixed(4)], missing: [] };
+    if (v[0]) p.region = v[0]; else p.missing.push('native region');
+    if (v[1]) p.weather = v[1]; else p.missing.push('frost dates and rain');
+    if (v[2]) p.soil = v[2]; else p.missing.push('soil');
+    if (v[3]) { p.zone = v[3]; p.zoneFrom = 'zip'; } else if (v[1]) { p.zone = zoneFor(v[1].low); p.zoneFrom = 'lows'; } else p.missing.push('hardiness zone');
+    return p;
+  }
+
+  // A saved place comes back through here, so a damaged file can't break the page.
+  function clean(p) {
+    function num(n, a, b) { return typeof n === 'number' && isFinite(n) && n >= a && n <= b; }
+    function s(t, n) { return typeof t === 'string' ? t.slice(0, n) : ''; }
+    if (!p || !Array.isArray(p.at) || !num(p.at[0], -85, 85) || !num(p.at[1], -180, 180)) return null;
+    var o = { at: [p.at[0], p.at[1]], missing: (Array.isArray(p.missing) ? p.missing : []).slice(0, 4).map(function (t) { return s(t, 40); }) };
+    if (/^\d{1,2}[ab]$/.test(p.zone)) { o.zone = p.zone; o.zoneFrom = p.zoneFrom === 'zip' ? 'zip' : 'lows'; }
+    if (p.region) o.region = { l3: s(p.region.l3, 4), name: s(p.region.name, 60), part: s(p.region.part, 60), state: own(STATES, p.region.state) ? p.region.state : '' };
+    if (p.weather && num(p.weather.low, -80, 90) && num(p.weather.rain, 0, 500)) { var w = p.weather; o.weather = { low: w.low, rain: w.rain, first: null, last: null }; if (['first', 'early', 'last', 'late'].every(function (k) { return num(w[k], 0, 366); })) ['first', 'early', 'last', 'late'].forEach(function (k) { o.weather[k] = w[k]; }); }
+    if (p.soil && own(SOILS, p.soil.kind)) o.soil = { kind: p.soil.kind, word: s(p.soil.word, 20), name: s(p.soil.name, 60), ph: num(p.soil.ph, 0, 14) ? p.soil.ph : null, drain: s(p.soil.drain, 40), city: !!p.soil.city };
+    if (own(SOILS, p.mySoil)) o.mySoil = p.mySoil;
+    return o;
+  }
+
+  // ---------- plants against a place ----------
+  // Where a plant is native. Texas has checked region lists; other states only have USDA's records of it growing wild.
+  function native(p, place) {
+    var r = place && place.region, T = p.tx || [];
+    if (!r) return { is: 'unknown', text: '' };
+    if (r.state === 'TX') return T.indexOf(r.l3) >= 0 ? { is: 'yes', text: 'Native to your region' } : T.length ? { is: 'near', text: 'Native elsewhere in Texas' } : { is: 'unknown', text: '' };
+    if (r.state && p.states && p.states.indexOf(r.state) >= 0) return { is: 'state', text: 'Grows wild in ' + STATES[r.state] };
+    return r.state && p.states && p.states.length ? { is: 'no', text: 'No wild records in ' + STATES[r.state] } : { is: 'unknown', text: '' };
+  }
+  // One sentence naming the plants known to be toxic if eaten. Silence about the rest isn't a promise that they're safe.
+  function toxic(L) {
+    var T = L.filter(function (p) { return p.tox; }); if (!T.length) return '';
+    return 'Toxic if eaten: ' + T.map(function (p) { return p.name + ' (' + (p.tox === 'both' ? 'people and pets' : p.tox) + ')'; }).join(', ') + '.';
+  }
+  function soilHere(place) { return place && (place.mySoil || place.soil && place.soil.kind) || ''; }
+  // Reasons this plant could struggle here. inGround is false for pots and raised beds, which get their own soil.
+  function doubts(p, place, inGround) {
+    var L = [], z = place && place.zone ? parseInt(place.zone, 10) : 0, s = soilHere(place);
+    if (z && p.zones && !p.annual && native(p, place).is !== 'yes') { // growing wild there beats a zone range from another state
+      if (z < p.zones[0]) L.push('winters may be too cold'); if (z > p.zones[1]) L.push('summers may be too hot'); }
+    if (inGround && s && p.ground && p.ground.indexOf(s) < 0) L.push(s === 'clay' ? 'heavy clay may stay too wet' : s === 'sand' ? 'sand may dry out too fast' : 'may not like loam');
+    return L;
+  }
+  g.YardPlace = { find: find, look: look, clean: clean, climate: climate, zoneFor: zoneFor, soil: soil, soilText: soilText, soilHere: soilHere, dayName: dayName, toxic: toxic, native: native, doubts: doubts, readCensus: readCensus, STATES: STATES, SOILS: SOILS };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
@@ -720,16 +1875,19 @@ window.PlantPhotos = {
   'use strict';
   var q = new URLSearchParams(location.search), key = q.get('p'), inside = q.has('in'), D = window.PlantData, F = window.PlantPhotos, P = window.YardPlants, p = D.find(function (x) { return x.key === key; }), M = document.getElementById('main');
   if (inside) document.body.className = 'in';
+  var place = null; try { place = window.YardPlace.clean((JSON.parse(localStorage.getItem('yardMap')) || {}).place); } catch (e) { place = null; } // the yard they saved in the map, if any
+  function where(x) { var n = window.YardPlace.native(x, place); return n.is === 'yes' ? 'Native to your region' : n.is === 'near' || n.is === 'no' ? (window.YardPlace.doubts(x, place, true).length ? '' : 'Adapted. ') + n.text : n.is === 'state' ? n.text : TW[x.ntx]; }
   function link(k) { return 'plant.html?p=' + k + (inside ? '&in=1' : ''); }
   function img(k, n) { return 'plants/' + k + '-' + n + '.jpg'; }
   var TW = { yes: 'Native to North Texas', near: 'Native elsewhere in Texas' };
   if (!p) {
     document.title = 'Native plants';
-    M.innerHTML = '<p class="nav"><a href="yard-map.html">Back to the yard map</a></p><h1>Native plants</h1><p>The plants you can add to a bed in the yard map. More are on the way.</p><ul class="grid">' + D.map(function (x) { return '<li><a href="' + link(x.key) + '"><img loading="lazy" src="' + img(x.key, 1) + '" alt="' + F[x.key][0].alt + '"><strong>' + x.name + '</strong><small>' + x.needs + '. ' + TW[x.ntx] + '.</small></a></li>'; }).join('') + '</ul>';
+    M.innerHTML = '<p class="nav"><a href="yard-map.html">Back to the yard map</a></p><h1>Native plants</h1><p>The plants you can add to a bed in the yard map. "Adapted" means it isn\'t native where you are, but your zone and soil should suit it. More are on the way.</p><ul class="grid">' + D.map(function (x) { return '<li><a href="' + link(x.key) + '"><img loading="lazy" src="' + img(x.key, 1) + '" alt="' + F[x.key][0].alt + '"><strong>' + x.name + '</strong><small>' + x.needs + '. ' + where(x) + '.</small></a></li>'; }).join('') + '</ul>';
     return;
   }
   document.title = p.name + ', a native plant for Texas yards';
   function refs(t) { return t.replace(/\{([\d,]+)\}/g, function (_, n) { return '<sup>' + n.split(',').map(function (i) { return '<a href="#s' + i + '" aria-label="Source ' + i + '">' + i + '</a>'; }).join(', ') + '</sup>'; }); }
+  function yours() { var L = window.YardPlace.doubts(p, place, true), n = window.YardPlace.native(p, place); if (!n.text && !L.length) return ''; return '<br><strong>For your yard:</strong> ' + (n.text ? n.text + (L.length ? ', but ' : '.') : '') + (L.length ? L.join(' and ') + '.' : ''); }
   function sec(h, body, cls) { return body ? '<section' + (cls ? ' class="' + cls + '"' : '') + '><h2>' + h + '</h2><div>' + body + '</div></section>' : ''; }
   function list(L) { return L && L.length ? '<ul>' + L.map(function (t) { return '<li>' + refs(t) + '</li>'; }).join('') + '</ul>' : ''; }
   function art(k, st) { return P.draw(k, st, 1).toDataURL(); }
@@ -738,21 +1896,21 @@ window.PlantPhotos = {
     var top = p.vine ? 12 : Math.max(6, Math.ceil(p.tall)), u = 170 / top, G = 182, s = '', i, st = top > 7 ? 2 : 1, h = 5.5 * u, w = h * 0.3, x = 46, sz = p.tall * u * 64 / 58;
     for (i = 0; i <= top; i += st) s += '<path d="M24 ' + (G - i * u) + 'h6" stroke="var(--muted)"/><text x="18" y="' + (G - i * u + 4) + '" text-anchor="end">' + i + '</text>';
     s += '<path d="M30 ' + (G - top * u) + 'V' + G + 'H300" fill="none" stroke="var(--muted)"/><g fill="var(--muted)" opacity="0.55" transform="translate(' + x + ' ' + (G - h) + ') scale(' + h / 100 + ')"><circle cx="16" cy="8" r="7.5"/><path d="M8 18h16q7 0 7 7v27q0 3 -3 3t-3 -3V29h-1.5v67q0 4 -4 4t-4 -4V58h-1v38q0 4 -4 4t-4 -4V29H7v23q0 3 -3 3t-3 -3V25q0 -7 7 -7z"/></g>';
-    var n = p.vine ? 1 : 3, first = x + w + 16, step = Math.min(p.gap * u, (300 - first - sz) / Math.max(1, n - 1)); for (i = 0; i < n; i++) s += '<image href="' + P.draw(p.key, 'bloom', i).toDataURL() + '" x="' + (first + i * step) + '" y="' + (G - sz * 0.97) + '" width="' + sz + '" height="' + sz + '"/>';
+    var n = p.vine ? 1 : 3, first = x + w + 16, step = Math.min(p.gap * u, (300 - first - sz) / Math.max(1, n - 1)); for (i = 0; i < n; i++) s += '<image href="' + P.draw(p.key, P.best(p.key), i).toDataURL() + '" x="' + (first + i * step) + '" y="' + (G - sz * 0.97) + '" width="' + sz + '" height="' + sz + '"/>';
     if (p.vine) { var cx = first + sz / 2, ty = G - sz - 4; s += '<path d="M' + cx + ' ' + ty + 'v-22m-6 7l6 -7l6 7" fill="none" stroke="var(--muted)" stroke-width="2"/><text x="' + (cx + 14) + '" y="' + (ty - 8) + '">can climb to 20 ft</text>'; }
     return '<svg class="scale" viewBox="0 0 310 200" role="img" aria-label="' + p.name + ', about ' + Math.round(p.tall) + ' feet tall, beside a person five and a half feet tall"><text x="37" y="21">feet</text>' + s + '</svg>';
   }
-  var MO = 'JFMAMJJASOND'.split(''), year = '<div class="year" role="img" aria-label="' + MON(p.bloom[0]) + ' to ' + MON(p.bloom[1]) + '">' + MO.map(function (_, i) { return '<span' + (i + 1 >= p.bloom[0] && i + 1 <= p.bloom[1] ? ' style="background:' + p.color + ';border-color:' + p.color + '"' : '') + '></span>'; }).join('') + MO.map(function (m) { return '<b>' + m + '</b>'; }).join('') + '</div>';
+  var MO = 'JFMAMJJASOND'.split(''), year = '<div class="year" role="img" aria-label="' + MON(p.bloom[0]) + ' to ' + MON(p.bloom[1]) + '">' + MO.map(function (_, i) { return '<span' + (i + 1 >= p.bloom[0] && i + 1 <= p.bloom[1] ? ' style="background:' + (p.petal || p.color) + ';border-color:var(--muted)"' : '') + '></span>'; }).join('') + MO.map(function (m) { return '<b>' + m + '</b>'; }).join('') + '</div>';
   function MON(n) { return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][n - 1]; }
   var looks = '<div class="looks">' + [['Spring', 4], ['Summer', 7], ['Fall', 10], ['Winter', 1]].map(function (s) { var st = P.look(p.key, s[1]); return '<div><span>' + (st === 'gone' ? '' : '<img alt="" src="' + art(p.key, st) + '">') + '</span>' + s[0] + (st === 'gone' ? ' (gone)' : '') + '</div>'; }).join('') + '</div>';
   var ph = F[p.key], eats = p.eats ? '<p>Caterpillars that eat it:</p><ul class="eats">' + p.eats.map(function (e) { return '<li><strong>' + e[0] + '</strong>' + refs('{' + e[2] + '}') + (e[1] ? '<em>' + e[1] + '</em>' : '') + '</li>'; }).join('') + '</ul>' : '';
   M.innerHTML = '<p class="nav"><a href="yard-map.html">Back to the yard map</a><a href="plant.html">All plants</a></p>' +
     '<div class="top"><img class="hero" src="' + img(p.key, 1) + '" alt="' + ph[0].alt + '"><div><h1>' + p.name + '</h1><p class="sci"><em>' + p.sci + '</em></p><p class="line">' + p.line + '</p><dl class="facts">' + [['Size', p.size], ['Sun', p.light], ['Water', p.water], ['Soil', p.soil], ['Lifespan', p.life]].map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl></div></div>' +
     (p.warn ? '<p class="warn">' + refs(p.warn) + '</p>' : '') +
-    '<div class="glance"><div><h2>How big it gets</h2>' + scale() + '</div><div><h2>' + (p.bloomWord || 'When it blooms') + '</h2>' + year + '<p>' + refs(p.when) + '</p></div><div><h2>Native to North Texas?</h2><p style="margin:0 0 20px">' + refs(p.native) + '</p><h2>In your yard through the year</h2>' + looks + '</div></div>' +
+    '<div class="glance"><div><h2>How big it gets</h2>' + scale() + '</div><div><h2>' + (p.bloomWord || 'When it blooms') + '</h2>' + year + '<p>' + refs(p.when) + '</p></div><div><h2>Native to North Texas?</h2><p style="margin:0 0 20px">' + refs(p.native) + (place ? yours() : '') + '</p><h2>In your yard through the year</h2>' + looks + '</div></div>' +
     '<div class="deep">' + sec('Photos', '<div class="photos">' + ph.slice(1).map(function (f, i) { return '<figure><img loading="lazy" src="' + img(p.key, i + 2) + '" alt="' + f.alt + '"><figcaption>' + f.cap + '</figcaption></figure>'; }).join('') + '</div>') +
     sec('Who depends on it', eats + (p.wild || []).map(function (t) { return '<p>' + refs(t) + '</p>'; }).join('')) + sec('What growers know', list(p.notes)) + sec('Fun fact', p.fun ? '<p>' + refs(p.fun) + '</p>' : '') +
-    sec('What to plant with it', (p.pairNote ? '<p>' + refs(p.pairNote) + '</p>' : '') + '<p>' + (p.pairNote ? 'Our picks from this list:' : 'Our picks, based on what each one needs:') + '</p><ul class="pairs">' + p.pairs.map(function (r) { var o = P.get(r[0]); return '<li><a href="' + link(r[0]) + '"><img alt="" src="' + art(r[0], 'bloom') + '"><span><strong>' + o.name + '</strong><small>' + r[1] + '</small></span></a></li>'; }).join('') + '</ul>') +
+    sec('What to plant with it', (p.pairNote ? '<p>' + refs(p.pairNote) + '</p>' : '') + '<p>' + (p.pairNote ? 'Our picks from this list:' : 'Our picks, based on what each one needs:') + '</p><ul class="pairs">' + p.pairs.map(function (r) { var o = P.get(r[0]); return '<li><a href="' + link(r[0]) + '"><img alt="" src="' + art(r[0], P.best(r[0])) + '"><span><strong>' + o.name + '</strong><small>' + r[1] + '</small></span></a></li>'; }).join('') + '</ul>') +
     sec('Where the sources disagree', list(p.differ)) +
     sec('Sources', '<ol>' + p.src.map(function (s, i) { return '<li id="s' + (i + 1) + '"><a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a></li>'; }).join('') + '</ol><p>Size, sun, water, soil and zones come from these too.' + (p.warn ? '' : ' We haven\'t found a reliable source on whether it\'s safe for pets.') + '</p><p>Read more at the <a href="https://www.wildflower.org/plants/result.php?id_plant=' + p.wf + '" target="_blank" rel="noopener">Lady Bird Johnson Wildflower Center</a>.</p><p>Photos, cropped: ' + ph.map(function (f) { return '<a href="' + f.page + '" target="_blank" rel="noopener">' + (f.cap || 'main photo').replace(/^./, function (c) { return c.toLowerCase(); }) + '</a> by ' + f.who + ', ' + (f.lurl ? '<a href="' + f.lurl + '" target="_blank" rel="noopener">' + f.lic + '</a>' : f.lic); }).join('; ') + '.</p>', 'src') + '</div>';
 })();
