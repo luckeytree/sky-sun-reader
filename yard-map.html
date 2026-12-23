@@ -2474,10 +2474,14 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
     return { P: P, wide: wide * 2, back: !!back };
   }
 
+  // How far a plant is from the light it wants, in hours. 0 means it's happy.
+  function off(p, h) { return h < p.sun[0] ? p.sun[0] - h : h >= p.sun[1] ? h - p.sun[1] + 0.01 : 0; }
+  function share(p, spots) { return spots.filter(function (h) { return off(p, h) <= 0.25; }).length / spots.length; }
+  // o: { spots (hours at points across the bed) and sunAt(x, y) when the sun map knows them, texas (no lookup yet, but it's in North Texas) }
   // o: { pts, list, sun (hours or null), place, inGround, tallest, natives, backs, roll }
   function fits(p, o) {
     var why = [];
-    if (o.sun != null && (o.sun < p.sun[0] || o.sun >= p.sun[1])) why.push(o.sun < p.sun[0] ? 'needs more sun' : 'needs more shade');
+    if (o.spots && o.spots.length ? share(p, o.spots) < 0.25 : o.sun != null && off(p, o.sun)) why.push(o.sun < p.sun[0] ? 'needs more sun' : 'needs more shade'); // a bed with a sunny end and a shady end can hold both kinds
     g.YardPlace.doubts(p, o.place, o.inGround).forEach(function (t) { why.push(t); });
     var n = g.YardPlace.native(p, o.place).is; if (o.natives && (n !== 'yes' && n !== 'state')) why.push('not native here');
     if (o.safe && (p.tox || p.maybeTox)) why.push('toxic if eaten');
@@ -2485,7 +2489,7 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
     return why;
   }
   function pick(o, wide) {
-    var area = Y.area(o.pts), want = area < 6 ? 1 : area < 20 ? 2 : area < 45 ? 3 : area < 90 ? 4 : area < 180 ? 5 : area < 350 ? 6 : 7, R = dice((o.roll || 0) * 101 + 17), got = [], months = {};
+    var area = Y.area(o.pts), want = area < 6 ? 1 : area < 20 ? 2 : area < 45 ? 3 : area < 90 ? 4 : area < 180 ? 5 : area < 350 ? 6 : 7, R = dice((o.roll || 0) * 101 + 17), got = [], months = {}, spots = o.spots && o.spots.length ? o.spots : null, open = spots ? spots.map(function () { return true; }) : null;
     var pool = o.list.filter(function (p) { return !p.vine && !p.adapted && !fits(p, o).length && p.gap <= Math.max(1.5, wide * 1.15); }).map(function (p) { return { p: p, luck: R() * (o.roll ? 3 : 0.4) }; });
     while (got.length < want && pool.length) {
       pool.forEach(function (c) {
@@ -2493,11 +2497,13 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
         if (f !== 'grass') for (var m = p.bloom[0]; m <= p.bloom[1]; m++) if (!months[m]) fresh++;
         c.score = c.luck + (n === 'yes' ? 3 : n === 'state' ? 1.5 : 0) + Math.min(4, fresh) * 0.6 - same * (f === 'flower' ? 0.7 : 2.2) + (f === 'grass' && !same && want > 2 ? 2 : 0) + (f === 'shrub' && !same && area > 60 ? 1.6 : f === 'shrub' && area < 40 ? -2 : 0);
         if (p.annual) c.score -= 1.5; // leaves a gap once it's gone
-        if (o.sun != null) c.score -= Math.max(0, p.sun[0] - o.sun + 0.5) * 2; // right at the edge of what it takes
+        if (n === 'unknown' && o.texas) c.score += (p.ntx === 'yes' ? 3 : 0) - (o.inGround && p.ground && p.ground.indexOf('clay') < 0 ? 2.5 : 0); // nothing looked up yet: lean toward North Texas natives that take clay
+        if (spots) c.score += 4 * spots.filter(function (h, i) { return open[i] && !off(p, h); }).length / spots.length + 2 * share(p, spots); // cover the parts of the bed nothing suits yet
+        else if (o.sun != null) c.score -= Math.max(0, p.sun[0] - o.sun + 0.5) * 2; // right at the edge of what it takes
         got.forEach(function (q) { if ((q.pairs || []).some(function (r) { return r[0] === p.key; }) || (p.pairs || []).some(function (r) { return r[0] === q.key; })) c.score += 0.8; });
       });
       pool.sort(function (a, b) { return b.score - a.score || (a.p.key < b.p.key ? -1 : 1); });
-      var p = pool.shift().p; got.push(p); if (form(p) !== 'grass') for (var m = p.bloom[0]; m <= p.bloom[1]; m++) months[m] = 1;
+      var p = pool.shift().p; got.push(p); if (spots) spots.forEach(function (h, i) { if (!off(p, h)) open[i] = false; }); if (form(p) !== 'grass') for (var m = p.bloom[0]; m <= p.bloom[1]; m++) months[m] = 1;
     }
     return got;
   }
@@ -2513,20 +2519,20 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
         var best = null, b = Infinity;
         for (var t = 0; t < 140; t++) {
           var q = S.P[Math.floor(R() * S.P.length)]; if (shrub && q.e < Math.min(p.gap * 0.42, S.wide * 0.4)) continue;
-          var cost = Math.abs(q.deep - aim) * 5; seeds.forEach(function (s) { var d = Y.dist(s.p, q.p) / size; cost += (s.k === p.key ? 2.4 : 1) * Math.max(0, 1.6 - d); });
+          var cost = Math.abs(q.deep - aim) * 5 + (o.sunAt ? off(p, o.sunAt(q.p[0], q.p[1])) * 8 : 0); seeds.forEach(function (s) { var d = Y.dist(s.p, q.p) / size; cost += (s.k === p.key ? 2.4 : 1) * Math.max(0, 1.6 - d); });
           if (cost < b) { b = cost; best = q; }
         }
         if (best) seeds.push({ p: best.p, k: p.key, f: p });
       }
     });
-    seeds.filter(function (s) { return form(s.f) === 'shrub'; }).forEach(function (s) { if (!out.some(function (q) { return Y.dist([q.x, q.y], s.p) < (q.f.gap + s.f.gap) * 0.45; })) out.push({ k: s.k, x: s.p[0], y: s.p[1], f: s.f }); });
+    seeds.filter(function (s) { return form(s.f) === 'shrub' && (!o.sunAt || off(s.f, o.sunAt(s.p[0], s.p[1])) <= 1); }).forEach(function (s) { if (!out.some(function (q) { return Y.dist([q.x, q.y], s.p) < (q.f.gap + s.f.gap) * 0.45; })) out.push({ k: s.k, x: s.p[0], y: s.p[1], f: s.f }); });
     var low = seeds.filter(function (s) { return form(s.f) !== 'shrub'; }), xs = o.pts.map(function (p) { return p[0]; }), ys = o.pts.map(function (p) { return p[1]; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
     order.forEach(function (p) {
       if (form(p) === 'shrub') return; var row = 0, gap = p.gap, m = Math.min(1, gap * 0.4, S.wide * 0.2), step = gap * 0.87, H = y1 - y0 - 2 * m, W = x1 - x0 - 2 * m, oy = y0 + m + (H % step) / 2, ox = x0 + m + (W % gap) / 2; // spare room is split between both sides
       for (var y = oy; y <= y1; y += step, row++) for (var x = ox + (row % 2 ? gap / 2 : 0); x <= x1; x += gap) {
         var q = [x + (R() - 0.5) * gap * 0.2, y + (R() - 0.5) * gap * 0.2]; if (!Y.inside(q, o.pts) || edge(q, o.pts) < m * 0.7) continue;
-        var best = null, d = Infinity; low.forEach(function (s) { var e = Y.dist(s.p, q); if (e < d) { d = e; best = s; } });
-        if (best && best.k === p.key && !out.some(function (w) { return Y.dist([w.x, w.y], q) < (gap + w.f.gap) * (form(w.f) === 'shrub' ? 0.42 : 0.38); })) out.push({ k: p.key, x: q[0], y: q[1], f: p });
+        var best = null, d = Infinity; var lit = o.sunAt ? o.sunAt(q[0], q[1]) : null; low.forEach(function (s) { var e = Y.dist(s.p, q) + (lit == null ? 0 : off(s.f, lit) * 12); if (e < d) { d = e; best = s; } });
+        if (best && best.k === p.key && (lit == null || off(p, lit) <= 1) && !out.some(function (w) { return Y.dist([w.x, w.y], q) < (gap + w.f.gap) * (form(w.f) === 'shrub' ? 0.42 : 0.38); })) out.push({ k: p.key, x: q[0], y: q[1], f: p });
       }
     });
     if (o.fill === 'open') { // wider gaps: drop plants that stand too close to one already kept, so the rest can grow into the space
@@ -2833,7 +2839,8 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
         if (o.type === 'fence') { n.tall = num(o.tall, 0, 40) ? o.tall : 6; if (Array.isArray(o.own)) { n.own = o.own.filter(function (q) { return q && PL.get(q.k) && PL.get(q.k).vine && num(q.x, -B, B) && num(q.y, -B, B); }).slice(0, 300).map(function (q) { return { k: q.k, x: q.x, y: q.y }; }); hug(n); } }
         if (o.type === 'bed' && Array.isArray(o.plants)) n.plants = PL.LIST.map(function (p) { return p.key; }).filter(function (k) { return o.plants.indexOf(k) >= 0; });
         if (o.type === 'bed' && Array.isArray(o.own)) { n.own = o.own.filter(function (q) { return q && PL.get(q.k) && num(q.x, -B, B) && num(q.y, -B, B); }).slice(0, 800).map(function (q) { return { k: q.k, x: q.x, y: q.y }; }); n.plants = keysOf(n.own); }
-        if (o.type === 'bed' && o.mix) n.mix = { roll: num(o.mix.roll, 0, 1e6) ? Math.floor(o.mix.roll) : 0, tallest: num(o.mix.tallest, 0, 20) ? o.mix.tallest : 0, natives: !!o.mix.natives, safe: !!o.mix.safe, fill: /^(open|start)$/.test(o.mix.fill) ? o.mix.fill : '', back: !!o.mix.back, sun: num(o.mix.sun, 0, 24) ? o.mix.sun : null, made: !!o.mix.made };
+        if (o.type === 'bed' && o.mix) n.mix = { roll: num(o.mix.roll, 0, 1e6) ? Math.floor(o.mix.roll) : 0, tallest: num(o.mix.tallest, 0, 20) ? o.mix.tallest : 0, natives: !!o.mix.natives, safe: !!o.mix.safe, fill: /^(open|start)$/.test(o.mix.fill) ? o.mix.fill : '', back: !!o.mix.back, sun: num(o.mix.sun, 0, 24) ? o.mix.sun : null, lo: num(o.mix.lo, 0, 24) ? o.mix.lo : null, hi: num(o.mix.hi, 0, 24) ? o.mix.hi : null, made: !!o.mix.made };
+        if (o.type === 'bed' && LIGHT[o.light]) n.light = o.light;
         if (o.type === 'bed' && window.YardPrep.clean(o.prep)) n.prep = window.YardPrep.clean(o.prep);
         if (o.type === 'bed') { n.mulch = num(o.mulch, 0, 48) ? o.mulch : 3; n.soil = num(o.soil, 0, 48) ? o.soil : 0; }
       }
@@ -3069,7 +3076,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   var V = null, seen = 1, viewing = false, viewT = null, viewJob = 0, viewAsk = null, VTIP = matchMedia('(pointer: coarse)').matches ? 'Drag to turn your yard. Use two fingers to slide or zoom. Tap anything to change it.' : 'Drag to turn your yard, scroll to zoom. To slide it, drag with the right mouse button or hold Shift. Click anything to change it.';
   function south() { return !!place() && place().lat < 0; }
   function getViewer() { // the 3D code is big, so it only loads when someone opens View
-    return viewAsk = viewAsk || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'yard-view.js?v=4f55ef6176'; s.onload = ok; s.onerror = function () { viewAsk = null; s.remove(); no(new Error('load')); }; document.head.appendChild(s); });
+    return viewAsk = viewAsk || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'yard-view.js?v=90101f5032'; s.onload = ok; s.onerror = function () { viewAsk = null; s.remove(); no(new Error('load')); }; document.head.appendChild(s); });
   }
   async function buildView(first) {
     var job = ++viewJob, at = place() || { lat: 40, lon: -90 }, objs = JSON.parse(JSON.stringify(doc.objs, function (k, v) { return k === 'pic' ? undefined : v; })), eyes = doc.noScans ? [] : await readScans(objs, at);
@@ -3136,11 +3143,21 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   }
   function icon(k) { return icons[k] = icons[k] || PL.draw(k, PL.best(k), 1).toDataURL(); }
   // Growing-season sun for a bed: the sun layer if it's worked out, or else a scan in or near the bed.
+  // What someone sees for themselves beats the estimate.
+  var LIGHT = { full: 7.5, partsun: 5.2, part: 3.7, shade: 2 }, LIT = { full: 'full sun', partsun: 'part sun', part: 'part shade', shade: 'full shade' }, LIGHTS = [['', 'Use our estimate'], ['full', 'Full sun (6 hours or more)'], ['partsun', 'Part sun (4.5 to 6 hours)'], ['part', 'Part shade (3 to 4.5 hours)'], ['shade', 'Full shade (under 3 hours)']];
   function bedHours(o) {
+    if (LIGHT[o.light]) return LIGHT[o.light];
     if (sun && sunKey === shapeKey()) { var G = sun.reg, t = 0, n = 0, M = SM.growing(place() && place().lat < 0); for (var y = 0; y < G.ny; y++) for (var x = 0; x < G.nx; x++) { var i = y * G.nx + x; if (sun.H[i * 12] >= 0 && Y.inside([G.x + (x + 0.5) * G.cell, G.y + (y + 0.5) * G.cell], o.pts)) { M.forEach(function (m) { t += sun.H[i * 12 + m - 1] / M.length; }); n++; } } if (n) return t / n; }
     var s = Y.bedSun(o.pts, scans()); return s.kind === 'none' ? null : (s.lo + s.hi) / 2;
   }
-  function wants(o) { var m = o.mix || {}; return { pts: o.pts, list: PL.LIST, sun: bedHours(o), place: doc.place || null, inGround: !o.kind, tallest: m.tallest || 0, fill: m.fill || '', natives: !!m.natives && !!region(), safe: !!m.safe, roll: m.roll || 0, backs: doc.objs.filter(function (q) { return q.type === 'house' || q.type === 'fence'; }).map(function (q) { return q.type === 'house' || q.loop ? q.pts.concat([q.pts[0]]) : q.pts; }) }; }
+  function sunSpots(o) { // growing-season hours at points across the bed, when the sun map has them
+    if (LIGHT[o.light] || !sun || sunKey !== shapeKey()) return null; var G = sun.reg, M = SM.growing(place() && place().lat < 0), L = [];
+    function at(x, y) { var c = Math.max(0, Math.min(G.nx - 1, Math.floor((x - G.x) / G.cell))), r = Math.max(0, Math.min(G.ny - 1, Math.floor((y - G.y) / G.cell))), i = r * G.nx + c, t = 0; if (sun.H[i * 12] < 0) return bedHours(o); M.forEach(function (m) { t += sun.H[i * 12 + m - 1] / M.length; }); return t; }
+    for (var r = 0; r < G.ny; r++) for (var c = 0; c < G.nx; c++) { var p = [G.x + (c + 0.5) * G.cell, G.y + (r + 0.5) * G.cell]; if (sun.H[(r * G.nx + c) * 12] >= 0 && Y.inside(p, o.pts)) L.push(at(p[0], p[1])); }
+    return L.length > 3 ? { L: L, at: at } : null;
+  }
+  function northTexas() { var a = place(); return !region() && !!a && a.lat > 31.3 && a.lat < 34 && a.lon > -98.8 && a.lon < -95.3; } // worked out here, so nothing is sent anywhere
+  function wants(o) { var m = o.mix || {}, Q = sunSpots(o); return { spots: Q && Q.L, sunAt: Q && Q.at, texas: northTexas(), pts: o.pts, list: PL.LIST, sun: bedHours(o), place: doc.place || null, inGround: !o.kind, tallest: m.tallest || 0, fill: m.fill || '', natives: !!m.natives && !!region(), safe: !!m.safe, roll: m.roll || 0, backs: doc.objs.filter(function (q) { return q.type === 'house' || q.type === 'fence'; }).map(function (q) { return q.type === 'house' || q.loop ? q.pts.concat([q.pts[0]]) : q.pts; }) }; }
   async function mixUp(o, same) { // same: redo this mix with a new choice, instead of rolling another
     if (Y.crosses(o.pts) || Y.area(o.pts) < 0.8) { msg('mixMsg', Y.crosses(o.pts) ? 'This bed\'s outline crosses itself. Drag a corner to untangle it, then try again.' : 'This bed is too small to plant. Drag a corner to make it bigger.', 'warn'); return; }
     var again = !same && !!(o.mix && o.mix.roll != null && o.own), id = o.id;
@@ -3148,7 +3165,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     var m = Object.assign({ tallest: 0, natives: false, roll: 0 }, o.mix); if (again) m.roll++;
     mark(); o.mix = m; var w = wants(o), a = SG.suggest(w); if (!Y.crosses(o.pts)) listOpen = false;
     if (!a.own.length) { past.pop(); o.mix = Object.assign({}, m, { made: false }); panel(); msg('mixMsg', 'Nothing on our list fits this bed yet' + (m.natives || m.tallest || m.safe ? '. Try loosening one of the choices below.' : (w.sun != null && w.sun < 2 ? ', since it gets very little sun' : '') + '. Check your soil setting, or pick plants yourself from the list.'), 'warn'); $('f-mix').focus(); return; }
-    o.own = a.own; o.plants = keysOf(a.own); m.made = true; m.back = a.back; m.sun = w.sun; selQ = null; changed(); if ($('f-mix')) $('f-mix').focus();
+    o.own = a.own; o.plants = keysOf(a.own); m.made = true; m.back = a.back; m.sun = w.sun; m.lo = m.hi = null; if (w.spots) { var U = w.spots.slice().sort(function (a, b) { return a - b; }); m.lo = U[Math.floor(U.length * 0.1)]; m.hi = U[Math.floor(U.length * 0.9)]; } selQ = null; changed(); if ($('f-mix')) $('f-mix').focus();
     $('tip').textContent = (again ? 'Here\'s another mix. ' : '') + o.name + ' now has ' + a.own.length + (a.own.length === 1 ? ' plant. ' : ' plants. ') + 'Drag any of them to move it. Undo takes it back.';
   }
   function monthRow(o) {
@@ -3160,10 +3177,11 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function needsDrain(p) { return /drain|soggy/i.test(p.soil) || /[Ww]et clay|soggy/.test(p.notes.join(' ')); }
   function whyMix(o) { // true when suggested; any edit by hand clears m.made, so these never go stale
     var m = o.mix, K = (o.plants || []).map(PL.get), L = [], nat = K.filter(function (p) { return PLC.native(p, doc.place).is === 'yes'; }).length;
-    L.push(m.sun == null ? 'We don\'t know this bed\'s sun yet, so we didn\'t check for it. Add your address or a sun scan, then try again.' : !some(['house', 'tree']) && Y.bedSun(o.pts, scans()).kind === 'none' ? 'We assumed full sun, since no house or trees are drawn yet.' : 'Every plant suits about ' + Math.round(m.sun) + ' hours of sun a day, our estimate for this bed.');
+    L.push(m.sun == null ? 'We don\'t know this bed\'s sun yet, so we didn\'t check for it. Add your address or a sun scan, then try again.' : !some(['house', 'tree']) && Y.bedSun(o.pts, scans()).kind === 'none' ? 'We assumed full sun, since no house or trees are drawn yet.' : o.light ? 'These plants suit ' + LIT[o.light] + ', which is what you chose.' : m.lo != null && Math.round(m.hi) - Math.round(m.lo) >= 2 ? 'We estimate ' + Math.round(m.lo) + ' to ' + Math.round(m.hi) + ' hours of sun a day here, depending on the spot. Each plant is where we think it\'ll do best.' : 'We estimate about ' + Math.round(m.sun) + ' hours of sun a day here, and these plants suit that.');
     var g = PLC.soilHere(doc.place); if (g && !o.kind && !(g === 'clay' && K.some(needsDrain))) L.push(g === 'clay' ? 'We found nothing that rules them out in clay.' : 'None of them are known to dislike ' + (g === 'sand' ? 'sandy soil' : 'loam') + '.');
     if (K.length > 1) L.push(m.back ? 'The tallest are at the back, by the house or fence.' : 'The tallest are in the middle, so it looks good from every side.');
     if (doc.place && doc.place.region && doc.place.region.state === 'TX') L.push(nat === K.length ? (K.length === 1 ? 'It\'s native to your region.' : 'All ' + K.length + ' are native to your region.') : nat + ' of ' + K.length + (nat === 1 ? ' is' : ' are') + ' native to your region. The rest are adapted, which means they aren\'t native here but your zone and soil should suit them.');
+    if (!region() && doc.origin && !visiting) L.push('We haven\'t looked up your soil or native region yet' + (northTexas() ? ', so we leaned toward North Texas natives that do well in clay' : '') + '. Looking them up sends your yard\'s location to the USDA, the EPA and a weather service. <button type="button" class="link" id="f-look">Look them up and suggest again</button>');
     return '<ul class="why">' + L.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
   }
   // Native here, or adapted: not from this region, but its zone and soil should suit the plant. Outside Texas we only know where a plant has been found growing wild.
@@ -3266,6 +3284,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
 
   // ---------- side panel ----------
   function sunText(b) {
+    if (b.light) return { text: LIT[b.light], note: 'What you chose for this bed.' };
     var s = Y.bedSun(b.pts, scans());
     if (s.kind === 'none') { var h = bedHours(b); return h == null ? { text: 'sun not known yet', note: place() ? 'Working out the sun...' : 'Add your address to get this bed\'s hours.' } : { text: r1(h) + ' h, ' + Y.category(h).toLowerCase(), note: 'Hours of direct sun a day in the growing season, worked out from your drawing.' }; }
     var a = Y.category(s.lo).toLowerCase(), z = Y.category(s.hi).toLowerCase();
@@ -3277,7 +3296,8 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function coverName(o) { return COVERS.find(function (c) { return c[0] === (o.cover || 'mulch'); })[1]; }
   var bedOpen = false; try { bedOpen = localStorage.getItem('yardBedOpen') === '1'; } catch (e) { /* closed is fine */ }
   function bedLine(o) { // the two things that matter most about a bed
-    var h = bedHours(o); return '<p class="small">' + r1(Y.area(o.pts)) + ' sq ft. ' + (h == null ? (place() ? 'Working out the sun...' : 'Add your address to see how much sun it gets.') : some(['house', 'tree']) ? 'About ' + Math.round(h) + ' hours of sun a day, ' + Y.category(h).toLowerCase() + '.' + (Y.bedSun(o.pts, scans()).kind === 'none' ? ' That\'s from what you\'ve drawn, so add any other trees or fences nearby.' : '') : 'Draw your house and trees to see how much sun it gets.') + '</p>';
+    var h = bedHours(o), known = h != null && some(['house', 'tree']), under = doc.objs.some(function (t) { return t.type === 'tree' && !t.planned && o.pts.concat([Y.mid(o.pts)]).some(function (p) { return Y.dist([t.x, t.y], p) < t.r; }); });
+    return '<p class="small">' + r1(Y.area(o.pts)) + ' sq ft. ' + (o.light ? 'You chose ' + LIT[o.light] + '.' : h == null ? (place() ? 'Working out the sun...' : 'Add your address to see how much sun it gets.') : some(['house', 'tree']) ? 'About ' + r1(h) + ' hours of sun a day, ' + Y.category(h).toLowerCase() + '.' + (Y.bedSun(o.pts, scans()).kind === 'none' ? ' That\'s from what you\'ve drawn, so add any other trees or fences nearby.' : '') : 'Draw your house and trees to see how much sun it gets.') + '</p>' + (known || o.light ? '<label for="f-light">How much sun does this bed get?</label><select id="f-light"' + (o.locked ? ' disabled' : '') + '>' + options(LIGHTS, o.light || '') + '</select>' + (under && !o.light ? '<p class="hint">Under a tree, our estimate can run high. If grass won\'t grow here, full shade may be closer.</p>' : '') : '');
   }
   function bedFacts(o) {
     var a = Y.area(o.pts), s = sunText(o), e = bedEstimate(o), when = $('sunWhen').selectedOptions[0].textContent.toLowerCase();
@@ -3401,6 +3421,8 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     wireVines(o);
     if (o.type !== 'bed') return; wirePrep(o); $('bedMore').addEventListener('toggle', function () { bedOpen = this.open; try { localStorage.setItem('yardBedOpen', bedOpen ? '1' : ''); } catch (e) { /* only a preference */ } }); var on = function (id, ev, fn) { if ($(id)) $(id).addEventListener(ev, fn); }, setMix = function (k, v) { mark(); o.mix = Object.assign({ roll: 0, tallest: 0, natives: false }, o.mix); o.mix[k] = v; changed(); };
     $('allPlants').addEventListener('toggle', function () { listOpen = this.open; }); on('f-list', 'click', openPaper); on('f-fill', 'change', function () { var v = this.value; if (o.mix && o.mix.made && o.own) { o.mix.fill = v; mixUp(o, true); } else setMix('fill', v); });
+    if ($('f-look')) $('f-look').onclick = async function () { this.disabled = true; this.textContent = 'Looking them up...'; var id = o.id; await learn({ lat: doc.origin.lat, lon: doc.origin.lon }); var b = get(id); if (b && sel === id && region()) mixUp(b, true); };
+    on('f-light', 'change', function () { mark(); if (this.value) o.light = this.value; else delete o.light; changed(); $('tip').textContent = 'Got it. ' + (o.mix && o.mix.made ? 'Press Try another mix to get plants for ' : 'Suggested plants will suit ') + (o.light ? LIT[o.light] : 'our estimate') + '.'; });
     on('f-mix', 'click', function () { mixUp(o); }); on('f-tallest', 'change', function () { setMix('tallest', +this.value); }); on('f-natives', 'change', function () { setMix('natives', this.checked); }); on('f-safe', 'change', function () { setMix('safe', this.checked); });
     on('f-hand', 'click', function () { mark(); o.own = PL.layout(o).map(function (q) { return { k: q.k, x: q.x, y: q.y }; }); if (o.mix) o.mix.made = false; changed(); if (viewing) setMode(false); $('tip').textContent = 'Drag a plant to move it. To remove one, click it, then press Remove.'; });
     on('f-auto', 'click', function () { mark(); delete o.own; if (o.mix) o.mix.made = false; selQ = null; changed(); });
