@@ -95,7 +95,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 syst
 .head h2 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .lock { display: inline-flex; align-items: center; gap: 6px; flex: none; }
 .lock svg { width: 16px; height: 16px; flex: none; }
-.side { overflow-y: auto; padding: 16px; border-right: 1px solid var(--border); background: var(--surface); }
+.side { position: relative; overflow-y: auto; padding: 16px; border-right: 1px solid var(--border); background: var(--surface); }
 .stage { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 h1 { font-size: 22px; line-height: 1.2; margin: 0 0 4px; }
 h2 { font-size: 17px; margin: 0 0 8px; } h3 { font-size: 15px; margin: 14px 0 0; }
@@ -106,6 +106,7 @@ a { color: var(--accent); }
 label { display: block; font-weight: 600; font-size: 14px; margin: 10px 0 3px; }
 input, select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; min-height: 40px; width: 100%; }
 input[type="number"] { max-width: 120px; }
+input[type="color"] { width: 72px; padding: 4px; cursor: pointer; }
 input[type="range"] { padding: 0; border: 0; accent-color: var(--accent); }
 input[type="checkbox"] { width: 20px; min-height: 20px; height: 20px; accent-color: var(--accent); }
 .check { display: flex; gap: 8px; align-items: center; min-height: 40px; }
@@ -120,7 +121,7 @@ input[type="checkbox"] { width: 20px; min-height: 20px; height: 20px; accent-col
 .bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--surface); }
 .bar .gap { flex: 1; }
 .grp { display: flex; gap: 6px; }
-#lockAll { margin-top: 10px; }
+
 /* a long tip grows over the map instead of pushing it down, so the drawing never jumps */
 .tips { height: 36px; flex: none; position: relative; z-index: 1; }
 #tip { position: absolute; left: 0; right: 0; top: 0; padding: 6px 12px; font-size: 15px; background: var(--accent-soft); min-height: 36px; }
@@ -186,7 +187,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     <span class="mode" role="group" aria-label="Mode"><button class="btn" type="button" id="toPlan" aria-pressed="true">Plan</button><button class="btn" type="button" id="toView" aria-pressed="false">View</button></span>
     <span class="tools" id="tools">
     <button class="btn" type="button" data-tool="select" aria-pressed="true">Select</button>
-    <button class="btn" type="button" data-tool="bed" aria-pressed="false">Draw a bed</button>
+    <button class="btn" type="button" data-tool="bed" aria-pressed="false">Bed</button>
+    <button class="btn" type="button" data-tool="pot" aria-pressed="false">Pot</button>
     <button class="btn" type="button" data-tool="tree" aria-pressed="false">Tree</button>
     <button class="btn" type="button" data-tool="fence" aria-pressed="false">Fence</button>
     <button class="btn" type="button" data-tool="line" aria-pressed="false">Property line</button>
@@ -237,10 +239,15 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       <input id="turn" type="range" min="-180" max="180" step="1" value="0">
     </section>
 
+    <section aria-labelledby="h-lawn">
+      <h2 id="h-lawn">Your lawn</h2>
+      <label for="lawn">Kind of grass</label><select id="lawn"></select>
+      <p class="hint">Shows in View. For a bare patch, draw it with Patio or path and choose Bare ground.</p>
+    </section>
     <section aria-labelledby="h-list">
       <h2 id="h-list">On the map</h2>
       <div id="list"></div>
-      <button id="lockAll" class="btn" type="button" hidden>Lock everything in place</button>
+      <div class="row"><button id="lockAll" class="btn" type="button" hidden>Lock everything in place</button><button class="btn" type="button" id="scanHide" hidden>Hide scans</button></div>
       <details><summary>Add a rectangle by size</summary>
         <div class="row"><div><label for="rw">Wide (ft)</label><input id="rw" type="number" min="1" step="0.5" value="8"></div><div><label for="rh">Deep (ft)</label><input id="rh" type="number" min="1" step="0.5" value="4"></div></div>
         <label for="rt">What is it?</label><select id="rt"><option value="bed">Bed</option><option value="patio">Patio or path</option><option value="house">House or building</option></select>
@@ -904,6 +911,17 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     { key: 'oats', name: 'Inland sea oats', tall: 3, gap: 2, sun: [0, 6], needs: 'Part shade to shade', bloom: [6, 9], grass: true },
     { key: 'turkscap', name: 'Turk\'s cap', tall: 3.2, gap: 3, sun: [0, 6], needs: 'Part shade to shade', bloom: [5, 11] }
   ];
+  // Kinds of tree. leaf and fall are leaf colors, bloom is [first month, last month, color], fruit the same.
+  var TREES = [
+    { key: 'liveoak', name: 'Live oak', green: true, leaf: '#56743a', re: /live ?oak/i }, { key: 'oak', name: 'Other oak', leaf: '#63873c', fall: '#a8502c', re: /oak/i },
+    { key: 'cypress', name: 'Bald cypress', leaf: '#86a552', fall: '#b5622f', re: /cypress/i }, { key: 'crape', name: 'Crape myrtle', leaf: '#5f8b42', fall: '#d0672e', bloom: [6, 9, '#e0559a'], re: /myrtle/i },
+    { key: 'fruit', name: 'Small fruit tree', leaf: '#6f9c48', fall: '#d3a640', bloom: [3, 4, '#fbeef0'], fruit: [6, 9, '#e8772e'], re: /fruit|peach|plum|apple|pear|fig|citrus|persimmon/i },
+    { key: 'elm', name: 'Elm', leaf: '#628c40', fall: '#d9b13c', re: /\belm/i }, { key: 'pecan', name: 'Pecan', leaf: '#6d9443', fall: '#cfae45', re: /pecan/i },
+    { key: 'redbud', name: 'Redbud', leaf: '#76a052', fall: '#d8bd4a', bloom: [3, 4, '#c94fa0'], re: /redbud/i }, { key: 'cedar', name: 'Cedar or juniper', green: true, leaf: '#4d6e4a', re: /cedar|juniper/i },
+    { key: 'pine', name: 'Pine', green: true, leaf: '#577a44', re: /\bpine/i }, { key: 'magnolia', name: 'Southern magnolia', green: true, leaf: '#41693a', bloom: [5, 6, '#fbf6e6'], re: /magnolia/i }
+  ];
+  var WALLS = { brick: '#a9674e', siding: '#d9d2c0', stucco: '#d8c7a8', stone: '#b9ab95' }; // starting colors
+  function treeKind(o) { return TREES.find(function (t) { return t.key === o.kind; }) || (o.kind ? null : TREES.find(function (t) { return t.re.test(o.name); })) || null; }
   function get(k) { return LIST.find(function (p) { return p.key === k; }); }
   function plain(n) { return n.replace(/^(Purple|Black|Mealy|Little|Inland)/, function (w) { return w.toLowerCase(); }); } // for the middle of a sentence
   function dice(n) { n = (n * 7919 + 13) % 2147483647 || 7; return function () { return (n = (n * 16807) % 2147483647) / 2147483647; }; }
@@ -919,6 +937,10 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       seeds.push({ p: p, k: keys[seeds.length % keys.length] });
     }
     var out = [];
+    if (Y.area(bed.pts) < 12) { // a pot or a pocket bed: one of each, close together
+      var c = Y.mid(bed.pts), r = keys.length > 1 ? Math.min(0.9, Math.sqrt(Y.area(bed.pts)) * 0.25) : 0;
+      return keys.map(function (k, i) { var a = i / keys.length * 6.283 + 0.6; return { k: k, x: c[0] + Math.cos(a) * r, y: c[1] + Math.sin(a) * r, v: i % 3, flip: i % 2 === 1, size: 0.8 }; });
+    }
     keys.forEach(function (k) {
       var gap = get(k).gap, row = 0;
       for (var y = y0 + gap * 0.4; y < y1; y += gap * 0.87, row++) for (var x = x0 + gap * (row % 2 ? 0.9 : 0.4); x < x1; x += gap) {
@@ -1001,7 +1023,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     }
     x.putImageData(im, 0, 0); return c;
   }
-  g.YardPlants = { LIST: LIST, plain: plain, get: get, layout: layout, look: look, draw: draw };
+  g.YardPlants = { WALLS: WALLS, TREES: TREES, treeKind: treeKind, LIST: LIST, plain: plain, get: get, layout: layout, look: look, draw: draw };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 
@@ -1016,7 +1038,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     patio: 'Click each corner. Click the first corner again, or press Enter, to finish.',
     house: 'Click each corner of the house. Click the first corner again, or press Enter, to finish.',
     fence: 'Click each corner or end of the fence. Double-click, or press Enter, to finish.', match: '', line: 'Click along your property line. Double-click to finish, or click the first point again to go all the way around.',
-    tree: 'Click where the trunk is.', measure: 'Click two points to measure between them.', scale: 'Click both ends of something you know the length of, like a fence or a driveway.'
+    tree: 'Click where the trunk is.', pot: 'Click where the pot goes.', measure: 'Click two points to measure between them.', scale: 'Click both ends of something you know the length of, like a fence or a driveway.'
   };
   var doc = { bg: null, origin: null, objs: [] }, view = { x: -60, y: -60, s: 5 }, tool = 'select', sel = null, pts = [], hover = null, past = [], future = [], measured = null, nextId = 1, selV = null, doneAt = 0;
 
@@ -1037,6 +1059,10 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     catch (e) { msg('saveMsg', 'This browser couldn\'t save your map. Save a file so you don\'t lose it.', 'error'); $('saveMsg').dataset.full = '1'; }
   }
   // Accepts only what this page understands, so a damaged or hostile file can't break it.
+  var LAWNS = { any: 'Not sure', bermuda: 'Bermuda', augustine: 'St. Augustine', zoysia: 'Zoysia', buffalo: 'Buffalograss', fescue: 'Fescue', none: 'No lawn, bare ground' };
+  var FLOORS = [['stone', 'Concrete or stone'], ['gravel', 'Gravel'], ['deck', 'Wood deck'], ['mulch', 'Mulch'], ['bare', 'Bare ground']], WALLS = [['brick', 'Brick'], ['siding', 'Siding'], ['stucco', 'Stucco'], ['stone', 'Stone']];
+  function has(L, k) { return L.some(function (q) { return q[0] === k; }); }
+  function hex(c) { return typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c); }
   function clean(d) {
     var B = 1e5, out = { bg: null, origin: null, objs: [] };
     function num(n, lo, hi) { return typeof n === 'number' && isFinite(n) && n >= lo && n <= hi; }
@@ -1047,6 +1073,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     if (num(d.turn, -180, 180)) out.turn = d.turn;
     if (d.sunOn) out.sunOn = true;
     if (d.noScans) out.noScans = true;
+    if (d.hideScans) out.hideScans = true;
+    if (Object.prototype.hasOwnProperty.call(LAWNS, d.lawn)) out.lawn = d.lawn;
     if (Object.prototype.hasOwnProperty.call(WHEN, d.sunWhen)) out.sunWhen = d.sunWhen;
     if (d.origin && num(d.origin.lat, -85, 85) && num(d.origin.lon, -180, 180)) out.origin = { lat: d.origin.lat, lon: d.origin.lon };
     d.objs.forEach(function (o) {
@@ -1075,6 +1103,13 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
         if (o.type === 'bed' && Array.isArray(o.plants)) n.plants = PL.LIST.map(function (p) { return p.key; }).filter(function (k) { return o.plants.indexOf(k) >= 0; });
         if (o.type === 'bed') { n.mulch = num(o.mulch, 0, 48) ? o.mulch : 3; n.soil = num(o.soil, 0, 48) ? o.soil : 0; }
       }
+      if (o.type === 'tree' && (o.kind === 'other' || PL.TREES.some(function (t) { return t.key === o.kind; }))) n.kind = o.kind;
+      if (o.type === 'tree' && hex(o.flower)) n.flower = o.flower;
+      if (o.type === 'bed' && (o.kind === 'raised' || o.kind === 'pot')) { n.kind = o.kind; n.high = num(o.high, 3, 72) ? o.high : 12; }
+      if (o.type === 'patio' && has(FLOORS, o.surface)) n.surface = o.surface;
+      if (o.type === 'house' && has(WALLS, o.wall)) n.wall = o.wall;
+      if ((o.type === 'house' || o.type === 'bed') && hex(o.wallColor)) n.wallColor = o.wallColor;
+      if (o.type === 'house' && hex(o.roofColor)) n.roofColor = o.roofColor;
       if (o.planned && (o.type === 'tree' || o.type === 'house' || o.type === 'fence')) n.planned = true;
       if (o.locked) n.locked = true;
       out.objs.push(n);
@@ -1134,16 +1169,16 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     var shaping = !!(get(sel) && get(sel).type !== 'scan'); // scan names step aside while something shows its measurements
     ['house', 'patio', 'bed', 'line', 'fence', 'tree', 'scan'].forEach(function (type) {
       doc.objs.forEach(function (o) {
-        if (o.type !== type) return;
+        if (o.type !== type || type === 'scan' && doc.hideScans && o.placed && o.id !== sel) return;
         var on = o.id === sel, g = el('g', { 'data-id': o.id }), line = { stroke: on ? C('sel') : C('halo'), 'stroke-width': on ? 4 : 2 };
         if (o.pts) {
           var fence = !!OPEN[type], ends = fence && !o.loop;
           if (fence) [[18, 'transparent'], [on ? 9 : 7, line.stroke], [type === 'line' ? 3 : 4, C(type)]].forEach(function (w, i) { g.appendChild(el(o.loop ? 'polygon' : 'polyline', Object.assign({ points: path(o.pts), fill: 'none', stroke: w[1], 'stroke-width': w[0], 'stroke-linejoin': 'round', 'pointer-events': 'stroke' }, type === 'line' && i === 2 ? { 'stroke-dasharray': '16 5 3 5' } : {}))); });
           else g.appendChild(el('polygon', Object.assign({ points: path(o.pts), fill: C(type), 'fill-opacity': tool === 'match' ? 0.1 : type === 'bed' ? 0.6 : 0.55 }, line)));
           var c = sx(middle(o)); if (fence) c[1] += 16;
-          if (on) edges(g, o.pts, ends, true);
+          if (on && o.kind !== 'pot') edges(g, o.pts, ends, true);
           if (fence ? !on && type !== 'line' : type !== 'house' || on) g.appendChild(el('text', { x: c[0], y: c[1] + 4, 'class': 'lab' }, short(o.name)));
-          if (on && tool === 'select' && !o.locked) {
+          if (on && tool === 'select' && !o.locked && o.kind !== 'pot') {
             o.pts.forEach(function (p, i) {
               if (ends && i === o.pts.length - 1) return;
               var a = sx(p), b = sx(o.pts[(i + 1) % o.pts.length]); if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 44) return;
@@ -1187,7 +1222,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     }
     svg.replaceChildren(f); $('turn').value = doc.turn || 0;
     $('credit').textContent = !doc.bg ? '' : [doc.bg.own || doc.plain ? '' : 'Photo: ' + (doc.bg.from || 'USGS'), doc.bg.homes ? 'Buildings: ' + doc.bg.homes : ''].filter(Boolean).join('. ');
-    $('credit').hidden = !$('credit').textContent; $('picTools').hidden = !(doc.bg && doc.bg.own); $('picHide').hidden = !doc.bg; $('picHide').textContent = doc.plain ? 'Show picture' : 'Hide picture';
+    $('credit').hidden = !$('credit').textContent; $('picTools').hidden = !(doc.bg && doc.bg.own); $('picHide').hidden = !doc.bg; $('picHide').textContent = doc.plain ? 'Show picture' : 'Hide picture'; $('scanHide').hidden = !scans().length; $('scanHide').textContent = doc.hideScans ? 'Show scans' : 'Hide scans';
     $('matchGo').hidden = !doc.objs.some(function (o) { return o.pts; });
     $('sunBtn').setAttribute('aria-pressed', !!doc.sunOn); $('sunCard').hidden = !doc.sunOn;
     $('useBox').hidden = !doc.objs.some(function (o) { return o.type === 'scan' && o.placed && o.mask && o.cam; }); $('useScans').checked = !doc.noScans; $('sunHint').textContent = 'Direct sun on a clear day.' + (sun && sun.scans ? ' Fainter areas are far from any scan.' : '');
@@ -1271,16 +1306,16 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   }
 
   // ---------- view mode: the same drawing as a small pixel-art model ----------
-  var V = null, viewing = false, viewT = null, viewJob = 0, viewAsk = null, VTIP = 'Drag to slide the view, scroll or pinch to zoom. Click a bed to pick its plants, or a plant to see its name.';
+  var V = null, viewing = false, viewT = null, viewJob = 0, viewAsk = null, VTIP = matchMedia('(pointer: coarse)').matches ? 'Drag to turn your yard. Use two fingers to slide or zoom. Tap anything to change it.' : 'Drag to turn your yard, scroll to zoom. To slide it, drag with the right mouse button or hold Shift. Click anything to change it.';
   function south() { return !!place() && place().lat < 0; }
   function getViewer() { // the 3D code is big, so it only loads when someone opens View
-    return viewAsk = viewAsk || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'yard-view.js?v=fa43d49fde'; s.onload = ok; s.onerror = function () { viewAsk = null; s.remove(); no(new Error('load')); }; document.head.appendChild(s); });
+    return viewAsk = viewAsk || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'yard-view.js?v=fe55ef816a'; s.onload = ok; s.onerror = function () { viewAsk = null; s.remove(); no(new Error('load')); }; document.head.appendChild(s); });
   }
   async function buildView(first) {
     var job = ++viewJob, at = place() || { lat: 40, lon: -90 }, objs = JSON.parse(JSON.stringify(doc.objs, function (k, v) { return k === 'pic' ? undefined : v; })), eyes = doc.noScans ? [] : await readScans(objs, at);
     if (job !== viewJob || !viewing || !V) return;
     var heights = sun && sunKey === shapeKey() ? sun.fit : SM.fitHeights(objs.filter(function (q) { return !q.planned; }), eyes);
-    V.build({ objs: objs, turn: doc.turn || 0, heights: heights, lat: at.lat, lon: at.lon }); setTime(); if (first) V.fit();
+    V.build({ objs: objs, turn: doc.turn || 0, lawn: doc.lawn, heights: heights, lat: at.lat, lon: at.lon }); setTime(); if (first) V.fit();
   }
   function viewSoon() { if (!viewing) return; clearTimeout(viewT); viewT = setTimeout(function () { if (!modelable()) { setMode(false); return; } buildView(); }, 120); }
   function modelable() { return doc.objs.some(function (o) { return o.type !== 'scan' && o.type !== 'line'; }); }
@@ -1310,15 +1345,16 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   }
   function wireView() {
     var c = $('view'), P = new Map(), d = null;
-    c.addEventListener('pointerdown', function (e) { if (e.button > 1) return; c.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); d = P.size === 1 ? { x: e.clientX, y: e.clientY, far: false } : null; });
+    c.addEventListener('pointerdown', function (e) { c.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); d = P.size === 1 ? { x: e.clientX, y: e.clientY, far: false, slide: e.button > 0 || e.shiftKey } : null; });
+    c.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     c.addEventListener('pointermove', function (e) {
       var was = P.get(e.pointerId); if (!was) return;
-      if (P.size === 2) { var o = Array.from(P.entries()).find(function (q) { return q[0] !== e.pointerId; })[1], a = Math.hypot(was[0] - o[0], was[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if (a > 10) V.zoom(b / a, (e.clientX + o[0]) / 2, (e.clientY + o[1]) / 2); }
-      else if (d && (d.far || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 5)) { d.far = true; V.pan(e.clientX - was[0], e.clientY - was[1]); }
+      if (P.size === 2) { var o = Array.from(P.entries()).find(function (q) { return q[0] !== e.pointerId; })[1], a = Math.hypot(was[0] - o[0], was[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if (a > 10) V.zoom(b / a, (e.clientX + o[0]) / 2, (e.clientY + o[1]) / 2); V.pan((e.clientX - was[0]) / 2, (e.clientY - was[1]) / 2); }
+      else if (d && (d.far || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 5)) { d.far = true; if (d.slide) V.pan(e.clientX - was[0], e.clientY - was[1]); else $('vTilt').value = V.spin(e.clientX - was[0], e.clientY - was[1]); }
       P.set(e.pointerId, [e.clientX, e.clientY]);
     });
     function up(e) {
-      P.delete(e.pointerId); if (!d || d.far || e.type !== 'pointerup') { d = null; return; } d = null;
+      P.delete(e.pointerId); if (!d || d.far || d.slide || e.type !== 'pointerup') { d = null; return; } d = null;
       var h = V.hit(e.clientX, e.clientY), o = h && get(h.id); sel = o ? o.id : null; selV = null; panel();
       var p = h && h.plant && PL.get(h.plant); $('tip').textContent = p ? p.name + '. ' + p.needs + ', about ' + Math.round(p.tall) + ' ft tall.' : ''; if (!p) tip();
     }
@@ -1377,7 +1413,12 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     d.hidden = !o; $('noSel').hidden = !!o; $('inspect').classList.toggle('none', !o && !doc.sunOn);
     if (o) {
       var h = '<div class="head"><h2 id="h-detail">' + esc(o.name) + '</h2><button id="f-lock" class="btn lock" type="button" aria-pressed="' + !!o.locked + '">' + (o.locked ? KEY_ON + 'Locked' : KEY_OFF + 'Lock') + '</button></div><label for="f-name">Name</label><input id="f-name" type="text" maxlength="60" value="' + esc(o.name) + '">';
-      if (o.pts && !OPEN[o.type]) h += '<label for="f-type">What is it?</label><select id="f-type">' + options([['bed', 'Bed'], ['patio', 'Patio or path'], ['house', 'House or building']], o.type) + '</select>';
+      if (o.pts && !OPEN[o.type] && o.kind !== 'pot') h += '<label for="f-type">What is it?</label><select id="f-type">' + options([['bed', 'Bed'], ['patio', 'Patio, path or bare ground'], ['house', 'House or building']], o.type) + '</select>';
+      if (o.kind === 'pot') h += '<div class="row"><div><label for="f-pot">Width (ft)</label><input id="f-pot" type="number" min="0.5" max="10" step="0.25" value="' + Math.round(potR(o) * 200) / 100 + '"></div><div><label for="f-deep">Height (in)</label><input id="f-deep" type="number" min="3" max="72" step="1" value="' + o.high + '"></div></div><label for="f-wallc">Color</label><input id="f-wallc" type="color" value="' + (o.wallColor || '#b5673f') + '">';
+      else if (o.type === 'bed') h += '<label for="f-bed">Kind of bed</label><select id="f-bed">' + options([['', 'In the ground'], ['raised', 'Raised bed']], o.kind || '') + '</select>' + (o.kind === 'raised' ? '<label for="f-deep">Height (in)</label><input id="f-deep" type="number" min="3" max="72" step="1" value="' + o.high + '">' : '');
+      if (o.type === 'patio') h += '<label for="f-floor">Surface</label><select id="f-floor">' + options(FLOORS, o.surface || 'stone') + '</select>';
+      if (o.type === 'house') { var w = o.wall || ((o.tall || 18) < 13 ? 'siding' : 'brick'); h += '<label for="f-wall">Walls</label><select id="f-wall">' + options(WALLS, w) + '</select><div class="row"><div><label for="f-wallc">Wall color</label><input id="f-wallc" type="color" value="' + (o.wallColor || PL.WALLS[w]) + '"></div><div><label for="f-roofc">Roof color</label><input id="f-roofc" type="color" value="' + (o.roofColor || '#6e665e') + '"></div></div>'; }
+      if (o.type === 'tree') { var K = PL.treeKind(o); h += '<label for="f-kind">Kind of tree</label><select id="f-kind">' + options([['other', 'Not sure']].concat(PL.TREES.map(function (t) { return [t.key, t.name]; })), K ? K.key : 'other') + '</select>' + (K && K.key === 'crape' ? '<label for="f-flower">Flower color</label><input id="f-flower" type="color" value="' + (o.flower || K.bloom[2]) + '">' : ''); }
       if (o.type === 'bed') h += '<div class="row"><div><label for="f-mulch">Mulch depth (in)</label><input id="f-mulch" type="number" min="0" max="48" step="0.5" value="' + o.mulch + '"></div><div><label for="f-soil">Soil to add (in)</label><input id="f-soil" type="number" min="0" max="48" step="0.5" value="' + o.soil + '"></div></div>' + bedFacts(o) + plantPicks(o);
       else if (o.type === 'line') h += '<dl><dt>Length</dt><dd>' + r1(long(o)) + ' ft</dd>' + (o.loop ? '<dt>Lot size</dt><dd>' + r1(Y.area(o.pts)) + ' sq ft (' + (Math.round(Y.area(o.pts) / 435.6) / 100) + ' acre)</dd>' : '') + '</dl><p class="hint">This is only as accurate as your drawing. Check your survey before you build near the line.</p>';
       else if (o.type === 'fence') h += '<label for="f-tall">How tall (ft)</label><input id="f-tall" type="number" min="0" max="40" step="0.5" value="' + o.tall + '"><dl><dt>Length</dt><dd>' + r1(run(o.pts)) + ' ft</dd></dl>';
@@ -1392,7 +1433,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       if (had && $(had)) $(had).focus();
     } else d.innerHTML = '';
     var L = $('list');
-    if (!doc.objs.length) L.innerHTML = '<p class="small">Nothing yet. Load your photo, then pick Draw a bed above the map.</p>';
+    if (!doc.objs.length) L.innerHTML = '<p class="small">Nothing yet. Load your photo, then pick Bed above the map.</p>';
     else L.innerHTML = '<ul class="list">' + ['bed', 'scan', 'tree', 'fence', 'line', 'patio', 'house'].map(function (t) {
       return doc.objs.filter(function (q) { return q.type === t; }).map(function (q) {
         var r = t === 'bed' ? r1(Y.area(q.pts)) + ' sq ft, ' + sunText(q).text : t === 'scan' ? (q.placed ? r1(q.sun) + ' h' : 'needs placing') : t === 'tree' ? r1(q.r * 2) + ' ft across' : OPEN[t] ? r1(long(q)) + ' ft long' : r1(Y.area(q.pts)) + ' sq ft';
@@ -1432,10 +1473,17 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     on('f-high', 'change', function () { mark(); var v = parseFloat(this.value); if (isFinite(v)) o.tall = Math.min(150, Math.max(3, v)); else delete o.tall; changed(); });
     on('f-about', 'change', function () { mark(); if (this.value) o.tall = +this.value; else delete o.tall; changed(); });
     d_plants(o);
+    on('f-kind', 'change', function () { mark(); o.kind = this.value; var K = PL.treeKind(o); if (K) o.evergreen = !!K.green; if (K && /^Tree \d+$/.test(o.name)) { var m = 1; while (doc.objs.some(function (q) { return q.name === K.name + ' ' + m; })) m++; o.name = K.name + ' ' + m; } changed(); });
+    [['f-flower', 'flower'], ['f-wallc', 'wallColor'], ['f-roofc', 'roofColor']].forEach(function (q) { on(q[0], 'change', function () { mark(); o[q[1]] = this.value; changed(); }); });
+    on('f-wall', 'change', function () { mark(); o.wall = this.value; delete o.wallColor; changed(); });
+    on('f-floor', 'change', function () { mark(); o.surface = this.value; changed(); });
+    on('f-bed', 'change', function () { mark(); if (this.value) { o.kind = this.value; o.high = o.high || 12; o.soil = o.high; } else { delete o.kind; o.soil = 0; } changed(); });
+    on('f-deep', 'change', function () { mark(); var was = o.high; o.high = n(this, 3, 72, o.high); if (o.soil === was) o.soil = o.high; changed(); });
+    on('f-pot', 'change', function () { mark(); o.pts = ring(Y.mid(o.pts), n(this, 0.5, 10, potR(o) * 2) / 2); changed(); });
     on('f-plan', 'change', function () { mark(); if (this.checked) o.planned = true; else delete o.planned; changed(); });
     on('f-ever', 'change', function () { mark(); o.evergreen = this.checked; changed(); });
     on('f-ok', 'click', function () { mark(); o.placed = true; changed(); $('f-name').focus(); });
-    if (o.locked) ['f-type', 'f-wide', 'f-about', 'f-high', 'f-ever', 'f-plan'].forEach(function (id) { if ($(id)) $(id).disabled = true; });
+    if (o.locked) ['f-type', 'f-wide', 'f-pot', 'f-about', 'f-high', 'f-ever', 'f-plan'].forEach(function (id) { if ($(id)) $(id).disabled = true; });
     on('f-lock', 'click', function () { setLock(o, !o.locked); });
     on('f-dup', 'click', function () { var was = clip, n = pasted; if (copyItem()) { pasteItem(); clip = was; pasted = n; svg.focus(); } });
     on('f-corner', 'click', dropCorner);
@@ -1497,8 +1545,11 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     b.x = pinned[0] + (b.x - pinned[0]) * k; b.y = pinned[1] + (b.y - pinned[1]) * k; b.w *= k; b.h *= k; pts = []; hover = null;
     setTool('select'); fit(); changed(); msg('airMsg', 'Picture lined up. If it looks off, choose Line up the picture and try again.', 'ok');
   }
+  function ring(c, r) { var L = []; for (var i = 0; i < 16; i++) L.push([c[0] + Math.cos(i * Math.PI / 8) * r, c[1] + Math.sin(i * Math.PI / 8) * r]); return L; }
+  function potR(o) { var c = Y.mid(o.pts); return Y.dist(c, o.pts[0]); }
   function click(p) {
     if (tool === 'match') { matchClick(p); return; }
+    if (tool === 'pot') { var n = 1; while (doc.objs.some(function (q) { return q.name === 'Pot ' + n; })) n++; var pot = add({ type: 'bed', kind: 'pot', name: 'Pot ' + n, high: 18, pts: ring(p, 1) }); pot.mulch = 0; pot.soil = 18; setTool('select'); sel = pot.id; changed(); return; }
     if (tool === 'tree') { var t = add({ type: 'tree', x: p[0], y: p[1], r: 10, evergreen: false }); setTool('select'); sel = t.id; changed(); return; }
     if (tool === 'measure' || tool === 'scale') {
       if (pts.length === 1) {
@@ -1743,6 +1794,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
   $('sunBtn').onclick = function () { doc.sunOn = !doc.sunOn; sunKey = ''; changed(); };
   $('useScans').onchange = function () { doc.noScans = !this.checked; changed(); };
   $('sunWhen').onchange = function () { doc.sunWhen = this.value; changed(); };
+  $('scanHide').onclick = function () { doc.hideScans = !doc.hideScans; if (doc.hideScans && get(sel) && get(sel).type === 'scan') sel = null; changed(); };
+  $('lawn').innerHTML = options(Object.keys(LAWNS).map(function (k) { return [k, LAWNS[k]]; }), 'any'); $('lawn').onchange = function () { doc.lawn = this.value; changed(); };
   $('picHide').onclick = function () { doc.plain = !doc.plain; changed(); };
   $('zin').onclick = function () { if (viewing) V.zoom(1.3); else zoom(1.3); }; $('zout').onclick = function () { if (viewing) V.zoom(1 / 1.3); else zoom(1 / 1.3); }; $('fit').onclick = function () { if (viewing) V.fit(); else fit(); };
   $('toPlan').onclick = function () { if (viewing) setMode(false); }; $('toView').onclick = openView;
@@ -1766,7 +1819,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     if (!d) { msg('saveMsg', 'That isn\'t a saved yard map.', 'error'); return; }
     doc = d; sel = null; past = []; future = []; showLoc(); setTool('select'); changed(); fit(); msg('saveMsg', 'Map opened.', 'ok');
   };
-  function showLoc() { $('sunWhen').value = doc.sunWhen || 'grow'; sun = null; sunKey = ''; drawn = {};  $('loc').value = doc.origin ? doc.origin.lat.toFixed(5) + ', ' + doc.origin.lon.toFixed(5) : ''; }
+  function showLoc() { $('lawn').value = doc.lawn || 'any'; $('sunWhen').value = doc.sunWhen || 'grow'; sun = null; sunKey = ''; drawn = {};  $('loc').value = doc.origin ? doc.origin.lat.toFixed(5) + ', ' + doc.origin.lon.toFixed(5) : ''; }
   var sure = 0;
   $('fresh').onclick = function () {
     var b = this;
