@@ -4081,7 +4081,7 @@ window.PlantPhotos = {
   function soil(rows) { // rows from SDA, biggest share first, top layer first
     var r = rows.find(function (q) { return q.clay != null && q.sand != null; }); if (!r) return null;
     var clay = +r.clay, sand = +r.sand, ph = r.ph == null ? null : +r.ph, k = clay >= 35 ? 'clay' : sand >= 70 && clay < 15 ? 'sand' : 'loam';
-    return { kind: k, word: clay >= 40 ? 'heavy clay' : clay >= 35 ? 'clay' : clay >= 27 ? 'clay loam' : k === 'sand' ? 'sandy soil' : sand >= 52 ? 'sandy loam' : 'loam', name: String(r.name || '').slice(0, 60), ph: ph, drain: String(r.drain || '').slice(0, 40).toLowerCase(), city: rows.some(function (q) { return /urban/i.test(q.name || ''); }) };
+    return { kind: k, word: clay >= 40 ? 'heavy clay' : clay >= 35 ? 'clay' : clay >= 27 ? 'clay loam' : k === 'sand' ? 'sandy soil' : sand >= 52 ? 'sandy loam' : 'loam', name: String(r.name || '').slice(0, 60), ph: ph, drain: String(r.drain || '').slice(0, 40).toLowerCase(), city: rows.some(function (q) { return /urban/i.test(q.name || ''); }), sand: sand, clay: clay };
   }
   // The lie of the land around a yard: percent slope, inches to rock, how often it floods, and how much the clay swells. Any of them can be missing.
   var FLOODS = ['none', 'very rare', 'rare', 'occasional', 'frequent', 'very frequent'];
@@ -4142,9 +4142,9 @@ window.PlantPhotos = {
     if (/^\d{1,2}[ab]$/.test(p.zone)) { o.zone = p.zone; o.zoneFrom = p.zoneFrom === 'zip' ? 'zip' : 'lows'; }
     if (p.region) o.region = { l3: s(p.region.l3, 4), name: s(p.region.name, 60), part: s(p.region.part, 60), state: own(STATES, p.region.state) ? p.region.state : '' };
     if (p.weather && num(p.weather.low, -80, 90) && num(p.weather.rain, 0, 500)) { var w = p.weather; o.weather = { low: w.low, rain: w.rain, first: null, last: null }; if (['first', 'early', 'last', 'late'].every(function (k) { return num(w[k], 0, 366); })) ['first', 'early', 'last', 'late'].forEach(function (k) { o.weather[k] = w[k]; }); }
-    if (p.soil && own(SOILS, p.soil.kind)) o.soil = { kind: p.soil.kind, word: s(p.soil.word, 20), name: s(p.soil.name, 60), ph: num(p.soil.ph, 0, 14) ? p.soil.ph : null, drain: s(p.soil.drain, 40), city: !!p.soil.city };
+    if (p.soil && own(SOILS, p.soil.kind)) o.soil = { kind: p.soil.kind, word: s(p.soil.word, 20), name: s(p.soil.name, 60), ph: num(p.soil.ph, 0, 14) ? p.soil.ph : null, drain: s(p.soil.drain, 40), city: !!p.soil.city }; if (o.soil && num(p.soil.sand, 0, 100) && num(p.soil.clay, 0, 100) && p.soil.sand + p.soil.clay <= 100.5) { o.soil.sand = p.soil.sand; o.soil.clay = p.soil.clay; }
     if (p.land && typeof p.land === 'object') { var l = p.land; o.land = {}; if (num(l.slope, 0, 200)) o.land.slope = l.slope; if (num(l.rock, 0, 500)) o.land.rock = l.rock; if (FLOODS.indexOf(l.flood) >= 0) o.land.flood = l.flood; if (num(l.pond, 0, 100)) o.land.pond = l.pond; if (num(l.swell, 0, 60)) o.land.swell = l.swell; }
-    if (own(SOILS, p.mySoil)) o.mySoil = p.mySoil;
+    if (own(SOILS, p.mySoil)) o.mySoil = p.mySoil; if (p.jar && num(p.jar.sand, 0, 100) && num(p.jar.clay, 0, 100) && p.jar.sand + p.jar.clay <= 100.5) o.jar = { sand: p.jar.sand, clay: p.jar.clay };
     return o;
   }
 
@@ -4239,6 +4239,6 @@ window.PlantPhotos = {
     sec('What to plant with it', (p.pairNote ? '<p>' + refs(p.pairNote) + '</p>' : '') + '<p>' + (p.pairNote ? 'Our picks from this list:' : 'Our picks, based on what each one needs:') + '</p>' + cards(p.pairs)) +
     sec('Native plants that could do the same job', p.swap && p.swap.length ? cards(p.swap) : '') +
     sec('Where the sources disagree', list(p.differ)) +
-    sec('Sources', '<ol>' + p.src.map(function (s, i) { return '<li id="s' + (i + 1) + '"><a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a></li>'; }).join('') + '</ol><p>Size, sun, water, soil and zones come from these too.' + (/pets|dogs|cats/.test(p.warn || '') ? '' : p.petsOk ? ' ' + refs(p.petsOk) : ' We haven\'t found a reliable source on whether it\'s safe for pets.') + '</p>' + (p.wf ? '<p>Read more at the <a href="https://www.wildflower.org/plants/result.php?id_plant=' + p.wf + '" target="_blank" rel="noopener">Lady Bird Johnson Wildflower Center</a>.</p>' : '') + '<p>Photos, cropped: ' + ph.map(function (f) { return '<a href="' + f.page + '" target="_blank" rel="noopener">' + (f.cap || 'main photo').replace(/^./, function (c) { return c.toLowerCase(); }) + '</a> by ' + f.who + ', ' + (f.lurl ? '<a href="' + f.lurl + '" target="_blank" rel="noopener">' + f.lic + '</a>' : f.lic); }).join('; ') + '.</p>', 'src') + '</div>';
+    sec('Sources', '<ol>' + p.src.map(function (s, i) { return '<li id="s' + (i + 1) + '"><a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a></li>'; }).join('') + '</ol><p>Size, sun, water, soil and zones come from these too.' + (/pets|dogs|cats/.test(p.warn || '') ? '' : p.petsOk ? ' ' + refs(p.petsOk) : ' We haven\'t found a reliable source on whether it\'s safe for pets.') + '</p>' + (p.wf ? '<p>Read more at the <a href="https://www.wildflower.org/plants/result.php?id_plant=' + p.wf + '" target="_blank" rel="noopener">Lady Bird Johnson Wildflower Center</a>.</p>' : '') + (ph.length ? '<p>Photos, cropped: ' + ph.map(function (f) { return '<a href="' + f.page + '" target="_blank" rel="noopener">' + (f.cap || 'main photo').replace(/^./, function (c) { return c.toLowerCase(); }) + '</a> by ' + f.who + ', ' + (f.lurl ? '<a href="' + f.lurl + '" target="_blank" rel="noopener">' + f.lic + '</a>' : f.lic); }).join('; ') + '.</p>' : ''), 'src') + '</div>';
 })();
 </script></body></html>

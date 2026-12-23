@@ -125,6 +125,9 @@ input[type="checkbox"] { width: 20px; min-height: 20px; height: 20px; accent-col
 
 /* a long tip grows over the map instead of pushing it down, so the drawing never jumps */
 .tips { height: 36px; flex: none; position: relative; z-index: 1; }
+.tri { display: block; width: calc(100% + 16px); max-width: 340px; margin: 4px -8px 8px; } #soilMix ol { font-size: 15px; } .tri polygon { fill: var(--surface); stroke: var(--muted); stroke-width: 1; } .tri polygon.hit { fill: var(--accent); stroke: var(--accent); } .tri text { font-size: 16px; fill: var(--text); } .tri .tag { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; } .tri .end { font-weight: 700; } .dot { fill: #fff; stroke: #111; stroke-width: 4; } .dot.ring { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; } .keyDot { width: 20px; height: 20px; margin-right: 4px; vertical-align: -5px; }
+.jar { display: grid; grid-template-columns: 1fr; gap: 8px; } .jar label { margin: 0 0 5px; } .prepBox h4 { margin: 14px 0 6px; }
 #tip { position: absolute; left: 0; right: 0; top: 0; padding: 6px 12px; font-size: 15px; background: var(--accent-soft); min-height: 36px; }
 #mapWrap { flex: 1; min-height: 0; position: relative; }
 #map { width: 100%; height: 100%; display: block; background: var(--m-ground); touch-action: none; cursor: grab; position: absolute; inset: 0; }
@@ -192,12 +195,12 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
 .lab { font: 600 13px system-ui, sans-serif; fill: var(--m-ink); stroke: var(--m-halo); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; text-anchor: middle; pointer-events: none; }
 #paper { position: fixed; inset: 0; z-index: 10; overflow-y: auto; background: var(--surface-2); } #paper[hidden] { display: none; }
 .paperBar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--border); } #paperMsg { flex: 1; font-size: 14px; }
-#sheet { max-width: 860px; margin: 24px auto; padding: 36px 44px; background: #fff; color: #1a1a1a; border: 1px solid var(--border); color-scheme: light; } #sheet h1 { font-size: 28px; } #sheet h2 { font-size: 20px; margin: 0 0 4px; } #sheet section { border-top: 1px solid #ccc; margin-top: 22px; padding: 18px 0 0; }
+#sheet:focus { outline: 0; } #sheet { max-width: 860px; margin: 24px auto; padding: 36px 44px; background: #fff; color: #1a1a1a; border: 1px solid var(--border); color-scheme: light; } #sheet h1 { font-size: 28px; } #sheet h2 { font-size: 20px; margin: 0 0 4px; } #sheet section { border-top: 1px solid #ccc; margin-top: 22px; padding: 18px 0 0; }
 #sheet svg { display: block; width: 100%; max-height: 620px; margin: 14px 0; font-family: system-ui, sans-serif; fill: #1a1a1a; } #sheet svg .num { paint-order: stroke; stroke: #fff; stroke-linejoin: round; font-weight: 700; }
 #sheet table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 10px 0; } #sheet th, #sheet td { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-bottom: 1px solid #ddd; } #sheet th { font-size: 14px; } #sheet td:last-child, #sheet th:last-child { text-align: right; padding-right: 0; font-weight: 700; } #sheet em { color: #555; font-size: 14px; }
 #sheet dl { display: block; } #sheet dl div { display: flex; gap: 12px; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #ddd; } #sheet dt { color: inherit; } #sheet dd { text-align: right; } #sheet li { margin: 4px 0; }
-@media (max-width: 700px) { #sheet { margin: 0; padding: 18px 16px; border: 0; } #sheet table { font-size: 14px; } #sheet dl div { display: block; } #sheet .draw { overflow-x: auto; } #sheet .draw svg { width: 720px; max-height: none; } #sheet dd { text-align: left; } }
-@media print { @page { margin: 14mm; } html, body { background: #fff; } body.reading .app, .paperBar { display: none; } #paper { position: static; overflow: visible; background: none; } #sheet { margin: 0; padding: 0; border: 0; max-width: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; } #sheet svg { max-height: 150mm; } .bedpage { break-inside: avoid; } #sheet tr, #sheet svg, #sheet dl, #sheet li { break-inside: avoid; } #sheet h3 { break-after: avoid; } #sheet h2 { break-after: avoid; } }
+@media (max-width: 700px) { .paperBar { padding: 8px; gap: 6px; } .paperBar .btn { padding-left: 9px; padding-right: 9px; font-size: 14px; } #paperMsg:empty { display: none; } #sheet { margin: 0; padding: 18px 16px; border: 0; } #sheet table { font-size: 14px; } #sheet th, #sheet td { padding-right: 6px; } @media (max-width: 360px) { #sheet { padding: 16px 10px; } #sheet table { font-size: 13px; } #sheet th { font-size: 13px; } #sheet th, #sheet td { padding-right: 4px; } } #sheet dl div { display: block; } #sheet .draw { overflow-x: auto; } #sheet .draw svg { width: 720px; max-height: none; } #sheet dd { text-align: left; } }
+@media print { @page { margin: 14mm; } html, body { background: #fff; } body.reading .app, .paperBar { display: none; } #paper { position: static; overflow: visible; background: none; } #sheet { margin: 0; padding: 0; border: 0; max-width: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; } #sheet svg { max-height: 150mm; } .bedpage { break-inside: avoid; } #sheet tr, #sheet svg, #sheet .stuff, #sheet li { break-inside: avoid; } #sheet h3 { break-after: avoid; } #sheet h2 { break-after: avoid; } }
 @media (max-width: 1150px) { /* no room for three columns: the inspector floats over the map while something is selected */
   .app { grid-template: "bar bar" auto "side stage" minmax(0, 1fr) / 280px minmax(0, 1fr); }
   .inspect { grid-area: stage; justify-self: end; align-self: start; width: 310px; max-height: calc(100% - 90px); margin: 48px 10px 0 0; border: 1px solid var(--border); border-radius: 12px; z-index: 2; }
@@ -392,7 +395,7 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <dialog id="about" aria-label="About this plant"><div class="bar"><a id="aboutLink" class="btn" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Open as its own page</a><button id="aboutClose" class="btn primary" type="button">Close</button></div><iframe id="aboutFrame" title="Plant"></iframe></dialog>
-<div id="paper" role="dialog" aria-modal="true" aria-label="Planting plan" hidden><div class="paperBar"><button id="paperPrint" class="btn primary" type="button">Print or save as PDF</button><button id="paperCopy" class="btn" type="button">Copy the shopping list</button><span id="paperMsg" role="status" aria-live="polite"></span><button id="paperClose" class="btn" type="button">Close</button></div><article id="sheet"></article></div>
+<div id="paper" role="dialog" aria-modal="true" aria-label="Planting plan" hidden><div class="paperBar"><button id="paperPrint" class="btn primary" type="button">Print or save as PDF</button><button id="paperCopy" class="btn" type="button">Copy the shopping list</button><span id="paperMsg" role="status" aria-live="polite"></span><button id="paperClose" class="btn" type="button">Close</button></div><article id="sheet" tabindex="-1"></article></div>
 <dialog id="tell" aria-labelledby="h-tell"><h2 id="h-tell">Where your address goes</h2>
   <p>There's no account and no server of ours. Your browser asks public services directly, and your map stays on this device.</p>
   <ul><li><strong>Your address</strong> goes to OpenStreetMap and the US Census Bureau to find the spot.</li>
@@ -2572,7 +2575,7 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantGround[p.ke
   function soil(rows) { // rows from SDA, biggest share first, top layer first
     var r = rows.find(function (q) { return q.clay != null && q.sand != null; }); if (!r) return null;
     var clay = +r.clay, sand = +r.sand, ph = r.ph == null ? null : +r.ph, k = clay >= 35 ? 'clay' : sand >= 70 && clay < 15 ? 'sand' : 'loam';
-    return { kind: k, word: clay >= 40 ? 'heavy clay' : clay >= 35 ? 'clay' : clay >= 27 ? 'clay loam' : k === 'sand' ? 'sandy soil' : sand >= 52 ? 'sandy loam' : 'loam', name: String(r.name || '').slice(0, 60), ph: ph, drain: String(r.drain || '').slice(0, 40).toLowerCase(), city: rows.some(function (q) { return /urban/i.test(q.name || ''); }) };
+    return { kind: k, word: clay >= 40 ? 'heavy clay' : clay >= 35 ? 'clay' : clay >= 27 ? 'clay loam' : k === 'sand' ? 'sandy soil' : sand >= 52 ? 'sandy loam' : 'loam', name: String(r.name || '').slice(0, 60), ph: ph, drain: String(r.drain || '').slice(0, 40).toLowerCase(), city: rows.some(function (q) { return /urban/i.test(q.name || ''); }), sand: sand, clay: clay };
   }
   // The lie of the land around a yard: percent slope, inches to rock, how often it floods, and how much the clay swells. Any of them can be missing.
   var FLOODS = ['none', 'very rare', 'rare', 'occasional', 'frequent', 'very frequent'];
@@ -2633,9 +2636,9 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantGround[p.ke
     if (/^\d{1,2}[ab]$/.test(p.zone)) { o.zone = p.zone; o.zoneFrom = p.zoneFrom === 'zip' ? 'zip' : 'lows'; }
     if (p.region) o.region = { l3: s(p.region.l3, 4), name: s(p.region.name, 60), part: s(p.region.part, 60), state: own(STATES, p.region.state) ? p.region.state : '' };
     if (p.weather && num(p.weather.low, -80, 90) && num(p.weather.rain, 0, 500)) { var w = p.weather; o.weather = { low: w.low, rain: w.rain, first: null, last: null }; if (['first', 'early', 'last', 'late'].every(function (k) { return num(w[k], 0, 366); })) ['first', 'early', 'last', 'late'].forEach(function (k) { o.weather[k] = w[k]; }); }
-    if (p.soil && own(SOILS, p.soil.kind)) o.soil = { kind: p.soil.kind, word: s(p.soil.word, 20), name: s(p.soil.name, 60), ph: num(p.soil.ph, 0, 14) ? p.soil.ph : null, drain: s(p.soil.drain, 40), city: !!p.soil.city };
+    if (p.soil && own(SOILS, p.soil.kind)) o.soil = { kind: p.soil.kind, word: s(p.soil.word, 20), name: s(p.soil.name, 60), ph: num(p.soil.ph, 0, 14) ? p.soil.ph : null, drain: s(p.soil.drain, 40), city: !!p.soil.city }; if (o.soil && num(p.soil.sand, 0, 100) && num(p.soil.clay, 0, 100) && p.soil.sand + p.soil.clay <= 100.5) { o.soil.sand = p.soil.sand; o.soil.clay = p.soil.clay; }
     if (p.land && typeof p.land === 'object') { var l = p.land; o.land = {}; if (num(l.slope, 0, 200)) o.land.slope = l.slope; if (num(l.rock, 0, 500)) o.land.rock = l.rock; if (FLOODS.indexOf(l.flood) >= 0) o.land.flood = l.flood; if (num(l.pond, 0, 100)) o.land.pond = l.pond; if (num(l.swell, 0, 60)) o.land.swell = l.swell; }
-    if (own(SOILS, p.mySoil)) o.mySoil = p.mySoil;
+    if (own(SOILS, p.mySoil)) o.mySoil = p.mySoil; if (p.jar && num(p.jar.sand, 0, 100) && num(p.jar.clay, 0, 100) && p.jar.sand + p.jar.clay <= 100.5) o.jar = { sand: p.jar.sand, clay: p.jar.clay };
     return o;
   }
 
@@ -2739,6 +2742,52 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantGround[p.ke
   }
   function score(p, w) { return (soggy(w) ? (p.wet === 'likes' ? 2 : 0) : 0) + (w && w.slope === 'steep' ? (p.holds === 'holds' ? 2.5 : p.holds === 'ok' ? 0.5 : 0) : 0); }
   g.YardGround = { plan: plan, doubts: doubts, score: score, clean: clean, soggy: soggy, sig: sig, WET: WET, SLOPE: SLOPE };
+})(typeof window !== 'undefined' ? window : globalThis);
+// The soil triangle: names a mix of sand, silt and clay, and draws where it falls. Class limits: USDA Soil Survey Manual (2017).
+(function (g) {
+  'use strict';
+  // Corners as [sand, clay] percent. Silt is the rest.
+  var AREAS = [
+    ['clay', 'Clay', [[45, 40], [45, 55], [0, 100], [0, 60], [20, 40]], [19, 64]], ['siltyclay', 'Silty clay', [[0, 60], [20, 40], [0, 40]]], ['sandyclay', 'Sandy clay', [[65, 35], [45, 55], [45, 35]]],
+    ['siltyclayloam', 'Silty clay loam', [[20, 40], [20, 27], [0, 27], [0, 40]]], ['clayloam', 'Clay loam', [[45, 40], [45, 27], [20, 27], [20, 40]], [31, 33]], ['sandyclayloam', 'Sandy clay loam', [[80, 20], [65, 35], [45, 35], [45, 27], [52, 20]]],
+    ['loam', 'Loam', [[45, 27], [52, 20], [52, 7], [43, 7], [23, 27]], [39.5, 19.5]], ['siltloam', 'Silt loam', [[23, 27], [50, 0], [20, 0], [8, 12], [0, 12], [0, 27]], [18, 15]], ['silt', 'Silt', [[20, 0], [8, 12], [0, 12], [0, 0]]],
+    ['sandyloam', 'Sandy loam', [[52, 20], [80, 20], [85, 15], [70, 0], [50, 0], [43, 7], [52, 7]], [68, 16.5]], ['loamysand', 'Loamy sand', [[85, 15], [90, 10], [85, 0], [70, 0]]], ['sand', 'Sand', [[90, 10], [100, 0], [85, 0]]]];
+  function classOf(sand, clay) {
+    var silt = 100 - sand - clay, t = silt + 1.5 * clay, u = silt + 2 * clay;
+    return t < 15 ? 'sand' : u < 30 && clay < 15 ? 'loamysand' : clay >= 40 ? (silt >= 40 ? 'siltyclay' : sand > 45 ? 'sandyclay' : 'clay') : clay >= 35 && sand > 45 ? 'sandyclay' : clay >= 27 ? (sand <= 20 ? 'siltyclayloam' : sand <= 45 ? 'clayloam' : 'sandyclayloam') :
+      clay >= 20 && silt < 28 && sand > 45 ? 'sandyclayloam' : silt >= 80 && clay < 12 ? 'silt' : silt >= 50 ? 'siltloam' : clay >= 7 && sand <= 52 && silt >= 28 ? 'loam' : 'sandyloam';
+  }
+  function nameOf(k) { return AREAS.find(function (a) { return a[0] === k; })[1]; }
+  function kindOf(sand, clay) { return clay >= 35 ? 'clay' : sand >= 70 && clay < 15 ? 'sand' : 'loam'; } // the three kinds plants are matched on
+  // Layer heights from a jar, in any unit, as whole percents that add to 100. Null when there's nothing to go on.
+  function fromJar(sand, silt, clay) {
+    var L = [sand, silt, clay]; if (!L.every(function (n) { return typeof n === 'number' && isFinite(n) && n >= 0 && n <= 1000; })) return null; var t = sand + silt + clay; if (!(t > 0)) return null;
+    var s = Math.round(sand / t * 100), c = Math.round(clay / t * 100); return { sand: s, clay: Math.min(c, 100 - s) };
+  }
+  // Heights of the three marks, all measured from the bottom of the soil. NaN for an empty box.
+  function fromMarks(a, b, c) { return b >= a && c >= b ? fromJar(a, b - a, c - b) : null; }
+  function clean(m) { return m && typeof m === 'object' && [m.sand, m.clay].every(function (n) { return typeof n === 'number' && n >= 0 && n <= 100; }) && m.sand + m.clay <= 100.5 ? { sand: m.sand, clay: m.clay } : null; }
+  function xy(p) { var silt = 100 - p[0] - p[1]; return [4 + 2.92 * (silt + p[1] / 2), 24 + 2.53 * (100 - p[1])]; }
+  function says(m) { var s = Math.round(m.sand), c = Math.round(m.clay); return s + '% sand, ' + (100 - s - c) + '% silt and ' + c + '% clay'; }
+  // The survey is a diamond and the jar a circle, so they can be told apart whether or not they're the one in use.
+  function mark(d, x, y) { var c = d.main ? 'dot' : 'dot ring'; return d.jar ? '<circle class="' + c + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7"/>' : '<path class="' + c + '" d="M' + x.toFixed(1) + ' ' + (y - 8.5).toFixed(1) + 'l8.5 8.5l-8.5 8.5l-8.5 -8.5z"/>'; }
+  // dots: [{ sand, clay, name, main, jar }]. The main one lights up its section and gets a name tag.
+  function draw(dots) {
+    var main = dots.find(function (d) { return d.main; }), hit = main && classOf(main.sand, main.clay), p = function (L) { return L.map(function (q) { return xy(q).map(function (n) { return n.toFixed(1); }).join(','); }).join(' '); };
+    var P = dots.map(function (d) { return xy([d.sand, d.clay]); }), tag = null, clear = function (t, r) { return Math.abs(t.x - r.x) * 2 >= t.w + r.w || Math.abs(t.y - r.y) * 2 >= t.h + r.h; };
+    if (main) { // above the mark, else below, else beside it: the first that stays in the picture and off the other mark
+      var m = xy([main.sand, main.clay]), w = nameOf(hit).length * 8.6 + 16, tags = [[0, -25], [0, 25], [w / 2 + 14, -2], [-w / 2 - 14, -2], [0, -44], [0, 44], [w / 2 + 14, 20], [-w / 2 - 14, 20], [w / 2 + 14, -20], [-w / 2 - 14, -20]].map(function (o) { return { x: o[1] && !(Math.abs(o[0]) > 1) ? Math.max(w / 2 - 6, Math.min(306 - w / 2, m[0])) : m[0] + o[0], y: m[1] + o[1], w: w, h: 24 }; });
+      tag = tags.find(function (t) { return t.x - w / 2 >= -7 && t.x + w / 2 <= 307 && t.y >= 25 && t.y <= 276 && P.every(function (o) { return clear(t, { x: o[0], y: o[1], w: 18, h: 18 }); }); }) || tags[0];
+    }
+    return '<svg class="tri" viewBox="-8 -4 316 312" role="img" aria-label="Soil triangle. ' + dots.map(function (d) { return d.name + ': ' + nameOf(classOf(d.sand, d.clay)).toLowerCase() + ', about ' + says(d); }).join('. ') + '.">' +
+      AREAS.map(function (a) { return '<polygon class="' + (a[0] === hit ? 'hit' : '') + '" points="' + p(a[2]) + '"/>'; }).join('') +
+      AREAS.filter(function (a) { if (!a[3] || a[0] === hit) return false; var q = xy(a[3]), r = { x: q[0], y: q[1], w: a[1].length * 7.6, h: 15 }; return (!tag || clear(tag, r)) && P.every(function (o) { return clear({ x: o[0], y: o[1], w: 18, h: 18 }, r); }); }).map(function (a) { var q = xy(a[3]); return '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 5).toFixed(1) + '" text-anchor="middle">' + a[1] + '</text>'; }).join('') +
+      '<text class="end" x="150" y="9" text-anchor="middle">All clay</text><text class="end" x="-6" y="303">All sand</text><text class="end" x="306" y="303" text-anchor="end">All silt</text>' +
+      (tag ? '<rect class="tag" x="' + (tag.x - tag.w / 2).toFixed(1) + '" y="' + (tag.y - 12).toFixed(1) + '" width="' + tag.w.toFixed(1) + '" height="24" rx="6"/><text class="end" x="' + tag.x.toFixed(1) + '" y="' + (tag.y + 5.5).toFixed(1) + '" text-anchor="middle">' + nameOf(hit) + '</text>' : '') +
+      dots.map(function (d, n) { return mark(d, P[n][0], P[n][1]); }).join('') + '</svg>';
+  }
+  function key(d) { return '<svg class="keyDot" viewBox="-11 -11 22 22" aria-hidden="true">' + mark(d, 0, 0) + '</svg>'; }
+  g.YardSoil = { classOf: classOf, nameOf: nameOf, kindOf: kindOf, fromJar: fromJar, fromMarks: fromMarks, clean: clean, says: says, draw: draw, key: key, AREAS: AREAS };
 })(typeof window !== 'undefined' ? window : globalThis);
 // Fills a bed with plants that fit its sun, soil and size: tall ones at the back, each kind grouped, something in bloom for as long as possible.
 // Pure rules, no page access. Same input and roll, same answer.
@@ -3018,7 +3067,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function howTo(b, p) { // the steps for turning lawn into this bed
     return '<h3>How to make this bed</h3><p>' + (p.how === 'none' ? 'Clear the weeds' : g.YardPrep.HOW[p.how]) + '. Plan to plant in ' + p.when + '.</p><ol>' + p.steps.map(function (s) { return '<li><strong>' + s.when + ': ' + s.title + '.</strong> ' + s.text + '</li>'; }).join('') + '</ol>' + (p.warn.length ? '<p><strong>Watch for:</strong> ' + p.warn.join(' ') + '</p>' : '');
   }
-  function groundTo(p, line) { return p.parts.map(function (q) { return '<h3>' + q.title + '</h3>' + (q.warn ? '<p><strong>Careful:</strong> ' + q.warn + '</p>' : '') + '<' + q.list + '>' + q.lines.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</' + q.list + '>'; }).join('') + (p.buy ? '<p>You\'ll need ' + line(p.buy) + '.</p>' : ''); }
+  function groundTo(p, line) { return p.parts.map(function (q) { return '<h3>' + q.title + '</h3>' + (q.warn ? '<p><strong>Careful:</strong> ' + q.warn + '</p>' : '') + '<' + q.list + '>' + q.lines.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</' + q.list + '>' + (q.list === 'ol' && p.buy ? '<p>You\'ll need ' + line(p.buy) + '.</p>' : ''); }).join(''); }
   function build(a) {
     var beds = a.objs.filter(function (o) { return o.type === 'bed'; }), runs = a.objs.filter(function (o) { return o.type === 'fence' && o.own && o.own.length; }), full = beds.map(PL.layout), num = {}, total = {}, n = 0, mat = {}, soil = 0, edging = 0;
     full.concat(runs.map(function (o) { return o.own; })).forEach(function (L) { L.forEach(function (q) { if (!num[q.k]) num[q.k] = ++n; total[q.k] = (total[q.k] || 0) + 1; }); });
@@ -3031,7 +3080,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     function table(rows, count) { return '<table><thead><tr><th scope="col">No.</th><th scope="col">Plant</th><th scope="col">Full height</th><th scope="col">Space apart</th>' + (tags ? '<th scope="col">Native?</th>' : '') + '<th scope="col">' + count + '</th></tr></thead><tbody>' + rows.map(function (r) { var p = PL.get(r[0]); return '<tr><td>' + num[r[0]] + '</td><td>' + esc(p.name) + '<br><em>' + esc(p.sci) + '</em></td><td>' + (p.vine ? 'climbs' : feet(p.tall)) + '</td><td>' + feet(p.gap) + '</td>' + (tags ? '<td>' + tag(p) + '</td>' : '') + '<td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>'; }
     var things = a.covers.filter(function (c) { return mat[c[0]]; }).map(function (c) { return [c[1], bags(mat[c[0]], 12)]; }); if (soil) things.push(['Soil to add', bags(soil, 12)]); things = things.concat(extra); if (edging) things.push(['Edging, if you want it', 'up to ' + r1(edging) + ' ft']);
     var h = '<h1>Planting plan</h1><p>' + esc(a.today) + '. Drawn to scale from your map. Each circle in a bed shows the room a plant needs once it\'s grown.' + (runs.length ? ' Green circles on a fence are vines.' : '') + ' Measure before you dig.' + (a.place && a.place.zone ? ' Hardiness zone ' + a.place.zone + (a.place.region ? ', ' + esc(a.place.region.name) : '') + '.' : '') + '</p>' + yardPic(a.objs, beds, a.turn, runs, num);
-    if (keys.length || things.length) h += '<section><h2>Shopping list</h2>' + (keys.length ? table(keys.map(function (k) { return [k, total[k]]; }), 'Buy') : '') + (things.length ? '<dl>' + things.map(function (t) { return '<div><dt>' + t[0] + '</dt><dd>' + t[1] + '</dd></div>'; }).join('') + '</dl>' : '') + '</section>';
+    if (keys.length || things.length) h += '<section><h2>Shopping list</h2>' + (keys.length ? table(keys.map(function (k) { return [k, total[k]]; }), 'Buy') : '') + (things.length ? '<div class="stuff"><h3>Materials</h3><dl>' + things.map(function (t) { return '<div><dt>' + t[0] + '</dt><dd>' + t[1] + '</dd></div>'; }).join('') + '</dl></div>' : '') + '</section>';
     var tox = PLC.toxic(keys.map(PL.get));
     h += '<section><h2>Before you plant</h2><ul>' + (tox ? '<li><strong>' + tox + '</strong> Read their pages before you plant near kids or animals.</li>' : '') + '<li>Call 811 at least two business days before you dig. Some states ask for more. It\'s free. They mark the utility companies\' lines, but usually not private ones like sprinklers or septic.</li><li>Set the pots out on the ground first and look at them from the house and the street.</li><li>Small plants will look far apart. They need that room once they\'re grown.</li></ul></section>';
     beds.forEach(function (b, i) {
@@ -3533,8 +3582,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
       '<label for="f-wet">Does water sit here after a good rain?</label><select id="f-wet"' + lock + '>' + options(pick(GR.WET), w.wet || '') + '</select>' +
       (w.wet === 'days' ? '<label for="f-fix">What would you like to do?</label><select id="f-fix"' + lock + '>' + options([['', 'Grow plants that like it wet'], ['fill', 'Fill it in so it drains']], w.fix || '') + '</select>' + (w.fix === 'fill' && r.buy ? '<label for="f-dip">How many inches deep is the low spot?</label><input id="f-dip" type="number" min="1" max="24" step="1" value="' + r.buy.depth + '"' + lock + '>' : '') : '') +
       '<label for="f-slope">Is it on a slope?</label><select id="f-slope"' + lock + '>' + options(pick(GR.SLOPE), w.slope || '') + '</select>' +
-      r.parts.map(function (q) { return '<h4>' + q.title + '</h4>' + (q.warn ? '<div class="msg warn">' + q.warn + '</div>' : '') + '<' + q.list + '>' + q.lines.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</' + q.list + '>'; }).join('') +
-      (r.buy ? '<p><strong>You\'ll need</strong> ' + soilLine(r.buy) + '.</p>' : '') +
+      r.parts.map(function (q) { return '<h4>' + q.title + '</h4>' + (q.warn ? '<div class="msg warn">' + q.warn + '</div>' : '') + '<' + q.list + '>' + q.lines.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</' + q.list + '>' + (q.list === 'ol' && r.buy ? '<p><strong>You\'ll need</strong> ' + soilLine(r.buy) + '.</p>' : ''); }).join('') +
       (r.src.length ? '<p class="small">From ' + r.src.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a>'; }).join('; ') + '.</p>' : '') + '</details>';
   }
   function wireGround(o) {
@@ -4034,9 +4082,30 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   var learning = 0;
   async function learn(o) {
     if (doc.place && !doc.place.missing.length) { placeCard(); return; }
-    var job = ++learning, mine = doc.place && doc.place.mySoil; placeCard('Looking up your soil, frost dates and native region...');
+    var job = ++learning, mine = doc.place && doc.place.mySoil, jar = doc.place && doc.place.jar; placeCard('Looking up your soil, frost dates and native region...');
     var p = await PLC.look({ lat: o.lat, lon: o.lon, zip: o.zip || '' }); if (job !== learning) return;
-    if (mine) p.mySoil = mine; doc.place = p; changed(); placeCard();
+    if (mine) p.mySoil = mine; if (jar) p.jar = jar; doc.place = p; changed(); placeCard();
+  }
+  var mixOpen = false;
+  function usesJar(p) { return !!p.jar && p.mySoil === window.YardSoil.kindOf(p.jar.sand, p.jar.clay); }
+  function soilMix(p) { // the soil triangle, from the survey, a jar test or both
+    var S = window.YardSoil, D = [], sv = p.soil && p.soil.sand != null, jarOn = usesJar(p), hand = p.mySoil && !jarOn, m = jarOn ? p.jar : sv && !hand ? p.soil : null;
+    if (sv) D.push({ sand: p.soil.sand, clay: p.soil.clay, name: 'Soil survey', main: !p.mySoil }); if (p.jar) D.push({ sand: p.jar.sand, clay: p.jar.clay, name: 'Your jar', main: jarOn, jar: true });
+    var num = function (id, t) { return '<div><label for="' + id + '">' + t + '</label><input id="' + id + '" type="number" min="0" max="1000" step="any" inputmode="decimal"></div>'; };
+    return '<details class="prepBox" id="soilMix"' + (mixOpen ? ' open' : '') + '><summary><span>Your soil mix<small>' + (m ? S.nameOf(S.classOf(m.sand, m.clay)) + ', about ' + S.says(m) : hand ? 'You picked ' + p.mySoil : 'See what your soil is made of') + '</small></span></summary><p class="small" id="jarDone" role="status"></p>' +
+      (D.length ? S.draw(D) + '<p class="key">' + D.map(function (d) { return '<span>' + S.key(d) + d.name + ': ' + S.nameOf(S.classOf(d.sand, d.clay)).toLowerCase() + '</span>'; }).join('') + '</p><p class="small">All soil is a mix of three things: sand (gritty), silt (fine, like flour) and clay (sticky). The closer a mark is to a corner, the more of that the soil has.' + (hand ? '' : ' The colored area is the name for your mix.') + '</p>' + (hand ? '<p class="small">You picked ' + p.mySoil + ', so we suggest plants for that.</p>' : jarOn ? '<p class="small">' + (sv ? 'We use your jar instead of the survey, because the survey covers a wide area. ' : '') + 'A jar test is a rough guide, so the percents are close, not exact.</p>' : '<p class="small">This comes from the soil survey, which covers a wide area. A jar test can check your own yard.</p>') : '<p class="small">All soil is a mix of three things: sand (gritty), silt (fine, like flour) and clay (sticky). A jar of water can show you about how much of each you have.</p>') +
+      '<h4>Test your own soil with a jar</h4><ol><li>Find a clear jar with straight sides and a tight lid, a quart or a little bigger. Fill it about a third full with dry soil, and break up the clumps.</li><li>Add water to an inch below the rim. If you have dry dishwasher soap that doesn\'t foam, add a tablespoon. It helps the layers separate. Put the lid on and shake it hard.</li><li>Set it on a flat spot and leave it there. After 1 to 2 minutes, draw a line on the glass at the top of the settled soil. That\'s the sand.</li><li>After an hour, draw a second line. The new layer is silt.</li><li>Wait a day or more, until the water is fairly clear, and draw a third line. The top layer is clay.</li></ol>' +
+      '<p class="small">How high is each line? Measure all three from the bottom of the soil. Use inches or centimeters, but the same for all three. For half an inch, type 0.5.</p><div class="jar">' + num('jarSand', 'First line (after 1 to 2 minutes)') + num('jarSilt', 'Second line (after an hour)') + num('jarClay', 'Third line (after a day or more)') + '</div><div class="row"><button type="button" class="btn" id="jarGo">Show my soil</button>' + (p.jar ? '<button type="button" class="btn" id="jarNo">Remove my jar test</button>' : '') + '</div><p class="hint" id="jarSay" role="status"></p>' +
+      '<p class="small">Steps from <a href="https://academics.lmu.edu/media/lmuacademics/cures/urbanecolab/module10/Conducting%20a%20Simple%20Soil%20Sedimentation%20Test%20-%20Determining%20Soil%20Texture%20Types.pdf" target="_blank" rel="noopener">Loyola Marymount University (PDF)</a>. Soil types from the USDA.</p></details>';
+  }
+  function wireMix() {
+    if (!$('soilMix')) return; $('soilMix').addEventListener('toggle', function () { mixOpen = this.open; });
+    $('jarGo').onclick = function () {
+      var v = ['jarSand', 'jarSilt', 'jarClay'].map(function (k) { return $(k).value.trim() === '' ? NaN : +$(k).value; }), j = window.YardSoil.fromMarks(v[0], v[1], v[2]);
+      if (!j) { var K = ['jarSand', 'jarSilt', 'jarClay'], gap = v.findIndex(function (n) { return !(n >= 0 && n <= 1000); }); $('jarSay').textContent = gap >= 0 ? 'Type a height for all three lines. If a layer didn\'t show up, use the same height as the line below it, or 0 for the first line.' : v[2] === 0 ? 'The third line has to be higher than 0.' : 'Each line should be as high as the one before it, or higher. Check that you measured all three from the bottom.'; $(K[gap >= 0 ? gap : v[2] === 0 ? 2 : v[1] < v[0] ? 1 : 2]).focus(); return; }
+      doc.place.jar = j; doc.place.mySoil = window.YardSoil.kindOf(j.sand, j.clay); mixOpen = true; changed(); placeCard(); $('jarDone').textContent = 'Saved. New plant suggestions will go by your jar.'; $('soilMix').querySelector('summary').focus({ preventScroll: true }); $('soilMix').scrollIntoView({ block: 'start' });
+    };
+    if ($('jarNo')) $('jarNo').onclick = function () { var P = doc.place; if (usesJar(P)) delete P.mySoil; delete P.jar; changed(); placeCard(); $('jarDone').textContent = 'Jar test removed.' + (P.mySoil ? '' : P.soil ? ' We\'re using the soil survey again.' : ' Your soil is set to Not sure.'); $('soilMix').querySelector('summary').focus(); };
   }
   function placeCard(wait) {
     var p = doc.place, B = $('placeBox'); B.hidden = !p && !wait && (!doc.origin || visiting); if (B.hidden) { B.innerHTML = ''; return; }
@@ -4048,14 +4117,14 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     if (w) { if (w.last != null) L.push(['Last freeze', 'around ' + PLC.dayName(w.last) + '<small>' + PLC.dayName(w.late) + ' or later about 1 year in 10</small>'], ['First freeze', 'around ' + PLC.dayName(w.first) + '<small>' + PLC.dayName(w.early) + ' or earlier about 1 year in 10</small>']); else L.push(['Freezes', 'not in most years']); L.push(['Rain', 'about ' + w.rain + ' in a year']); }
     h += L.length ? '<dl class="place">' + L.map(function (q) { return '<dt>' + q[0] + '</dt><dd>' + q[1] + '</dd>'; }).join('') + '</dl>' + (w ? '<p class="hint">Freeze dates and rain are estimates from 20 years of weather records for your area. Your yard may differ.</p>' : '') : '';
     var G = PLC.landText(p.land); if (G.length) h += '<h3>The ground around you</h3><dl class="place">' + G.map(function (q) { return '<dt>' + q[0] + '</dt><dd>' + q[1].replace(/^./, function (c) { return c.toUpperCase(); }) + '</dd>'; }).join('') + '</dl><p class="hint">From the national soil survey. It describes the whole area, so your yard may be different.</p>';
-    else if (!p.land && doc.origin && !visiting) h += '<div class="row"><button type="button" class="btn" id="landGo">Look up slope and flooding</button></div><p class="hint" id="landSay" role="status">This sends your yard\'s location to the USDA.</p>';
-    h += '<label for="mySoil">Your soil</label><select id="mySoil">' + options([['', p.soil ? 'Soil survey: ' + p.soil.word : 'Not sure']].concat(Object.keys(PLC.SOILS).map(function (k) { return [k, 'Mine is ' + PLC.SOILS[k].toLowerCase()]; })), p.mySoil || '') + '</select>' +
+    if ((!p.land || p.soil && p.soil.sand == null) && doc.origin && !visiting) h += '<div class="row"><button type="button" class="btn" id="landGo">' + (p.land ? 'Look up your soil mix' : 'Look up slope and flooding') + '</button></div><p class="hint" id="landSay" role="status">This sends your yard\'s location to the USDA.</p>';
+    h += '<label for="mySoil">Your soil</label><select id="mySoil">' + options([['', p.soil ? 'Soil survey: ' + p.soil.word : 'Not sure']].concat(p.jar ? [['jar', 'My jar test: ' + window.YardSoil.nameOf(window.YardSoil.classOf(p.jar.sand, p.jar.clay)).toLowerCase()]] : [], Object.keys(PLC.SOILS).filter(function (k) { return !p.jar || k !== window.YardSoil.kindOf(p.jar.sand, p.jar.clay); }).map(function (k) { return [k, 'Mine is ' + PLC.SOILS[k].toLowerCase()]; })), usesJar(p) ? 'jar' : p.mySoil || '') + '</select>' + (usesJar(p) ? '<p class="hint">We match plants to three kinds of soil: clay, loam and sand. Your jar counts as ' + p.mySoil + '.</p>' : '') +
       (p.soil ? '<p class="hint">' + (p.mySoil ? 'The soil survey says: ' + esc(PLC.soilText(p.soil)).replace(/^L/, 'l') : esc(PLC.soilText(p.soil))) + (p.soil.city ? ' Builders often bring in other soil, so check yours.' : '') + '</p>' : '') +
-      '<details><summary>Check your soil with a jar</summary><p class="small">Fill a jar about a third full with soil from your bed. Add water and shake it hard. Leave it until the water clears, which can take a few days. Sand settles first, then silt, then clay on top.</p><p class="small">If clay is more than about a third of the layers, pick clay. If sand is about three-quarters or more, with only a thin clay layer, pick sand. Anything else, pick loam. It\'s a rough guide.</p></details>' +
+      soilMix(p) +
       (p.missing.length ? '<div class="msg warn">Couldn\'t look up your ' + esc(p.missing.join(', ').replace(/, ([^,]*)$/, ' or $1')) + ' right now. <button type="button" class="link" id="placeAgain">Try again</button></div>' : '');
     B.innerHTML = h;
-    if ($('landGo')) $('landGo').onclick = async function () { var at = doc.place, b = this; b.disabled = true; b.textContent = 'Looking it up...'; var r = null; try { r = await PLC.askSoil({ lat: doc.origin.lat, lon: doc.origin.lon }); } catch (e) { /* the survey is down */ } if (doc.place !== at) return; if (r) { at.land = r.land || {}; changed(); placeCard(); if (!PLC.landText(at.land).length) $('tip').textContent = 'The soil survey doesn\'t say much about slope or flooding here.'; } else { b.disabled = false; b.textContent = 'Try again'; $('landSay').textContent = 'The soil survey didn\'t answer. Try again in a few minutes.'; } };
-    $('mySoil').onchange = function () { if (this.value) doc.place.mySoil = this.value; else delete doc.place.mySoil; changed(); };
+    if ($('landGo')) $('landGo').onclick = async function () { var at = doc.place, b = this; b.disabled = true; b.textContent = 'Looking it up...'; var r = null; try { r = await PLC.askSoil({ lat: doc.origin.lat, lon: doc.origin.lon }); } catch (e) { /* the survey is down */ } if (doc.place !== at) return; if (r) { if (r.soil) at.soil = r.soil; at.land = r.land || at.land || {}; changed(); placeCard(); if ($('landSay') && at.soil && at.soil.sand == null) $('landSay').textContent = 'The soil survey doesn\'t have a soil mix for this spot. The jar test under Your soil mix can tell you.'; else if (!PLC.landText(at.land).length) $('tip').textContent = 'The soil survey doesn\'t say much about slope or flooding here.'; } else { b.disabled = false; b.textContent = 'Try again'; $('landSay').textContent = 'The soil survey didn\'t answer. Try again in a few minutes.'; } };
+    $('mySoil').onchange = function () { var P = doc.place; if (this.value === 'jar') P.mySoil = window.YardSoil.kindOf(P.jar.sand, P.jar.clay); else if (this.value) P.mySoil = this.value; else delete P.mySoil; changed(); placeCard(); $('mySoil').focus(); }; wireMix();
     if ($('placeAgain')) $('placeAgain').onclick = function () { learn({ lat: doc.place.at[0], lon: doc.place.at[1] }); };
   }
 
