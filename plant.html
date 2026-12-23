@@ -1500,7 +1500,7 @@ window.PlantPhotos = {
   var WALLS = { brick: '#a9674e', siding: '#d9d2c0', stucco: '#d8c7a8', stone: '#b9ab95' }; // starting colors
   function treeKind(o) { return TREES.find(function (t) { return t.key === o.kind; }) || (o.kind ? null : TREES.find(function (t) { return t.re.test(o.name); })) || null; }
   function get(k) { return LIST.find(function (p) { return p.key === k; }); }
-  function plain(n) { return n.replace(/^(Purple|Black|Mealy|Little|Inland|Butterfly|Fall|Coral|Zexmenia)/, function (w) { return w.toLowerCase(); }); } // for the middle of a sentence
+  function plain(n) { return /^(Gulf|Turk|Texas|American|Gregg|Lindheimer|Indian|Maximilian)/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); } // for the middle of a sentence; names of people and places keep their capital
   function dice(n) { n = (n * 7919 + 13) % 2147483647 || 7; return function () { return (n = (n * 16807) % 2147483647) / 2147483647; }; }
 
   // Fill a bed with drifts: each plant gets a few patches, and stands at its own spacing inside them.
