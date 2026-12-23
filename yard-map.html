@@ -197,7 +197,7 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
 #sheet table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 10px 0; } #sheet th, #sheet td { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-bottom: 1px solid #ddd; } #sheet th { font-size: 14px; } #sheet td:last-child, #sheet th:last-child { text-align: right; padding-right: 0; font-weight: 700; } #sheet em { color: #555; font-size: 14px; }
 #sheet dl { display: block; } #sheet dl div { display: flex; gap: 12px; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #ddd; } #sheet dt { color: inherit; } #sheet dd { text-align: right; } #sheet li { margin: 4px 0; }
 @media (max-width: 700px) { #sheet { margin: 0; padding: 18px 16px; border: 0; } #sheet table { font-size: 14px; } #sheet dl div { display: block; } #sheet .draw { overflow-x: auto; } #sheet .draw svg { width: 720px; max-height: none; } #sheet dd { text-align: left; } }
-@media print { @page { margin: 14mm; } html, body { background: #fff; } body.reading .app, .paperBar { display: none; } #paper { position: static; overflow: visible; background: none; } #sheet { margin: 0; padding: 0; border: 0; max-width: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; } #sheet svg { max-height: 150mm; } .bedpage { break-inside: avoid; } #sheet tr, #sheet svg { break-inside: avoid; } #sheet h2 { break-after: avoid; } }
+@media print { @page { margin: 14mm; } html, body { background: #fff; } body.reading .app, .paperBar { display: none; } #paper { position: static; overflow: visible; background: none; } #sheet { margin: 0; padding: 0; border: 0; max-width: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; } #sheet svg { max-height: 150mm; } .bedpage { break-inside: avoid; } #sheet tr, #sheet svg, #sheet dl, #sheet li { break-inside: avoid; } #sheet h3 { break-after: avoid; } #sheet h2 { break-after: avoid; } }
 @media (max-width: 1150px) { /* no room for three columns: the inspector floats over the map while something is selected */
   .app { grid-template: "bar bar" auto "side stage" minmax(0, 1fr) / 280px minmax(0, 1fr); }
   .inspect { grid-area: stage; justify-self: end; align-self: start; width: 310px; max-height: calc(100% - 90px); margin: 48px 10px 0 0; border: 1px solid var(--border); border-radius: 12px; z-index: 2; }
@@ -1532,6 +1532,116 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
       differ: ['<strong>A male nearby:</strong> most sources say it\'s a must.{2,6} A column from the Native Plant Society\'s Boerne chapter, near San Antonio, says yards with only females still get berries every year, and that wild males are a likely reason.{7}', '<strong>Height:</strong> 12 to 20 ft from the Native Plant Society,{1} 7 to 15 from NC State.{2}', '<strong>Drainage:</strong> the Native Plant Society\'s plant page says it takes poor drainage.{1} Its Collin County chapter says it needs soil that drains well.{6}', '<strong>Sun:</strong> the Native Plant Society lists sun, but also calls it shade tolerant.{1} San Antonio and Austin say sun to part shade.{3,4}'],
       src: two('ilex-decidua').concat([['Garden Style San Antonio, San Antonio Water System', 'https://www.gardenstylesanantonio.com/plants/possumhaw-holly/'], ['City of Austin', 'https://www.austintexas.gov/watershed-protection/plant-guide/holly-possumhaw'], ['Texas A&M Forest Service, tree selector', 'https://texastreeplanting.tamu.edu/Display_Onetree.aspx?tid=36'], ['Native Plant Society of Texas, Collin County', 'https://www.npsot.org/posts/get-a-dose-of-winter-brightness-with-possumhaw-holly'], ['Native Plant Society of Texas, Boerne', 'https://www.npsot.org/posts/possumhaw-ilex-decidua-native-holly-of-texas/'], ['Texas Tech University', 'https://www.depts.ttu.edu/plantresources/Pages/directories/landscape-info-sheets/woody-info/Ilex_decidua.php'], ['ASPCA Poison Control, holly', 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/holly'], ['Texas A&M Forest Service, watering new trees (PDF)', 'https://tfsweb.tamu.edu/wp-content/uploads/2025/03/Watering-Newly-Planted-Trees.pdf']]) },
 
+    { key: 'antelopehorn', tox: 'both', name: 'Green antelopehorn', sci: 'Asclepias viridis', kind: 'flower', color: '#c5d38a', tall: 1.7, gap: 1.5, sun: [6, 24], needs: 'Full sun', bloom: [4, 9], ntx: 'yes', wf: 'ASVI2',
+      line: 'The green-flowered milkweed you\'ll see on blackland clay. Give it sun and a spot that doesn\'t stay wet.',
+      size: '1.5 to 2 ft tall, 1 to 2 ft wide', light: 'Full sun', water: 'Low, and it handles drought', soil: 'Clay, loam or thin rocky soil. Not deep sand or very wet ground', life: 'Comes back every year in zones 4 to 9',
+      warn: '<strong>Milkweeds are toxic to dogs, cats and horses.</strong>{6} This one can cause vomiting, weakness and confusion in people who eat a lot of it, and the sap can irritate skin and eyes.{2} It has killed sheep,{3} and the Native Plant Society warns that some milkweeds can kill people and animals.{1}',
+      when: 'White to pale green flowers from April to September.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Monarch', 'Danaus plexippus', 1], ['Milkweed tussock moth', '', 2]],
+      wild: ['Bees, butterflies and moths use it.{1} Hummingbirds visit too.{2}'],
+      notes: ['<strong>It\'s at home in our clay.</strong> A USDA guide written in Texas calls it common on blackland clay. It grows in nearly any soil except deep sand and very wet ground.{3}', '<strong>Starting from seed? Chill it first.</strong> Collect seed in June or July, then keep it cold and damp in the fridge for 30 days.{1} Oklahoma State got about 90 percent to sprout that way, and usually under 1 percent without it.{4}', '<strong>Move seedlings gently.</strong> Oklahoma State moves them to the garden at about 4 to 5 inches tall. The young roots break easily.{4}', '<strong>Plant it where it can stay.</strong> Milkweed grows a big taproot and does best if it never has to be moved.{5}', '<strong>Gone isn\'t always dead.</strong> When conditions turn bad it can die back to its carrot-like roots and sprout again later.{4}', '<strong>Don\'t crowd it.</strong> It does fine in a border if other plants don\'t compete too much.{2}'],
+      pairs: [['sideoats', 'a short grass for the same dry, sunny ground'], ['milkweed', 'orange beside the green, for a second milkweed']],
+      differ: ['<strong>Soil:</strong> NC State says it needs good drainage.{2} The USDA guide says that in Texas it seems to like moist loam, though it grows on nearly anything.{3} Neither one suggests a wet spot.'],
+      src: [['Native Plant Society of Texas', 'https://www.npsot.org/posts/native-plant/asclepias-viridis/'], ['NC State Extension', 'https://plants.ces.ncsu.edu/plants/asclepias-viridis/'], ['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_asvi2.pdf'], ['Oklahoma State University Extension', 'https://extension.okstate.edu/fact-sheets/native-milkweed-germination-guide'], ['Comal Master Gardeners', 'https://comalmg.org/focus-on-a-native-4/'], ['ASPCA Poison Control', 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/milkweed']] },
+
+    { key: 'swampmilkweed', tox: 'both', name: 'Swamp milkweed', sci: 'Asclepias incarnata', kind: 'flower', color: '#d6799f', tall: 4, gap: 2.5, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [6, 10], ntx: 'near', wf: 'ASIN',
+      line: 'A pink milkweed for the wet spot where other milkweeds would rot.',
+      size: '2 to 5 ft tall, 2 to 5 ft wide', light: 'Full sun to part shade', water: 'High. Keep it moist', soil: 'Clay, loam or mud that stays moist', life: 'Comes back every year in zones 3 to 9, though one plant may only last 5 to 10 years',
+      warn: '<strong>Milkweeds are toxic to dogs, cats and horses.</strong>{4} All parts are poisonous.{1} In people it can cause vomiting, weakness and confusion if they eat a lot, and the sap can irritate skin and eyes.{2} Wear gloves when you handle it. Sheep have died from eating it.{5}',
+      when: 'Fragrant pink flowers from June to October.{1}', native: 'Not in the Blackland Prairie or Cross Timbers. The Native Plant Society maps it farther west in Texas.{1}',
+      eats: [['Monarch', 'Danaus plexippus', 1], ['Queen', '', 1], ['Milkweed tussock moth', 'Euchaetes egle', 3]],
+      wild: ['Bees, butterflies and hummingbirds visit the flowers.{1} A USDA guide reports 70 kinds of insects feeding on its nectar.{3}'],
+      notes: ['<strong>Put it by the water.</strong> It grows in shallow water, moist soil or mud, but not deep water. A pond edge works.{1} Keep it well away from the house, since it needs soil that stays wet.', '<strong>It can live drier than you\'d think,</strong> as long as the clay or loam stays moist.{2}', '<strong>Expect aphids.</strong> They\'re only a problem if the plant looks sick. Then spray with soapy water.{1}', '<strong>From seed:</strong> sow outside in fall or winter and it sprouts in mid spring.{1}', '<strong>Let some pods ripen.</strong> Plants can be short-lived, so new seedlings keep the patch going.{3}'],
+      pairs: [['cardinal', 'red spikes in the same wet soil'], ['emorysedge', 'upright green behind the pink']],
+      differ: ['<strong>Height:</strong> 2 to 5 ft in the Texas source,{1} 3 to 5 ft in North Carolina\'s.{2}', '<strong>Spreading:</strong> one USDA guide says it doesn\'t spread from the roots.{3} An older USDA sheet says it does.{5}', '<strong>Alkaline soil:</strong> NC State says it does best in neutral or acid soil.{2} If yours is alkaline, try one or two before you buy more.'],
+      src: [['Native Plant Society of Texas', 'https://www.npsot.org/posts/native-plant/asclepias-incarnata/'], ['NC State Extension', 'https://plants.ces.ncsu.edu/plants/asclepias-incarnata/'], ['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_asin.pdf'], ['ASPCA Poison Control', 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/milkweed'], ['USDA fact sheet (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_asin.pdf']] },
+
+    { key: 'cardinal', tox: 'both', name: 'Cardinal flower', sci: 'Lobelia cardinalis', kind: 'flower', color: '#d0101f', tall: 3, gap: 1.25, sun: [2, 24], needs: 'Sun to shade', bloom: [5, 10], ntx: 'yes', wf: 'LOCA2',
+      line: 'Bright red spikes for a wet, partly shaded spot. Hummingbirds find it.',
+      size: '2 to 6 ft tall, 1 to 2 ft wide', light: 'Sun, part shade or shade, with afternoon shade where summers are hot', water: 'Medium to high. Never let it dry out', soil: 'Clay, loam or sand that stays moist and rich', life: 'Comes back every year in zones 3 to 9',
+      warn: '<strong>All parts are toxic.</strong>{1} It\'s toxic to dogs, cats and horses,{3} and a large amount can seriously harm a person.{2}',
+      when: 'Red flowers from May to October.{1}', native: 'Yes, in the Blackland Prairie.{1} The Native Plant Society doesn\'t list it for the Cross Timbers.',
+      wild: ['Hummingbirds and butterflies visit the flowers.{1,2}'],
+      notes: ['<strong>Water is the whole job.</strong> The soil has to stay moist all the time.{1} A short flood is fine.{2}', '<strong>Give it afternoon shade here.</strong> It can take full sun where summers are cool, but wants part or full shade elsewhere.{1}', '<strong>From seed it\'s slow.</strong> Seeds need three months of cold and then light to sprout, and plants take two years to bloom.{1}', '<strong>Keep it going.</strong> Let it seed itself,{1} or divide the clumps in fall or spring.{4}', '<strong>Watch for slugs and snails</strong> on the leaves.{2}'],
+      pairs: [['swampmilkweed', 'pink beside the red in the same wet soil'], ['oats', 'a soft grass for moist shade'], ['obedient', 'pink spikes that carry on into fall']],
+      differ: ['<strong>Height:</strong> 2 to 6 ft in Texas,{1} 4 to 5 ft in North Carolina.{2}', '<strong>Bloom:</strong> May to October from the Native Plant Society,{1} late summer into fall from NC State.{2}'],
+      src: [['Native Plant Society of Texas', 'https://www.npsot.org/posts/native-plant/lobelia-cardinalis/'], ['NC State Extension', 'https://plants.ces.ncsu.edu/plants/lobelia-cardinalis/'], ['ASPCA Poison Control', 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/cardinal-flower'], ['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_loca2.pdf']] },
+
+    { key: 'obedient', name: 'Fall obedient plant', sci: 'Physostegia virginiana', kind: 'flower', color: '#c98bc4', tall: 3, gap: 1.5, sun: [2, 24], needs: 'Sun to shade', bloom: [8, 11], ntx: 'yes', wf: 'PHVI8',
+      line: 'Easy pink flower spikes in fall, even where drainage is poor. It spreads, so give it room.',
+      size: '2 to 4 ft tall, 6 inches to 3 ft wide', light: 'Sun, part shade or shade', water: 'Medium to high, less in shade', soil: 'Clay, sand or limestone soil, moist or poorly drained', life: 'Comes back every year in zones 2 to 9',
+      when: 'Pink to lavender flowers from August to November.{1}', native: 'Yes, in the Blackland Prairie.{1} The Native Plant Society doesn\'t list it for the Cross Timbers.',
+      wild: ['Butterflies and hummingbirds visit,{1} and bees do too.{2}'],
+      notes: ['<strong>It will travel.</strong> It spreads by runners, and can be pushy in rich, moist soil. Divide the clumps every year or two.{2}', '<strong>Extras pull easily</strong> because the roots are shallow.{2}', '<strong>It takes wet or dry.</strong> The Native Plant Society says it handles both drought and poor drainage.{1}', '<strong>It may flop</strong> in rich soil, shade or heat, so tall stems might need a stake.{2}', '<strong>Watch for aphids and black spot.</strong>{2}'],
+      fun: 'Push a flower to one side and it stays there. That\'s the obedient part.{2}',
+      pairs: [['cardinal', 'red spikes in the same moist ground'], ['gamagrass', 'a big grass that can hold its own beside it']],
+      differ: ['<strong>Bloom:</strong> August to November in Texas,{1} July to October in North Carolina.{2}', '<strong>Width:</strong> 6 to 12 inches per the Native Plant Society,{1} 2 to 3 ft per NC State.{2}', '<strong>Drainage:</strong> Texas says it puts up with poor drainage.{1} NC State says it grows best in moist soil that drains.{2}'],
+      src: [['Native Plant Society of Texas', 'https://www.npsot.org/posts/native-plant/physostegia-virginiana/'], ['NC State Extension', 'https://plants.ces.ncsu.edu/plants/physostegia-virginiana/']] },
+
+    { key: 'gamagrass', name: 'Eastern gamagrass', sci: 'Tripsacum dactyloides', kind: 'grass', grass: true, color: '#a8804f', tall: 4, gap: 3, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [4, 6], bloomWord: 'When it has flower spikes', ntx: 'yes', wf: 'TRDA3',
+      line: 'A big, long-lived clump grass for heavy, damp ground. It\'s a cousin of corn, and it needs space.',
+      size: 'Plan for 4 to 8 ft tall and up to 4 ft wide. The Native Plant Society says only 1 to 3 ft tall', light: 'Full sun to part shade', water: 'High, moist is best', soil: 'Clay, loam or sand, even poorly drained', life: 'Comes back every year in zones 6 to 9, and can live 50 years',
+      when: 'Finger-like flower spikes arch over the leaves from April to June.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Bunchgrass skipper', '', 1], ['Byssus skipper', '', 2]],
+      wild: ['Birds and small mammals eat the seeds, and quail and deer use it for cover.{2}'],
+      notes: ['<strong>Pick the spot once.</strong> It lives a long time and doesn\'t like being moved.{1}', '<strong>Its roots can push through hard clay.</strong> USDA reports that they get into clay pan layers that stop other roots.{3}', '<strong>Good for slowing runoff.</strong> A row of it helps hold soil where water flows.{3}', '<strong>Leave the dead stems for winter</strong> for insects, then cut them back in February.{1}', '<strong>Watch your hands.</strong> The leaf blades are sharp.{1}'],
+      pairs: [['switchgrass', 'another tall grass for damp clay'], ['obedient', 'pink fall spikes in front of it']],
+      differ: ['<strong>Height:</strong> 1 to 3 ft from the Native Plant Society,{1} 4 to 6 ft from NC State,{2} 4 to 8 ft from USDA.{3}', '<strong>Sun:</strong> the Native Plant Society says part shade.{1} NC State says full sun or part shade.{2}', '<strong>Winter:</strong> the Native Plant Society lists it as evergreen, yet says to cut back dead stems.{1} NC State calls it a warm-season grass to cut back in winter.{2}', '<strong>Alkaline soil:</strong> USDA says it can turn yellow in very alkaline soil.{3}'],
+      src: [['Native Plant Society of Texas', 'https://www.npsot.org/posts/native-plant/tripsacum-dactyloides/'], ['NC State Extension', 'https://plants.ces.ncsu.edu/plants/tripsacum-dactyloides/'], ['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_trda3.pdf']] },
+
+    { key: 'buttonbush', tox: 'people', toxWho: 'people and horses, other pets unknown', name: 'Buttonbush', sci: 'Cephalanthus occidentalis', kind: 'shrub', color: '#e8e4cc', tall: 8, gap: 7, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [6, 9], ntx: 'yes', wf: 'CEOC2',
+      line: 'A shrub that can stand in water, with round white flowers bees love. It\'s big, and it won\'t take a dry spot.',
+      size: '6 to 12 ft tall and wide', light: 'Full sun to part shade, best flowers in sun', water: 'High', soil: 'Clay, loam or sand, moist to wet', life: 'Drops its leaves in winter, in zones 5 to 9',
+      warn: '<strong>It\'s toxic if eaten.</strong> The bark can cause vomiting, convulsions and paralysis,{2,3} and NC State lists it as a problem for horses.{2} We didn\'t find a source on dogs or cats. If a pet chews on it, call your vet.',
+      when: 'Round white flower heads from June to September.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      eats: [['Titan sphinx', '', 1], ['Hydrangea sphinx', '', 1]],
+      wild: ['Bees, butterflies, moths and birds use it.{1} Ducks and other water birds eat the seeds.{3}'],
+      notes: ['<strong>Wet is fine.</strong> It can grow in water up to 3 ft deep.{2} It isn\'t for dry ground.{1}', '<strong>Use it on a bank.</strong> It helps stop erosion along shorelines.{3}', '<strong>Prune in early spring</strong> if you want it smaller or need to refresh it.{1}', '<strong>Easy from cuttings.</strong> Push one into moist soil and it can root on its own.{3}', '<strong>Seed heads stay into winter,</strong> so there\'s something to look at after the leaves drop.{2}'],
+      pairs: [['cypress', 'a tree that shares wet ground, where you have the room'], ['emorysedge', 'a low edge around its base']],
+      differ: ['<strong>Alkaline soil:</strong> a USDA guide says it likes acid or neutral soil and can\'t take alkaline.{3} The Native Plant Society lists it for the Blackland Prairie and says it adapts to many soils.{1} If your soil is very alkaline, watch a new one closely.', '<strong>Height:</strong> 6 to 12 ft in Texas.{1} NC State says it can grow as a tree to 20 ft.{2}'],
+      src: [['Native Plant Society of Texas', 'https://www.npsot.org/posts/native-plant/cephalanthus-occidentalis/'], ['NC State Extension', 'https://plants.ces.ncsu.edu/plants/cephalanthus-occidentalis/'], ['USDA plant guide (PDF)', 'https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_ceoc2.pdf']] },
+
+    { key: 'palmetto', name: 'Dwarf palmetto', sci: 'Sabal minor', kind: 'shrub', color: '#4f7f5b', petal: '#ece8cf', tall: 5, gap: 5, sun: [0, 24], needs: 'Shade or sun', bloom: [5, 6], ntx: 'yes', wf: 'SAMI8',
+      line: 'A native palm with big fan leaves for a damp, shady corner. It\'s slow, so buy the size you want to see.',
+      size: '2 to 10 ft tall, 3 to 6 ft wide', light: 'Sun, part shade or shade', water: 'Medium. Plenty at first, then it handles some drought', soil: 'Clay, loam, sand or caliche, even poorly drained', life: 'Evergreen, in zones 7 to 10',
+      when: 'Sprays of small white flowers in May and June, then black berries.{1}', native: 'Yes, in the Blackland Prairie.{1} The Native Plant Society doesn\'t list it for the Cross Timbers.',
+      wild: ['Pollinators visit the flowers, and birds and small mammals eat the berries.{1,2}'],
+      notes: ['<strong>Water it well the first while.</strong> Once it\'s settled it\'s fairly drought tolerant.{1}', '<strong>Poor drainage is fine.</strong> It grows wild in swamps and floodplains.{1}', '<strong>Be patient.</strong> It grows very slowly, so a bigger plant gives you more right away.{2}', '<strong>Remove dead leaves</strong> as needed.{1}', '<strong>Good in the cold for a palm.</strong> The Native Plant Society calls it the hardiest of its genus.{1}'],
+      pairs: [['oats', 'a shade grass for the same damp corner'], ['cardinal', 'red spikes in the same damp shade']],
+      differ: ['<strong>Size:</strong> 5 to 10 ft tall and 3 to 4 ft wide in Texas.{1} NC State says 2 to 10 ft tall and 4 to 6 ft wide.{2}', '<strong>Bloom:</strong> May to June from the Native Plant Society,{1} spring and summer from NC State.{2}'],
+      src: [['Native Plant Society of Texas', 'https://www.npsot.org/posts/native-plant/sabal-minor/'], ['NC State Extension', 'https://plants.ces.ncsu.edu/plants/sabal-minor/']] },
+
+    { key: 'spiderlily', tox: 'people', toxWho: 'people, pets unknown', name: 'Texas spider lily', sci: 'Hymenocallis liriosme', kind: 'flower', color: '#f4f3ea', tall: 1.5, gap: 1, sun: [2, 24], needs: 'Sun to part shade', bloom: [2, 9], ntx: 'near', wf: 'HYLI',
+      line: 'Big, fragrant white flowers from a bulb that likes its feet damp.',
+      size: '1 to 2 ft tall, sometimes 3, and 6 inches to 2 ft wide', light: 'Part shade, with some sun for the best bloom', water: 'Medium to high. Don\'t let it dry out', soil: 'Clay, loam or sand that stays moist', life: 'Comes back from its bulb, and drops back after a freeze',
+      warn: '<strong>Treat the bulbs as poisonous.</strong> NC State says spider lily bulbs are mildly poisonous and can cause nausea, vomiting and diarrhea. That\'s for the group as a whole, not this species alone.{4} We didn\'t find a source on dogs or cats. If a pet chews on it, call your vet.',
+      when: 'White flowers up to 7 inches across, from February to September.{1}', native: 'Not in the Blackland Prairie or Cross Timbers. It grows wild on the Gulf Coast side of Texas.{1}',
+      wild: ['Bees, birds, butterflies and other nectar insects use it.{1}'],
+      notes: ['<strong>Never let it go dry.</strong> It grows wild in ditches, marshes and pond edges.{1,2}', '<strong>Give it a little sun.</strong> It flowers best that way.{1}', '<strong>Don\'t panic in winter.</strong> A freeze takes it to the ground, and it stays dormant until spring.{1}', '<strong>It slowly makes more</strong> by adding bulbs.{1}', '<strong>Good on a pond edge,</strong> where it helps hold the soil.{2}'],
+      pairs: [['emorysedge', 'upright green around the white flowers'], ['cardinal', 'red spikes in the same damp part shade']],
+      differ: ['<strong>Height:</strong> 1 to 2 ft from the Native Plant Society and Austin,{1,3} 1 to 3 ft from Texas A&M\'s pond plant guide.{2}', '<strong>Water:</strong> the Native Plant Society says medium to high and never dry.{1} Austin lists it as medium.{3}'],
+      src: [['Native Plant Society of Texas', 'https://www.npsot.org/posts/native-plant/hymenocallis-liriosme/'], ['Texas A&M AgriLife Extension, AquaPlant', 'https://aquaplant.tamu.edu/plant-identification/alphabetical-index/texas-spider-lily/'], ['City of Austin', 'https://www.austintexas.gov/watershed-protection/plant-guide/spider-lily'], ['NC State Extension, spider lilies', 'https://plants.ces.ncsu.edu/plants/hymenocallis/']] },
+
+    { key: 'emorysedge', name: 'Emory\'s sedge', sci: 'Carex emoryi', kind: 'grass', grass: true, color: '#7d9a4e', tall: 2, gap: 2, sun: [2, 24], needs: 'Sun to part shade', bloom: [4, 8], bloomWord: 'When it has seed heads', ntx: 'yes', wf: 'CAEM2',
+      line: 'A grassy sedge for wet clay. It fills space fast, so use it where spreading is what you want.',
+      size: '1 to 4 ft tall, 1 to 3 ft wide', light: 'Full sun to part shade', water: 'Medium to high', soil: 'Wet or poorly drained clay, even mud', life: 'Comes back every year, and stays partly green in winter',
+      when: 'Small flower spikes in spring and summer.{1}', native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
+      wild: ['Birds, bees and butterflies use it.{1}'],
+      notes: ['<strong>It can take over a small bed.</strong> It spreads by underground stems.{1} Give it an edge it can\'t cross, like mowed lawn or concrete curbing.{2} Keep it away from the house, since it likes wet ground.', '<strong>Made for rain gardens,</strong> ditches and banks where you want the soil held.{1}', '<strong>One mow a year.</strong> Missouri Botanical Garden suggests mowing sedges like this in March and pulling the odd weed.{2}', '<strong>Deer tend to leave it alone.</strong>{1}'],
+      pairs: [['swampmilkweed', 'pink flowers above it in wet soil'], ['buttonbush', 'a tall shrub over it at a pond edge']],
+      differ: ['<strong>Bloom:</strong> the Native Plant Society\'s listing says spring and summer, and its description says July and August.{1}'],
+      src: [['Native Plant Society of Texas', 'https://www.npsot.org/posts/native-plant/carex-emoryi/'], ['Missouri Botanical Garden', 'https://www.missouribotanicalgarden.org/sustainability/sustainability/sustainable-solutions-for-you/rainscaping-guide/let-loose-on-low-wet-areas']] },
+
+    { key: 'ironweed', name: 'Missouri ironweed', sci: 'Vernonia missurica', kind: 'flower', color: '#8e3fa8', tall: 4, gap: 1.5, sun: [6, 24], needs: 'Full sun', bloom: [7, 9], ntx: 'near', wf: 'VEMI2',
+      line: 'Tall purple flowers in late summer for a sunny spot that gets wet now and then.',
+      size: '2 to 6 ft tall, 1 to 2 ft wide', light: 'Full sun', water: 'Medium to high', soil: 'Clay, loam or sand, even poorly drained', life: 'Comes back every year',
+      when: 'Fuzzy purple flower clusters from July to September.{1,2}', native: 'In the southern Blackland Prairie. The Native Plant Society doesn\'t list it for the northern part, around Dallas, or for the Cross Timbers.{1}',
+      wild: ['Bees, butterflies, moths and birds use it.{1,3} Some digger bees gather pollen mostly or only from ironweeds.{2}'],
+      notes: ['<strong>A flood now and then is fine.</strong>{1} It\'s somewhat drought resistant too, but wilts in a bad drought.{3}', '<strong>It spreads</strong> mostly by its roots, and also by seed on the wind.{1}', '<strong>Seed needs a long chill,</strong> about 90 days in the fridge, and sprouts unevenly after that.{1}', '<strong>Seedlings start out weak,</strong> so give them some care.{3}', '<strong>Not sure which ironweed you have?</strong> They cross with each other, which makes them hard to tell apart.{2,3}'],
+      pairs: [['switchgrass', 'a tall grass behind it in damp clay'], ['obedient', 'pink spikes in the same damp ground']],
+      differ: ['<strong>Height:</strong> 2 to 6 ft from the Native Plant Society,{1} about 2.5 to 6.5 ft from Missouri,{2} 3 to 6 ft from Tennessee.{3}', '<strong>Water:</strong> the Native Plant Society says medium to high.{1} Tennessee says moderately wet to moderately dry.{3}', '<strong>Alkaline soil:</strong> Tennessee says it does best in neutral or acid soil.{3} If yours is alkaline, try one or two before you buy more.'],
+      src: [['Native Plant Society of Texas', 'https://www.npsot.org/posts/native-plant/vernonia-missurica/'], ['Missouri Department of Conservation', 'https://mdc.mo.gov/discover-nature/field-guide/missouri-ironweed'], ['University of Tennessee Extension, Smart Yards', 'https://tnyards.utk.edu/vernonia-missurica/']] },
+
     // ---------- not Texas natives: orchard plants, then common store plants ----------
     { key: 'peach', tox: 'both', adapted: true, name: 'Peach or nectarine', sci: 'Prunus persica', kind: 'tree', tree: true, color: '#f2a05a', petal: '#f4a6b8', tall: 18, wide: 18, sun: [6, 24], needs: 'Full sun', bloom: [5, 8], bloomWord: 'When it ripens', ntx: 'no', from: 'China',
       line: 'A backyard fruit tree that needs the right winter chill, drainage and a little spraying. Plan on a lost crop now and then.',
@@ -1944,6 +2054,71 @@ window.PlantRanges = {
  pistache: {"zones": [6, 9], "ground": ["clay", "loam", "sand"]}
 };
 window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.key]); });
+// Written by scripts/plant_ground.py. wet: likes, takes (a day or more), short (hours), no, unknown. holds: whether it holds a slope. thin: thin or rocky soil.
+// thirsty: only for ground that stays moist.
+window.PlantGround = {
+ milkweed: {"wet": "no", "holds": "holds", "thin": "yes"},
+ coneflower: {"wet": "no", "holds": "unknown", "thin": "yes"},
+ susan: {"wet": "no", "holds": "holds", "thin": "unknown"},
+ sage: {"wet": "no", "holds": "unknown", "thin": "yes"},
+ zexmenia: {"wet": "no", "holds": "unknown", "thin": "yes"},
+ aster: {"wet": "no", "holds": "ok", "thin": "yes"},
+ bluestem: {"wet": "no", "holds": "ok", "thin": "yes"},
+ muhly: {"wet": "no", "holds": "holds", "thin": "yes"},
+ oats: {"wet": "likes", "holds": "holds", "thin": "yes"},
+ turkscap: {"wet": "no", "holds": "ok", "thin": "yes"},
+ bluebonnet: {"wet": "no", "holds": "unknown", "thin": "unknown"},
+ honeysuckle: {"wet": "no", "holds": "holds", "thin": "yes"},
+ beautyberry: {"wet": "short", "holds": "ok", "thin": "no"},
+ coralberry: {"wet": "no", "holds": "holds", "thin": "yes"},
+ sumac: {"wet": "no", "holds": "holds", "thin": "yes"},
+ yaupon: {"wet": "short", "holds": "unknown", "thin": "unknown"},
+ autumnsage: {"wet": "no", "holds": "holds", "thin": "yes"},
+ cenizo: {"wet": "no", "holds": "ok", "thin": "yes"},
+ redyucca: {"wet": "no", "holds": "holds", "thin": "yes"},
+ acanthus: {"wet": "no", "holds": "ok", "thin": "yes"},
+ pigeonberry: {"wet": "unknown", "holds": "unknown", "thin": "yes"},
+ lyreleaf: {"wet": "short", "holds": "unknown", "thin": "yes"},
+ sedge: {"wet": "no", "holds": "holds", "thin": "yes"},
+ groundsel: {"wet": "short", "holds": "ok", "thin": "yes"},
+ mistflower: {"wet": "no", "holds": "holds", "thin": "yes"},
+ frogfruit: {"wet": "takes", "holds": "unknown", "thin": "yes"},
+ penstemon: {"wet": "likes", "holds": "unknown", "thin": "unknown"},
+ cedarsage: {"wet": "no", "holds": "holds", "thin": "yes"},
+ winecup: {"wet": "no", "holds": "ok", "thin": "yes"},
+ rockrose: {"wet": "no", "holds": "ok", "thin": "yes"},
+ blackfoot: {"wet": "no", "holds": "holds", "thin": "yes"},
+ fournerve: {"wet": "no", "holds": "ok", "thin": "yes"},
+ sideoats: {"wet": "short", "holds": "holds", "thin": "yes"},
+ lindheimer: {"wet": "no", "holds": "holds", "thin": "yes"},
+ indianblanket: {"wet": "no", "holds": "unknown", "thin": "unknown"},
+ sunflower: {"wet": "no", "holds": "holds", "thin": "yes"},
+ crossvine: {"wet": "short", "holds": "ok", "thin": "unknown"},
+ passionflower: {"wet": "no", "holds": "ok", "thin": "yes"},
+ indiangrass: {"wet": "short", "holds": "holds", "thin": "yes"},
+ switchgrass: {"wet": "short", "holds": "holds", "thin": "unknown"},
+ coreopsis: {"wet": "no", "holds": "unknown", "thin": "yes"},
+ liveoak: {"wet": "short", "holds": "ok", "thin": "yes"},
+ shumard: {"wet": "short", "holds": "ok", "thin": "unknown"},
+ buroak: {"wet": "no", "holds": "ok", "thin": "no"},
+ cypress: {"wet": "likes", "holds": "holds", "thin": "no"},
+ cedarelm: {"wet": "short", "holds": "ok", "thin": "yes"},
+ pecan: {"wet": "short", "holds": "unknown", "thin": "no"},
+ redbud: {"wet": "no", "holds": "ok", "thin": "yes"},
+ mexplum: {"wet": "no", "holds": "unknown", "thin": "no"},
+ possumhaw: {"wet": "takes", "holds": "holds", "thin": "yes"},
+ antelopehorn: {"wet": "no", "holds": "unknown", "thin": "yes", "tx": ["27", "29", "30", "32", "33", "34", "35"], "states": ["AL", "AR", "FL", "GA", "IL", "IN", "KS", "KY", "LA", "MO", "MS", "NE", "OH", "OK", "SC", "TN", "TX", "WV"], "zones": [4, 9], "ground": ["clay", "loam", "sand"]},
+ swampmilkweed: {"wet": "likes", "holds": "unknown", "thin": "no", "thirsty": true, "tx": ["24", "30"], "states": ["AL", "AR", "CO", "CT", "DC", "DE", "FL", "GA", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NV", "NY", "OH", "OK", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WI", "WV", "WY"], "zones": [3, 9], "ground": ["clay", "loam"]},
+ cardinal: {"wet": "likes", "holds": "unknown", "thin": "no", "thirsty": true, "tx": ["24", "25", "26", "30", "32", "34", "35"], "states": ["AL", "AR", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "NC", "NE", "NH", "NJ", "NM", "NV", "NY", "OH", "OK", "PA", "RI", "SC", "TN", "TX", "UT", "VA", "VT", "WI", "WV"], "zones": [3, 9], "ground": ["clay", "loam", "sand"]},
+ obedient: {"wet": "takes", "holds": "unknown", "thin": "unknown", "tx": ["24", "32", "34", "35"], "states": ["AL", "AR", "CT", "DC", "DE", "FL", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NY", "OH", "OK", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WI", "WV"], "zones": [2, 9], "ground": ["clay", "loam", "sand"]},
+ gamagrass: {"wet": "likes", "holds": "holds", "thin": "unknown", "tx": ["24", "25", "26", "27", "29", "30", "31", "32", "33", "34", "35"], "states": ["AL", "AR", "CT", "DC", "DE", "FL", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "MI", "MO", "MS", "NC", "NE", "NJ", "NY", "OH", "OK", "PA", "RI", "SC", "TN", "TX", "VA", "WV"], "zones": [6, 9], "ground": ["clay", "loam", "sand"], "phMax": 8.0},
+ buttonbush: {"wet": "likes", "holds": "ok", "thin": "no", "thirsty": true, "tx": ["24", "25", "26", "27", "29", "30", "31", "32", "33", "34", "35"], "states": ["AL", "AR", "AZ", "CA", "CT", "DC", "DE", "FL", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "NC", "NE", "NH", "NJ", "NY", "OH", "OK", "PA", "RI", "SC", "TN", "TX", "VA", "VT", "WI", "WV"], "zones": [5, 9], "ground": ["clay", "loam", "sand"]},
+ palmetto: {"wet": "takes", "holds": "unknown", "thin": "unknown", "tx": ["30", "32", "33", "34", "35"], "states": ["AL", "AR", "FL", "GA", "LA", "MS", "NC", "OK", "SC", "TX"], "zones": [7, 10], "ground": ["clay", "loam", "sand"]},
+ spiderlily: {"wet": "likes", "holds": "ok", "thin": "no", "thirsty": true, "tx": ["34", "35"], "states": ["AL", "AR", "LA", "MS", "OK", "TX"], "ground": ["clay", "loam", "sand"]},
+ emorysedge: {"wet": "likes", "holds": "holds", "thin": "no", "thirsty": true, "tx": ["29", "30", "32"], "states": ["AR", "CO", "CT", "DC", "DE", "IA", "IL", "IN", "KS", "KY", "MA", "MD", "MI", "MN", "MO", "ND", "NE", "NJ", "NM", "NY", "OH", "OK", "PA", "SD", "TX", "VA", "WI", "WV", "WY"], "ground": ["clay"]},
+ ironweed: {"wet": "takes", "holds": "unknown", "thin": "unknown", "tx": ["34", "35"], "states": ["AL", "AR", "FL", "IA", "IL", "IN", "KS", "KY", "LA", "MA", "MI", "MO", "MS", "NE", "NM", "OH", "OK", "TN", "TX"], "ground": ["clay", "loam", "sand"], "phMax": 7.3}
+};
+window.PlantData.forEach(function (p) { Object.assign(p, window.PlantGround[p.key]); });
 // The native plants a bed can hold: facts, pixel drawings, and where each one goes in a bed. No page access beyond a canvas.
 // Facts come from plant-data.js.
 (function (g) {
@@ -1971,7 +2146,7 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
   function treeKind(o) { return TREES.find(function (t) { return t.key === o.kind; }) || (o.kind ? null : TREES.find(function (t) { return t.re.test(o.name); })) || null; }
   function get(k) { return LIST.find(function (p) { return p.key === k; }); } // a plant a bed can hold
   function any(k) { return ALL.find(function (p) { return p.key === k; }); } // that, or a tree
-  function plain(n) { return /^(Gulf|Turk|Texas|American|Gregg|Lindheimer|Indian |Maximilian|Mexican|Shumard|Asian |Knock Out|Japanese|Chinese|Bradford)/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); } // for the middle of a sentence; names of people and places keep their capital
+  function plain(n) { return /^(Gulf|Turk|Texas|American|Gregg|Lindheimer|Indian |Maximilian|Mexican|Shumard|Asian |Knock Out|Japanese|Chinese|Bradford|Emory|Missouri)/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); } // for the middle of a sentence; names of people and places keep their capital
   function dice(n) { n = (n * 7919 + 13) % 2147483647 || 7; return function () { return (n = (n * 16807) % 2147483647) / 2147483647; }; }
 
   // The nearest spot on a fence: where it is, how far away, and which way the fence runs there.
@@ -2024,6 +2199,7 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
     autumnsage: { green: true, leaf: ['#3d6638', '#527f47', '#6f9c5c', '#97bd7c'], cold: ['#4d5f3f', '#647650', '#7f9068', '#a3b088'], rx: 27, ry: 25, n: 240, w: 3.6, show: { bloom: { n: 24, is: 'flower', c: ['#c4163a', '#e8304e', '#ff8a92'] } } },
     cenizo: { green: true, leaf: ['#7d8f86', '#98a99e', '#b4c2b4', '#d3dccd'], rx: 26, ry: 28, n: 260, w: 4.2, up: 1, show: { bloom: { n: 28, is: 'flower', c: ['#a45cc0', '#c583da', '#eccdf5'] } } },
     rockrose: { leaf: ['#4a6e3e', '#62894f', '#80a666', '#a9c88c'], rx: 27, ry: 25, n: 150, w: 5, show: { bloom: { n: 15, is: 'disc', c: ['#e0569a', '#f58fc0', '#ffe07a'] } } },
+    buttonbush: { leaf: ['#2f5f33', '#457d42', '#66a05a', '#96c67e'], rx: 29, ry: 28, n: 110, w: 7, show: { bloom: { n: 17, is: 'mop', r: 3, c: ['#cfcbb0', '#efeddd', '#ffffff'] }, fall: { n: 13, is: 'berries', c: ['#7a4a2c', '#a5673c', '#d3996a'] } } },
     acanthus: { leaf: ['#4a7a36', '#639646', '#82b45c', '#acd284'], rx: 25, ry: 28, n: 170, w: 4.4, thin: 1, up: 1, show: { bloom: { n: 24, is: 'tubes', c: ['#e2401c', '#ff6a34'] } } },
     boxwood: { green: true, best: 'green', leaf: ['#2b5228', '#3d6d34', '#568a44', '#7fae5e'], rx: 25, ry: 23, n: 420, w: 2.6, show: {} },
     hawthorn: { green: true, leaf: ['#29502f', '#3b6a3e', '#568751', '#84ad72'], rx: 28, ry: 23, n: 200, w: 5, show: { bloom: { n: 26, is: 'mop', r: 3, c: ['#d98aa6', '#f0b8ca', '#fbe6ec'] }, winter: { n: 12, is: 'berries', c: ['#22253f', '#3d4270', '#7f86b8'] } } },
@@ -2053,6 +2229,7 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
     if (p.annual) return month >= p.bloom[0] && month <= p.bloom[1] ? 'bloom' : month > p.bloom[1] && month < 10 ? 'gone' : 'green';
     if (SHRUB[k]) return (cold ? 'winter' : month >= p.bloom[0] && month <= p.bloom[1] ? 'bloom' : 'green') + (month >= 9 && month <= 11 ? '-fall' : '');
     if (k === 'lyreleaf' || k === 'groundsel') return month >= p.bloom[0] && month <= p.bloom[1] ? 'bloom' : 'green';
+    if (p.key === 'palmetto') return month >= p.bloom[0] && month <= p.bloom[1] ? 'bloom' : 'green'; // a palm stays green
     if (p.vine && cold) return p.bare ? 'winter' : 'green';
     return cold ? 'winter' : month >= p.bloom[0] && month <= p.bloom[1] ? (p.grass && month >= 10 && p.bloom[0] < 10 ? 'dry' : 'bloom') : p.grass && month >= 10 ? 'dry' : 'green';
   }
@@ -2113,14 +2290,14 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
           }
         });
       }
-    } else if (k === 'milkweed') { // several stiff leafy stems, each topped by flat clusters
-      G = state === 'winter' ? brown : ['#3a6530', '#4f7a3a', '#6d9a4c'];
+    } else if (k === 'milkweed' || k === 'antelopehorn' || k === 'swampmilkweed') { // several stiff leafy stems, each topped by flat clusters
+      var mw = { milkweed: ['#d9520a', '#f26a0f', '#ff8a2b', '#b8430a', ['#ffb347', '#ffc861', '#ff9a3d']], antelopehorn: ['#8fa85a', '#c5d38a', '#eef3cf', '#7a5a86', ['#ffffff', '#e3ecb8', '#a98bb5']], swampmilkweed: ['#b04a7c', '#d6799f', '#f0a8c4', '#8d3a63', ['#f8c9dc', '#ffe0ec', '#e58bb0']] }[k]; G = state === 'winter' ? brown : ['#3a6530', '#4f7a3a', '#6d9a4c'];
       if (state === 'winter') for (i = 0; i < 5; i++) stem(32 + (i - 2) * 2, 32 + (i - 2) * 6, 40 + R() * 10, brown, 1.3);
       else for (i = 0; i < 9; i++) {
         var o = [0, 8, 1, 7, 2, 6, 3, 5, 4][i] - 4; tx = Math.round(32 + o * 6 + (R() - 0.5) * 2); ty = Math.round(13 + Math.abs(o) * 3.4 + R() * 4); stem(32 + o * 1.8, tx, ty, G, 1.4);
         for (var y1 = 0; y1 < 9; y1++) { var yy1 = ty + 5 + y1 * 4, f1 = Math.max(0, (N - 2 - yy1) / (N - 2 - ty)), x1 = 32 + o * 1.8 + (tx - 32 - o * 1.8) * Math.pow(f1, 1.4); if (yy1 < N - 5) leaf(x1, yy1, y1 % 2 ? 1 : -1, 6 + R() * 3, G); }
         if (state !== 'bloom') { P(tx - 2, ty, '#8fb35e', 5, 2); continue; }
-        P(tx - 5, ty + 1, '#d9520a', 11, 2); P(tx - 4, ty - 1, '#f26a0f', 9, 3); P(tx - 3, ty - 2, '#ff8a2b', 7, 1); for (var q1 = 0; q1 < 7; q1++) P(tx - 4 + R() * 8, ty - 2 + R() * 4, any(['#ffb347', '#ffc861', '#ff9a3d'])); P(tx - 3, ty + 3, '#b8430a', 2, 1); P(tx + 2, ty + 3, '#b8430a', 2, 1);
+        P(tx - 5, ty + 1, mw[0], 11, 2); P(tx - 4, ty - 1, mw[1], 9, 3); P(tx - 3, ty - 2, mw[2], 7, 1); for (var q1 = 0; q1 < 7; q1++) P(tx - 4 + R() * 8, ty - 2 + R() * 4, any(mw[4])); P(tx - 3, ty + 3, mw[3], 2, 1); P(tx + 2, ty + 3, mw[3], 2, 1);
       }
     } else if (k === 'sage') {
       G = state === 'winter' ? ['#6f6a55', '#8b8468', '#a49c7d'] : ['#4f7358', '#6f9270', '#92ad8a'];
@@ -2234,9 +2411,9 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
       if (state === 'bloom') for (i = 0; i < (ly ? 7 : 8); i++) { tx = Math.round(32 + (i - 3.5) * 6 + (R() - 0.5) * 4); ty = Math.round(5 + Math.abs(i - 3.5) * 2.6 + R() * 7); stem(32 + (i - 3.5) * 3, tx, ty, ly ? ['#5b4a52', '#6f7a4c'] : G, 1.3);
         if (ly) for (var j4 = 0; j4 < 5; j4++) { P(tx - 3, ty + j4 * 5, '#a9b4ec', 3, 2); P(tx + 1, ty + j4 * 5 + 1, '#c3ccf6', 3, 2); P(tx - 1, ty + j4 * 5, '#6b4a63', 2, 2); }
         else [[0, 0], [-4, 3], [4, 3], [-1, 5]].forEach(function (q) { P(tx + q[0] - 2, ty + q[1], '#f4c21c', 5, 2); P(tx + q[0] - 1, ty + q[1] - 1, '#ffd640', 3, 4); P(tx + q[0], ty + q[1], '#c27a10', 1, 2); }); }
-    } else if (k === 'mistflower' || k === 'penstemon' || k === 'cedarsage' || k === 'indianblanket' || k === 'sunflower') { // leafy stems, told apart by what's on top
+    } else if (k === 'mistflower' || k === 'penstemon' || k === 'cedarsage' || k === 'indianblanket' || k === 'sunflower' || k === 'cardinal' || k === 'obedient' || k === 'ironweed') { // leafy stems, told apart by what's on top
       if (state === 'gone') return c;
-      var U = { mistflower: { G: ['#4a7a34', '#64984a', '#8dbb68'], h: 26, n: 11, top: 10 }, penstemon: { G: ['#2f5f38', '#447a48', '#69a062'], h: 30, n: 7, top: 5 }, cedarsage: { G: ['#3d6b45', '#558758', '#7da877'], h: 20, n: 6, top: 6 }, indianblanket: { G: ['#4c7446', '#668f58', '#8bb076'], h: 24, n: 9, top: 9 }, sunflower: { G: ['#3f6a34', '#58864a', '#7ca868'], h: 44, n: 7, top: 3 } }[k]; G = U.G;
+      var U = { mistflower: { G: ['#4a7a34', '#64984a', '#8dbb68'], h: 26, n: 11, top: 10 }, penstemon: { G: ['#2f5f38', '#447a48', '#69a062'], h: 30, n: 7, top: 5 }, cedarsage: { G: ['#3d6b45', '#558758', '#7da877'], h: 20, n: 6, top: 6 }, indianblanket: { G: ['#4c7446', '#668f58', '#8bb076'], h: 24, n: 9, top: 9 }, sunflower: { G: ['#3f6a34', '#58864a', '#7ca868'], h: 44, n: 7, top: 3 }, cardinal: { G: ['#2c5f30', '#417c40', '#68a35a'], h: 32, n: 6, top: 4 }, obedient: { G: ['#3b6d38', '#54894a', '#80b26a'], h: 32, n: 7, top: 6 }, ironweed: { G: ['#3a6237', '#527e49', '#7ca467'], h: 40, n: 8, top: 4 } }[k]; G = U.G;
       if (state === 'winter') { if (k === 'penstemon' || k === 'cedarsage') for (i = 0; i < 34; i++) { a2 = R() * 3.1416; r2 = Math.sqrt(R()); P(32 + Math.cos(a2) * r2 * 17 - 3, N - 4 - Math.sin(a2) * r2 * 8, G[i % 3], 6, 2); P(32 + Math.cos(a2) * r2 * 17 - 2, N - 5 - Math.sin(a2) * r2 * 8, G[2], 3, 1); } else for (i = 0; i < 13; i++) { tx = 32 + (i - 6) * 4.4 + R() * 3; ty = U.top + 12 + R() * 14; stem(32 + (i - 6) * 1.8, tx, ty, brown); P(tx - 1, ty - 2, brown[0], 3, 3); } }
       else {
         for (i = 0; i < 9; i++) stem(32 + (i - 4) * 2.4, 32 + (i - 4) * (k === 'sunflower' ? 4 : 5.4), N - 2 - U.h * (1 - Math.abs(i - 4) * 0.1), G, 1.4);
@@ -2245,6 +2422,9 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
           if (k === 'mistflower') { for (var m1 = 0; m1 < 26; m1++) P(tx - 4 + R() * 9, ty - 3 + R() * 6, any(['#8f86d8', '#a9a0ec', '#c9c3fa', '#7a70c4']), 1, 2); }
           else if (k === 'penstemon') { for (var m2 = 0; m2 < 5; m2++) { var sd = m2 % 2 ? 1 : -4; P(tx + sd, ty + m2 * 5, '#b277d6', 4, 3); P(tx + sd + (sd > 0 ? 3 : 0), ty + m2 * 5 + 1, '#e2c1f4', 2, 2); } }
           else if (k === 'cedarsage') { for (var m3 = 0; m3 < 5; m3++) { P(tx - 4, ty + m3 * 5, '#d8202c', 4, 2); P(tx + 1, ty + m3 * 5 + 2, '#f04a42', 4, 2); P(tx, ty + m3 * 5, '#7a2a30', 1, 3); } }
+          else if (k === 'cardinal') { for (var c1 = 0; c1 < 8; c1++) { var sc = c1 % 2 ? 1 : -3; if (c1) { P(tx + sc, ty + c1 * 3, any(['#d0101f', '#ef2f38']), 3, 2); P(tx + sc + (sc > 0 ? 2 : 0), ty + c1 * 3 + 1, '#ff7a72', 1, 1); } P(tx, ty + c1 * 3, '#8f0d18', 1, 3); } }
+          else if (k === 'obedient') { for (var o1 = 0; o1 < 6; o1++) { P(tx - 3, ty + o1 * 4, any(['#c98bc4', '#dba6d6']), 3, 3); P(tx + 1, ty + o1 * 4 + 1, any(['#c98bc4', '#b574b0']), 3, 3); P(tx - 3, ty + o1 * 4, '#f3d8f0', 1, 1); P(tx, ty + o1 * 4, '#6d8a52', 1, 4); } }
+          else if (k === 'ironweed') { for (var w1 = 0; w1 < 9; w1++) { var ix = tx - 5 + R() * 9, iy = ty - 2 + R() * 7; P(ix, iy, any(['#8e3fa8', '#a65cc0']), 3, 2); P(ix, iy - 1, '#d49be6', 2, 1); P(ix + 1, iy + 2, '#4a3a55', 1, 1); } }
           else if (k === 'indianblanket') { P(tx - 4, ty, '#f4b92a', 9, 3); P(tx - 1, ty - 3, '#f4b92a', 3, 9); P(tx - 3, ty - 2, '#f4b92a', 7, 7); P(tx - 2, ty - 1, '#d8402c', 5, 5); P(tx - 3, ty + 1, '#d8402c', 7, 1); P(tx - 1, ty, '#7a2318', 3, 3); }
           else for (var m4 = 0; m4 < 4; m4++) { var fx = tx + (m4 % 2 ? 3 : -3) * (m4 > 0 ? 1 : 0), fy = ty + m4 * 6; P(fx - 3, fy, '#f2bd1c', 7, 2); P(fx - 2, fy - 2, '#ffd63e', 5, 6); P(fx, fy, '#7a5316', 2, 2); }
         }
@@ -2277,11 +2457,12 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
         else if (Q.f === 'face') { P(tx - 3, ty - 3, C[1], 3, 3); P(tx + 1, ty - 3, C[1], 3, 3); P(tx - 3, ty, C[0], 7, 3); P(tx - 2, ty + 1, i % 3 ? C[2] : C[0], 5, 3); P(tx - 1, ty - 1, C[3], 3, 2); P(tx, ty + 1, C[2], 1, 1); }
         else if (Q.f === 'five') { P(tx - 3, ty - 1, C[0], 7, 2); P(tx - 1, ty - 3, C[0], 3, 6); P(tx - 2, ty - 2, C[1], 5, 4); P(tx - 2, ty + 2, C[0], 2, 1); P(tx + 1, ty + 2, C[0], 2, 1); P(tx, ty - 1, C[2], 1, 2); }
         else { P(tx - 3, ty - 1, C[0], 7, 4); P(tx - 2, ty - 2, C[0], 5, 6); P(tx - 2, ty - 1, C[1], 5, 3); P(tx - 1, ty - 1, C[2], 3, 2); } }
-    } else if (k === 'liriope' || k === 'daylily') { // arching straps, with purple spikes or orange trumpets
-      var dl = k === 'daylily'; G = dl ? (state === 'winter' ? ['#8d7d54', '#ab9a6c', '#c9ba8c'] : ['#3f7434', '#5a9447', '#8abb66']) : state === 'winter' ? ['#3d5f38', '#557a49', '#7d9c66'] : ['#27552d', '#3b7339', '#68a052'];
+    } else if (k === 'liriope' || k === 'daylily' || k === 'spiderlily') { // arching straps, with purple spikes or orange trumpets
+      var sl = k === 'spiderlily', dl = k === 'daylily' || sl; G = dl ? (state === 'winter' ? ['#8d7d54', '#ab9a6c', '#c9ba8c'] : ['#3f7434', '#5a9447', '#8abb66']) : state === 'winter' ? ['#3d5f38', '#557a49', '#7d9c66'] : ['#27552d', '#3b7339', '#68a052'];
       for (i = 0; i < (dl ? 46 : 74); i++) { spread = R() - 0.5; stem(32 + spread * (dl ? 16 : 22), 32 + spread * 60, (dl ? (state === 'winter' ? 46 : 30) : 26) + Math.abs(spread) * 40 + R() * 12, blade(G), 2, dl && i % 2 ? 2 : 1); }
       if (state === 'bloom') for (i = 0; i < (dl ? 8 : 11); i++) { var lo = i - (dl ? 3.5 : 5); tx = Math.round(32 + lo * (dl ? 6.6 : 4.6) + (R() - 0.5) * 3); ty = Math.round((dl ? 6 : 12) + Math.abs(lo) * 2 + R() * 10); stem(32 + lo * 2, tx, ty + 3, [G[1], G[1]], 1.3);
-        if (dl) { P(tx - 4, ty - 1, '#e4701c', 3, 3); P(tx + 2, ty - 1, '#e4701c', 3, 3); P(tx - 2, ty - 3, '#f28a2c', 5, 4); P(tx - 3, ty, '#f59d3e', 7, 3); P(tx - 1, ty - 1, '#ffd45c', 3, 3); P(tx - 1, ty + 3, '#c85a14', 2, 2); }
+        if (sl) { [[-5, -3], [5, -3], [-5, 3], [5, 3], [0, -5]].forEach(function (d) { for (var e = 0; e <= 5; e++) P(tx + d[0] * e / 5, ty + d[1] * e / 5, '#ffffff', 1, 1); }); P(tx - 2, ty - 1, '#f4f3ea', 5, 3); P(tx - 1, ty, '#d9e08a', 3, 1); P(tx - 3, ty - 4, '#e0a53a', 1, 1); P(tx + 3, ty - 4, '#e0a53a', 1, 1); }
+        else if (dl) { P(tx - 4, ty - 1, '#e4701c', 3, 3); P(tx + 2, ty - 1, '#e4701c', 3, 3); P(tx - 2, ty - 3, '#f28a2c', 5, 4); P(tx - 3, ty, '#f59d3e', 7, 3); P(tx - 1, ty - 1, '#ffd45c', 3, 3); P(tx - 1, ty + 3, '#c85a14', 2, 2); }
         else for (var l1 = 0; l1 < 15; l1++) P(tx - (l1 > 2 ? 1 : 0), ty + l1, any(['#7a5cc0', '#9a7edc', '#c0aaf2']), l1 > 2 ? 3 : 1, 1); }
     } else if (k === 'asianjasmine') { // a low, thick carpet of small glossy leaves
       G = state === 'winter' ? ['#3f4a30', '#5a5f3a', '#7a6f4a', '#8f9a68'] : ['#1f4a2a', '#2f6638', '#47844a', '#7cac6c'];
@@ -2290,6 +2471,18 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
       G = state === 'winter' ? ['#a68a58', '#c4a975', '#dfcb9c'] : state === 'dry' ? ['#7d7440', '#a89a58', '#cbbb80'] : ['#3f6f42', '#5c8f57', '#93ba80'];
       for (i = 0; i < 84; i++) { spread = R() - 0.5; stem(32 + spread * 20, 32 + spread * 60, 16 + Math.abs(spread) * 46 + R() * 12, blade(G), 2); }
       if (state !== 'green') for (i = 0; i < 12; i++) { var mg = i - 5.5; tx = 32 + mg * 4.6 + (R() - 0.5) * 2; ty = 3 + Math.abs(mg) * 1.7 + R() * 4; stem(32 + mg * 1.8, tx, ty + 4, [G[1], '#b9a274'], 1.5); for (var pl = 0; pl < 34; pl++) { var py = R() * 13; P(tx + (R() - 0.5) * (1.5 + py * 0.5) + (mg > 0 ? py * 0.12 : -py * 0.12), ty + py, any(state === 'bloom' ? ['#d9b8a0', '#ecd6bd', '#c39a84'] : ['#efe3c4', '#dccba2', '#fbf4e0']), 1, 2); } }
+    } else if (k === 'gamagrass' || k === 'emorysedge') { // a broad fountain with finger-like spikes, or a stiff, upright sedge
+      var gg = k === 'gamagrass'; G = state === 'winter' ? (gg ? ['#8f7a4c', '#b39d68', '#d3c08e'] : ['#5f7340', '#7d9152', '#a3b377']) : state === 'dry' ? ['#7d7a3e', '#a39c55', '#c9be7c'] : gg ? ['#3a6b34', '#558b47', '#8ab86c'] : ['#4a6f2f', '#6c9240', '#9cbf65'];
+      for (i = 0; i < (gg ? 64 : 92); i++) { spread = R() - 0.5; stem(32 + spread * (gg ? 24 : 30), 32 + spread * (gg ? 60 : 44), (gg ? 20 : 14) + Math.abs(spread) * (gg ? 40 : 20) + R() * 14, blade(G), gg ? 2 : 1.4); }
+      if (state !== 'green') for (i = 0; i < (gg ? 8 : 14); i++) { var g7 = i - (gg ? 3.5 : 6.5); tx = 32 + g7 * (gg ? 6.4 : 3.1) + (R() - 0.5) * 3; ty = (gg ? 4 : 9) + Math.abs(g7) * (gg ? 2 : 0.9) + R() * 5; stem(32 + g7 * 2, tx, ty + 4, [G[1], G[1]], 1.6);
+        if (gg) [-2, 0, 2].forEach(function (d) { for (var e = 0; e < 11; e++) P(tx + d * (1 - e / 14), ty + e, e < 6 ? any(['#d98a4a', '#c06f3a', '#f0b878']) : '#a8b06a', 1, 1); }); else { P(tx - 1, ty, '#8a6b3a', 2, 6); P(tx, ty + 1, '#c4a062', 1, 4); } }
+    } else if (k === 'palmetto') { // fans of stiff leaves on short stalks
+      G = ['#2f5a3c', '#4f7f5b', '#7aa883', '#a9cda8'];
+      [[32, 27, 16, 0], [19, 32, 14, -0.45], [45, 32, 14, 0.45], [12, 45, 11, -0.95], [52, 45, 11, 0.95], [24, 45, 13, -0.3], [40, 46, 13, 0.3]].forEach(function (f, n7) { // back fans first, darker
+        var fx7 = f[0], fy7 = f[1], dim = n7 < 3 ? 0 : 1; stem(32 + (fx7 - 32) * 0.18, fx7, fy7, ['#4f6e42', '#76925c'], 1.3);
+        for (var s7 = -8; s7 <= 8; s7++) { var a7 = -1.571 + f[3] + s7 * 0.235, L7 = f[2] * (1 - Math.abs(s7) * 0.025); for (var e7 = 1; e7 < L7; e7++) P(fx7 + Math.cos(a7) * e7, fy7 + Math.sin(a7) * e7, e7 < 2 ? '#24452e' : G[Math.min(3, dim + (s7 % 2 ? 0 : 1) + (e7 > L7 * 0.7 ? 1 : 0))], 1, 1); }
+      });
+      if (state === 'bloom') for (i = 0; i < 3; i++) { tx = 32 + (i - 1) * 9; ty = 3 + Math.abs(i - 1) * 4; stem(32 + (i - 1) * 2, tx, ty, ['#8a9a5a', '#b5bd84'], 1.2); for (var w7 = 0; w7 < 26; w7++) P(tx + (R() - 0.5) * 9, ty + R() * 16, any(['#ece8cf', '#ffffff', '#cfd0a4']), 1, 1); }
     } else { // Turk's cap: a round leafy shrub with small red turbans
       if (state === 'winter') for (i = 0; i < 18; i++) { spread = R() - 0.5; stem(32 + spread * 10, 32 + spread * 46, 22 + R() * 18, brown, 1.3); }
       else {
@@ -2381,15 +2574,34 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
     var clay = +r.clay, sand = +r.sand, ph = r.ph == null ? null : +r.ph, k = clay >= 35 ? 'clay' : sand >= 70 && clay < 15 ? 'sand' : 'loam';
     return { kind: k, word: clay >= 40 ? 'heavy clay' : clay >= 35 ? 'clay' : clay >= 27 ? 'clay loam' : k === 'sand' ? 'sandy soil' : sand >= 52 ? 'sandy loam' : 'loam', name: String(r.name || '').slice(0, 60), ph: ph, drain: String(r.drain || '').slice(0, 40).toLowerCase(), city: rows.some(function (q) { return /urban/i.test(q.name || ''); }) };
   }
+  // The lie of the land around a yard: percent slope, inches to rock, how often it floods, and how much the clay swells. Any of them can be missing.
+  var FLOODS = ['none', 'very rare', 'rare', 'occasional', 'frequent', 'very frequent'];
+  function land(rows) {
+    var real = rows.filter(function (q) { return !/urban|water|pits|unnamed/i.test(q.name || ''); }), first = real.find(function (q) { return q.slope != null; }), any = rows[0]; if (!any) return null;
+    var has = function (v) { return v != null && v !== '' && isFinite(v); }, l = {}, near = first ? real.filter(function (q) { return q.name === first.name && has(q.swell) && +(q.top || 0) < 100; }) : [];
+    if (first && has(first.slope)) l.slope = Math.round(+first.slope * 10) / 10; if (has(any.rock)) l.rock = Math.round(+any.rock / 2.54);
+    var f = String(any.flood || '').toLowerCase(); if (FLOODS.indexOf(f) >= 0) l.flood = f; if (has(any.pond)) l.pond = +any.pond; if (near.length) l.swell = Math.max.apply(null, near.map(function (q) { return +q.swell; }));
+    return Object.keys(l).length ? l : null;
+  }
+  // Only what would change what someone does. [label, text] pairs.
+  function landText(l) {
+    var L = []; if (!l) return L;
+    if (l.slope != null) L.push(['Slope', l.slope < 2 ? 'mostly flat' : (l.slope < 5 ? 'gentle' : l.slope < 10 ? 'gentle to steep' : l.slope < 20 ? 'steep' : 'very steep') + ', about ' + Math.round(l.slope) + ' ft down for every 100 ft across']);
+    if (l.rock != null && l.rock <= 40) L.push(['Rock', 'as little as ' + l.rock + ' inches down']);
+    if (l.flood && FLOODS.indexOf(l.flood) >= 2) L.push(['Flooding', { rare: 'rare, but possible', occasional: 'happens now and then', frequent: 'happens often', 'very frequent': 'happens very often' }[l.flood]]);
+    if (l.pond >= 15) L.push(['Standing water', 'likely in low spots']);
+    if (l.swell >= 6) L.push(['Clay', 'swells when it\'s wet and shrinks when it\'s dry' + (l.swell >= 9 ? ', more than most' : '')]);
+    return L;
+  }
   function soilText(s) {
     var d = /very poorly|^poorly|somewhat poorly/.test(s.drain) ? 'It drains slowly.' : /excessively/.test(s.drain) ? 'Water runs through it fast.' : '';
     if (!d && s.kind === 'clay') d = 'Clay soaks up water slowly and holds it.';
     return 'Likely ' + s.word + (s.ph == null ? '' : s.ph >= 7.4 ? ', on the alkaline side' : s.ph < 6 ? ', on the acidic side' : '') + '. ' + d;
   }
-  var SQL = 'SELECT c.compname, c.comppct_r, c.drainagecl, h.claytotal_r, h.sandtotal_r, h.ph1to1h2o_r FROM component c LEFT JOIN chorizon h ON h.cokey=c.cokey WHERE c.mukey IN (SELECT mukey FROM SDA_Get_Mukey_from_intersection_with_WktWgs84(\'point(LON LAT)\')) ORDER BY c.comppct_r DESC, h.hzdept_r';
+  var SQL = 'SELECT c.compname, c.comppct_r, c.drainagecl, h.claytotal_r, h.sandtotal_r, h.ph1to1h2o_r, c.slope_r, h.lep_r, h.hzdept_r, a.brockdepmin, a.flodfreqdcd, a.pondfreqprs FROM component c LEFT JOIN muaggatt a ON a.mukey=c.mukey LEFT JOIN chorizon h ON h.cokey=c.cokey WHERE c.mukey IN (SELECT mukey FROM SDA_Get_Mukey_from_intersection_with_WktWgs84(\'point(LON LAT)\')) ORDER BY c.comppct_r DESC, h.hzdept_r';
   function askSoil(o) {
     return timed('https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest', 30000, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ format: 'JSON', query: SQL.replace('LON', o.lon.toFixed(5)).replace('LAT', o.lat.toFixed(5)) }) })
-      .then(function (d) { return soil((d.Table || []).map(function (r) { return { name: r[0], drain: r[2], clay: r[3], sand: r[4], ph: r[5] }; })); });
+      .then(function (d) { var R = (d.Table || []).map(function (r) { return { name: r[0], share: r[1], drain: r[2], clay: r[3], sand: r[4], ph: r[5], slope: r[6], swell: r[7], top: r[8], rock: r[9], flood: r[10], pond: r[11] }; }), s = soil(R), l = land(R); return s || l ? { soil: s, land: l } : null; });
   }
   function askRegion(o) {
     return timed('https://geodata.epa.gov/arcgis/rest/services/ORD/USEPA_Ecoregions_Level_III_and_IV/MapServer/7/query?geometry=' + o.lon.toFixed(4) + ',' + o.lat.toFixed(4) + '&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=US_L4NAME,US_L3CODE,US_L3NAME,STATE_NAME&returnGeometry=false&f=json', 25000)
@@ -2406,7 +2618,8 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
     var got = await Promise.allSettled([askRegion(o), askWeather(o), askSoil(o), askZone(o.zip)]), v = got.map(function (r) { return r.status === 'fulfilled' ? r.value : null; }), p = { at: [+o.lat.toFixed(4), +o.lon.toFixed(4)], missing: [] };
     if (v[0]) p.region = v[0]; else p.missing.push('native region');
     if (v[1]) p.weather = v[1]; else p.missing.push('frost dates and rain');
-    if (v[2]) p.soil = v[2]; else p.missing.push('soil');
+    if (v[2] && v[2].soil) p.soil = v[2].soil; else p.missing.push('soil');
+    if (v[2]) p.land = v[2].land || {}; // empty means we asked and the survey didn't say
     if (v[3]) { p.zone = v[3]; p.zoneFrom = 'zip'; } else if (v[1]) { p.zone = zoneFor(v[1].low); p.zoneFrom = 'lows'; } else p.missing.push('hardiness zone');
     return p;
   }
@@ -2421,6 +2634,7 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
     if (p.region) o.region = { l3: s(p.region.l3, 4), name: s(p.region.name, 60), part: s(p.region.part, 60), state: own(STATES, p.region.state) ? p.region.state : '' };
     if (p.weather && num(p.weather.low, -80, 90) && num(p.weather.rain, 0, 500)) { var w = p.weather; o.weather = { low: w.low, rain: w.rain, first: null, last: null }; if (['first', 'early', 'last', 'late'].every(function (k) { return num(w[k], 0, 366); })) ['first', 'early', 'last', 'late'].forEach(function (k) { o.weather[k] = w[k]; }); }
     if (p.soil && own(SOILS, p.soil.kind)) o.soil = { kind: p.soil.kind, word: s(p.soil.word, 20), name: s(p.soil.name, 60), ph: num(p.soil.ph, 0, 14) ? p.soil.ph : null, drain: s(p.soil.drain, 40), city: !!p.soil.city };
+    if (p.land && typeof p.land === 'object') { var l = p.land; o.land = {}; if (num(l.slope, 0, 200)) o.land.slope = l.slope; if (num(l.rock, 0, 500)) o.land.rock = l.rock; if (FLOODS.indexOf(l.flood) >= 0) o.land.flood = l.flood; if (num(l.pond, 0, 100)) o.land.pond = l.pond; if (num(l.swell, 0, 60)) o.land.swell = l.swell; }
     if (own(SOILS, p.mySoil)) o.mySoil = p.mySoil;
     return o;
   }
@@ -2438,7 +2652,7 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
   // One sentence naming the plants known to be toxic if eaten. Silence about the rest isn't a promise that they're safe.
   function toxic(L) {
     var T = L.filter(function (p) { return p.tox; }); if (!T.length) return '';
-    return 'Toxic if eaten: ' + T.map(function (p) { return p.name + ' (' + (p.tox === 'both' ? 'people and pets' : p.tox === 'livestock' ? 'livestock, pets unknown' : p.tox) + ')'; }).join(', ') + '.';
+    return 'Toxic if eaten: ' + T.map(function (p) { return p.name + ' (' + (p.tox === 'both' ? 'people and pets' : p.toxWho || (p.tox === 'livestock' ? 'livestock, pets unknown' : p.tox)) + ')'; }).join(', ') + '.';
   }
   function soilHere(place) { return place && (place.mySoil || place.soil && place.soil.kind) || ''; }
   // Reasons this plant could struggle here. inGround is false for pots and raised beds, which get their own soil.
@@ -2450,7 +2664,81 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
     if (inGround && p.phMax && place && place.soil && place.soil.ph != null && place.soil.ph > p.phMax) L.push('your soil may be too alkaline');
     return L;
   }
-  g.YardPlace = { find: find, look: look, clean: clean, climate: climate, zoneFor: zoneFor, soil: soil, soilText: soilText, soilHere: soilHere, dayName: dayName, toxic: toxic, native: native, doubts: doubts, readCensus: readCensus, STATES: STATES, SOILS: SOILS };
+  g.YardPlace = { find: find, look: look, clean: clean, climate: climate, zoneFor: zoneFor, soil: soil, land: land, landText: landText, askSoil: askSoil, soilText: soilText, soilHere: soilHere, dayName: dayName, toxic: toxic, native: native, doubts: doubts, readCensus: readCensus, STATES: STATES, SOILS: SOILS };
+})(typeof window !== 'undefined' ? window : globalThis);
+// What to do about a wet spot, a slope or shallow rock in one bed. Pure rules, no page access. Evidence: research/ground/guidance.json.
+(function (g) {
+  'use strict';
+  var WET = { no: 'No, it drains', hours: 'Yes, for a few hours', days: 'Yes, for a day or more' }, SLOPE = { flat: 'Flat, or close to it', gentle: 'Gentle, easy to mow', steep: 'Steep, hard to mow' };
+  var SRC = {
+    rain: ['Texas Community Watershed Partners, rain gardens (PDF)', 'https://tcwp.tamu.edu/wp-content/uploads/sites/3/2015/11/Rain-Gardens-A-Homeowners-Guide-FINAL.pdf'],
+    agri: ['Texas A&M AgriLife, rain gardens (PDF)', 'https://cibolo.tamu.edu/wp-content/uploads/sites/10/2025/06/Raingarden-1.pdf'],
+    grade: ['Building America, sloping soil away from the house', 'https://basc.pnnl.gov/resource-guides/final-grade-slopes-away-foundation'],
+    clay: ['Civil engineers\' guide to swelling clay (PDF)', 'https://geoinstitute.org/sites/default/files/inline-files/LivingWithShrinkSwellSoils_updated.pdf'],
+    mix: ['University of Kentucky Extension, adding soil (PDF)', 'https://publications.ca.uky.edu/sites/publications.ca.uky.edu/files/agr203.pdf'],
+    law: ['Texas State Law Library, water and neighbors', 'https://guides.sll.texas.gov/neighbor-law/water-damage'],
+    roots: ['Iowa State Extension, soil over tree roots', 'https://yardandgarden.extension.iastate.edu/how-to/preventing-grade-change-damage-trees'],
+    grayson: ['Grayson County Master Gardeners, erosion (PDF)', 'https://txmg.org/grayson/files/2020/03/Homeowners-Guide-to-Erosion-Control-2020a.pdf'],
+    slope: ['Iowa State Extension, gardening on slopes', 'https://yardandgarden.extension.iastate.edu/how-to/gardening-slopes-and-hillsides'],
+    steep: ['NC State Extension, erosion control', 'https://burke.ces.ncsu.edu/2024/07/erosion-control-for-the-homeowner/'],
+    test: ['Iowa State Extension, improving drainage', 'https://yardandgarden.extension.iastate.edu/how-to/testing-and-improving-soil-drainage'],
+    stem: ['Oklahoma State Extension, soil against trunks', 'https://extension.okstate.edu/fact-sheets/site-disturbance-and-tree-decline.html'],
+    dig: ['Railroad Commission of Texas, call 811', 'https://rrc.texas.gov/news/081120-811-day'],
+    raised: ['AgriLife Today, raised beds', 'https://agrilifetoday.tamu.edu/2021/03/09/basics-of-raised-garden-beds/']
+  };
+  function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function clean(w) { // { wet, slope, fix: '' | 'fill', dip: inches }
+    if (!w || typeof w !== 'object') return null; var o = {};
+    if (own(WET, w.wet)) o.wet = w.wet; if (own(SLOPE, w.slope)) o.slope = w.slope; if (w.fix === 'fill') o.fix = 'fill'; if (typeof w.dip === 'number' && w.dip >= 1 && w.dip <= 24) o.dip = w.dip;
+    return o.wet || o.slope ? o : null;
+  }
+  function soggy(w) { return !!w && w.wet === 'days' && w.fix !== 'fill'; } // plants have to live with the water
+  var DIG = 'Call 811 at least two business days before you dig. It\'s free, and they mark the utility lines.';
+  var LEAK = 'Is it wet even when it hasn\'t rained? Check your sprinklers for a leak. If they\'re fine, have a plumber check your water and sewer lines.';
+  var SPOUT = 'Watch where the water comes from in the next rain. If it\'s a downspout, run it past the bed, at least 3 feet from the house, to a spot that drains and isn\'t toward a neighbor. That may be all you need.';
+  // bed: { area, house (feet from the nearest wall, or null when none is drawn), under (is it under a tree) }. rock: inches down, or null.
+  function plan(w, bed, rock) {
+    var R = [], src = []; w = w || {};
+    function part(title, L, warn) { R.push({ title: title, lines: L.filter(Boolean), warn: warn || '', list: /^How to fill/.test(title) ? 'ol' : 'ul' }); }
+    function use() { for (var i = 0; i < arguments.length; i++) if (src.indexOf(arguments[i]) < 0) src.push(arguments[i]); }
+    var near = bed.house != null && bed.house < 10, lost = bed.house == null, buy = null;
+    if (w.wet === 'days' && w.fix === 'fill' && bed.under) {
+      use('roots'); part('Don\'t fill this one', ['This bed is under a tree. As little as 2 inches of clay over its roots can do lasting harm.', LEAK, 'If it\'s only rain, grow plants that like it wet here instead, or move the bed.']);
+    } else if (w.wet === 'days' && w.fix === 'fill') {
+      buy = { depth: w.dip || 4, guess: !w.dip, cuft: bed.area * (w.dip || 4) / 12 * 0.6 }; // our estimate: a bowl holds about half of area times depth, plus some for settling
+      use('grade', 'mix', 'law', 'clay', 'roots', 'stem', 'dig');
+      part('How to fill it in', [LEAK, SPOUT,
+        'Decide where the water will go instead. It has to have somewhere to drain.', DIG,
+        'Use soil like what\'s already there. Mix the first 2 inches into the ground, then add the rest.',
+        'Don\'t add soil over tree roots, and never pile it against a trunk. As little as 2 inches of clay can do lasting harm.',
+        'Shape it so the ground falls away from the house, at least half an inch for every foot, for 10 feet.',
+        near || lost ? 'Next to the house, use clay soil, not sandy soil, and pack it down. Keep it several inches below the top of the foundation. If you don\'t have 10 feet to slope, you\'ll need a drain or a shallow ditch to carry the water away.' : '',
+        'Wait for a good rain and check it again before you plant.'],
+      'In Texas, you can be liable if you send water onto a neighbor\'s land and it does damage. If you\'d need to move water toward their yard or your foundation, ask a drainage professional first.');
+    } else if (w.wet === 'days') {
+      use('rain', 'agri', 'clay'); if (!bed.under) use('test', 'dig');
+      part('How to work with it', [LEAK, SPOUT, 'Put the plants that like water most in the lowest part.', 'Wet after rain isn\'t wet all summer. Some of these plants can\'t dry out, so plan to water them in dry spells.', 'Water should be gone within two days. If it isn\'t, fix the drainage. Mosquitoes can grow from egg to adult in as little as 7 days of standing water.',
+        bed.under ? '' : DIG, bed.under ? '' : 'Mix compost into the top 6 inches before you plant. Don\'t use sand.', lost ? 'Keep standing water at least 10 feet from the house. If this bed is closer than that, fix the drainage instead.' : ''], // no digging in over tree roots
+        near ? 'This bed is close to the house. Standing water should be at least 10 feet from the foundation, so fixing the drainage is safer here.' : '');
+      if (near) use('grade');
+    } else if (w.wet === 'hours') part('Water that comes and goes', ['A few hours is fine for many plants. We\'ll leave out the ones that need ground that drains fast.'], near ? 'If the water sits against the house, fix that first.' : '');
+    if (w.slope === 'steep') { use('grayson', 'slope', 'steep', 'clay'); part('Planting a steep slope', ['Don\'t clear it all at once. Bare soil washes away.', 'Mix plants with deep roots and plants with wide ones. Together they hold the soil.', 'Cover bare spots with shredded bark, or pin down a blanket made of jute or coconut fiber. The blanket rots away on its own.', 'The top dries out faster than the bottom. Water a little at a time, so it soaks in and doesn\'t run off.'], 'On a very steep slope, or where water runs fast, plants may not be enough. It may need terraces or a drain.'); }
+    else if (w.slope === 'gentle') { use('slope'); part('Planting a gentle slope', ['Mulch right after you plant, so rain doesn\'t carry the soil off. Shredded bark stays put better than chips.', 'The top dries out faster than the bottom.']); }
+    if (rock != null && rock <= 24) { use('raised', 'dig'); part('Rock may be close', ['The soil survey says there can be rock as little as ' + rock + ' inches down around here. Dig a test hole before you buy anything. ' + DIG, 'If there\'s hardly any soil over the rock, build a raised bed 18 to 24 inches deep. If roots can still grow down into the ground, 8 to 10 inches is enough. Trees need more room than that.']); }
+    return { parts: R, buy: buy, src: src.map(function (k) { return SRC[k]; }) };
+  }
+  function sig(w) { return w ? [w.wet || '', w.slope || '', w.fix || ''].join('/') : '//'; } // what a mix was picked for
+  // Why a plant would struggle with this bed's water, slope or rock. Empty when it's fine.
+  function doubts(p, w, rock) {
+    var L = [], wet = w && w.wet, t = p.wet || 'unknown';
+    if (soggy(w)) { if (t !== 'likes' && t !== 'takes') L.push(t === 'unknown' ? 'we don\'t know if it can take a wet spot' : t === 'short' ? 'it may not take water that sits for days' : 'it can\'t take water that sits for days'); }
+    else if (wet === 'hours' && !(w.fix === 'fill')) { if (t === 'no') L.push('it needs ground that drains'); if (p.thirsty) L.push('it needs ground that stays moist'); }
+    else if (p.thirsty) L.push('it needs ground that stays moist');
+    if (rock != null && rock <= 18 && p.thin === 'no') L.push('rock may be too close to the surface');
+    return L;
+  }
+  function score(p, w) { return (soggy(w) ? (p.wet === 'likes' ? 2 : 0) : 0) + (w && w.slope === 'steep' ? (p.holds === 'holds' ? 2.5 : p.holds === 'ok' ? 0.5 : 0) : 0); }
+  g.YardGround = { plan: plan, doubts: doubts, score: score, clean: clean, soggy: soggy, sig: sig, WET: WET, SLOPE: SLOPE };
 })(typeof window !== 'undefined' ? window : globalThis);
 // Fills a bed with plants that fit its sun, soil and size: tall ones at the back, each kind grouped, something in bloom for as long as possible.
 // Pure rules, no page access. Same input and roll, same answer.
@@ -2483,6 +2771,7 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
     var why = [];
     if (o.spots && o.spots.length ? share(p, o.spots) < 0.25 : o.sun != null && off(p, o.sun)) why.push(o.sun < p.sun[0] ? 'needs more sun' : 'needs more shade'); // a bed with a sunny end and a shady end can hold both kinds
     g.YardPlace.doubts(p, o.place, o.inGround).forEach(function (t) { why.push(t); });
+    if (g.YardGround && o.inGround) g.YardGround.doubts(p, o.ground, o.rock).forEach(function (t) { why.push(t); });
     var n = g.YardPlace.native(p, o.place).is; if (o.natives && (n !== 'yes' && n !== 'state')) why.push('not native here');
     if (o.safe && (p.tox || p.maybeTox)) why.push('toxic if eaten');
     if (o.tallest && p.tall > o.tallest) why.push('too tall');
@@ -2500,6 +2789,7 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantRanges[p.ke
         var p = c.p, f = form(p), same = got.filter(function (q) { return form(q) === f; }).length, n = g.YardPlace.native(p, o.place).is, fresh = 0;
         if (f !== 'grass') for (var m = p.bloom[0]; m <= p.bloom[1]; m++) if (!months[m]) fresh++;
         c.score = c.luck + (n === 'yes' ? 3 : n === 'state' ? 1.5 : 0) + Math.min(4, fresh) * 0.6 - same * (f === 'flower' ? 0.7 : 2.2) + (f === 'grass' && !same && want > 2 ? 2 : 0) + (f === 'shrub' && !same && area > 60 ? 1.6 : f === 'shrub' && area < 40 ? -2 : 0);
+        if (g.YardGround && o.inGround) c.score += g.YardGround.score(p, o.ground);
         if (p.annual) c.score -= 1.5; // leaves a gap once it's gone
         if (n === 'unknown' && o.texas) c.score += (p.ntx === 'yes' ? 3 : 0) - (o.inGround && p.ground && p.ground.indexOf('clay') < 0 ? 2.5 : 0); // nothing looked up yet: lean toward North Texas natives that take clay
         if (spots) c.score += 4 * spots.filter(function (h, i) { return open[i] && !off(p, h); }).length / spots.length + 2 * share(p, spots); // cover the parts of the bed nothing suits yet
@@ -2728,12 +3018,13 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function howTo(b, p) { // the steps for turning lawn into this bed
     return '<h3>How to make this bed</h3><p>' + (p.how === 'none' ? 'Clear the weeds' : g.YardPrep.HOW[p.how]) + '. Plan to plant in ' + p.when + '.</p><ol>' + p.steps.map(function (s) { return '<li><strong>' + s.when + ': ' + s.title + '.</strong> ' + s.text + '</li>'; }).join('') + '</ol>' + (p.warn.length ? '<p><strong>Watch for:</strong> ' + p.warn.join(' ') + '</p>' : '');
   }
+  function groundTo(p, line) { return p.parts.map(function (q) { return '<h3>' + q.title + '</h3>' + (q.warn ? '<p><strong>Careful:</strong> ' + q.warn + '</p>' : '') + '<' + q.list + '>' + q.lines.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</' + q.list + '>'; }).join('') + (p.buy ? '<p>You\'ll need ' + line(p.buy) + '.</p>' : ''); }
   function build(a) {
     var beds = a.objs.filter(function (o) { return o.type === 'bed'; }), runs = a.objs.filter(function (o) { return o.type === 'fence' && o.own && o.own.length; }), full = beds.map(PL.layout), num = {}, total = {}, n = 0, mat = {}, soil = 0, edging = 0;
     full.concat(runs.map(function (o) { return o.own; })).forEach(function (L) { L.forEach(function (q) { if (!num[q.k]) num[q.k] = ++n; total[q.k] = (total[q.k] || 0) + 1; }); });
     var made = beds.map(function (b) { return b.prep && !b.kind && a.prep ? a.prep(b) : null; }), extra = [];
     beds.forEach(function (b, i) { var s = Y.area(b.pts), c = b.cover || 'mulch', M = made[i], deep = M && M.buy.filter(function (q) { return q.length > 2; })[0]; if (M) M.buy.forEach(function (q) { if (q.length < 3 && !/^Edging/.test(q[0])) extra.push([q[0] + ' for ' + esc(b.name), q[1]]); });
-      if (deep) mat.chips = (mat.chips || 0) + s * deep[1] / 12; else if (c !== 'bare' && b.mulch) mat[c] = (mat[c] || 0) + s * b.mulch / 12; soil += s * (b.soil || 0) / 12; if (b.kind !== 'pot') edging += Y.perimeter(b.pts); });
+      if (deep) mat.chips = (mat.chips || 0) + s * deep[1] / 12; else if (c !== 'bare' && b.mulch) mat[c] = (mat[c] || 0) + s * b.mulch / 12; soil += s * (b.soil || 0) / 12; var gp = !b.kind && a.ground && a.ground(b); if (gp && gp.buy) extra.push(['Soil to fill the low spot in ' + esc(b.name), a.soilAmount(gp.buy)]); if (b.kind !== 'pot') edging += Y.perimeter(b.pts); });
     var keys = Object.keys(num).sort(function (x, y) { return num[x] - num[y]; });
     function tag(p) { var is = PLC.native(p, a.place); return is.is === 'yes' ? 'Native here' : is.is === 'state' ? is.text : is.is === 'foreign' ? 'Not a Texas native' : is.is === 'near' || is.is === 'no' ? (PLC.doubts(p, a.place, true).length ? 'Not native here' : 'Adapted') : ''; }
     var tags = keys.some(function (k) { return tag(PL.get(k)); });
@@ -2746,7 +3037,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     beds.forEach(function (b, i) {
       var L = full[i], c = {}; L.forEach(function (q) { c[q.k] = (c[q.k] || 0) + 1; });
       var cover = a.covers.find(function (q) { return q[0] === (b.cover || 'mulch'); })[1], what = r1(Y.area(b.pts)) + ' square feet' + (b.kind === 'raised' ? ', raised ' + b.high + ' in' : b.kind === 'pot' ? ', a pot ' + b.high + ' in tall' : '') + '. ' + (made[i] && made[i].how === 'cardboard' ? 'Wood chips on top. See the steps below.' : b.cover === 'bare' ? 'Bare soil on top.' : b.mulch ? b.mulch + ' in of ' + cover.toLowerCase() + ' on top.' : '');
-      h += '<section class="bedpage"><h2>' + letter(i) + '. ' + esc(b.name) + '</h2><p>' + what + '</p>' + (L.length ? bedPic(b, L, num, a.turn, b.name) + table(Object.keys(c).sort(function (x, y) { return num[x] - num[y]; }).map(function (k) { return [k, c[k]]; }), 'How many') : '<p>No plants in this bed yet.</p>') + (made[i] ? howTo(b, made[i]) : '') + '</section>';
+      h += '<section class="bedpage"><h2>' + letter(i) + '. ' + esc(b.name) + '</h2><p>' + what + '</p>' + (L.length ? bedPic(b, L, num, a.turn, b.name) + table(Object.keys(c).sort(function (x, y) { return num[x] - num[y]; }).map(function (k) { return [k, c[k]]; }), 'How many') : '<p>No plants in this bed yet.</p>') + (!b.kind && a.ground ? groundTo(a.ground(b), a.soilLine) : '') + (made[i] ? howTo(b, made[i]) : '') + '</section>';
     });
     runs.forEach(function (o) { // fences with vines come after the beds
       var c = {}, L = o.pts.reduce(function (n, p, i) { return i ? n + Y.dist(o.pts[i - 1], p) : 0; }, 0); o.own.forEach(function (q) { c[q.k] = (c[q.k] || 0) + 1; });
@@ -2850,8 +3141,9 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
         if (o.type === 'fence') { n.tall = num(o.tall, 0, 40) ? o.tall : 6; if (Array.isArray(o.own)) { n.own = o.own.filter(function (q) { return q && PL.get(q.k) && PL.get(q.k).vine && num(q.x, -B, B) && num(q.y, -B, B); }).slice(0, 300).map(function (q) { return { k: q.k, x: q.x, y: q.y }; }); hug(n); } }
         if (o.type === 'bed' && Array.isArray(o.plants)) n.plants = PL.LIST.map(function (p) { return p.key; }).filter(function (k) { return o.plants.indexOf(k) >= 0; });
         if (o.type === 'bed' && Array.isArray(o.own)) { n.own = o.own.filter(function (q) { return q && PL.get(q.k) && num(q.x, -B, B) && num(q.y, -B, B); }).slice(0, 800).map(function (q) { return { k: q.k, x: q.x, y: q.y }; }); n.plants = keysOf(n.own); }
-        if (o.type === 'bed' && o.mix) n.mix = { roll: num(o.mix.roll, 0, 1e6) ? Math.floor(o.mix.roll) : 0, tallest: num(o.mix.tallest, 0, 20) ? o.mix.tallest : 0, natives: !!o.mix.natives, safe: !!o.mix.safe, fill: /^(open|start)$/.test(o.mix.fill) ? o.mix.fill : '', back: !!o.mix.back, sun: num(o.mix.sun, 0, 24) ? o.mix.sun : null, lo: num(o.mix.lo, 0, 24) ? o.mix.lo : null, hi: num(o.mix.hi, 0, 24) ? o.mix.hi : null, made: !!o.mix.made };
+        if (o.type === 'bed' && o.mix) n.mix = { roll: num(o.mix.roll, 0, 1e6) ? Math.floor(o.mix.roll) : 0, tallest: num(o.mix.tallest, 0, 20) ? o.mix.tallest : 0, natives: !!o.mix.natives, safe: !!o.mix.safe, fill: /^(open|start)$/.test(o.mix.fill) ? o.mix.fill : '', back: !!o.mix.back, sun: num(o.mix.sun, 0, 24) ? o.mix.sun : null, lo: num(o.mix.lo, 0, 24) ? o.mix.lo : null, hi: num(o.mix.hi, 0, 24) ? o.mix.hi : null, made: !!o.mix.made, gr: /^[a-z]*\/[a-z]*\/[a-z]*$/.test(o.mix.gr) ? o.mix.gr : '//' };
         if (o.type === 'bed' && LIGHT[o.light]) n.light = o.light;
+        if (o.type === 'bed' && window.YardGround.clean(o.ground)) n.ground = window.YardGround.clean(o.ground);
         if (o.type === 'bed' && window.YardPrep.clean(o.prep)) n.prep = window.YardPrep.clean(o.prep);
         if (o.type === 'bed') { n.mulch = num(o.mulch, 0, 48) ? o.mulch : 3; n.soil = num(o.soil, 0, 48) ? o.soil : 0; }
       }
@@ -3168,7 +3460,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     return L.length > 3 ? { L: L, at: at } : null;
   }
   function northTexas() { var a = place(); return !region() && !!a && a.lat > 31.3 && a.lat < 34 && a.lon > -98.8 && a.lon < -95.3; } // worked out here, so nothing is sent anywhere
-  function wants(o) { var m = o.mix || {}, Q = sunSpots(o); return { spots: Q && Q.L, sunAt: Q && Q.at, texas: northTexas(), pts: o.pts, list: PL.LIST, sun: bedHours(o), place: doc.place || null, inGround: !o.kind, tallest: m.tallest || 0, fill: m.fill || '', natives: !!m.natives && !!region(), safe: !!m.safe, skip: doc.skip || [], roll: m.roll || 0, backs: doc.objs.filter(function (q) { return q.type === 'house' || q.type === 'fence'; }).map(function (q) { return q.type === 'house' || q.loop ? q.pts.concat([q.pts[0]]) : q.pts; }) }; }
+  function wants(o) { var m = o.mix || {}, Q = sunSpots(o); return { spots: Q && Q.L, sunAt: Q && Q.at, texas: northTexas(), pts: o.pts, list: PL.LIST, sun: bedHours(o), place: doc.place || null, inGround: !o.kind, ground: o.kind ? null : groundNow(o), rock: rockHere(), tallest: m.tallest || 0, fill: m.fill || '', natives: !!m.natives && !!region(), safe: !!m.safe, skip: doc.skip || [], roll: m.roll || 0, backs: doc.objs.filter(function (q) { return q.type === 'house' || q.type === 'fence'; }).map(function (q) { return q.type === 'house' || q.loop ? q.pts.concat([q.pts[0]]) : q.pts; }) }; }
   async function mixUp(o, same) { // same: redo this mix with a new choice, instead of rolling another
     if (Y.crosses(o.pts) || Y.area(o.pts) < 0.8) { msg('mixMsg', Y.crosses(o.pts) ? 'This bed\'s outline crosses itself. Drag a corner to untangle it, then try again.' : 'This bed is too small to plant. Drag a corner to make it bigger.', 'warn'); return; }
     var again = !same && !!(o.mix && o.mix.roll != null && o.own), id = o.id; took = null;
@@ -3176,7 +3468,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     var m = Object.assign({ tallest: 0, natives: false, roll: 0 }, o.mix); if (again) m.roll++;
     mark(); o.mix = m; var w = wants(o), a = SG.suggest(w); if (!Y.crosses(o.pts)) listOpen = false;
     if (!a.own.length) { past.pop(); o.mix = Object.assign({}, m, { made: false }); panel(); msg('mixMsg', 'Nothing on our list fits this bed yet' + ((doc.skip || []).length ? '. Under More choices, change a choice or let us suggest a plant again.' : m.natives || m.tallest || m.safe ? '. Try loosening one of the choices below.' : (w.sun != null && w.sun < 2 ? ', since it gets very little sun' : '') + '. Check your soil setting, or pick plants yourself from the list.'), 'warn'); $('f-mix').focus(); return; }
-    o.own = a.own; o.plants = keysOf(a.own); m.made = true; m.back = a.back; m.sun = w.sun; m.lo = m.hi = null; if (w.spots) { var U = w.spots.slice().sort(function (a, b) { return a - b; }); m.lo = U[Math.floor(U.length * 0.1)]; m.hi = U[Math.floor(U.length * 0.9)]; } selQ = null; changed(); if ($('f-mix')) $('f-mix').focus();
+    o.own = a.own; o.plants = keysOf(a.own); m.made = true; m.gr = GR.sig(o.kind ? null : groundNow(o)); m.back = a.back; m.sun = w.sun; m.lo = m.hi = null; if (w.spots) { var U = w.spots.slice().sort(function (a, b) { return a - b; }); m.lo = U[Math.floor(U.length * 0.1)]; m.hi = U[Math.floor(U.length * 0.9)]; } selQ = null; changed(); if ($('f-mix')) $('f-mix').focus();
     $('tip').textContent = (again ? 'Here\'s another mix. ' : '') + o.name + ' now has ' + a.own.length + (a.own.length === 1 ? ' plant. ' : ' plants. ') + 'Drag any of them to move it. Undo takes it back.';
   }
   function monthRow(o) {
@@ -3189,6 +3481,9 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function whyMix(o) { // true when suggested; any edit by hand clears m.made, so these never go stale
     var m = o.mix, K = (o.plants || []).map(PL.get), L = [], nat = K.filter(function (p) { return PLC.native(p, doc.place).is === 'yes'; }).length;
     L.push(m.sun == null ? 'We don\'t know this bed\'s sun yet, so we didn\'t check for it. Add your address or a sun scan, then try again.' : !some(['house', 'tree']) && Y.bedSun(o.pts, scans()).kind === 'none' ? 'We assumed full sun, since no house or trees are drawn yet.' : o.light ? 'These plants suit ' + LIT[o.light] + ', which is what you chose.' : m.lo != null && Math.round(m.hi) - Math.round(m.lo) >= 2 ? 'We estimate ' + Math.round(m.lo) + ' to ' + Math.round(m.hi) + ' hours of sun a day here, depending on the spot. Each plant is where we think it\'ll do best.' : 'We estimate about ' + Math.round(m.sun) + ' hours of sun a day here, and these plants suit that.');
+    if (!o.kind && (m.gr || '//') !== GR.sig(groundNow(o))) L.unshift('<strong>You\'ve changed your answers since we picked these.</strong> Press Try another mix to get plants that suit this spot.');
+    else if (!o.kind && GR.soggy(groundNow(o))) L.push('They can all take ground that stays wet for a day or more.'); else if (o.ground && o.ground.wet === 'hours' && !o.kind) L.push('None of them are known to mind a few hours of standing water.');
+    if (o.ground && o.ground.slope === 'steep' && !o.kind && (m.gr || '//') === GR.sig(groundNow(o))) L.push('We leaned toward plants that hold soil on a slope.');
     var g = PLC.soilHere(doc.place); if (g && !o.kind && !(g === 'clay' && K.some(needsDrain))) L.push(g === 'clay' ? 'We found nothing that rules them out in clay.' : 'None of them are known to dislike ' + (g === 'sand' ? 'sandy soil' : 'loam') + '.');
     if (K.length > 1) L.push(m.back ? 'The tallest are at the back, by the house or fence.' : 'The tallest are in the middle, so it looks good from every side.');
     if (doc.place && doc.place.region && doc.place.region.state === 'TX') L.push(nat === K.length ? (K.length === 1 ? 'It\'s native to your region.' : 'All ' + K.length + ' are native to your region.') : nat + ' of ' + K.length + (nat === 1 ? ' is' : ' are') + ' native to your region. The rest are adapted, which means they aren\'t native here but your zone and soil should suit them.');
@@ -3206,7 +3501,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
       var on = have.indexOf(p.key) >= 0, n = L.filter(function (q) { return q.k === p.key; }).length;
       return '<li><label><input type="checkbox" id="pl-' + p.key + '" data-plant="' + p.key + '"' + (on ? ' checked' : '') + lock + '><img alt="" src="' + icon(p.key) + '"><span>' + esc(p.name) + '<small>' + p.needs + ', ' + (p.vine ? 'climbs' : Math.max(1, Math.round(p.tall)) + '&nbsp;ft') + '</small><small>' + origin(p, o) + '</small>' + (!on && bad[p.key].length ? '<small class="bad">' + bad[p.key].join(', ').replace(/^./, function (c) { return c.toUpperCase(); }) + '</small>' : '') + (!on && skip.indexOf(p.key) >= 0 ? '<small>You said not to suggest this</small>' : '') + (on && took && took.id === o.id && took.k === p.key ? '<small class="took">Replaced ' + esc(took.from) + ', which we won\'t suggest again</small>' : '') + '</span><b>' + (on ? n : '') + '</b></label>' + (on && hand && !o.locked ? '<button type="button" class="about" data-more="' + p.key + '" aria-label="Place another ' + esc(p.name) + '" title="Place another"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>' : '') + '<button type="button" class="about" data-about="' + p.key + '" aria-label="About ' + esc(p.name) + '" title="About this plant">' + INFO + '</button>' + (on && asked && !o.locked && !p.vine && !p.adapted && skip.indexOf(p.key) < 0 ? '<button type="button" class="link never" id="nv-' + p.key + '" data-never="' + p.key + '" aria-label="Don\'t suggest this again: ' + esc(PL.plain(p.name)) + '">Don\'t suggest this again</button>' : '') + '</li>';
     }
-    var mine = have.map(PL.get), wet = mine.filter(needsDrain), clay = PLC.soilHere(doc.place) === 'clay' && !o.kind;
+    var mine = have.map(PL.get), wet = mine.filter(needsDrain), clay = PLC.soilHere(doc.place) === 'clay' && !o.kind && !(o.ground && o.ground.wet);
     return line + '<h3 id="h-plants">Plants</h3><div class="mix"><button id="f-mix" class="btn primary" type="button"' + lock + '>' + (m.roll != null && hand ? 'Try another mix' : 'Suggest a planting') + '</button><div id="mixMsg" class="msg" role="status" aria-live="polite"></div>' +
       '<label for="f-fill">How many plants?</label><select id="f-fill"' + lock + '>' + options([['', 'Fill the bed'], ['open', 'Fewer, with wider gaps'], ['start', 'Just a few to start']], m.fill || '') + '</select>' +
       '<details id="mixMore"' + (m.tallest || m.natives || m.safe || skip.length ? ' open' : '') + '><summary>More choices</summary><label for="f-tallest">Keep it</label><select id="f-tallest"' + lock + '>' + options([['0', 'Any height'], ['2', 'Under 2 ft'], ['3', 'Under 3 ft'], ['4', 'Under 4 ft']], String(m.tallest || 0)) + '</select><label class="check"><input id="f-natives" type="checkbox"' + (m.natives && region() ? ' checked' : '') + (region() ? lock : ' disabled') + '> ' + (region() && region().state !== 'TX' ? 'Only plants that grow wild in ' + (PLC.STATES[region().state] || 'your state') : 'Only plants native here') + '</label>' + (!region() ? '<p class="hint">' + (doc.origin ? 'Look up your soil and native region on the left to use this.' : 'Add your address to use this.') + '</p>' : region().state !== 'TX' ? '<p class="hint">From USDA records, which can include garden escapes.</p>' : '') + '<label class="check"><input id="f-safe" type="checkbox"' + (m.safe ? ' checked' : '') + lock + '> Skip plants known to be toxic</label>' + (skip.length ? '<div class="skips"><h4 id="h-skips">Plants we won\'t suggest in any bed</h4><ul aria-labelledby="h-skips">' + skip.map(function (k) { var p = PL.get(k); return '<li>' + esc(p.name) + ' <button type="button" class="link" data-again="' + k + '" aria-label="Suggest it again: ' + esc(PL.plain(p.name)) + '"' + lock + '>Suggest it again</button></li>'; }).join('') + '</ul></div>' : '') + '</details>' + (have.length ? '<p class="hint">A new suggestion replaces the plants in this bed. Undo brings them back.</p>' : '') + '</div>' +
@@ -3219,6 +3514,36 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
         (m.made && hand ? whyMix(o) : '') + (clay && wet.length ? '<p class="small">Clay can stay wet, and these need good drainage: ' + wet.map(function (p) { return esc(PL.plain(p.name)); }).join(', ') + '. A slope or a slightly raised bed helps.</p>' : '') + monthRow(o) + '</div>' : '') +
       '<details id="allPlants"' + (listOpen == null ? (have.length ? '' : ' open') : listOpen ? ' open' : '') + '><summary>' + (have.length ? 'Add other plants' : 'Or pick your own') + '</summary><label for="plantShow">Show</label><select id="plantShow">' + Object.keys(SHOW).map(function (k) { return '<option value="' + k + '"' + (k === plantShow ? ' selected' : '') + '>' + (SHOW[k][0] || (!region() ? 'Native to North Texas' : region().state === 'TX' ? 'Native here' : 'Grows wild in ' + (PLC.STATES[region().state] || 'your state'))) + '</option>'; }).join('') + '</select><ul class="plants" aria-labelledby="h-plants">' + rest.map(row).join('') + '</ul></details>';
   }
+  // ---------- wet spots, slopes and rock ----------
+  var GR = window.YardGround, groundOpen = false;
+  function rockHere() { var l = doc.place && doc.place.land; return l && l.rock != null ? l.rock : null; }
+  function groundBed(o) {
+    var d = Infinity, P = o.pts.concat(o.pts.map(function (p, i) { var q = o.pts[(i + 1) % o.pts.length]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; }));
+    doc.objs.forEach(function (h) { if (h.type !== 'house' || (h.tall || 18) < 13) return; P.forEach(function (p) { d = Math.min(d, Y.inside(p, h.pts) ? 0 : Y.toPoly(p, h.pts)); }); }); // sheds don't have the same foundation worries
+    return { area: Y.area(o.pts), house: isFinite(d) ? d : null, under: doc.objs.some(function (t) { return t.type === 'tree' && !t.planned && P.some(function (p) { return Y.dist([t.x, t.y], p) < t.r; }); }) };
+  }
+  function groundNow(o) { var w = o.ground; if (!w || w.fix !== 'fill' || !groundBed(o).under) return w || null; w = Object.assign({}, w); delete w.fix; return w; } // under a tree it can't be filled, so it's still wet
+  function groundPlan(o) { return GR.plan(o.ground, groundBed(o), rockHere()); }
+  function soilAmount(b) { var v = { cuft: b.cuft, cuyd: b.cuft / 27 }; return 'about ' + (v.cuyd >= 0.5 ? r1(v.cuyd) + (r1(v.cuyd) === 1 ? ' cubic yard' : ' cubic yards') : Math.ceil(v.cuft) + ' cubic feet, or ' + Math.ceil(v.cuft / 0.75) + ' bags (the 0.75 cubic foot size)'); }
+  function soilLine(b) { return soilAmount(b) + (b.cuft / 27 >= 0.5 ? '' : ',') + ' of soil for a low spot ' + b.depth + ' inches deep. ' + (b.guess ? 'We guessed ' + b.depth + ' inches. Lay a straight board across the dip and measure down to the lowest point. ' : '') + 'This is a rough estimate for a bowl-shaped dip that fills the whole bed. If only part of the bed is low, you\'ll need less. Sloping the ground away from the house takes extra, so measure before you buy'; }
+  function groundBox(o) {
+    if (o.kind) return ''; var w = o.ground || {}, lock = o.locked ? ' disabled' : '', r = groundPlan(o), said = [w.wet && w.wet !== 'no' ? ((groundNow(o) || {}).fix === 'fill' ? 'Wet spot, plan to fill it in' : w.wet === 'days' ? 'Stays wet for a day or more' : 'Wet for a few hours') : w.wet === 'no' ? 'Drains well' : '', { flat: 'flat', gentle: 'gentle slope', steep: 'steep slope' }[w.slope] || ''].filter(Boolean).join(', ').replace(/^./, function (c) { return c.toUpperCase(); });
+    var pick = function (M) { return [['', 'Not sure']].concat(Object.keys(M).map(function (k) { return [k, M[k]]; })); };
+    return '<details class="prepBox" id="groundMore"' + (groundOpen ? ' open' : '') + '><summary><span>Wet spot or slope?<small>' + (said || 'Tell us, and we\'ll suggest plants to match') + '</small></span></summary>' +
+      '<label for="f-wet">Does water sit here after a good rain?</label><select id="f-wet"' + lock + '>' + options(pick(GR.WET), w.wet || '') + '</select>' +
+      (w.wet === 'days' ? '<label for="f-fix">What would you like to do?</label><select id="f-fix"' + lock + '>' + options([['', 'Grow plants that like it wet'], ['fill', 'Fill it in so it drains']], w.fix || '') + '</select>' + (w.fix === 'fill' && r.buy ? '<label for="f-dip">How many inches deep is the low spot?</label><input id="f-dip" type="number" min="1" max="24" step="1" value="' + r.buy.depth + '"' + lock + '>' : '') : '') +
+      '<label for="f-slope">Is it on a slope?</label><select id="f-slope"' + lock + '>' + options(pick(GR.SLOPE), w.slope || '') + '</select>' +
+      r.parts.map(function (q) { return '<h4>' + q.title + '</h4>' + (q.warn ? '<div class="msg warn">' + q.warn + '</div>' : '') + '<' + q.list + '>' + q.lines.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</' + q.list + '>'; }).join('') +
+      (r.buy ? '<p><strong>You\'ll need</strong> ' + soilLine(r.buy) + '.</p>' : '') +
+      (r.src.length ? '<p class="small">From ' + r.src.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a>'; }).join('; ') + '.</p>' : '') + '</details>';
+  }
+  function wireGround(o) {
+    if (!$('groundMore')) return; $('groundMore').addEventListener('toggle', function () { groundOpen = this.open; });
+    var set = function (id, fn) { if ($(id)) $(id).addEventListener('change', function () { mark(); var w = Object.assign({}, o.ground); fn(w, this.value); if (w.wet !== 'days') { delete w.fix; delete w.dip; } groundOpen = true; if (GR.clean(w)) o.ground = GR.clean(w); else delete o.ground; changed(); if (o.mix && o.mix.made) $('tip').textContent = 'Got it. Press Try another mix to get plants that suit it.'; }); };
+    set('f-wet', function (w, v) { if (v) w.wet = v; else delete w.wet; }); set('f-slope', function (w, v) { if (v) w.slope = v; else delete w.slope; }); set('f-fix', function (w, v) { if (v) w.fix = v; else delete w.fix; });
+    set('f-dip', function (w, v) { w.dip = Math.max(1, Math.min(24, Math.round(+v) || 4)); });
+  }
+
   // ---------- making a new bed ----------
   var PREP = window.YardPrep;
   function thisMonth() { var d = new Date(); return d.getFullYear() * 12 + d.getMonth(); }
@@ -3252,7 +3577,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function troubles(odd, bad) {
     var R = [], names = function (L) { return L.map(function (k, i) { var n = esc(PL.get(k).name); return i ? PL.plain(n) : n; }).join(', ').replace(/, ([^,]*)$/, ' and $1'); };
     odd.forEach(function (k) { bad[k].forEach(function (t) { var r = R.find(function (q) { return q[0] === t; }); if (r) r[1].push(k); else R.push([t, [k]]); }); });
-    return R.map(function (r) { var many = r[1].length > 1; return names(r[1]) + (/^needs/.test(r[0]) ? ' ' + (many ? r[0].replace(/^needs/, 'need') : r[0]) : ' may struggle, since ' + r[0]) + '.'; }).join(' ');
+    return R.map(function (r) { var many = r[1].length > 1; return names(r[1]) + (/^needs/.test(r[0]) ? ' ' + (many ? r[0].replace(/^needs/, 'need') : r[0]) : ' may struggle, since ' + (many ? r[0].replace(/^it needs/, 'they need').replace(/^it can/, 'they can').replace(/ if it can/, ' if they can') : r[0])) + '.'; }).join(' ');
   }
   // Store plants with a Texas native that does the same job and suits this bed.
   function swapFor(p, bad) { var L = (p.swap || []).filter(function (r) { return PL.get(r[0]) && (doc.skip || []).indexOf(r[0]) < 0; }); return L.find(function (r) { return !bad[r[0]].length; }) || null; }
@@ -3357,7 +3682,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     d.hidden = !o; $('noSel').hidden = !!o; $('inspect').classList.toggle('none', !o && !doc.sunOn);
     if (o) {
       var h = '<div class="head"><h2 id="h-detail">' + esc(o.name) + '</h2><button id="f-lock" class="btn lock" type="button" aria-pressed="' + !!o.locked + '">' + (o.locked ? KEY_ON + 'Locked' : KEY_OFF + 'Lock') + '</button></div><label for="f-name">Name</label><input id="f-name" type="text" maxlength="60" value="' + esc(o.name) + '">';
-      if (o.type === 'bed') h += prepBox(o, bedLine(o)) + plantPicks(o, '') + '<details id="bedMore"' + (bedOpen ? ' open' : '') + '><summary>Size, mulch and soil</summary>';
+      if (o.type === 'bed') h += prepBox(o, bedLine(o) + groundBox(o)) + plantPicks(o, '') + '<details id="bedMore"' + (bedOpen ? ' open' : '') + '><summary>Size, mulch and soil</summary>';
       if (o.pts && !OPEN[o.type] && o.kind !== 'pot') h += '<label for="f-type">What is it?</label><select id="f-type">' + options([['bed', 'Bed'], ['patio', 'Patio, path or bare ground'], ['house', 'House or building']], o.type) + '</select>';
       if (o.kind === 'pot') h += '<div class="row"><div><label for="f-pot">Width (ft)</label><input id="f-pot" type="number" min="0.5" max="10" step="0.25" value="' + Math.round(potR(o) * 200) / 100 + '"></div><div><label for="f-deep">Height (in)</label><input id="f-deep" type="number" min="3" max="72" step="1" value="' + o.high + '"></div></div><label for="f-wallc">Color</label><input id="f-wallc" type="color" value="' + (o.wallColor || '#b5673f') + '">';
       else if (o.type === 'bed') h += '<label for="f-bed">Kind of bed</label><select id="f-bed">' + options([['', 'In the ground'], ['raised', 'Raised bed']], o.kind || '') + '</select>' + (o.kind === 'raised' ? '<label for="f-deep">Height (in)</label><input id="f-deep" type="number" min="3" max="72" step="1" value="' + o.high + '">' : '');
@@ -3448,7 +3773,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   }
   function d_plants(o) {
     wireVines(o);
-    if (o.type !== 'bed') return; wirePrep(o); $('bedMore').addEventListener('toggle', function () { bedOpen = this.open; try { localStorage.setItem('yardBedOpen', bedOpen ? '1' : ''); } catch (e) { /* only a preference */ } }); var on = function (id, ev, fn) { if ($(id)) $(id).addEventListener(ev, fn); }, setMix = function (k, v) { mark(); o.mix = Object.assign({ roll: 0, tallest: 0, natives: false }, o.mix); o.mix[k] = v; changed(); };
+    if (o.type !== 'bed') return; wirePrep(o); wireGround(o); $('bedMore').addEventListener('toggle', function () { bedOpen = this.open; try { localStorage.setItem('yardBedOpen', bedOpen ? '1' : ''); } catch (e) { /* only a preference */ } }); var on = function (id, ev, fn) { if ($(id)) $(id).addEventListener(ev, fn); }, setMix = function (k, v) { mark(); o.mix = Object.assign({ roll: 0, tallest: 0, natives: false }, o.mix); o.mix[k] = v; changed(); };
     $('allPlants').addEventListener('toggle', function () { listOpen = this.open; }); on('f-list', 'click', openPaper); on('f-fill', 'change', function () { var v = this.value; if (o.mix && o.mix.made && o.own) { o.mix.fill = v; mixUp(o, true); } else setMix('fill', v); });
     if ($('f-look')) $('f-look').onclick = async function () { this.disabled = true; this.textContent = 'Looking them up...'; var id = o.id; await learn({ lat: doc.origin.lat, lon: doc.origin.lon }); var b = get(id); if (b && sel === id && region()) mixUp(b, true); };
     on('f-light', 'change', function () { mark(); if (this.value) o.light = this.value; else delete o.light; changed(); $('tip').textContent = 'Got it. ' + (o.mix && o.mix.made ? 'Press Try another mix to get plants for ' : 'Suggested plants will suit ') + (o.light ? LIT[o.light] : 'our estimate') + '.'; });
@@ -3722,11 +4047,14 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     if (p.zone) L.push(['Hardiness zone', p.zone + (p.zoneFrom === 'lows' ? '<small>worked out from 20 winters of lows</small>' : '')]);
     if (w) { if (w.last != null) L.push(['Last freeze', 'around ' + PLC.dayName(w.last) + '<small>' + PLC.dayName(w.late) + ' or later about 1 year in 10</small>'], ['First freeze', 'around ' + PLC.dayName(w.first) + '<small>' + PLC.dayName(w.early) + ' or earlier about 1 year in 10</small>']); else L.push(['Freezes', 'not in most years']); L.push(['Rain', 'about ' + w.rain + ' in a year']); }
     h += L.length ? '<dl class="place">' + L.map(function (q) { return '<dt>' + q[0] + '</dt><dd>' + q[1] + '</dd>'; }).join('') + '</dl>' + (w ? '<p class="hint">Freeze dates and rain are estimates from 20 years of weather records for your area. Your yard may differ.</p>' : '') : '';
-    h += '<label for="mySoil">Your soil</label><select id="mySoil">' + options([['', p.soil ? 'Use the soil survey (' + p.soil.word + ')' : 'Not sure']].concat(Object.keys(PLC.SOILS).map(function (k) { return [k, 'Mine is ' + PLC.SOILS[k].toLowerCase()]; })), p.mySoil || '') + '</select>' +
+    var G = PLC.landText(p.land); if (G.length) h += '<h3>The ground around you</h3><dl class="place">' + G.map(function (q) { return '<dt>' + q[0] + '</dt><dd>' + q[1].replace(/^./, function (c) { return c.toUpperCase(); }) + '</dd>'; }).join('') + '</dl><p class="hint">From the national soil survey. It describes the whole area, so your yard may be different.</p>';
+    else if (!p.land && doc.origin && !visiting) h += '<div class="row"><button type="button" class="btn" id="landGo">Look up slope and flooding</button></div><p class="hint" id="landSay" role="status">This sends your yard\'s location to the USDA.</p>';
+    h += '<label for="mySoil">Your soil</label><select id="mySoil">' + options([['', p.soil ? 'Soil survey: ' + p.soil.word : 'Not sure']].concat(Object.keys(PLC.SOILS).map(function (k) { return [k, 'Mine is ' + PLC.SOILS[k].toLowerCase()]; })), p.mySoil || '') + '</select>' +
       (p.soil ? '<p class="hint">' + (p.mySoil ? 'The soil survey says: ' + esc(PLC.soilText(p.soil)).replace(/^L/, 'l') : esc(PLC.soilText(p.soil))) + (p.soil.city ? ' Builders often bring in other soil, so check yours.' : '') + '</p>' : '') +
       '<details><summary>Check your soil with a jar</summary><p class="small">Fill a jar about a third full with soil from your bed. Add water and shake it hard. Leave it until the water clears, which can take a few days. Sand settles first, then silt, then clay on top.</p><p class="small">If clay is more than about a third of the layers, pick clay. If sand is about three-quarters or more, with only a thin clay layer, pick sand. Anything else, pick loam. It\'s a rough guide.</p></details>' +
       (p.missing.length ? '<div class="msg warn">Couldn\'t look up your ' + esc(p.missing.join(', ').replace(/, ([^,]*)$/, ' or $1')) + ' right now. <button type="button" class="link" id="placeAgain">Try again</button></div>' : '');
     B.innerHTML = h;
+    if ($('landGo')) $('landGo').onclick = async function () { var at = doc.place, b = this; b.disabled = true; b.textContent = 'Looking it up...'; var r = null; try { r = await PLC.askSoil({ lat: doc.origin.lat, lon: doc.origin.lon }); } catch (e) { /* the survey is down */ } if (doc.place !== at) return; if (r) { at.land = r.land || {}; changed(); placeCard(); if (!PLC.landText(at.land).length) $('tip').textContent = 'The soil survey doesn\'t say much about slope or flooding here.'; } else { b.disabled = false; b.textContent = 'Try again'; $('landSay').textContent = 'The soil survey didn\'t answer. Try again in a few minutes.'; } };
     $('mySoil').onchange = function () { if (this.value) doc.place.mySoil = this.value; else delete doc.place.mySoil; changed(); };
     if ($('placeAgain')) $('placeAgain').onclick = function () { learn({ lat: doc.place.at[0], lon: doc.place.at[1] }); };
   }
@@ -3785,7 +4113,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   var sheetText = '', paperFrom = null;
   function openPaper() {
     paperFrom = document.activeElement;
-    var a = PAPER.build({ prep: prepPlan, objs: doc.objs, place: doc.place || null, turn: doc.turn || 0, covers: COVERS, today: new Date().toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' }) });
+    var a = PAPER.build({ prep: prepPlan, ground: groundPlan, soilLine: soilLine, soilAmount: soilAmount, objs: doc.objs, place: doc.place || null, turn: doc.turn || 0, covers: COVERS, today: new Date().toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' }) });
     if (!visiting) { did('list'); clearTimeout(saveT); saveT = setTimeout(store, 300); guide(); }
     sheetText = a.text; $('sheet').innerHTML = a.html; $('paperCopy').hidden = !a.plants; $('paperMsg').textContent = ''; $('paper').hidden = false; document.querySelector('.app').inert = true; document.body.classList.add('reading'); $('paper').scrollTop = 0; $('paperPrint').focus();
   }
