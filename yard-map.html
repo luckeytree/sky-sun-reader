@@ -1169,6 +1169,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
       if (pic) f.appendChild(el('image', { id: 'sunPic', href: pic, x: at[0], y: at[1], width: G.nx * G.cell * view.s, height: G.ny * G.cell * view.s, preserveAspectRatio: 'none', opacity: doc.bg && !doc.plain ? 0.68 : 0.9, style: 'image-rendering:pixelated', 'pointer-events': 'none', transform: 'rotate(' + (doc.turn || 0) + ' ' + at[0] + ' ' + at[1] + ')' }));
     }
     var shaping = !!(get(sel) && get(sel).type !== 'scan'); // scan names step aside while something shows its measurements
+    var grips = el('g', { 'data-id': sel }); // the selected item's corners and measurements go on top, so nothing drawn over it can block them
     ['house', 'patio', 'bed', 'line', 'fence', 'tree', 'scan'].forEach(function (type) {
       doc.objs.forEach(function (o) {
         if (o.type !== type || type === 'scan' && doc.hideScans && o.placed && o.id !== sel) return;
@@ -1178,23 +1179,23 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
           if (fence) [[18, 'transparent'], [on ? 9 : 7, line.stroke], [type === 'line' ? 3 : 4, C(type)]].forEach(function (w, i) { g.appendChild(el(o.loop ? 'polygon' : 'polyline', Object.assign({ points: path(o.pts), fill: 'none', stroke: w[1], 'stroke-width': w[0], 'stroke-linejoin': 'round', 'pointer-events': 'stroke' }, type === 'line' && i === 2 ? { 'stroke-dasharray': '16 5 3 5' } : {}))); });
           else g.appendChild(el('polygon', Object.assign({ points: path(o.pts), fill: C(type), 'fill-opacity': tool === 'match' ? 0.1 : type === 'bed' ? 0.6 : 0.55 }, line)));
           var c = sx(middle(o)); if (fence) c[1] += 16;
-          if (on && o.kind !== 'pot') edges(g, o.pts, ends, true);
+          if (on && o.kind !== 'pot') edges(grips, o.pts, ends, true);
           if (fence ? !on && type !== 'line' : type !== 'house' || on) g.appendChild(el('text', { x: c[0], y: c[1] + 4, 'class': 'lab' }, short(o.name)));
           if (on && tool === 'select' && !o.locked && o.kind !== 'pot') {
             o.pts.forEach(function (p, i) {
               if (ends && i === o.pts.length - 1) return;
               var a = sx(p), b = sx(o.pts[(i + 1) % o.pts.length]); if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 44) return;
-              g.appendChild(el('circle', { cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, r: 12, fill: 'transparent', 'data-m': i, style: 'cursor:copy' }));
-              g.appendChild(el('circle', { cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, r: 5, fill: C('sel'), stroke: C('halo'), 'stroke-width': 2, 'pointer-events': 'none' }));
+              grips.appendChild(el('circle', { cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, r: 12, fill: 'transparent', 'data-m': i, style: 'cursor:copy' }));
+              grips.appendChild(el('circle', { cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, r: 5, fill: C('sel'), stroke: C('halo'), 'stroke-width': 2, 'pointer-events': 'none' }));
             });
-            o.pts.forEach(function (p, i) { var q = sx(p); g.appendChild(el('circle', { cx: q[0], cy: q[1], r: i === selV ? 10 : 8, fill: i === selV ? C('sel') : C('halo'), stroke: i === selV ? C('halo') : C('sel'), 'stroke-width': 3, 'data-v': i, style: 'cursor:move' })); });
+            o.pts.forEach(function (p, i) { var q = sx(p); grips.appendChild(el('circle', { cx: q[0], cy: q[1], r: i === selV ? 10 : 8, fill: i === selV ? C('sel') : C('halo'), stroke: i === selV ? C('halo') : C('sel'), 'stroke-width': 3, 'data-v': i, style: 'cursor:move' })); });
           }
         } else if (type === 'tree') {
           var t = sx([o.x, o.y]);
           g.appendChild(el('circle', Object.assign({ cx: t[0], cy: t[1], r: Math.max(6, o.r * view.s), fill: C('tree'), 'fill-opacity': doc.sunOn ? 0.06 : 0.35 }, line, o.evergreen ? {} : { 'stroke-dasharray': '7 5' })));
           g.appendChild(el('circle', { cx: t[0], cy: t[1], r: 5, fill: C('tree'), stroke: C('halo'), 'stroke-width': 2 }));
           g.appendChild(el('text', { x: t[0], y: t[1] + 20, 'class': 'lab' }, short(o.name) + (o.planned ? ' (planned)' : '')));
-          if (on && tool === 'select' && !o.locked) { var R = Math.max(6, o.r * view.s); g.appendChild(el('text', { x: t[0], y: t[1] - 12, 'class': 'lab' }, r1(o.r * 2) + ' ft across')); g.appendChild(el('circle', { cx: t[0] + R, cy: t[1], r: 9, fill: C('halo'), stroke: C('sel'), 'stroke-width': 3, 'data-r': 1, style: 'cursor:ew-resize' })); }
+          if (on && tool === 'select' && !o.locked) { var R = Math.max(6, o.r * view.s); grips.appendChild(el('text', { x: t[0], y: t[1] - 12, 'class': 'lab' }, r1(o.r * 2) + ' ft across')); grips.appendChild(el('circle', { cx: t[0] + R, cy: t[1], r: 9, fill: C('halo'), stroke: C('sel'), 'stroke-width': 3, 'data-r': 1, style: 'cursor:ew-resize' })); }
         } else {
           var s = sx([o.x, o.y]);
           g.appendChild(el('circle', { cx: s[0], cy: s[1], r: 19, fill: C('halo'), stroke: on ? C('sel') : C('ink'), 'stroke-width': on ? 5 : 3, 'stroke-dasharray': o.placed ? 'none' : '5 4' }));
@@ -1204,6 +1205,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
         f.appendChild(g);
       });
     });
+    if (grips.childNodes.length) f.appendChild(grips);
     var d = pts.length ? pts.concat(hover ? [hover] : []) : measured || [];
     if (d.length) {
       var g2 = el('g', { 'pointer-events': 'none' });
@@ -1591,7 +1593,10 @@ details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: 
     var dx = e.clientX - drag.from[0], dy = e.clientY - drag.from[1];
     if (!drag.moved && Math.hypot(dx, dy) < 6) return;
     if (!drag.moved) {
-      if (drag.o && drag.o.locked) drag.o = null; // locked things let the map move instead
+      if (drag.o && drag.o.locked) { // locked things let the selected item under them move, or else the map
+        var under = get(sel), b = svg.getBoundingClientRect(), at0 = spin([(drag.from[0] - b.left) / view.s + view.x, (drag.from[1] - b.top) / view.s + view.y], true);
+        drag.o = under && under !== drag.o && !under.locked && under.pts && !OPEN[under.type] && Y.inside(at0, under.pts) ? under : null; drag.was = drag.o ? JSON.stringify(drag.o) : null;
+      }
       drag.moved = true;
       if (drag.o) { if (drag.m == null) mark(); if (sel !== drag.o.id) selV = null; sel = drag.o.id; if (drag.m != null) { drag.v = addCorner(drag.o, +drag.m); drag.was = JSON.stringify(drag.o); } else if (drag.v != null) selV = +drag.v; }
     }
