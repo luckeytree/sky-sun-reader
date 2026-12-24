@@ -2,10 +2,57 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-r8/JJrsnIu5lCtL15avf/38B+MTfTO1aATK2zvtO/3w=' 'sha256-KQ0EWcajCaVbxCTAn9S3hkcReyiUBkn8pv0BM7LFmII=' 'sha256-LlEk95vKiQrbWm9/ze4AtLwobdKkNziK7BI2S3dEHek=' 'sha256-aA8aShxXb1IEz7PPZcCSGDsDM9sJtVe/iHcmb3l4oRw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Crect x='3' y='1' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='8' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='8' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='9' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='9' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='8' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%238a6445'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%238a6445'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3C/svg%3E">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]offline\b/.test(location.search))) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* it only means no signal, no page */ }); });</script>
+<script>
+// When something breaks that nothing else caught, say so in plain words. On every page, and first in the head, so it also catches a page that never finishes starting.
+// Nothing is sent anywhere. The details leave the device only if the person copies them or opens the report form, so they never hold a yard, a name or an address.
+(function () {
+  'use strict';
+  var SOURCE = 'https://github.com/luckeytree/native-texas-yard-planner', BUILD = '7d38efbf', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
+  function tidy(s) {
+    return String(s || '').slice(0, 1500).replace(/(?:https?|file|blob):[^\s)]*?([\w.-]*)(?:[?#][^\s)]*?)?((?::\d+){0,2})(?=[\s)]|$)/g, '$1$2') // web addresses can hold a whole shared design, so only the file name stays
+      .replace(/(JSON[^\n]*?)(?:\.\.\.|")[^\n]*/g, '$1...').replace(/(Unexpected (?:token|non-whitespace)[^\n]{0,14})[^\n]*/g, '$1').replace(/(["'`])((?:(?!\1)[^\n]){1,400})\1/g, function (a, q, t) { return /^[\w$#.-]{1,24}$/.test(t) ? a : q + '...' + q; }).replace(/-?\d+\.\d{3,}/g, '#');
+  }
+  function notes(name, stack) {
+    return ['Page: ' + (location.pathname.split('/').pop() || 'index.html') + ' (version ' + BUILD + ')', 'Problem: ' + name, 'Where: ' + (stack || 'not known'), 'Browser: ' + navigator.userAgent, 'Window: ' + innerWidth + ' by ' + innerHeight].join('\n');
+  }
+  var UNSAFE = { say: 'Your last changes may not be saved. Save your yards to a file before you reload.', file: true };
+  function safe() { // what's true about the yard right now, in one line. { say, stuck, file }
+    var map = !!document.getElementById('homeBox') || /yard-map\.html$/.test(location.pathname), raw = null, ok = false; if (!map) return { say: 'Reloading the page usually fixes it.' };
+    if (window.YardSaved) { try { var is = window.YardSaved(); return is === 'visiting' ? { say: 'Your own yard is safe. Changes to a practice, sample or shared yard aren\'t saved. Reloading the page usually fixes this.' } : is ? { say: 'Your yard is saved. Reloading the page usually fixes this.' } : UNSAFE; } catch (e) { return UNSAFE; } }
+    try { raw = localStorage.getItem('yardMap'); ok = !!raw && Array.isArray(JSON.parse(raw).objs); } catch (e) { ok = false; }
+    var aside = ok && !!window.YardCopies; return { say: ok ? 'Your saved yard is still in this browser.' + (aside ? ' If reloading doesn\'t help, choose Set this yard aside. You\'ll start with an empty map, and we\'ll keep the old yard as a file you can save. It may not open here again.' : '') : 'Reloading the page usually fixes it.', stuck: aside };
+  }
+  function close() { if (!box) return; box.remove(); box = null; if (from && document.contains(from)) from.focus(); }
+  function show() {
+    if (!document.body) { addEventListener('DOMContentLoaded', show, { once: true }); return; }
+    var s = safe(), top = document.querySelector('dialog:modal'), at = document.activeElement; if (!box) { from = at && at !== document.body ? at : null; box = document.createElement('div'); box.id = 'oops'; box.setAttribute('role', 'alert'); }
+    box.innerHTML = '<p><strong>Something on this page stopped working.</strong> <span id="oopsSay"></span></p><div class="oopsRow"><button type="button" id="oopsLoad">Reload the page</button>' + (s.file && window.YardFile ? '<button type="button" id="oopsFile">Save my yards</button>' : '') + (s.stuck ? '<button type="button" id="oopsAside">Set this yard aside</button>' : '') + '<button type="button" id="oopsShut">Close</button></div>' +
+      '<details><summary>Report this problem</summary><p>This is everything the report holds. We leave out your yard. Check that your address isn\'t in it.</p><pre tabindex="0"></pre><div class="oopsRow"><button type="button" id="oopsCopy">Copy the details</button>' + (SOURCE ? '<a target="_blank" rel="noopener noreferrer">Open a report on GitHub</a>' : '') + '</div>' + (SOURCE ? '<p>You\'ll need a free GitHub account, and anyone can read what you post there.</p>' : '') + '<p id="oopsDid" role="status"></p></details>';
+    box.querySelector('#oopsSay').textContent = s.say; box.querySelector('pre').textContent = text; var a = box.querySelector('a'); if (a) a.href = SOURCE + '/issues/new?template=something-broke.yml&details=' + encodeURIComponent(text);
+    box.querySelector('#oopsLoad').onclick = function () { location.reload(); }; box.querySelector('#oopsShut').onclick = close;
+    box.querySelector('#oopsCopy').onclick = function () { var did = box.querySelector('#oopsDid'), pre = box.querySelector('pre'); Promise.resolve().then(function () { return navigator.clipboard.writeText(text); }).then(function () { did.textContent = 'Copied.'; }, function () { getSelection().selectAllChildren(pre); did.textContent = 'We couldn\'t copy it. It\'s highlighted, so you can copy it yourself.'; }); };
+    if (box.querySelector('#oopsFile')) box.querySelector('#oopsFile').onclick = function () { try { window.YardFile(); box.querySelector('#oopsSay').textContent = 'Look for my-yards.json in your downloads. If it\'s there, you can reload the page.'; } catch (e) { box.querySelector('#oopsSay').textContent = 'The file couldn\'t be saved. Leave this page open and take a picture of your plan.'; } };
+    if (s.stuck) box.querySelector('#oopsAside').onclick = function () { // the page can't start with this yard, so keep it as a copy and start without it
+      var raw = localStorage.getItem('yardMap'); window.YardCopies.put({ name: 'Damaged', text: raw, broken: true }).then(function (ok) { if (ok) { localStorage.removeItem('yardMap'); try { sessionStorage.setItem('yardAside', '1'); } catch (e) { /* then the map just says the yard is missing */ } location.reload(); } else box.querySelector('#oopsSay').textContent = 'It couldn\'t be copied, so we left it where it is. Try again after closing other tabs.'; });
+    };
+    (top || document.body).appendChild(box); // a page behind an open dialog can't be clicked, so sit inside the dialog
+    if (top) top.addEventListener('close', function () { if (box) document.body.appendChild(box); }, { once: true });
+  }
+  function caught(e, where) {
+    var name = tidy(e && (e.message !== undefined ? (e.name || 'Error') + ': ' + e.message : e)) || 'not known', stack = e && e.stack || where || '';
+    if (/ResizeObserver loop/.test(name) || (e && e.name === 'AbortError') || /(?:^|[\s(@])(?:chrome|moz|safari-web|webkit-masked)?-?extension:/.test(stack + ' ' + where) || /^Script error\.?$/.test(name)) return; // the browser's own chatter, or an add-on's
+    if (name === last) { count++; return; } if (shown >= MAX) return; shown++; last = name; count = 1;
+    text = notes(name, tidy(stack).split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l && l.indexOf(name) < 0; }).slice(0, 4).join(' < ')); show();
+  }
+  addEventListener('error', function (e) { if (e.target && e.target !== window) return; caught(e.error || e.message, (e.filename || '') + ':' + e.lineno + ':' + e.colno); });
+  addEventListener('unhandledrejection', function (e) { caught(e.reason, ''); });
+})();
+</script>
 <script>
 // Bigger text and stronger contrast, on every page. The choice stays in this browser. Runs in the head, so a page never flashes small first.
 // The build turns every text size into calc(size * var(--big)), which is all "bigger" does.
@@ -308,11 +355,15 @@ footer { font-size: calc(14px * var(--big)); color: var(--muted); text-align: ce
 }
 @media (prefers-color-scheme: dark) and (prefers-contrast: more) { :root:not([data-theme="light"]) { --bg: #000000; --surface: #0c100d; --text: #ffffff; --muted: #dbe4db; --border: #a3b1a7; --accent: #a9e6b1; --accent-ink: #000000; --focus: #a9cbff; } }
 @media (forced-colors: active) { [aria-pressed="true"], [aria-current="true"], [aria-selected="true"] { outline: 3px solid Highlight; outline-offset: -3px; } }
-@media (max-width: 480px) { #sheet table { --big: 1.05; font-size: calc(15px * var(--big)); } #sheet td, #sheet th { overflow-wrap: anywhere; hyphens: auto; } }
 #seeBox { width: min(420px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow-y: auto; padding: 18px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); font-size: calc(16px * var(--big)); }
 #seeBox::backdrop { background: rgba(0, 0, 0, 0.45); } #seeBox h2 { font-size: calc(21px * var(--big)); margin: 0 0 12px; } #seeBox fieldset { border: 1px solid var(--border); border-radius: 10px; margin: 0 0 10px; padding: 6px 14px 8px; } #seeBox legend { font-weight: 600; padding: 0 6px; } #seeBox label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-weight: 400; } #seeBox input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--accent); } #seeBox p { font-size: calc(15px * var(--big)); color: var(--muted); margin: 4px 0 14px; }
 .seeGo { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 @media (pointer: coarse) { .seeGo { min-height: 44px; } }
+/* the message when something breaks */
+#oops { position: fixed; z-index: 90; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; box-sizing: border-box; padding: 16px 18px; border: 1px solid var(--error); border-radius: 14px; background: var(--surface); color: var(--text); font-size: calc(16px * var(--big)); line-height: 1.45; text-align: left; box-shadow: 0 10px 36px rgba(0, 0, 0, 0.28); }
+#oops p { margin: 0 0 12px; font-size: calc(16px * var(--big)); color: var(--text); } #oops details p { font-size: calc(15px * var(--big)); margin: 8px 0; } #oops .oopsRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } #oops button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); cursor: pointer; } #oops #oopsLoad { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+#oops summary { display: list-item; list-style: disclosure-closed inside; margin-top: 6px; padding: 11px 0; cursor: pointer; color: var(--accent); font-weight: 600; } #oops pre { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text); font: calc(13px * var(--big))/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 180px; overflow-y: auto; } #oops a { display: inline-block; padding: 10px 0; color: var(--accent); } #oops summary::before { content: none; } #oops details[open] > summary { list-style-type: disclosure-open; } #oops summary::-webkit-details-marker { display: inline; }
+#oops button:focus-visible, #oops summary:focus-visible, #oops a:focus-visible, #oops pre:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } @media print { #oops { display: none; } }
 </style>
 </head>
 <body>
@@ -495,7 +546,7 @@ footer { font-size: calc(14px * var(--big)); color: var(--muted); text-align: ce
       <li><strong>Clouds are not counted.</strong> These are hours of direct sun on a clear day.</li>
     </ul>
   </section>
-  <footer>Your pictures stay on this device unless you send them. This page uploads nothing. <button type="button" class="seeGo" data-see>Text and contrast</button><p style="margin:10px 0 0;text-wrap:balance"><strong>Native Texas Yard Planner</strong> is free, and anyone can help improve it. <a href="https://github.com/luckeytree/native-texas-yard-planner/issues/new/choose">Suggest a plant or report a mistake</a> (you'll need a free GitHub account), or <a href="https://github.com/luckeytree/native-texas-yard-planner">see the source code</a>.</p></footer>
+  <footer>Your pictures stay on this device unless you send them. This page uploads nothing. <button type="button" class="seeGo" data-see>Text and contrast</button><p style="margin:10px 0 0;text-wrap:balance"><strong>Native Texas Yard Planner</strong> is free, and anyone can help improve it. <a href="https://github.com/luckeytree/native-texas-yard-planner/issues/new/choose">Suggest a plant or report a mistake</a> (you'll need a free GitHub account), or <a href="https://github.com/luckeytree/native-texas-yard-planner">see the source code</a>. <a href="privacy.html">Your privacy</a>.</p></footer>
 </main>
 
 <div id="scan" role="dialog" aria-modal="true" aria-label="Guided sky scan" hidden>

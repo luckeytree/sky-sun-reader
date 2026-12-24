@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-jW00S6AWivxIWrupwvSRWwWteerBPutm3C5ysr3kh3o=' 'sha256-KQ0EWcajCaVbxCTAn9S3hkcReyiUBkn8pv0BM7LFmII=' 'sha256-Ii0I0J8ruPK808CW3zzZfaN7yqDb+V6+S3b1Xw6iun8=' 'sha256-8utzCpC1Ke/qCunV5oEQsuKKgMHcBXcMqLtFOqrHWSY='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Crect x='3' y='1' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='8' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='8' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='9' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='9' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='8' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%238a6445'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%238a6445'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3C/svg%3E">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]offline\b/.test(location.search))) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* it only means no signal, no page */ }); });</script>
+<script>
+// When something breaks that nothing else caught, say so in plain words. On every page, and first in the head, so it also catches a page that never finishes starting.
+// Nothing is sent anywhere. The details leave the device only if the person copies them or opens the report form, so they never hold a yard, a name or an address.
+(function () {
+  'use strict';
+  var SOURCE = 'https://github.com/luckeytree/native-texas-yard-planner', BUILD = '7f1ceff0', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
+  function tidy(s) {
+    return String(s || '').slice(0, 1500).replace(/(?:https?|file|blob):[^\s)]*?([\w.-]*)(?:[?#][^\s)]*?)?((?::\d+){0,2})(?=[\s)]|$)/g, '$1$2') // web addresses can hold a whole shared design, so only the file name stays
+      .replace(/(JSON[^\n]*?)(?:\.\.\.|")[^\n]*/g, '$1...').replace(/(Unexpected (?:token|non-whitespace)[^\n]{0,14})[^\n]*/g, '$1').replace(/(["'`])((?:(?!\1)[^\n]){1,400})\1/g, function (a, q, t) { return /^[\w$#.-]{1,24}$/.test(t) ? a : q + '...' + q; }).replace(/-?\d+\.\d{3,}/g, '#');
+  }
+  function notes(name, stack) {
+    return ['Page: ' + (location.pathname.split('/').pop() || 'index.html') + ' (version ' + BUILD + ')', 'Problem: ' + name, 'Where: ' + (stack || 'not known'), 'Browser: ' + navigator.userAgent, 'Window: ' + innerWidth + ' by ' + innerHeight].join('\n');
+  }
+  var UNSAFE = { say: 'Your last changes may not be saved. Save your yards to a file before you reload.', file: true };
+  function safe() { // what's true about the yard right now, in one line. { say, stuck, file }
+    var map = !!document.getElementById('homeBox') || /yard-map\.html$/.test(location.pathname), raw = null, ok = false; if (!map) return { say: 'Reloading the page usually fixes it.' };
+    if (window.YardSaved) { try { var is = window.YardSaved(); return is === 'visiting' ? { say: 'Your own yard is safe. Changes to a practice, sample or shared yard aren\'t saved. Reloading the page usually fixes this.' } : is ? { say: 'Your yard is saved. Reloading the page usually fixes this.' } : UNSAFE; } catch (e) { return UNSAFE; } }
+    try { raw = localStorage.getItem('yardMap'); ok = !!raw && Array.isArray(JSON.parse(raw).objs); } catch (e) { ok = false; }
+    var aside = ok && !!window.YardCopies; return { say: ok ? 'Your saved yard is still in this browser.' + (aside ? ' If reloading doesn\'t help, choose Set this yard aside. You\'ll start with an empty map, and we\'ll keep the old yard as a file you can save. It may not open here again.' : '') : 'Reloading the page usually fixes it.', stuck: aside };
+  }
+  function close() { if (!box) return; box.remove(); box = null; if (from && document.contains(from)) from.focus(); }
+  function show() {
+    if (!document.body) { addEventListener('DOMContentLoaded', show, { once: true }); return; }
+    var s = safe(), top = document.querySelector('dialog:modal'), at = document.activeElement; if (!box) { from = at && at !== document.body ? at : null; box = document.createElement('div'); box.id = 'oops'; box.setAttribute('role', 'alert'); }
+    box.innerHTML = '<p><strong>Something on this page stopped working.</strong> <span id="oopsSay"></span></p><div class="oopsRow"><button type="button" id="oopsLoad">Reload the page</button>' + (s.file && window.YardFile ? '<button type="button" id="oopsFile">Save my yards</button>' : '') + (s.stuck ? '<button type="button" id="oopsAside">Set this yard aside</button>' : '') + '<button type="button" id="oopsShut">Close</button></div>' +
+      '<details><summary>Report this problem</summary><p>This is everything the report holds. We leave out your yard. Check that your address isn\'t in it.</p><pre tabindex="0"></pre><div class="oopsRow"><button type="button" id="oopsCopy">Copy the details</button>' + (SOURCE ? '<a target="_blank" rel="noopener noreferrer">Open a report on GitHub</a>' : '') + '</div>' + (SOURCE ? '<p>You\'ll need a free GitHub account, and anyone can read what you post there.</p>' : '') + '<p id="oopsDid" role="status"></p></details>';
+    box.querySelector('#oopsSay').textContent = s.say; box.querySelector('pre').textContent = text; var a = box.querySelector('a'); if (a) a.href = SOURCE + '/issues/new?template=something-broke.yml&details=' + encodeURIComponent(text);
+    box.querySelector('#oopsLoad').onclick = function () { location.reload(); }; box.querySelector('#oopsShut').onclick = close;
+    box.querySelector('#oopsCopy').onclick = function () { var did = box.querySelector('#oopsDid'), pre = box.querySelector('pre'); Promise.resolve().then(function () { return navigator.clipboard.writeText(text); }).then(function () { did.textContent = 'Copied.'; }, function () { getSelection().selectAllChildren(pre); did.textContent = 'We couldn\'t copy it. It\'s highlighted, so you can copy it yourself.'; }); };
+    if (box.querySelector('#oopsFile')) box.querySelector('#oopsFile').onclick = function () { try { window.YardFile(); box.querySelector('#oopsSay').textContent = 'Look for my-yards.json in your downloads. If it\'s there, you can reload the page.'; } catch (e) { box.querySelector('#oopsSay').textContent = 'The file couldn\'t be saved. Leave this page open and take a picture of your plan.'; } };
+    if (s.stuck) box.querySelector('#oopsAside').onclick = function () { // the page can't start with this yard, so keep it as a copy and start without it
+      var raw = localStorage.getItem('yardMap'); window.YardCopies.put({ name: 'Damaged', text: raw, broken: true }).then(function (ok) { if (ok) { localStorage.removeItem('yardMap'); try { sessionStorage.setItem('yardAside', '1'); } catch (e) { /* then the map just says the yard is missing */ } location.reload(); } else box.querySelector('#oopsSay').textContent = 'It couldn\'t be copied, so we left it where it is. Try again after closing other tabs.'; });
+    };
+    (top || document.body).appendChild(box); // a page behind an open dialog can't be clicked, so sit inside the dialog
+    if (top) top.addEventListener('close', function () { if (box) document.body.appendChild(box); }, { once: true });
+  }
+  function caught(e, where) {
+    var name = tidy(e && (e.message !== undefined ? (e.name || 'Error') + ': ' + e.message : e)) || 'not known', stack = e && e.stack || where || '';
+    if (/ResizeObserver loop/.test(name) || (e && e.name === 'AbortError') || /(?:^|[\s(@])(?:chrome|moz|safari-web|webkit-masked)?-?extension:/.test(stack + ' ' + where) || /^Script error\.?$/.test(name)) return; // the browser's own chatter, or an add-on's
+    if (name === last) { count++; return; } if (shown >= MAX) return; shown++; last = name; count = 1;
+    text = notes(name, tidy(stack).split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l && l.indexOf(name) < 0; }).slice(0, 4).join(' < ')); show();
+  }
+  addEventListener('error', function (e) { if (e.target && e.target !== window) return; caught(e.error || e.message, (e.filename || '') + ':' + e.lineno + ':' + e.colno); });
+  addEventListener('unhandledrejection', function (e) { caught(e.reason, ''); });
+})();
+</script>
+<script>
+// Bigger text and stronger contrast, on every page. The choice stays in this browser. Runs in the head, so a page never flashes small first.
+// The build turns every text size into calc(size * var(--big)), which is all "bigger" does.
+(function () {
+  'use strict';
+  var KEY = 'yard-see-v1', D = document.documentElement, SIZE = [1, 1.2, 1.4], now = { big: 0, strong: false }, box = null, from = null;
+  try { var was = JSON.parse(localStorage.getItem(KEY)); if (was) now = { big: SIZE[was.big] ? was.big : 0, strong: !!was.strong }; } catch (e) { /* start with the regular look */ }
+  function put() { D.style.setProperty('--big', SIZE[now.big]); D.dataset.big = now.big; D.classList.toggle('strong', now.strong); dispatchEvent(new Event('resize')); }
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) { /* it lasts until the page closes */ } put(); }
+  function make() {
+    box = document.createElement('dialog'); box.id = 'seeBox'; box.setAttribute('aria-labelledby', 'h-see');
+    box.innerHTML = '<h2 id="h-see" tabindex="-1">Text and contrast</h2><fieldset><legend>Text size</legend>' + ['Regular', 'Bigger', 'Biggest'].map(function (t, i) { return '<label><input type="radio" name="seeBig" value="' + i + '"> <span style="font-size:' + 16 * SIZE[i] + 'px">' + t + '</span></label>'; }).join('') + '</fieldset><label><input type="checkbox" id="seeStrong"> Stronger contrast</label><p>We\'ll remember this in this browser. It works on every page here.</p><button type="button" class="btn primary" id="seeDone">Done</button>';
+    document.body.appendChild(box);
+    box.addEventListener('change', function (e) { if (e.target.name === 'seeBig') now.big = +e.target.value; else now.strong = e.target.checked; keep(); });
+    box.querySelector('#seeDone').onclick = function () { box.close(); }; box.addEventListener('close', function () { if (from && document.contains(from)) from.focus(); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-see]'); if (!b) return; if (!box) make(); from = b;
+    box.querySelector('[name=seeBig][value="' + now.big + '"]').checked = true; box.querySelector('#seeStrong').checked = now.strong; box.showModal(); box.querySelector('#h-see').focus();
+  });
+  put();
+})();
+</script>
+<title>Your privacy</title>
+<meta name="description" content="What stays on your device, what goes to public services, and how to erase it.">
+<style>
+:root {
+  --bg: #f6f5ef;
+  --surface: #ffffff;
+  --surface-2: #eeede4;
+  --border: #c9c7b8;
+  --text: #1c2620;
+  --muted: #4c5a50;
+  --accent: #2c6a3a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3efe2;
+  --focus: #1f5fbf;
+  --error: #a3261b;
+  --error-bg: #fbeae7;
+  --warn-ink: #5e4100;
+  --warn-bg: #fbf0d4;
+  --chart-sun: #b26d12;
+  --chart-out: #6d6a5f;
+  --bar-track: #fbfaf5;
+  --bar-line: #4c5a50;
+  --photo-bg: #000000;
+  --photo-blocked: #c2185b;
+  --photo-blocked-soft: rgba(194, 24, 91, 0.25);
+  --path-jun: #f2b400;
+  --path-dec: #ff8a65;
+  --path-eq: #ffffff;
+  --sun-on-dark: #e3a43c;
+  --out-on-dark: #a19e92;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121713;
+    --surface: #1b221c;
+    --surface-2: #242c25;
+    --border: #45524a;
+    --text: #e6ece4;
+    --muted: #a9b6aa;
+    --accent: #86c98f;
+    --accent-ink: #10210f;
+    --accent-soft: #233528;
+    --focus: #8db8ff;
+    --error: #ff9a8a;
+    --error-bg: #3a1c18;
+    --warn-ink: #f3d58a;
+    --warn-bg: #33290f;
+    --chart-sun: var(--sun-on-dark);
+    --chart-out: var(--out-on-dark);
+    --bar-track: #161c17;
+    --bar-line: #a9b6aa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121713;
+  --surface: #1b221c;
+  --surface-2: #242c25;
+  --border: #45524a;
+  --text: #e6ece4;
+  --muted: #a9b6aa;
+  --accent: #86c98f;
+  --accent-ink: #10210f;
+  --accent-soft: #233528;
+  --focus: #8db8ff;
+  --error: #ff9a8a;
+  --error-bg: #3a1c18;
+  --warn-ink: #f3d58a;
+  --warn-bg: #33290f;
+  --chart-sun: var(--sun-on-dark);
+  --chart-out: var(--out-on-dark);
+  --bar-track: #161c17;
+  --bar-line: #a9b6aa;
+  color-scheme: dark;
+}
+
+
+* { box-sizing: border-box; } body { margin: 0; background: var(--bg); color: var(--text); font: calc(17px * var(--big))/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 24px 28px 40px; } a { color: var(--accent); } :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } [tabindex="-1"]:focus { outline: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: calc(15px * var(--big)); margin: 0 0 16px; }
+h1 { margin: 0 0 10px; font-size: calc(36px * var(--big)); line-height: 1.12; } h2 { margin: 0 0 14px; font-size: calc(26px * var(--big)); line-height: 1.2; text-wrap: balance; } h3 { margin: 0; font-size: calc(17px * var(--big)); line-height: 1.3; } p { margin: 0 0 14px; max-width: 62ch; }
+.btn { font: inherit; font-weight: 600; min-height: 48px; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; text-decoration: none; display: inline-block; } .btn:hover { border-color: var(--accent); } .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; } .muted { color: var(--muted); font-size: calc(16px * var(--big)); }
+.play { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: start; } .shot { margin: 0; } .shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; background: var(--surface-2); } .shot img.drawn { object-fit: contain; image-rendering: pixelated; background: var(--v-lawn); } .shot figcaption { color: var(--muted); font-size: calc(16px * var(--big)); margin-top: 6px; }
+.at { color: var(--muted); font-size: calc(16px * var(--big)); margin: 0 0 4px; } .picks { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; } .picks .btn { width: 100%; text-align: left; font-size: calc(18px * var(--big)); min-height: 54px; }
+.clue { border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; margin: 0; }
+.pair { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 14px; align-items: start; margin: 0 0 16px; } .pair img { width: 128px; height: 96px; object-fit: cover; border-radius: 8px; } .pair p { margin: 2px 0 0; font-size: calc(16px * var(--big)); }
+.bed { margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .bed > div:first-child .strip { border-radius: 12px 0 0 12px; } .bed > div:last-child .strip { border-radius: 0 12px 12px 0; } .strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background-color: var(--v-lawn); background-position: left bottom; background-repeat: repeat-x; background-size: 256px 44px; image-rendering: pixelated; height: 132px; padding: 12px 10px 14px; align-items: end; overflow: hidden; }
+.strip div { height: 106px; display: flex; align-items: flex-end; justify-content: center; } .strip img { height: 100%; width: 100%; object-fit: contain; object-position: bottom; image-rendering: pixelated; transform-origin: bottom; } .strip .sprout { height: 42%; } .strip .tag { height: 50px; margin-bottom: 16px; } .strip .up { animation: up 0.5s steps(6) both; } @keyframes up { from { transform: scaleY(0.1); } }
+.names { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 6px 10px 0; font-size: calc(14px * var(--big)); line-height: 1.25; text-align: center; color: var(--muted); } .names span { padding: 0 3px; min-width: 0; overflow-wrap: break-word; } @media (min-width: 940px) { .names span { hyphens: none; } } @media (min-width: 761px) { .bed > div:first-child > * { padding-right: 0; } .bed > div:last-child > * { padding-left: 0; } } @media (max-width: 389px) { .names { font-size: calc(12px * var(--big)); padding-inline: 4px; } .names span { padding: 0 2px; } }
+.grid { list-style: none; margin: 14px 0 26px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; } .grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 8px; } .grid p { font-size: calc(16px * var(--big)); margin: 2px 0 0; }
+@media (prefers-reduced-motion: reduce) { .strip .up { animation: none; } }
+@media (max-width: 760px) { main { padding: 14px 16px 28px; } .nav { margin-bottom: 10px; } h1 { font-size: calc(30px * var(--big)); } h2 { font-size: calc(23px * var(--big)); margin-bottom: 10px; } .play { grid-template-columns: minmax(0, 1fr); gap: 14px; } .shot img { aspect-ratio: 3 / 2; } .picks { gap: 8px; } .picks .btn { min-height: 48px; font-size: calc(17px * var(--big)); } .bed { margin-top: 18px; } .strip { height: 84px; padding: 8px 4px 10px; background-size: 192px 32px; } .strip div { height: 64px; } .strip .tag { height: 36px; margin-bottom: 10px; } .bed { grid-template-columns: minmax(0, 1fr); gap: 10px; } .bed > div .strip, .bed > div:first-child .strip, .bed > div:last-child .strip { border-radius: 10px; } .shot img { max-height: 34vh; } .answered .shot img { max-height: 26vh; } .pair { grid-template-columns: 112px minmax(0, 1fr); } .pair img { width: 112px; height: 84px; } .go { position: sticky; bottom: 0; background: var(--bg); padding: 8px 0; border-top: 1px solid var(--border); } }
+@media (max-height: 600px) and (min-width: 560px) { .play { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; } .shot img { max-height: 58vh; } .answered .shot img { max-height: 50vh; } .picks { gap: 6px; } .go { position: sticky; bottom: 0; background: var(--bg); padding: 8px 0; border-top: 1px solid var(--border); } }
+@media (max-height: 600px) and (max-width: 559px) { .picks { gap: 6px; } .picks .btn { min-height: 44px; padding-block: 8px; } .shot img { max-height: 28vh; } }
+footer.proj { width: calc(100% - 56px); max-width: 1024px; margin: 0 auto; padding: 18px 0 32px; border-top: 1px solid var(--border); font-size: calc(15px * var(--big)); color: var(--muted); } footer.proj strong { color: var(--text); } footer.proj a { color: var(--accent); } @media (max-width: 860px) { footer.proj { width: calc(100% - 32px); padding: 16px 0 28px; } }
+
+main { max-width: 1080px; margin: 0 auto; padding: 24px 28px 48px; } h1 { font-size: calc(36px * var(--big)); line-height: 1.12; margin: 0 0 12px; } h2 { font-size: calc(22px * var(--big)); line-height: 1.25; margin: 0; text-wrap: balance; } .first { font-size: calc(20px * var(--big)); line-height: 1.45; margin: 0 0 26px; } p { margin: 0 0 12px; } ul { margin: 0 0 12px; padding-left: 22px; } li { margin: 0 0 9px; }
+section { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 10px 40px; padding: 24px 0 14px; border-top: 1px solid var(--border); }
+@media (max-width: 800px) { main { padding: 16px 16px 32px; } h1 { font-size: calc(30px * var(--big)); } section { grid-template-columns: minmax(0, 1fr); } }
+/* bigger text, stronger contrast, and Windows contrast themes. Added to every page by the build. */
+:root { --big: 1; }
+:root.strong { --text: #000000; --muted: #26302a; --border: #56635a; --accent: #14491f; --focus: #0b3f97; --error: #8a150c; --warn-ink: #402b00; }
+@media (prefers-contrast: more) { :root { --text: #000000; --muted: #26302a; --border: #56635a; --accent: #14491f; --focus: #0b3f97; } }
+@media (prefers-color-scheme: dark) {
+  :root.strong:not([data-theme="light"]) { --bg: #000000; --surface: #0c100d; --text: #ffffff; --muted: #dbe4db; --border: #a3b1a7; --accent: #a9e6b1; --accent-ink: #000000; --focus: #a9cbff; --error: #ffb4a9; --warn-ink: #ffe2a3; }
+}
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) { :root:not([data-theme="light"]) { --bg: #000000; --surface: #0c100d; --text: #ffffff; --muted: #dbe4db; --border: #a3b1a7; --accent: #a9e6b1; --accent-ink: #000000; --focus: #a9cbff; } }
+@media (forced-colors: active) { [aria-pressed="true"], [aria-current="true"], [aria-selected="true"] { outline: 3px solid Highlight; outline-offset: -3px; } }
+#seeBox { width: min(420px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow-y: auto; padding: 18px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); font-size: calc(16px * var(--big)); }
+#seeBox::backdrop { background: rgba(0, 0, 0, 0.45); } #seeBox h2 { font-size: calc(21px * var(--big)); margin: 0 0 12px; } #seeBox fieldset { border: 1px solid var(--border); border-radius: 10px; margin: 0 0 10px; padding: 6px 14px 8px; } #seeBox legend { font-weight: 600; padding: 0 6px; } #seeBox label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-weight: 400; } #seeBox input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--accent); } #seeBox p { font-size: calc(15px * var(--big)); color: var(--muted); margin: 4px 0 14px; }
+.seeGo { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+@media (pointer: coarse) { .seeGo { min-height: 44px; } }
+/* the message when something breaks */
+#oops { position: fixed; z-index: 90; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; box-sizing: border-box; padding: 16px 18px; border: 1px solid var(--error); border-radius: 14px; background: var(--surface); color: var(--text); font-size: calc(16px * var(--big)); line-height: 1.45; text-align: left; box-shadow: 0 10px 36px rgba(0, 0, 0, 0.28); }
+#oops p { margin: 0 0 12px; font-size: calc(16px * var(--big)); color: var(--text); } #oops details p { font-size: calc(15px * var(--big)); margin: 8px 0; } #oops .oopsRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } #oops button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); cursor: pointer; } #oops #oopsLoad { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+#oops summary { display: list-item; list-style: disclosure-closed inside; margin-top: 6px; padding: 11px 0; cursor: pointer; color: var(--accent); font-weight: 600; } #oops pre { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text); font: calc(13px * var(--big))/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 180px; overflow-y: auto; } #oops a { display: inline-block; padding: 10px 0; color: var(--accent); } #oops summary::before { content: none; } #oops details[open] > summary { list-style-type: disclosure-open; } #oops summary::-webkit-details-marker { display: inline; }
+#oops button:focus-visible, #oops summary:focus-visible, #oops a:focus-visible, #oops pre:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } @media print { #oops { display: none; } }
+</style></head><body><main>
+<p class="nav"><a href="yard-map.html">Yard map</a><a href="plant.html">Plant list</a><a href="learn.html">Learn</a><button type="button" class="seeGo" data-see>Text and contrast</button></p>
+<h1>Your privacy</h1>
+<p class="first">Your saved yards stay on your device unless you share them. There are no accounts, no ads and no cookies, and we don't track who uses these pages.</p>
+<section><h2>What stays with you</h2><div><ul><li>Your yards, your photos and your sun scans are saved in this browser, on this device. We never get a copy.</li><li>The map also keeps a few earlier copies of each yard here, so you can go back if something goes wrong.</li><li>That also means we can't get them back for you. Clearing your browser's data erases your yards and the copies. On an iPhone or iPad, Safari can also clear them if you go about a week without opening the map. To keep your own file, use <strong>Save a file</strong> on the map.</li></ul></div></section>
+<section><h2>Where your address goes</h2><div><p>When you look up your yard, your browser asks these public services directly.</p>
+<ul><li><strong>Your address</strong> goes to OpenStreetMap and the US Census Bureau to find the spot. In Texas, if OpenStreetMap doesn't have your exact house, we also ask the state's map office. It gets your house number and the rough spot. If there's no rough spot, it gets the first word of your street name instead.</li>
+  <li><strong>The spot on the map</strong> goes to the US Geological Survey for the photo and the shape of your ground, to Esri or OpenStreetMap for building outlines, and to the USDA, the EPA and the Regional Climate Centers for soil, native region and weather. In and near Texas it also goes to the state's map office.</li>
+  <li><strong>The part of a laser survey around your yard</strong> comes from a public US Geological Survey library that Amazon hosts, but only if you press <strong>Find my trees</strong>. Amazon can tell roughly which block you asked about.</li>
+  <li><strong>Your ZIP code</strong> goes to phzmapi.org to find your hardiness zone.</li>
+  <li><strong>Your general area,</strong> within about 5 miles, goes to iNaturalist, but only if you ask what's been spotted near you.</li></ul>
+<p>Like any website, each one can see your internet address. They have their own privacy rules.</p></div></section>
+<section><h2>When you share a link</h2><div><p>The whole design is packed inside the link, so anyone who has the link can open it.</p><ul><li>It includes your shapes, your plants, the names you gave things and your general area, within about half a mile.</li><li>It leaves out your photo and your scans.</li><li>The shapes are true to size, so someone could match your house's outline to a public map. Send it to people you trust.</li></ul></div></section>
+<section><h2>The site itself</h2><div><p>GitHub hosts these pages. It sees the internet address of everyone who visits, and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">says it keeps those for security</a>. We don't add any tracking of our own.</p></div></section>
+<section><h2>How to erase your yards</h2><div><p>This removes every yard, photo, scan and earlier copy saved in this browser. You can't undo it, so save a file first if you want a copy.</p><p id="has" role="status"></p><div id="ask"><button type="button" class="btn" id="wipe">Erase my yards from this device</button></div></div></section>
+</main><footer class="proj"><strong>Native Texas Yard Planner</strong> is free, and anyone can help improve it. <a href="https://github.com/luckeytree/native-texas-yard-planner/issues/new/choose">Suggest a plant or report a mistake</a> (you'll need a free GitHub account), or <a href="https://github.com/luckeytree/native-texas-yard-planner">see the source code</a>. <a href="privacy.html">Your privacy</a>.</footer>
+<script>
+// Earlier copies of each yard, kept in this browser's larger storage (IndexedDB). Nothing here throws: with no storage, put says false and list is empty.
+(function (g) {
+  'use strict';
+  var NAME = 'yardCopies';
+  function open() {
+    return new Promise(function (yes, no) {
+      var r = g.indexedDB.open(NAME, 1); r.onupgradeneeded = function () { r.result.createObjectStore('copies', { keyPath: 'id', autoIncrement: true }); };
+      r.onsuccess = function () { var d = r.result; d.onversionchange = function () { d.close(); }; yes(d); }; r.onerror = r.onblocked = function () { no(r.error || new Error('blocked')); };
+    });
+  }
+  async function use(mode, fn) { // one transaction, settled only once the browser says it's written
+    var d = await open(); try { return await new Promise(function (yes, no) { var t = d.transaction('copies', mode), out; t.oncomplete = function () { yes(out && 'result' in out ? out.result : out); }; t.onerror = t.onabort = function () { no(t.error); }; out = fn(t.objectStore('copies')); }); } finally { d.close(); }
+  }
+  // Which to let go: for each yard keep the newest three, then the newest from each of the last seven days it has. Damaged ones: the newest two.
+  function extra(L) {
+    var by = {}, out = []; L = L.slice().sort(function (a, b) { return b.when - a.when || b.id - a.id; });
+    L.forEach(function (c) { var k = c.broken ? '\0' : 'y' + c.name, S = by[k] || (by[k] = { n: 0, days: [] }), day = new Date(c.when).toDateString(), first = S.days.indexOf(day) < 0; S.n++; if (first) S.days.push(day); if (c.broken ? S.n > 2 : S.n > 3 && !(first && S.days.length <= 7)) out.push(c.id); });
+    var left = L.filter(function (c) { return out.indexOf(c.id) < 0; }); return out.concat(left.slice(40).map(function (c) { return c.id; }));
+  }
+  async function list() { try { return (await use('readonly', function (s) { return s.getAll(); })).sort(function (a, b) { return b.when - a.when || b.id - a.id; }); } catch (e) { return []; } }
+  // c: { name, text, broken, photo, homes }
+  async function put(c) {
+    try {
+      var L = await list(), last = L.find(function (o) { return o.name === c.name && !!o.broken === !!c.broken; }); if (last && last.text === c.text) return true;
+      var n = Object.assign({ when: Date.now() }, c); n.id = await use('readwrite', function (s) { return s.add(n); });
+      var X = extra(L.concat(n)); if (X.length) await use('readwrite', function (s) { X.forEach(function (id) { s.delete(id); }); }); return true;
+    } catch (e) { return false; }
+  }
+  async function wipe() { try { await use('readwrite', function (s) { return s.clear(); }); return true; } catch (e) { return false; } }
+  g.YardCopies = { put: put, list: list, wipe: wipe, extra: extra };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(function () {
+  'use strict';
+  var COPIES = window.YardCopies, kept = 0, KEYS = ['yardMap', 'yardShelf', 'skySpots', 'yardIncoming', 'yardTips', 'skyReaderPrefs'], $ = function (i) { return document.getElementById(i); };
+  function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function count() { var y = read('yardMap'), s = read('yardShelf'), c = read('skySpots'); return [(y && y.objs && y.objs.length ? 1 : 0) + (Array.isArray(s) ? s.length : 0), Array.isArray(c) ? c.length : 0]; }
+  function some(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function show() { var n = count(), any = KEYS.some(function (k) { try { return localStorage.getItem(k) !== null; } catch (e) { return false; } }); $('has').textContent = n[0] || n[1] ? 'Saved here now: ' + some(n[0], 'yard') + ' and ' + some(n[1], 'sun scan') + '.' : kept ? 'Only earlier copies of your yards are saved here.' : 'No yards or scans are saved here.'; $('ask').hidden = !any && !kept; }
+  function look() { return COPIES.list().then(function (L) { kept = L.length; if ($('wipe')) show(); }); }
+  function start() { $('ask').innerHTML = '<button type="button" class="btn" id="wipe">Erase my yards from this device</button>'; $('wipe').onclick = sure; show(); }
+  function sure() {
+    var n = count(); $('ask').innerHTML = '<p><strong>' + (n[0] || n[1] ? 'Erase ' + [n[0] && some(n[0], 'yard'), n[1] && some(n[1], 'sun scan')].filter(Boolean).join(' and ') + ' for good?' : 'Erase what\'s saved here for good?') + '</strong></p><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn" id="no">Keep them</button><button type="button" class="btn danger" id="yes">Yes, erase them</button></div>'; $('no').focus();
+    $('no').onclick = function () { start(); $('wipe').focus(); };
+    $('yes').onclick = async function () { this.disabled = true; var ok = await COPIES.wipe(); KEYS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* nothing there */ } }); await look(); start(); $('has').textContent = ok ? 'Erased. If the map is open in another tab, close that tab too.' : 'Your yards and scans are erased. We couldn\'t check that the earlier copies are gone, so reload this page to see.'; $('has').tabIndex = -1; $('has').focus(); };
+  }
+  start(); look();
+})();
+</script></body></html>
