@@ -148,6 +148,15 @@ input[type="checkbox"] { width: 20px; min-height: 20px; height: 20px; accent-col
 h2 small { font-weight: 400; font-size: 14px; color: var(--muted); }
 #hello { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(480px, calc(100% - 32px)); max-height: calc(100% - 24px); overflow-y: auto; padding: 22px 24px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22); }
 #hello[hidden] { display: none; } #hello h2 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; } .goals { display: grid; gap: 8px; margin: 12px 0; } .goals button { display: block; width: 100%; text-align: left; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; cursor: pointer; } .goals button:hover { border-color: var(--accent); background: var(--accent-soft); } .goals strong { display: block; font-size: 17px; } .goals span { font-size: 15px; color: var(--muted); } @media (max-width: 480px) { #hello { padding: 16px 16px 12px; } #hello h2 { font-size: 21px; } #hello #ask > p:not(.basics) { display: none; } #hello .basics { margin: 8px 0 0; } .goals { gap: 6px; margin: 8px 0; } .goals button { padding: 7px 12px; } .goals strong { font-size: 16px; } .goals span { display: block; font-size: 14px; line-height: 1.35; } } #guide select { margin-bottom: 8px; } #hello .row input { flex: 1 1 220px; width: auto; }
+#lesson { position: absolute; z-index: 4; left: 12px; bottom: 44px; width: min(380px, calc(100% - 24px)); padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22); font-size: 16px; } #lesson[hidden] { display: none; } .viewing #lesson { bottom: auto; top: 48px; }
+#lesson .who { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; } #lesson img, .goals .new img { width: 64px; height: 64px; image-rendering: pixelated; background: var(--accent-soft); border-radius: 10px; } #lesson strong.name { display: block; font-size: 14px; color: var(--muted); } #lesson p { margin: 2px 0 0; } #lesson .do { margin: 10px 0 0; padding: 8px 12px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; } #lesson .row { margin: 12px 0 0; align-items: center; } #lesson .count { font-size: 14px; color: var(--muted); margin-left: auto; }
+.lit { box-shadow: 0 0 0 3px var(--accent), 0 0 0 7px var(--accent-soft) !important; }
+.goals .new { display: grid !important; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; background: var(--accent-soft) !important; border-color: var(--accent) !important; } .goals .new img { background: none; } .goals + .or { margin: 4px 0; font-weight: 600; }
+@media (max-width: 800px) { #lesson { position: static; order: -1; width: auto; border-radius: 0; border-width: 0 0 1px; box-shadow: none; padding: 10px 12px; font-size: 15px; } #lesson .who { grid-template-columns: 44px 1fr; gap: 10px; } #lesson img { width: 44px; height: 44px; } }
+@media (max-width: 480px) { .goals .new, .goals .new img { grid-template-columns: 44px 1fr; } .goals .new img { width: 44px; height: 44px; } .goals button:not(.new) span { display: none; } }
+#coach { position: fixed; z-index: 30; width: min(300px, calc(100vw - 24px)); padding: 12px 14px; background: var(--text); color: var(--surface); border-radius: 10px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3); font-size: 15px; } #coach[hidden] { display: none; } #coach p { margin: 0 0 8px; } #coach .row { margin: 0; align-items: center; } #coach button { font: inherit; min-height: 36px; padding: 4px 12px; border-radius: 8px; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; } #coach #coachOff { border-color: transparent; text-decoration: underline; padding: 4px; } #coach button:focus-visible { outline: 3px solid var(--surface); outline-offset: 2px; }
+.glow { box-shadow: 0 0 0 3px var(--accent) !important; }
+#pots label { margin-top: 12px; } #pots .hint { margin: 4px 0 0; }
 #tell { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 20px 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); } #tell::backdrop { background: rgba(0, 0, 0, 0.5); } #tell li { margin: 8px 0; } #tell ul { padding-left: 20px; }
 .steps { list-style: none; margin: 0; padding: 0; } .steps button { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: center; width: 100%; text-align: left; font: inherit; font-size: 15px; min-height: 40px; padding: 6px 8px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--text); cursor: pointer; }
 .steps #noShade { display: inline; width: auto; min-height: 0; border: 0; margin: 2px 0 8px 44px; padding: 4px 0; font-size: 15px; color: var(--accent); text-decoration: underline; } .steps button:hover { background: var(--surface-2); } .steps i { font-style: normal; font-weight: 600; font-size: 14px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--muted); display: grid; place-items: center; } .steps i svg { width: 15px; height: 15px; }
@@ -218,6 +227,7 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
 </style>
 </head>
 <body>
+<div id="coach" role="status" hidden></div>
 <div class="app">
   <div class="bar" role="toolbar" aria-label="Map tools">
     <span class="mode" role="group" aria-label="Mode"><button class="btn" type="button" id="toPlan" aria-pressed="true">Plan</button><button class="btn" type="button" id="toView" aria-pressed="false">View</button></span>
@@ -245,7 +255,7 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
   </div>
   <main class="side">
     <h1>Yard Bed Map</h1>
-    <p class="small"><a href="learn.html">Learn about native plants</a></p>
+    <p class="small"><a href="learn.html">Learn about native plants</a><br><button type="button" class="link" id="practice">Practice in June's yard</button></p>
 
     <section id="guide" aria-labelledby="h-guide" hidden></section><p id="guideSay" class="hide" role="status"></p>
     <section aria-labelledby="h-photo">
@@ -306,7 +316,7 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
   </main>
 
   <div class="stage">
-    <div id="visit" hidden></div>
+    <div id="visit" hidden></div><section id="lesson" aria-label="Practice lesson" hidden></section>
     <button type="button" id="nextUp" hidden></button>
     <div class="tips"><div id="tip" role="status" aria-live="polite"></div></div>
     <div id="mapWrap"><form id="hello" aria-labelledby="h-hello" hidden>
@@ -321,7 +331,15 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
         <div class="row"><input id="helloLoc" type="text" autocomplete="street-address" spellcheck="false" placeholder="123 Main St, Dallas, TX"><button id="helloGo" class="btn primary" type="submit">Find my yard</button></div>
         <div id="helloMsg" class="msg" role="status" aria-live="polite"></div>
         <p class="hint">United States only for now. <button type="button" class="link" data-tell="where">Where does my address go?</button></p>
-        <div class="row"><button id="helloBlank" class="btn" type="button">Start with a blank map</button></div></div>
+        <div class="row"><button id="helloPic" class="btn" type="button">Use my own picture</button><button id="helloBlank" class="btn" type="button">Start with a blank map</button></div></div>
+        <div id="pots" hidden><button type="button" class="link" id="potsBack">Back</button><h2 id="h-pots" tabindex="-1">Tell us about your pots</h2>
+        <label for="potsWhere">Where will they go?</label><select id="potsWhere"><option value="deck">On a balcony</option><option value="stone">On a patio, porch or driveway</option></select>
+        <p class="hint" id="potsHeavy">Wet pots are heavy. A 20 inch pot can weigh around 100 pounds, by one rough estimate. Before you buy, ask your building how much your balcony can hold.</p>
+        <label for="potsSun">How much direct sun does the spot get in summer?</label><select id="potsSun"></select>
+        <p class="hint" id="potsSunHint">Not sure? On a clear day, check it every hour and count the hours the sun is on it.</p>
+        <div class="row"><div><label for="potsN">How many pots?</label><select id="potsN"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></div><div><label for="potsSize">How big?</label><select id="potsSize"></select></div></div>
+        <div id="potsMsg" class="msg" role="status" aria-live="polite"></div>
+        <div class="row"><button type="button" class="btn primary" id="potsGo">Plan my pots</button></div></div>
       </form><svg id="map" tabindex="0" role="application" aria-label="Map of your yard. Arrow keys move the selected item one foot, or the map when nothing is selected."></svg><div class="credit" id="credit" hidden></div><div id="quick" hidden><button id="f-off" class="btn primary" type="button" hidden></button><button id="f-done" class="btn primary" type="button" hidden></button><button id="f-end" class="btn primary" type="button" hidden>Finish</button><button id="f-back" class="btn" type="button" hidden>Undo last point</button><button id="f-fits" class="btn primary" type="button" hidden>It matches</button></div>
       <canvas id="view" tabindex="0" role="application" aria-label="View of your yard. Arrow keys slide it, Q and E turn it, plus and minus zoom." hidden></canvas>
       <div class="viewBar" id="viewBar" hidden>
@@ -2658,6 +2676,80 @@ window.PlantGround = {
  virginiacreeper: {"wet": "short", "holds": "holds", "thin": "yes", "tx": ["27", "29", "30", "32", "33", "34"], "states": ["AL", "AR", "CO", "CT", "DC", "DE", "FL", "GA", "IA", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "NC", "NE", "NH", "NJ", "NY", "OH", "OK", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WI", "WV"], "zones": [3, 10], "ground": ["clay", "loam", "sand"]}
 };
 window.PlantData.forEach(function (p) { Object.assign(p, window.PlantGround[p.key]); });
+// Written by scripts/plant_pots.py. fit: yes (a guide says so), maybe (our estimate), no. w: narrowest pot in inches, when a guide gives one.
+window.PotData = {
+ milkweed: {"fit": "yes", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/"]},
+ coneflower: {"fit": "yes", "src": ["National Wildlife Federation", "https://www.nwf.org/ContainerGarden"]},
+ susan: {"fit": "yes", "src": ["National Wildlife Federation", "https://www.nwf.org/ContainerGarden"]},
+ sage: {"fit": "yes", "src": ["Lubbock Master Gardeners waterwise perennials", "https://txmg.org/lubbock/files/2019/09/2010_perennials_sr_short01.pdf"]},
+ zexmenia: {"fit": "yes", "src": ["Epic Gardening, Texas natives", "https://www.epicgardening.com/texas-native-plants/"]},
+ aster: {"fit": "yes", "w": 24, "src": ["PlantNative.org", "https://plantnative.org/native-plants-patio-containers.htm"]},
+ bluestem: {"fit": "yes", "w": 24, "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/schizachyrium-scoparium/"]},
+ muhly: {"fit": "yes", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/muhlenbergia-capillaris/"]},
+ oats: {"fit": "yes", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/chasmanthium-latifolium/"]},
+ turkscap: {"fit": "yes", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/malvaviscus-arboreus-var-drummondii/"]},
+ bluebonnet: {"fit": "yes", "src": ["Main Street Lawn Care (Texas)", "https://www.mainstreetlawncare.com/texas-native-container-plants/"]},
+ honeysuckle: {"fit": "yes", "src": ["Master Gardeners of Northern Virginia", "https://mgnv.org/mg-virtual-classroom/container-gardening-natives-video-2025/"]},
+ beautyberry: {"fit": "yes", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/callicarpa-americana/"]},
+ yaupon: {"fit": "yes", "src": ["Master Gardeners of Northern Virginia", "https://mgnv.org/mg-virtual-classroom/container-gardening-natives-video-2025/"]},
+ autumnsage: {"fit": "yes", "w": 20, "src": ["Epic Gardening, autumn sage", "https://www.epicgardening.com/autumn-sage/"]},
+ cenizo: {"fit": "yes", "src": ["Missouri Botanical Garden Plant Finder", "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=287024"]},
+ redyucca: {"fit": "yes", "src": ["Missouri Botanical Garden Plant Finder", "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=281957"]},
+ acanthus: {"fit": "yes", "src": ["Missouri Botanical Garden Plant Finder", "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=275348"]},
+ pigeonberry: {"fit": "yes", "src": ["Native Plant Society of Texas", "https://www.npsot.org/posts/native-plant/rivina-humilis/"]},
+ lyreleaf: {"fit": "yes", "src": ["Native Plant Society of Texas", "https://www.npsot.org/posts/native-plant/salvia-lyrata/"]},
+ sedge: {"fit": "yes", "src": ["Native Plant Society of Texas", "https://www.npsot.org/posts/native-plant/carex-planostachys/"]},
+ groundsel: {"fit": "maybe"},
+ mistflower: {"fit": "yes", "src": ["Missouri Botanical Garden Plant Finder", "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=277414"]},
+ frogfruit: {"fit": "yes", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/phyla-nodiflora/"]},
+ penstemon: {"fit": "maybe"},
+ cedarsage: {"fit": "yes", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/salvia-roemeriana/"]},
+ winecup: {"fit": "yes", "src": ["North Haven Gardens (Dallas) natives list", "https://nhg.com/hubfs/Natives%20List.pdf?hsLang=en"]},
+ rockrose: {"fit": "maybe"},
+ blackfoot: {"fit": "yes", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/melampodium-leucanthum/"]},
+ fournerve: {"fit": "yes", "src": ["Native Plant Society of Texas", "https://www.npsot.org/posts/native-plant/tetraneuris-scaposa/"]},
+ sideoats: {"fit": "maybe"},
+ indianblanket: {"fit": "yes", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/gaillardia-pulchella/"]},
+ crossvine: {"fit": "yes", "src": ["Master Gardeners of Northern Virginia", "https://mgnv.org/mg-virtual-classroom/container-gardening-natives-video-2025/"]},
+ passionflower: {"fit": "yes", "src": ["Master Gardeners of Northern Virginia", "https://mgnv.org/mg-virtual-classroom/container-gardening-natives-video-2025/"]},
+ switchgrass: {"fit": "yes", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/panicum-virgatum/"]},
+ coreopsis: {"fit": "maybe", "src": ["Illinois DNR container plant list", "https://dnr.illinois.gov/education/plantlists/plantlistcontainer.html"]},
+ rainlily: {"fit": "maybe"},
+ horseherb: {"fit": "maybe"},
+ primrose: {"fit": "yes", "src": ["Main Street Lawn Care (Texas)", "https://www.mainstreetlawncare.com/texas-native-container-plants/"]},
+ verbena: {"fit": "yes", "src": ["Missouri Botanical Garden Plant Finder", "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=449476"]},
+ mexhat: {"fit": "maybe"},
+ beebalm: {"fit": "maybe", "src": ["National Wildlife Federation", "https://www.nwf.org/ContainerGarden"]},
+ engelmann: {"fit": "no", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/engelmannia-peristenia/"]},
+ gayfeather: {"fit": "yes", "src": ["Native Plant Society of Texas", "https://www.npsot.org/posts/native-plant/liatris-punctata/"]},
+ yellowstar: {"fit": "maybe"},
+ squarebud: {"fit": "maybe", "src": ["Main Street Lawn Care (Texas)", "https://www.mainstreetlawncare.com/texas-native-container-plants/"]},
+ mozprimrose: {"fit": "maybe"},
+ spiderwort: {"fit": "maybe", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/tradescantia/"]},
+ scarletsage: {"fit": "maybe"},
+ texaslantana: {"fit": "yes", "src": ["Texas Lifestyle Magazine", "https://texaslifestylemag.com/lifestyle/top-five-texas-natives-for-easy-container-gardening/"]},
+ paleyucca: {"fit": "maybe", "src": ["Missouri Botanical Garden Plant Finder", "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=281957"]},
+ leatherflower: {"fit": "maybe", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/clematis/"]},
+ virginiacreeper: {"fit": "yes", "src": ["Illinois DNR container plant list", "https://dnr.illinois.gov/education/plantlists/plantlistcontainer.html"]},
+ swampmilkweed: {"fit": "yes", "src": ["National Wildlife Federation", "https://www.nwf.org/ContainerGarden"]},
+ cardinal: {"fit": "yes", "src": ["National Wildlife Federation", "https://www.nwf.org/ContainerGarden"]},
+ obedient: {"fit": "yes", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/physostegia-virginiana/"]},
+ spiderlily: {"fit": "maybe", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/hymenocallis/"]},
+ emorysedge: {"fit": "maybe", "src": ["NC State Extension Plant Toolbox", "https://plants.ces.ncsu.edu/plants/carex/"]}
+};
+window.PlantData.forEach(function (p) { p.pot = window.PotData[p.key]; });
+// Looking after pots. [what to do, [source name, link]]
+window.PotCare = [
+ ["Use bagged potting mix. Soil from the yard packs down in a pot and stays too wet.", ["NC State Extension Gardener Handbook, containers", "https://content.ces.ncsu.edu/extension-gardener-handbook/18-plants-grown-in-containers"]],
+ ["Make sure every pot has drainage holes. You don't need gravel at the bottom.", ["NC State Extension Gardener Handbook, containers", "https://content.ces.ncsu.edu/extension-gardener-handbook/18-plants-grown-in-containers"]],
+ ["Push a finger an inch into the mix. If it's dry, water until it runs out the bottom. If it's still damp, wait.", ["National Wildlife magazine", "https://www.nwf.org/Magazines/National-Wildlife/2025/Spring/Gardening/Container-Gardening-Native-Plants"]],
+ ["In a Texas summer, expect to water every day or every other day. Small pots in hot sun may need it daily.", ["Texas A&M AgriLife Extension column, Denton Record-Chronicle", "https://dentonrc.com/life/argrilife_extension/how-to-to-help-your-garden-survive-a-north-texas-summer/article_5111dea1-7057-4c5d-9f6e-32158c90aa15.html"]],
+ ["Empty the saucers after you water, so mosquitoes can't breed in them.", ["Illinois DNR container plant list", "https://dnr.illinois.gov/education/plantlists/plantlistcontainer.html"]],
+ ["Roots in a pot can get as cold as the air, so a plant that lives through winter in the ground may not in a pot.", ["Penn State Extension, overwintering containers", "https://extension.psu.edu/overwintering-plants-in-containers"]],
+ ["Before a hard freeze, water your pots, push them together against the house and cover them. Through winter, water now and then so they never dry out all the way.", ["Texas A&M AgriLife advice, via My Neighborhood News", "https://myneighborhoodnews.com/texas-am-agrilife-extension-offers-expert-tips-on-protecting-your-garden-from-winter-freeze"]],
+ ["It's windy up on a balcony. Use heavier pots for tall plants so they don't tip, and check them for water more often.", ["National Wildlife magazine", "https://www.nwf.org/Magazines/National-Wildlife/2025/Spring/Gardening/Container-Gardening-Native-Plants"]],
+ ["Wet pots are heavy. A 20 inch pot can weigh around 100 pounds, by one rough estimate. Before you buy, ask your building how much your balcony can hold.", ["Invictus Urban Farms, balcony weight limits (a vendor guide)", "https://invictusurbanfarms.com/guides/balcony-weight-limits/"]]
+];
 // The native plants a bed can hold: facts, pixel drawings, and where each one goes in a bed. No page access beyond a canvas.
 // Facts come from plant-data.js.
 (function (g) {
@@ -3456,13 +3548,14 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantGround[p.ke
     var n = g.YardPlace.native(p, o.place).is; if (o.natives && (n !== 'yes' && n !== 'state')) why.push('not native here');
     if (o.safe && (p.tox || p.maybeTox)) why.push('toxic if eaten');
     if (o.tallest && p.tall > o.tallest) why.push('too tall');
+    if (o.pot && g.YardPots) g.YardPots.doubts(p, o.pot).forEach(function (t) { why.push(t); });
     if (o.skip && o.skip.indexOf(p.key) >= 0) why.push('you said not to suggest it');
     return why;
   }
   // have and gone: replace one plant. have are the kinds staying, gone is the one leaving, and only its replacement comes back.
   function pick(o, wide, have, gone) {
     var area = Y.area(o.pts), want = area < 6 ? 1 : area < 20 ? 2 : area < 45 ? 3 : area < 90 ? 4 : area < 180 ? 5 : area < 350 ? 6 : 7, R = dice((o.roll || 0) * 101 + 17), got = [], months = {}, spots = o.spots && o.spots.length ? o.spots : null, open = spots ? spots.map(function () { return true; }) : null;
-    var pool = o.list.filter(function (p) { return !p.vine && !p.adapted && !p.byHand && !fits(p, o).length && p.gap <= Math.max(1.5, wide * 1.15); }).map(function (p) { return { p: p, luck: R() * (o.roll ? 3 : 0.4) }; });
+    var pool = o.list.filter(function (p) { return !p.vine && !p.adapted && !p.byHand && (!o.pot || g.YardPots.suits(p)) && !fits(p, o).length && p.gap <= Math.max(1.5, wide * 1.15); }).map(function (p) { return { p: p, luck: R() * (o.roll ? 3 : 0.4) }; });
     function take(p) { got.push(p); if (spots) spots.forEach(function (h, i) { if (!off(p, h)) open[i] = false; }); if (form(p) !== 'grass') for (var m = p.bloom[0]; m <= p.bloom[1]; m++) months[m] = 1; }
     if (have) { have.forEach(take); if (spots) open = spots.map(function () { return true; }); want = have.length + 1; pool = pool.filter(function (c) { return c.p !== gone && have.indexOf(c.p) < 0; }); }
     while (got.length < want && pool.length) {
@@ -3534,6 +3627,53 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantGround[p.ke
     return pick(q, survey(o.pts, o.backs).wide, have, gone)[have.length] || null;
   }
   g.YardSuggest = { suggest: suggest, instead: instead, fits: fits, survey: survey, bloomMonths: bloomMonths, form: form };
+})(typeof window !== 'undefined' ? window : globalThis);
+// Pots for a balcony, porch or patio: sets them out, then fills each one with natives that suit pots, its light and its size.
+// Pure rules, no page access. Same input and roll, same answer.
+(function (g) {
+  'use strict';
+  var Y = g.YardMath, SG = g.YardSuggest;
+  var SIZES = { small: ['Small, 12 inches wide', 12, 12], medium: ['Medium, 18 inches wide', 18, 16], large: ['Large, 24 inches wide', 24, 20] };
+  function ring(c, r) { var L = []; for (var i = 0; i < 16; i++) L.push([c[0] + Math.cos(i * Math.PI / 8) * r, c[1] + Math.sin(i * Math.PI / 8) * r]); return L; }
+  function inches(pts) { return Math.round(Y.dist(Y.mid(pts), pts[0]) * 24); }
+  // The narrowest pot a plant is happy in: what a source says, or else our estimate from how far apart it's planted.
+  function needs(p) { return p.pot && p.pot.w || Math.max(8, Math.round(p.gap * 8)); }
+  function thirst(p) { return /^(very )?low(?! to)/i.test(p.water) ? 1 : /^(very )?low/i.test(p.water) ? 1.5 : /^medium(?! to)/i.test(p.water) ? 2 : 3; }
+  function suits(p) { return !!p.pot && (p.pot.fit === 'yes' || p.pot.fit === 'maybe'); }
+  function doubts(p, wide) { var L = []; if (p.pot && p.pot.fit === 'no') L.push('probably won\'t do well in a pot'); else if (needs(p) > wide + 1) L.push((p.pot && p.pot.w ? 'needs' : 'probably needs') + ' a pot at least ' + needs(p) + ' inches wide'); return L; }
+  // The floor and the pots on it, tallest row to the back
+  function setUp(n, size, light, floor) {
+    var S = SIZES[size] || SIZES.medium, r = S[1] / 24, step = Math.max(2.6, r * 2 + 0.9), rows = n > 3 ? 2 : 1, front = rows === 2 ? Math.ceil(n / 2) : n, w = Math.max(7, front * step + 1.4), d = rows * step + 1.8, out = [];
+    out.push({ type: 'patio', name: floor === 'deck' ? 'Balcony' : 'Patio', surface: floor === 'deck' ? 'deck' : 'stone', pts: [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]] });
+    for (var i = 0; i < n; i++) { var back = rows === 2 && i >= front, k = back ? n - front : front, j = back ? i - front : i, x = (j - (k - 1) / 2) * step, y = rows === 2 ? (back ? -step / 2 : step / 2) : 0; out.push({ type: 'bed', kind: 'pot', name: 'Pot ' + (i + 1), high: S[2], soil: S[2] - 2, mulch: 0, light: light, pts: ring([x, y], r), plants: [] }); }
+    return out;
+  }
+  function dice(n) { n = (n * 7919 + 13) % 2147483647 || 7; return function () { return (n = (n * 16807) % 2147483647) / 2147483647; }; }
+  // o: what YardSuggest.fits wants, plus used {key: how many pots already hold it}
+  function fill(o) {
+    var wide = inches(o.pts), R = dice((o.roll || 0) * 131 + (o.seat || 0) * 17 + 5), used = o.used || {}, many = wide < 15 ? 1 : wide < 21 ? 2 : 3, got = [], months = {};
+    Object.keys(used).forEach(function (k) { var p = o.list.find(function (q) { return q.key === k; }); if (p) for (var m = p.bloom[0]; m <= p.bloom[1]; m++) months[m] = 1; });
+    var pool = o.list.filter(function (p) { return suits(p) && !p.vine && !p.adapted && !p.byHand && !p.runs && !p.thirsty && thirst(p) < 3 && !doubts(p, wide).length && !SG.fits(p, o).length; }).map(function (p) { return { p: p, luck: R() * (o.roll ? 2.2 : 0.6) }; });
+    ['tall', 'fill', 'low'].slice(0, many).forEach(function (part) {
+      if (!pool.length) return; var top = got[0];
+      pool.forEach(function (c) {
+        var p = c.p, f = SG.form(p), n = g.YardPlace.native(p, o.place).is, fresh = 0; if (f !== 'grass') for (var m = p.bloom[0]; m <= p.bloom[1]; m++) if (!months[m]) fresh++;
+        c.score = c.luck + (p.pot.fit === 'yes' ? 2.5 : 0) + (n === 'yes' || n === 'unknown' && p.ntx === 'yes' ? 1.5 : 0) + Math.min(4, fresh) * 0.4 - (used[p.key] || 0) * 3 - (p.annual ? 1 : 0);
+        var ideal = part === 'tall' ? Math.min(3, wide / 9) : part === 'fill' ? (top ? top.tall * 0.6 : 1) : 0.6; c.score -= Math.abs(p.tall - ideal) * (part === 'low' ? 2.5 : 1.2);
+        if (part !== 'tall') { if (f === 'shrub') c.score -= 4; if (p.tall > top.tall) c.score -= 3; if (p.gap > wide / 12 * 1.1) c.score -= 2; c.score -= Math.abs(thirst(p) - thirst(top)) * 2; // one pot gets one watering
+          }
+        if (part === 'low' && (p.cover || p.pot.role === 'trailing')) c.score += 2;
+      });
+      pool.sort(function (a, b) { return b.score - a.score || (a.p.key < b.p.key ? -1 : 1); }); var w = pool.shift().p; got.push(w); if (SG.form(w) !== 'grass') for (var m = w.bloom[0]; m <= w.bloom[1]; m++) months[m] = 1;
+    });
+    var c = Y.mid(o.pts), r = wide / 24, own = [], put = function (p, x, y) { own.push({ k: p.key, x: Math.round((c[0] + x) * 100) / 100, y: Math.round((c[1] + y) * 100) / 100 }); };
+    if (got.length === 1) put(got[0], 0, 0);
+    else if (got.length === 2) { put(got[0], 0, -r * 0.35); put(got[1], -r * 0.45, r * 0.4); put(got[1], r * 0.45, r * 0.4); }
+    else if (got.length === 3) { put(got[0], 0, -r * 0.4); put(got[1], -r * 0.6, 0); put(got[1], r * 0.6, 0); put(got[2], -r * 0.25, r * 0.65); put(got[2], r * 0.25, r * 0.65); }
+    return { own: own, kinds: got };
+  }
+  function mix(o) { return Y.area(o.pts) * (o.soil || Math.max(1, o.high - 2)) / 12 * 0.76; } // cubic feet of potting mix, since most pots narrow toward the bottom
+  g.YardPots = { mix: mix, SIZES: SIZES, setUp: setUp, fill: fill, needs: needs, suits: suits, doubts: doubts, inches: inches };
 })(typeof window !== 'undefined' ? window : globalThis);
 // How to turn what's growing now into a new bed: one method, dated steps, what to buy, and what can go wrong. Pure rules, no page access.
 // Sources and the evidence behind each rule: research/bed-prep.json. "Hard" grasses regrow from bits of root or runner.
@@ -3653,6 +3793,51 @@ window.PlantData.forEach(function (p) { Object.assign(p, window.PlantGround[p.ke
 })(typeof window !== 'undefined' ? window : globalThis);
 // Written by scripts/make_sample.js: a made-up yard to look around in.
 window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-96.72],"missing":[],"zone":"8b","zoneFrom":"zip","region":{"l3":"32","name":"Texas Blackland Prairies","part":"Northern Blackland Prairie","state":"TX"},"weather":{"low":16.8,"rain":42,"first":154,"early":135,"last":244,"late":259},"soil":{"kind":"clay","word":"heavy clay","name":"Ferris","ph":8.2,"drain":"well drained","city":true}},"turn":0,"lawn":"bermuda","did":{"sun":true,"view":true},"objs":[{"type":"house","name":"House","tall":18,"wall":"brick","wallColor":"#b07a5c","roofColor":"#5f5a55","pts":[[0,0],[50,0],[50,26],[34,26],[34,32],[14,32],[14,26],[0,26]]},{"type":"fence","name":"Fence","tall":6,"pts":[[-14,4],[-14,-56],[66,-56],[66,4]]},{"type":"line","name":"Property line","loop":true,"pts":[[-14,-56],[66,-56],[66,60],[-14,60]]},{"type":"patio","name":"Patio","surface":"stone","pts":[[18,0],[40,0],[40,-14],[18,-14]]},{"type":"patio","name":"Front walk","surface":"stone","pts":[[22,32],[27,32],[27,60],[22,60]]},{"type":"patio","name":"Driveway","surface":"stone","pts":[[50,8],[62,8],[62,60],[50,60]]},{"type":"tree","name":"Live oak","kind":"liveoak","x":6,"y":47,"r":13,"tall":26,"evergreen":true},{"type":"tree","name":"Crape myrtle","kind":"crape","x":52,"y":-40,"r":8,"tall":18,"evergreen":false},{"type":"tree","name":"Pecan","kind":"pecan","x":-3,"y":-42,"r":18,"tall":40,"evergreen":false},{"type":"tree","name":"Neighbor's elm","kind":"elm","x":80,"y":-20,"r":14,"tall":36,"evergreen":false},{"type":"bed","name":"Front bed","mulch":3,"soil":0,"pts":[[27.5,32.5],[34,32.5],[34,26.5],[49,26.5],[49,35],[27.5,38]],"own":[{"k":"yaupon","x":41.75,"y":29.25},{"k":"susan","x":43.55,"y":27.55},{"k":"susan","x":45.1,"y":27.76},{"k":"susan","x":46.64,"y":27.53},{"k":"susan","x":47.85,"y":27.62},{"k":"susan","x":44.39,"y":28.92},{"k":"susan","x":45.82,"y":28.9},{"k":"susan","x":47.34,"y":28.97},{"k":"susan","x":44.96,"y":30.33},{"k":"susan","x":46.52,"y":30.18},{"k":"susan","x":48.13,"y":30.44},{"k":"susan","x":42.77,"y":31.67},{"k":"susan","x":44.2,"y":31.52},{"k":"susan","x":45.73,"y":31.72},{"k":"susan","x":47.32,"y":31.5},{"k":"susan","x":42.14,"y":33.03},{"k":"susan","x":43.49,"y":32.89},{"k":"susan","x":45.05,"y":32.94},{"k":"susan","x":46.45,"y":33.02},{"k":"susan","x":48.02,"y":32.88},{"k":"susan","x":42.63,"y":34.33},{"k":"susan","x":44.37,"y":34.21},{"k":"susan","x":45.82,"y":34.34},{"k":"susan","x":47.36,"y":34.31},{"k":"sage","x":40.07,"y":32.1},{"k":"sage","x":35.77,"y":33.81},{"k":"sage","x":37.32,"y":33.73},{"k":"sage","x":39.04,"y":33.7},{"k":"sage","x":40.96,"y":33.88},{"k":"sage","x":34.85,"y":35.4},{"k":"sage","x":36.33,"y":35.22},{"k":"sage","x":38.2,"y":35.13},{"k":"sage","x":39.94,"y":35.46},{"k":"sage","x":41.78,"y":35.31},{"k":"muhly","x":30.45,"y":34.31},{"k":"muhly","x":32.81,"y":34.08},{"k":"muhly","x":29.26,"y":36.25},{"k":"muhly","x":31.36,"y":35.97},{"k":"bluestem","x":35.58,"y":27.68},{"k":"bluestem","x":37.25,"y":27.83},{"k":"bluestem","x":39.29,"y":27.71},{"k":"bluestem","x":34.77,"y":29.25},{"k":"bluestem","x":36.38,"y":29.32},{"k":"bluestem","x":38.26,"y":29.29},{"k":"bluestem","x":35.7,"y":30.72},{"k":"bluestem","x":37.4,"y":30.75},{"k":"bluestem","x":39.03,"y":30.77},{"k":"bluestem","x":34.61,"y":32.2},{"k":"bluestem","x":36.62,"y":32.37},{"k":"bluestem","x":38.17,"y":32.18}],"plants":["yaupon","muhly","sage","susan","bluestem"],"mix":{"roll":0,"tallest":3,"natives":false,"made":true,"back":true,"sun":9.5}},{"type":"bed","name":"Back bed","mulch":3,"soil":0,"pts":[[14,-55.5],[40,-55.5],[40,-48],[14,-47]],"own":[{"k":"turkscap","x":32.25,"y":-53.25},{"k":"sumac","x":17.75,"y":-53.25},{"k":"lyreleaf","x":30.52,"y":-54.8},{"k":"lyreleaf","x":29.98,"y":-53.82},{"k":"lyreleaf","x":29.45,"y":-52.91},{"k":"lyreleaf","x":29.05,"y":-52.12},{"k":"lyreleaf","x":30.09,"y":-52.14},{"k":"lyreleaf","x":33.92,"y":-52.09},{"k":"lyreleaf","x":28.53,"y":-51.22},{"k":"lyreleaf","x":29.49,"y":-51.2},{"k":"lyreleaf","x":30.5,"y":-51.33},{"k":"lyreleaf","x":31.41,"y":-51.25},{"k":"lyreleaf","x":32.58,"y":-51.31},{"k":"lyreleaf","x":33.52,"y":-51.3},{"k":"lyreleaf","x":34.43,"y":-51.24},{"k":"lyreleaf","x":27.98,"y":-50.34},{"k":"lyreleaf","x":28.96,"y":-50.29},{"k":"lyreleaf","x":29.96,"y":-50.29},{"k":"lyreleaf","x":31.03,"y":-50.37},{"k":"lyreleaf","x":32.09,"y":-50.33},{"k":"lyreleaf","x":33.1,"y":-50.3},{"k":"lyreleaf","x":33.92,"y":-50.48},{"k":"lyreleaf","x":27.54,"y":-49.52},{"k":"lyreleaf","x":28.44,"y":-49.41},{"k":"lyreleaf","x":29.56,"y":-49.47},{"k":"lyreleaf","x":30.47,"y":-49.44},{"k":"lyreleaf","x":31.41,"y":-49.56},{"k":"lyreleaf","x":32.4,"y":-49.47},{"k":"lyreleaf","x":33.53,"y":-49.51},{"k":"lyreleaf","x":34.59,"y":-49.51},{"k":"lyreleaf","x":26.95,"y":-48.57},{"k":"lyreleaf","x":28.02,"y":-48.64},{"k":"lyreleaf","x":29,"y":-48.69},{"k":"lyreleaf","x":30.02,"y":-48.66},{"k":"lyreleaf","x":31.06,"y":-48.64},{"k":"lyreleaf","x":31.9,"y":-48.58},{"k":"lyreleaf","x":32.92,"y":-48.71},{"k":"lyreleaf","x":34.05,"y":-48.62},{"k":"lyreleaf","x":35.03,"y":-48.64},{"k":"lyreleaf","x":26.43,"y":-47.79},{"k":"lyreleaf","x":27.57,"y":-47.81},{"k":"susan","x":14.95,"y":-54.45},{"k":"susan","x":14.86,"y":-51.79},{"k":"susan","x":15.84,"y":-50.7},{"k":"susan","x":18.84,"y":-50.65},{"k":"susan","x":20.21,"y":-50.48},{"k":"susan","x":14.9,"y":-49.2},{"k":"susan","x":16.46,"y":-49.34},{"k":"susan","x":18.09,"y":-49.28},{"k":"susan","x":19.5,"y":-49.4},{"k":"susan","x":20.95,"y":-49.23},{"k":"susan","x":15.64,"y":-47.9},{"k":"susan","x":17.27,"y":-47.86},{"k":"susan","x":18.75,"y":-48.06},{"k":"susan","x":20.18,"y":-47.94},{"k":"sage","x":35.58,"y":-54.36},{"k":"sage","x":37.41,"y":-54.17},{"k":"sage","x":39.42,"y":-54.44},{"k":"sage","x":34.98,"y":-52.88},{"k":"sage","x":36.51,"y":-52.61},{"k":"sage","x":38.49,"y":-52.86},{"k":"sage","x":35.8,"y":-51.39},{"k":"sage","x":37.47,"y":-51.39},{"k":"sage","x":39.33,"y":-51.17},{"k":"sage","x":36.63,"y":-49.84},{"k":"sage","x":38.54,"y":-49.82},{"k":"bluestem","x":21.92,"y":-54.34},{"k":"bluestem","x":23.56,"y":-54.26},{"k":"bluestem","x":25.36,"y":-54.32},{"k":"bluestem","x":27.08,"y":-54.23},{"k":"bluestem","x":28.64,"y":-54.3},{"k":"bluestem","x":20.99,"y":-52.64},{"k":"bluestem","x":22.71,"y":-52.94},{"k":"bluestem","x":24.23,"y":-52.74},{"k":"bluestem","x":26.06,"y":-52.9},{"k":"bluestem","x":27.71,"y":-52.92},{"k":"bluestem","x":21.84,"y":-51.19},{"k":"bluestem","x":23.59,"y":-51.32},{"k":"bluestem","x":25.24,"y":-51.09},{"k":"bluestem","x":26.99,"y":-51.24},{"k":"bluestem","x":22.7,"y":-49.85},{"k":"bluestem","x":24.23,"y":-49.65},{"k":"bluestem","x":25.97,"y":-49.89},{"k":"bluestem","x":21.87,"y":-48.37},{"k":"bluestem","x":23.64,"y":-48.27},{"k":"bluestem","x":25.22,"y":-48.35}],"plants":["turkscap","lyreleaf","bluestem","sage","susan","sumac"],"mix":{"roll":0,"tallest":0,"natives":false,"made":true,"back":true,"sun":7.9}},{"type":"bed","name":"Shade bed","mulch":3,"soil":0,"pts":[[-13,-52],[3,-52],[3,-42],[-13,-40]],"own":[{"k":"turkscap","x":-8.75,"y":-50.25},{"k":"coralberry","x":-11.25,"y":-43.25},{"k":"sedge","x":-0.64,"y":-45.89},{"k":"sedge","x":0.5,"y":-45.9},{"k":"sedge","x":-1.3,"y":-44.84},{"k":"sedge","x":-0.12,"y":-44.89},{"k":"sedge","x":1.13,"y":-44.94},{"k":"sedge","x":-1.81,"y":-43.73},{"k":"sedge","x":-0.54,"y":-43.87},{"k":"sedge","x":0.51,"y":-43.9},{"k":"sedge","x":1.95,"y":-43.76},{"k":"sedge","x":-2.54,"y":-42.65},{"k":"sedge","x":-1.18,"y":-42.84},{"k":"sedge","x":-0.04,"y":-42.74},{"k":"sedge","x":1.15,"y":-42.78},{"k":"sedge","x":2.5,"y":-42.7},{"k":"sedge","x":-3.04,"y":-41.61},{"k":"pigeonberry","x":-11.84,"y":-51.07},{"k":"pigeonberry","x":-5.63,"y":-51.09},{"k":"pigeonberry","x":-4.26,"y":-51.08},{"k":"pigeonberry","x":-2.81,"y":-51.13},{"k":"pigeonberry","x":-11.08,"y":-49.78},{"k":"pigeonberry","x":-6.42,"y":-49.92},{"k":"pigeonberry","x":-5,"y":-49.86},{"k":"pigeonberry","x":-3.47,"y":-49.96},{"k":"pigeonberry","x":-1.94,"y":-50.04},{"k":"pigeonberry","x":-11.72,"y":-48.76},{"k":"pigeonberry","x":-10.38,"y":-48.6},{"k":"pigeonberry","x":-7.22,"y":-48.54},{"k":"pigeonberry","x":-5.74,"y":-48.55},{"k":"pigeonberry","x":-4.38,"y":-48.62},{"k":"pigeonberry","x":-2.62,"y":-48.58},{"k":"pigeonberry","x":-10.94,"y":-47.45},{"k":"pigeonberry","x":-9.42,"y":-47.18},{"k":"pigeonberry","x":-7.88,"y":-47.2},{"k":"pigeonberry","x":-6.47,"y":-47.21},{"k":"pigeonberry","x":-4.93,"y":-47.17},{"k":"pigeonberry","x":-3.37,"y":-47.39},{"k":"pigeonberry","x":-2.13,"y":-47.24},{"k":"pigeonberry","x":-11.8,"y":-45.86},{"k":"pigeonberry","x":-10.22,"y":-45.99},{"k":"pigeonberry","x":-8.61,"y":-45.99},{"k":"pigeonberry","x":-7.31,"y":-45.99},{"k":"pigeonberry","x":-5.8,"y":-45.96},{"k":"pigeonberry","x":-4.15,"y":-46.07},{"k":"pigeonberry","x":-2.89,"y":-45.88},{"k":"pigeonberry","x":-9.56,"y":-44.59},{"k":"pigeonberry","x":-7.92,"y":-44.71},{"k":"pigeonberry","x":-6.48,"y":-44.8},{"k":"pigeonberry","x":-5.14,"y":-44.84},{"k":"pigeonberry","x":-3.42,"y":-44.69},{"k":"pigeonberry","x":-8.85,"y":-43.44},{"k":"pigeonberry","x":-7.22,"y":-43.25},{"k":"pigeonberry","x":-5.84,"y":-43.42},{"k":"pigeonberry","x":-4.4,"y":-43.47},{"k":"pigeonberry","x":-9.38,"y":-42},{"k":"pigeonberry","x":-8.04,"y":-42.1},{"k":"pigeonberry","x":-6.55,"y":-42.21},{"k":"pigeonberry","x":-5.15,"y":-41.97},{"k":"pigeonberry","x":-11.84,"y":-40.67},{"k":"pigeonberry","x":-10.13,"y":-40.79},{"k":"lyreleaf","x":-1.44,"y":-51.19},{"k":"lyreleaf","x":-0.52,"y":-51.14},{"k":"lyreleaf","x":0.57,"y":-51.3},{"k":"lyreleaf","x":1.41,"y":-51.15},{"k":"lyreleaf","x":2.55,"y":-51.3},{"k":"lyreleaf","x":0.01,"y":-50.32},{"k":"lyreleaf","x":0.93,"y":-50.28},{"k":"lyreleaf","x":2.01,"y":-50.3},{"k":"lyreleaf","x":-0.58,"y":-49.55},{"k":"lyreleaf","x":0.5,"y":-49.57},{"k":"lyreleaf","x":1.59,"y":-49.39},{"k":"lyreleaf","x":2.43,"y":-49.53},{"k":"lyreleaf","x":-1.03,"y":-48.66},{"k":"lyreleaf","x":0.03,"y":-48.57},{"k":"lyreleaf","x":0.99,"y":-48.53},{"k":"lyreleaf","x":1.93,"y":-48.6},{"k":"lyreleaf","x":-0.43,"y":-47.66},{"k":"lyreleaf","x":0.45,"y":-47.8},{"k":"lyreleaf","x":1.55,"y":-47.7},{"k":"lyreleaf","x":2.45,"y":-47.8},{"k":"lyreleaf","x":0.07,"y":-46.91},{"k":"lyreleaf","x":0.97,"y":-46.91},{"k":"lyreleaf","x":2.09,"y":-46.79},{"k":"lyreleaf","x":1.57,"y":-45.95},{"k":"lyreleaf","x":2.42,"y":-45.9}],"plants":["coralberry","sedge","pigeonberry","lyreleaf","turkscap"],"mix":{"roll":0,"tallest":0,"natives":true,"made":true,"back":true,"sun":4.3}},{"type":"bed","name":"Raised bed","mulch":2,"soil":18,"pts":[[44,-22],[52,-22],[52,-18],[44,-18]],"kind":"raised","high":18,"own":[{"k":"susan","x":45.1,"y":-21.22},{"k":"susan","x":46.52,"y":-21.29},{"k":"sage","x":50.57,"y":-20.78},{"k":"sage","x":49.88,"y":-19.08},{"k":"sage","x":51.5,"y":-19.18},{"k":"bluestem","x":48.81,"y":-20.73},{"k":"bluestem","x":46.15,"y":-19.2},{"k":"bluestem","x":47.95,"y":-19.36}],"plants":["sage","bluestem","susan"],"mix":{"roll":0,"tallest":0,"natives":false,"made":true,"back":false,"sun":8.5}}]};
+// Practice yards: a neighbor asks for help, one small thing at a time, and the lesson watches for each thing to be done.
+(function (g) {
+  'use strict';
+  var FACES = {
+    june: [{ Y: '#e8c46a', y: '#c79a45', R: '#b8453a', H: '#c9c6c0', S: '#e8b48c', s: '#d1946b', C: '#e58f78', E: '#2f2a26', M: '#8f3d36', G: '#4f8a55' },
+      ['................', '.....YYYYYY.....', '....YYYYYYYY....', '....RRRRRRRR....', '.YYYYYYYYYYYYYY.', '..yyyyyyyyyyyy..', '...HSSSSSSSSH...', '...HSESSSSESH...', '...HSESSSSESH...', '...HSSSssSSSH...', '...HCSSSSSSCH...', '....SMSSSSMS....', '.....SMMMMS.....', '....GGSSSSGG....', '...GGGGGGGGGG...', '..GGGGGGGGGGGG..']],
+    pearl: [{ H: '#efece6', h: '#cfcac1', S: '#b97a52', s: '#9c6240', C: '#c9705c', E: '#2a211c', F: '#d8a02f', M: '#6f2c28', G: '#7a5aa0' },
+      ['......HHHH......', '.....HHHHHH.....', '......hhhh......', '....HHHHHHHH....', '...HHHHHHHHHH...', '...HHSSSSSSHH...', '...HSSSSSSSSH...', '...HFFFSSFFFH...', '...HFEFFFFEFH...', '...HFFFssFFFH...', '....CSSSSSSC....', '....SMSSSSMS....', '.....SMMMMS.....', '....GGSSSSGG....', '...GGGGGGGGGG...', '..GGGGGGGGGGGG..']],
+    biscuit: [{ B: '#7a4a28', T: '#c98a4e', W: '#f4e6d0', E: '#241a14', K: '#241a14', P: '#e07a86', R: '#c0392f', Y: '#f0c94a' },
+      ['................', '................', '....TTTTTTTT....', '..BBTTTTTTTTBB..', '.BBBTTTWWTTTBBB.', '.BBBTETWWTETBBB.', '.BBBTETWWTETBBB.', '.BBBTTWWWWTTBBB.', '.BB.TWWKKWWT.BB.', '.BB.TWWKKWWT.BB.', '..B.TWWWWWWT.B..', '....TWWPPWWT....', '.....WWPPWW.....', '....RRRRRRRR....', '....TTTYYTTT....', '...TTTTTTTTTT...']]
+  };
+  function face(k) { var f = FACES[k], c = document.createElement('canvas'), x; c.width = c.height = 16; x = c.getContext('2d'); f[1].forEach(function (r, j) { for (var i = 0; i < 16; i++) if (f[0][r[i]]) { x.fillStyle = f[0][r[i]]; x.fillRect(i, j, 1, 1); } }); return c.toDataURL(); }
+  function box(a) { var xs = a.map(function (p) { return p[0]; }), ys = a.map(function (p) { return p[1]; }); return [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)]; }
+  function overlap(a, b) { var w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]), i = Math.max(0, w) * Math.max(0, h); return i / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - i); }
+
+  // c, what a step can see: { doc, sel, viewing, season, listRead, shown(selector), side } side: where the details panel is
+  var CORNER = [-13, -52, 3, -40], PEARL = { house: [-22, -14, 22, 16], tree: [-34, 14, 15], drive: 40, wide: 120, high: 84 };
+  function newBed(c) { return c.doc.objs.filter(function (o) { return o.type === 'bed' && !o.kind && overlap(box(o.pts), CORNER) > 0.3; }).pop() || null; }
+  function pick(c, then) { var b = newBed(c); return b && c.sel !== b.id ? '#list [data-pick="' + b.id + '"]' : then; }
+  var LESSONS = {
+    june: {
+      who: 'june', name: 'June', end: ['Thank you! That corner has a plan now, and so do I. Want to do your own yard next?', 'bed'],
+      hello: ['Hi, I\'m June! The grass keeps dying in my back corner, under the big pecan. Could you help me fix it?', 'Let\'s look'],
+      steps: [
+        { say: 'First, is it too shady? Let\'s see how much sun that corner gets.', act: function () { return 'Press <b>Sun layer</b>, at the top.'; }, at: function () { return '#sunBtn'; }, done: function (c) { return !!c.doc.sunOn; }, mark: CORNER, yes: 'So that\'s it. The colors show hours of sun, and the pecan shades that corner for a good part of the day.' },
+        { say: 'Then let\'s stop fighting the grass and make it a bed.', act: function () { return 'Choose <b>Bed</b>. Then drag across the dashed box, from one corner to the opposite corner.'; }, at: function () { return '[data-tool=bed]'; }, done: function (c) { return !!newBed(c); }, mark: CORNER, yes: 'Look at that, a bed! If you ever slip, press <b>Undo</b>. I use it all the time.' },
+        { say: 'Now, what likes shade? I always buy the wrong thing.', act: function (c) { return newBed(c) && c.sel !== newBed(c).id ? 'Under <b>On the map</b>, choose your new bed.' : 'Press <b>Suggest a planting</b>, ' + c.side + '.'; }, at: function (c) { return pick(c, '#f-mix'); }, done: function (c) { var b = newBed(c); return !!b && (b.plants || []).length > 0; }, yes: 'Those suit the light back there. Press the <b>i</b> beside any plant to read about it.' },
+        { face: 'biscuit', say: 'Oh, that\'s Biscuit. He chews everything he finds, so let\'s skip the plants known to be toxic.', act: function (c) { var b = newBed(c); return b && b.mix && b.mix.safe ? 'Now press <b>Try another mix</b> to swap out the toxic ones.' : 'Under <b>More choices</b>, tick <b>Skip plants known to be toxic</b>.'; }, at: function (c) { var b = newBed(c); return pick(c, b && b.mix && b.mix.safe ? '#f-mix' : c.shown('#f-safe') ? '#f-safe' : '#mixMore summary'); }, done: function (c) { var b = newBed(c); return !!b && !!b.mix && !!b.mix.safe && (b.plants || []).length > 0 && !c.toxic(b.plants); }, yes: 'That helps. I\'ll still keep an eye on him, since no list catches everything.' },
+        { say: 'Can I see it? I\'m no good with maps.', act: function (c) { return c.viewing ? 'Drag to turn it. Then change <b>Time of year</b>.' : 'Press <b>View</b>, at the top.'; }, at: function (c) { return c.viewing ? '#vWhen' : '#toView'; }, done: function (c) { return c.viewing && c.season; }, yes: 'Oh, that\'s so much better than dead grass.' },
+        { say: 'Now I just need to know what to buy.', act: function (c) { return newBed(c) && c.sel !== newBed(c).id ? 'Pick your bed from the list.' : 'Press <b>Get the shopping list</b>, ' + c.side + '. Close it when you\'re done looking.'; }, at: function (c) { return pick(c, '#f-list'); }, done: function (c) { return c.listRead; }, yes: '' }
+      ]
+    },
+    pearl: {
+      who: 'pearl', name: 'Pearl', end: ['That\'s my whole yard, and it only took a picture. Ready to try yours?', 'draw'],
+      hello: ['I\'m Pearl, June\'s sister. I took a screenshot of my yard in a map app. Can you turn it into a map we can plan on?', 'Let\'s try'],
+      steps: [
+        { say: 'It doesn\'t know how big anything is yet. My driveway is 40 feet long.', act: function (c) { return 'Click the very top of the driveway, then the very bottom. Type <b>40</b> on the left and press <b>Set scale</b>.'.replace('on the left', c.side === 'on the right' ? 'on the left' : 'below the map'); }, at: function (c) { return c.shown('#scaleFt') ? '#scaleGo' : '#scaleAgain'; }, done: function (c) { return !!c.doc.bg && Math.abs(c.doc.bg.w / PEARL.wide - 1) < 0.12; }, off: function (c) { return !!c.doc.bg && Math.abs(c.doc.bg.w / 76 - 1) > 0.02; }, no: 'Hm, that\'s not quite it. Press <b>Set the scale</b>, click the very top and bottom of the driveway, and type <b>40</b>.', yes: 'Now it knows. For your own yard, use something you can measure, like a fence or a driveway.' },
+        { say: 'Now trace my house.', act: function () { return 'Choose <b>House</b>. Then drag from one corner of the roof to the opposite corner.'; }, at: function () { return '[data-tool=house]'; }, done: function (c) { return c.doc.objs.some(function (o) { return o.type === 'house' && overlap(box(o.pts), c.fit(PEARL.house)) > 0.6; }); }, off: function (c) { return c.doc.objs.some(function (o) { return o.type === 'house'; }); }, no: 'Close! Drag the corners until the outline sits on my roof.', yes: 'That\'s my house, all right. You can drag any corner that\'s a little off.' },
+        { say: 'My elm shades half the yard, so it had better go on there.', act: function () { return 'Choose <b>Tree</b>, then click the middle of the tree.'; }, at: function () { return '[data-tool=tree]'; }, done: function (c) { var t = c.fit([PEARL.tree[0], PEARL.tree[1], PEARL.tree[0], PEARL.tree[1]]); return c.doc.objs.some(function (o) { return o.type === 'tree' && Math.hypot(o.x - t[0], o.y - t[1]) < 9; }); }, off: function (c) { return c.doc.objs.some(function (o) { return o.type === 'tree'; }); }, no: 'Almost. Drag the tree to the middle of the one in the picture.', yes: 'You can pick the kind of tree and its height in its details, ' + '{side}.' },
+        { say: 'So where\'s my shade?', act: function () { return 'Press <b>Sun layer</b>, at the top.'; }, at: function () { return '#sunBtn'; }, done: function (c) { return !!c.doc.sunOn; }, yes: 'There it is! For your own yard, add your address too, so we know where the sun is.' }
+      ]
+    }
+  };
+  g.YardLesson = { LESSONS: LESSONS, face: face, PEARL: PEARL };
+})(typeof window !== 'undefined' ? window : globalThis);
 // The printable plan: the yard to scale, each bed with numbered plants, and a shopping list.
 (function (g) {
   'use strict';
@@ -3705,21 +3890,24 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     var beds = a.objs.filter(function (o) { return o.type === 'bed'; }), runs = a.objs.filter(function (o) { return o.type === 'fence' && o.own && o.own.length; }), full = beds.map(PL.layout), num = {}, total = {}, n = 0, mat = {}, soil = 0, edging = 0;
     full.concat(runs.map(function (o) { return o.own; })).forEach(function (L) { L.forEach(function (q) { if (!num[q.k]) num[q.k] = ++n; total[q.k] = (total[q.k] || 0) + 1; }); });
     var made = beds.map(function (b) { return b.prep && !b.kind && a.prep ? a.prep(b) : null; }), extra = [];
-    beds.forEach(function (b, i) { var s = Y.area(b.pts), c = b.cover || 'mulch', M = made[i], deep = M && M.buy.filter(function (q) { return q.length > 2; })[0]; if (M) M.buy.forEach(function (q) { if (q.length < 3 && !/^Edging/.test(q[0])) extra.push([q[0] + ' for ' + esc(b.name), q[1]]); });
-      if (deep) mat.chips = (mat.chips || 0) + s * deep[1] / 12; else if (c !== 'bare' && b.mulch) mat[c] = (mat[c] || 0) + s * b.mulch / 12; soil += s * (b.soil || 0) / 12; var gp = !b.kind && a.ground && a.ground(b); if (gp && gp.buy) extra.push(['Soil to fill the low spot in ' + esc(b.name), a.soilAmount(gp.buy)]); if (b.kind !== 'pot') edging += Y.perimeter(b.pts); });
+    var pots = beds.filter(function (b) { return b.kind === 'pot'; }), only = pots.length === beds.length && pots.length > 0;
+    beds.forEach(function (b, i) { if (b.kind === 'pot') return; var s = Y.area(b.pts), c = b.cover || 'mulch', M = made[i], deep = M && M.buy.filter(function (q) { return q.length > 2; })[0]; if (M) M.buy.forEach(function (q) { if (q.length < 3 && !/^Edging/.test(q[0])) extra.push([q[0] + ' for ' + esc(b.name), q[1]]); });
+      if (deep) mat.chips = (mat.chips || 0) + s * deep[1] / 12; else if (c !== 'bare' && b.mulch) mat[c] = (mat[c] || 0) + s * b.mulch / 12; soil += s * (b.soil || 0) / 12; var gp = !b.kind && a.ground && a.ground(b); if (gp && gp.buy) extra.push(['Soil to fill the low spot in ' + esc(b.name), a.soilAmount(gp.buy)]); edging += Y.perimeter(b.pts); });
+    if (pots.length) { var W = {}, fillUp = pots.reduce(function (n, b) { var w = g.YardPots.inches(b.pts) + ' inches wide'; W[w] = (W[w] || 0) + 1; return n + g.YardPots.mix(b); }, 0); extra.push(['Pots with drainage holes', Object.keys(W).map(function (w) { return W[w] + ', ' + w; }).join('; ')], ['Potting mix', 'about ' + r1(fillUp) + ' cubic feet in all']); }
     var keys = Object.keys(num).sort(function (x, y) { return num[x] - num[y]; });
     function tag(p) { var is = PLC.native(p, a.place); return is.is === 'yes' ? 'Native here' : is.is === 'state' ? is.text : is.is === 'foreign' ? 'Not a Texas native' : is.is === 'near' || is.is === 'no' ? (PLC.doubts(p, a.place, true).length ? 'Not native here' : 'Adapted') : ''; }
     var tags = keys.some(function (k) { return tag(PL.get(k)); });
     function table(rows, count) { return '<table><thead><tr><th scope="col">No.</th><th scope="col">Plant</th><th scope="col">Full height</th><th scope="col">Space apart</th>' + (tags ? '<th scope="col">Native?</th>' : '') + '<th scope="col">' + count + '</th></tr></thead><tbody>' + rows.map(function (r) { var p = PL.get(r[0]); return '<tr><td>' + num[r[0]] + '</td><td>' + esc(p.name) + '<br><em>' + esc(p.sci) + '</em></td><td>' + (p.vine ? 'climbs' : feet(p.tall)) + '</td><td>' + feet(p.gap) + '</td>' + (tags ? '<td>' + tag(p) + '</td>' : '') + '<td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>'; }
     var things = a.covers.filter(function (c) { return mat[c[0]]; }).map(function (c) { return [c[1], bags(mat[c[0]], 12)]; }); if (soil) things.push(['Soil to add', bags(soil, 12)]); things = things.concat(extra); if (edging) things.push(['Edging, if you want it', 'up to ' + r1(edging) + ' ft']);
-    var h = '<h1>Planting plan</h1><p>' + esc(a.today) + '. Drawn to scale from your map. Each circle in a bed shows the room a plant needs once it\'s grown.' + (runs.length ? ' Green circles on a fence are vines.' : '') + ' Measure before you dig.' + (a.place && a.place.zone ? ' Hardiness zone ' + a.place.zone + (a.place.region ? ', ' + esc(a.place.region.name) : '') + '.' : '') + '</p>' + yardPic(a.objs, beds, a.turn, runs, num);
+    var h = '<h1>Planting plan</h1><p>' + esc(a.today) + '. Drawn to scale from your map. Each circle ' + (only ? 'in a pot shows how wide a plant gets once it\'s grown, so some reach past the rim.' : 'in a bed shows the room a plant needs once it\'s grown.') + (runs.length ? ' Green circles on a fence are vines.' : '') + (only ? '' : ' Measure before you dig.') + (a.place && a.place.zone ? ' Hardiness zone ' + a.place.zone + (a.place.region ? ', ' + esc(a.place.region.name) : '') + '.' : '') + '</p>' + yardPic(a.objs, beds, a.turn, runs, num);
     if (keys.length || things.length) h += '<section><h2>Shopping list</h2>' + (keys.length ? table(keys.map(function (k) { return [k, total[k]]; }), 'Buy') : '') + (things.length ? '<div class="stuff"><h3>Materials</h3><dl>' + things.map(function (t) { return '<div><dt>' + t[0] + '</dt><dd>' + t[1] + '</dd></div>'; }).join('') + '</dl></div>' : '') + '</section>';
     var tox = PLC.toxic(keys.map(PL.get));
-    h += '<section><h2>Before you plant</h2><ul>' + (tox ? '<li><strong>' + tox + '</strong> Read their pages before you plant near kids or animals.</li>' : '') + '<li>Call 811 at least two business days before you dig. Some states ask for more. It\'s free. They mark the utility companies\' lines, but usually not private ones like sprinklers or septic.</li><li>Set the pots out on the ground first and look at them from the house and the street.</li><li>Small plants will look far apart. They need that room once they\'re grown.</li></ul></section>';
+    h += '<section><h2>Before you plant</h2><ul>' + (tox ? '<li><strong>' + tox + '</strong> Read their pages before you plant near kids or animals.</li>' : '') + '' + (only ? '<li>Set the pots where they\'ll live before you fill them. They\'re hard to move once they\'re full.</li>' : '<li>Call 811 at least two business days before you dig. Some states ask for more. It\'s free. They mark the utility companies\' lines, but usually not private ones like sprinklers or septic.</li><li>Set the pots out on the ground first and look at them from the house and the street.</li><li>Small plants will look far apart. They need that room once they\'re grown.</li>') + '</ul></section>';
+    if (pots.length) h += '<section><h2>Looking after pots</h2><ul>' + g.PotCare.map(function (r) { return '<li>' + r[0] + '</li>'; }).join('') + '</ul></section>';
     beds.forEach(function (b, i) {
       var L = full[i], c = {}; L.forEach(function (q) { c[q.k] = (c[q.k] || 0) + 1; });
-      var cover = a.covers.find(function (q) { return q[0] === (b.cover || 'mulch'); })[1], what = r1(Y.area(b.pts)) + ' square feet' + (b.kind === 'raised' ? ', raised ' + b.high + ' in' : b.kind === 'pot' ? ', a pot ' + b.high + ' in tall' : '') + '. ' + (made[i] && made[i].how === 'cardboard' ? 'Wood chips on top. See the steps below.' : b.cover === 'bare' ? 'Bare soil on top.' : b.mulch ? b.mulch + ' in of ' + cover.toLowerCase() + ' on top.' : '');
-      h += '<section class="bedpage"><h2>' + letter(i) + '. ' + esc(b.name) + '</h2><p>' + what + '</p>' + (L.length ? bedPic(b, L, num, a.turn, b.name) + table(Object.keys(c).sort(function (x, y) { return num[x] - num[y]; }).map(function (k) { return [k, c[k]]; }), 'How many') : '<p>No plants in this bed yet.</p>') + (!b.kind && a.ground ? groundTo(a.ground(b), a.soilLine) : '') + (made[i] ? howTo(b, made[i]) : '') + '</section>';
+      var cover = a.covers.find(function (q) { return q[0] === (b.cover || 'mulch'); })[1], what = b.kind === 'pot' ? g.YardPots.inches(b.pts) + ' inches wide and ' + b.high + ' inches tall.' : r1(Y.area(b.pts)) + ' square feet' + (b.kind === 'raised' ? ', raised ' + b.high + ' in' : '') + '. ' + (made[i] && made[i].how === 'cardboard' ? 'Wood chips on top. See the steps below.' : b.cover === 'bare' ? 'Bare soil on top.' : b.mulch ? b.mulch + ' in of ' + cover.toLowerCase() + ' on top.' : '');
+      h += '<section class="bedpage"><h2>' + letter(i) + '. ' + esc(b.name) + '</h2><p>' + what + '</p>' + (L.length ? bedPic(b, L, num, a.turn, b.name) + table(Object.keys(c).sort(function (x, y) { return num[x] - num[y]; }).map(function (k) { return [k, c[k]]; }), 'How many') : '<p>No plants in this ' + (b.kind === 'pot' ? 'pot' : 'bed') + ' yet.</p>') + (!b.kind && a.ground ? groundTo(a.ground(b), a.soilLine) : '') + (made[i] ? howTo(b, made[i]) : '') + '</section>';
     });
     runs.forEach(function (o) { // fences with vines come after the beds
       var c = {}, L = o.pts.reduce(function (n, p, i) { return i ? n + Y.dist(o.pts[i - 1], p) : 0; }, 0); o.own.forEach(function (q) { c[q.k] = (c[q.k] || 0) + 1; });
@@ -3759,8 +3947,8 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   // ---------- history and saving ----------
   function mark() { past.push(JSON.stringify(doc.objs)); if (past.length > 100) past.shift(); future = []; }
   function step(from, to) { if (!from.length) return; to.push(JSON.stringify(doc.objs)); doc.objs = JSON.parse(from.pop()); selV = selQ = null; if (!get(sel)) sel = null; changed(); }
-  var saveT, visiting = '', started = false, focusStep = false;
-  function changed() { freshen(); render(); panel(); guide(); if (!$('placeBox').innerHTML && doc.origin) placeCard(); viewSoon(); clearTimeout(saveT); saveT = setTimeout(store, 300); }
+  var coachT, saveT, visiting = '', started = false, focusStep = false;
+  function changed() { freshen(); render(); panel(); guide(); clearTimeout(coachT); coachT = setTimeout(function () { placeCoach(); tips(); }, 400); if (!$('placeBox').innerHTML && doc.origin) placeCard(); viewSoon(); clearTimeout(saveT); saveT = setTimeout(store, 300); }
   function store() {
     if (visiting) return; // a sample or a shared design never replaces your own map
     try { localStorage.setItem(KEY, JSON.stringify(doc)); if ($('saveMsg').dataset.full) { msg('saveMsg', ''); delete $('saveMsg').dataset.full; } }
@@ -3972,6 +4160,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
       f.appendChild(el('path', { d: 'M' + (W - 26) + ' 34l9 24l-9 -6l-9 6z', fill: C('ink'), stroke: C('halo'), 'stroke-width': 2, transform: 'rotate(' + (doc.turn || 0) + ' ' + (W - 26) + ' 46)' }));
       f.appendChild(el('text', { x: W - 26, y: 78, 'class': 'lab' }, 'N'));
     }
+    if (LSN && LSN.i >= 0 && !LSN.ok && (LES.LESSONS[LSN.k].steps[LSN.i] || {}).mark) { var mk = LES.LESSONS[LSN.k].steps[LSN.i].mark; f.appendChild(el('polygon', { points: [[mk[0], mk[1]], [mk[2], mk[1]], [mk[2], mk[3]], [mk[0], mk[3]]].map(function (p) { return sx(p).join(','); }).join(' '), fill: 'none', stroke: C('halo'), 'stroke-width': 7 })); f.appendChild(el('polygon', { points: [[mk[0], mk[1]], [mk[2], mk[1]], [mk[2], mk[3]], [mk[0], mk[3]]].map(function (p) { return sx(p).join(','); }).join(' '), fill: 'none', stroke: C('sel'), 'stroke-width': 3, 'stroke-dasharray': '10 7' })); }
     svg.replaceChildren(f); $('turn').value = doc.turn || 0;
     $('credit').textContent = !doc.bg ? '' : [doc.bg.own || doc.plain ? '' : 'Photo: ' + (doc.bg.from || 'USGS'), doc.bg.homes ? 'Buildings: ' + doc.bg.homes : ''].filter(Boolean).join('. ');
     $('credit').hidden = !$('credit').textContent; $('picTools').hidden = !(doc.bg && doc.bg.own); $('picHide').hidden = !doc.bg; $('picHide').textContent = doc.plain ? 'Show picture' : 'Hide picture'; $('scanHide').hidden = !scans().length; $('scanHide').textContent = doc.hideScans ? 'Show scans' : 'Hide scans';
@@ -4058,10 +4247,11 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   }
 
   // ---------- view mode: the same drawing as a small pixel-art model ----------
+  var TAP = matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click';
   var V = null, seen = 1, viewing = false, viewT = null, viewJob = 0, viewAsk = null, VTIP = matchMedia('(pointer: coarse)').matches ? 'Drag to turn your yard. Use two fingers to slide or zoom. Tap anything to change it.' : 'Drag to turn your yard, scroll to zoom. To slide it, drag with the right mouse button or hold Shift. Click anything to change it.';
   function south() { return !!place() && place().lat < 0; }
   function getViewer() { // the 3D code is big, so it only loads when someone opens View
-    return viewAsk = viewAsk || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'yard-view.js?v=c4048a5fe5'; s.onload = ok; s.onerror = function () { viewAsk = null; s.remove(); no(new Error('load')); }; document.head.appendChild(s); });
+    return viewAsk = viewAsk || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'yard-view.js?v=8438caf390'; s.onload = ok; s.onerror = function () { viewAsk = null; s.remove(); no(new Error('load')); }; document.head.appendChild(s); });
   }
   async function buildView(first) {
     var job = ++viewJob, at = place() || { lat: 40, lon: -90 }, objs = JSON.parse(JSON.stringify(doc.objs, function (k, v) { return k === 'pic' ? undefined : v; })), eyes = doc.noScans ? [] : await readScans(objs, at);
@@ -4077,7 +4267,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     $('vClock').textContent = V.clock().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); $('vHour').setAttribute('aria-valuetext', $('vClock').textContent);
   }
   function setMode(on) {
-    viewing = on; viewJob++; if (on) { did('view'); guide(); } document.querySelector('.app').classList.toggle('viewing', on); $('toPlan').setAttribute('aria-pressed', !on); $('toView').setAttribute('aria-pressed', on);
+    viewing = on; viewJob++; if (on) hideCoach(); if (on) { did('view'); guide(); } document.querySelector('.app').classList.toggle('viewing', on); $('toPlan').setAttribute('aria-pressed', !on); $('toView').setAttribute('aria-pressed', on);
     $('view').hidden = $('viewBar').hidden = !on; $('tools').hidden = $('tools2').hidden = on; svg.style.visibility = on ? 'hidden' : '';
     render(); panel(); tip();
   }
@@ -4088,6 +4278,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     try {
       await getViewer(); setMode(true); await new Promise(function (ok) { setTimeout(ok, 30); });
       if (!V) { V = window.YardView.create($('view'), { lost: function () { V = null; setMode(false); $('tip').textContent = 'The view stopped working. Reload the page to open it again. Your drawing is saved.'; } }); wireView(); window.__yardView = V; V.tilt(+$('vTilt').value); }
+      if (LSN && LSN.k === 'june') V.state.yaw = V.state.want = 215; // turned so her corner is up front
       await buildView(true); if (innerWidth <= 800) document.querySelector('.stage').scrollIntoView(); // the map sits below the side panel on a phone
       $('tip').textContent = VTIP + (place() ? '' : ' Add your yard\'s location so the shadows match where you live.');
     } catch (e) {
@@ -4118,7 +4309,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
       e.preventDefault();
     });
     $('vLeft').onclick = function () { V.turn(-90); }; $('vRight').onclick = function () { V.turn(90); };
-    $('vTilt').oninput = function () { V.tilt(+this.value); }; $('vWhen').onchange = $('vHour').oninput = setTime; $('vAge').onchange = function () { V.age(+this.value); };
+    $('vTilt').oninput = function () { V.tilt(+this.value); }; $('vHour').oninput = setTime; $('vWhen').onchange = function () { setTime(); if (LSN) { LSN.season = true; tickSoon(); } }; $('vAge').onchange = function () { V.age(+this.value); };
     new ResizeObserver(function () { if (viewing && V) V.ask(); }).observe(c);
   }
   var icons = {}, plantShow = 'all', INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
@@ -4129,7 +4320,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function icon(k) { return icons[k] = icons[k] || PL.draw(k, PL.best(k), 1).toDataURL(); }
   // Growing-season sun for a bed: the sun layer if it's worked out, or else a scan in or near the bed.
   // What someone sees for themselves beats the estimate.
-  var LIGHT = { full: 7.5, partsun: 5.2, part: 3.7, shade: 2 }, LIT = { full: 'full sun', partsun: 'part sun', part: 'part shade', shade: 'full shade' }, LIGHTS = [['', 'Use our estimate'], ['full', 'Full sun (6 hours or more)'], ['partsun', 'Part sun (4.5 to 6 hours)'], ['part', 'Part shade (3 to 4.5 hours)'], ['shade', 'Full shade (under 3 hours)']];
+  var LIGHT = { full: 7.5, partsun: 5.2, part: 3.7, shade: 2 }, LIT = { full: 'full sun', partsun: 'part sun', part: 'part shade', shade: 'full shade' }, LIGHTS = [['', 'Use our estimate'], ['full', 'Full sun (6 hours or more)'], ['partsun', 'Part sun (4.5 to under 6 hours)'], ['part', 'Part shade (3 to under 4.5 hours)'], ['shade', 'Full shade (under 3 hours)']];
   function bedHours(o) {
     if (LIGHT[o.light]) return LIGHT[o.light];
     if (sun && sunKey === shapeKey()) { var G = sun.reg, t = 0, n = 0, M = SM.growing(place() && place().lat < 0); for (var y = 0; y < G.ny; y++) for (var x = 0; x < G.nx; x++) { var i = y * G.nx + x; if (sun.H[i * 12] >= 0 && Y.inside([G.x + (x + 0.5) * G.cell, G.y + (y + 0.5) * G.cell], o.pts)) { M.forEach(function (m) { t += sun.H[i * 12 + m - 1] / M.length; }); n++; } } if (n) return t / n; }
@@ -4142,16 +4333,32 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     return L.length > 3 ? { L: L, at: at } : null;
   }
   function northTexas() { var a = place(); return !region() && !!a && a.lat > 31.3 && a.lat < 34 && a.lon > -98.8 && a.lon < -95.3; } // worked out here, so nothing is sent anywhere
-  function wants(o) { var m = o.mix || {}, Q = sunSpots(o); return { spots: Q && Q.L, sunAt: Q && Q.at, texas: northTexas(), pts: o.pts, list: PL.LIST, sun: bedHours(o), place: doc.place || null, inGround: !o.kind, ground: o.kind ? null : groundNow(o), rock: rockHere(), tallest: m.tallest || 0, fill: m.fill || '', natives: !!m.natives && !!region(), safe: !!m.safe, skip: doc.skip || [], roll: m.roll || 0, backs: doc.objs.filter(function (q) { return q.type === 'house' || q.type === 'fence'; }).map(function (q) { return q.type === 'house' || q.loop ? q.pts.concat([q.pts[0]]) : q.pts; }) }; }
+  function wants(o) { var m = o.mix || {}, Q = sunSpots(o); return { spots: Q && Q.L, sunAt: Q && Q.at, texas: northTexas(), pts: o.pts, list: PL.LIST, sun: bedHours(o), place: doc.place || null, inGround: !o.kind, ground: o.kind ? null : groundNow(o), rock: rockHere(), tallest: m.tallest || 0, fill: m.fill || '', natives: !!m.natives && !!region(), safe: !!m.safe, skip: doc.skip || [], roll: m.roll || 0, pot: o.kind === 'pot' ? POT.inches(o.pts) : 0, backs: doc.objs.filter(function (q) { return q.type === 'house' || q.type === 'fence'; }).map(function (q) { return q.type === 'house' || q.loop ? q.pts.concat([q.pts[0]]) : q.pts; }) }; }
   async function mixUp(o, same) { // same: redo this mix with a new choice, instead of rolling another
-    if (Y.crosses(o.pts) || Y.area(o.pts) < 0.8) { msg('mixMsg', Y.crosses(o.pts) ? 'This bed\'s outline crosses itself. Drag a corner to untangle it, then try again.' : 'This bed is too small to plant. Drag a corner to make it bigger.', 'warn'); return; }
+    if (Y.crosses(o.pts) || Y.area(o.pts) < (o.kind === 'pot' ? 0.34 : 0.8)) { msg('mixMsg', Y.crosses(o.pts) ? 'This bed\'s outline crosses itself. Drag a corner to untangle it, then try again.' : o.kind === 'pot' ? 'This pot is too small to plant. Make it at least 8 inches wide.' : 'This bed is too small to plant. Drag a corner to make it bigger.', 'warn'); return; }
     var again = !same && !!(o.mix && o.mix.roll != null && o.own), id = o.id; took = null;
     if (place() && !(sun && sunKey === shapeKey())) { $('mixMsg').textContent = 'Working out the sun first...'; sunKey = shapeKey(); await workOut(); o = get(id); if (!o || sel !== id) return; }
     var m = Object.assign({ tallest: 0, natives: false, roll: 0 }, o.mix); if (again) m.roll++;
-    mark(); o.mix = m; var w = wants(o), a = SG.suggest(w); if (!Y.crosses(o.pts)) listOpen = false;
-    if (!a.own.length) { past.pop(); o.mix = Object.assign({}, m, { made: false }); panel(); msg('mixMsg', 'Nothing on our list fits this bed yet' + ((doc.skip || []).length ? '. Under More choices, change a choice or let us suggest a plant again.' : m.natives || m.tallest || m.safe ? '. Try loosening one of the choices below.' : (w.sun != null && w.sun < 2 ? ', since it gets very little sun' : '') + '. Check your soil setting, or pick plants yourself from the list.'), 'warn'); $('f-mix').focus(); return; }
+    mark(); o.mix = m; var w = wants(o), a = o.kind === 'pot' ? potFill(o, w) : SG.suggest(w); if (!Y.crosses(o.pts)) listOpen = false;
+    if (!a.own.length) { past.pop(); o.mix = Object.assign({}, m, { made: false }); panel(); msg('mixMsg', 'Nothing on our list fits this ' + (o.kind === 'pot' ? 'pot' : 'bed') + ' yet' + ((doc.skip || []).length ? '. Under More choices, change a choice or let us suggest a plant again.' : m.natives || m.tallest || m.safe ? '. Try loosening one of the choices below.' : (w.sun != null && w.sun < 2 ? ', since it gets very little sun' : '') + (o.kind === 'pot' ? '. Try a bigger pot, or pick plants yourself from the list.' : '. Check your soil setting, or pick plants yourself from the list.')), 'warn'); $('f-mix').focus(); return; }
     o.own = a.own; o.plants = keysOf(a.own); m.made = true; m.gr = GR.sig(o.kind ? null : groundNow(o)); m.back = a.back; m.sun = w.sun; m.lo = m.hi = null; if (w.spots) { var U = w.spots.slice().sort(function (a, b) { return a - b; }); m.lo = U[Math.floor(U.length * 0.1)]; m.hi = U[Math.floor(U.length * 0.9)]; } selQ = null; changed(); if ($('f-mix')) $('f-mix').focus();
     $('tip').textContent = (again ? 'Here\'s another mix. ' : '') + o.name + ' now has ' + a.own.length + (a.own.length === 1 ? ' plant. ' : ' plants. ') + 'Drag any of them to move it. Undo takes it back.';
+  }
+  // ---------- pots on a balcony or patio ----------
+  var POT = window.YardPots, potsOpen = false;
+  function potFill(o, w) { // what the other pots hold counts, so each one gets something different
+    var used = {}, at = 0; doc.objs.filter(function (q) { return q.kind === 'pot'; }).forEach(function (q, i) { if (q === o) at = i; else (q.plants || []).forEach(function (k) { used[k] = (used[k] || 0) + 1; }); });
+    return POT.fill(Object.assign({}, w, { used: used, seat: at }));
+  }
+  function askPots() { if (viewing) setMode(false); potsOpen = true; $('ask').hidden = $('where').hidden = true; $('pots').hidden = false; $('hello').setAttribute('aria-labelledby', 'h-pots'); guide(); $('hello').scrollTop = 0; document.querySelector('.stage').scrollIntoView({ block: 'nearest' }); $('h-pots').focus(); }
+  function setPots() {
+    if (!LIGHT[$('potsSun').value]) { msg('potsMsg', 'Choose how much sun the spot gets, so we can pick plants that suit it.', 'error'); $('potsSun').focus(); return; }
+    var fresh = !doc.objs.length, L = POT.setUp(+$('potsN').value, $('potsSize').value, $('potsSun').value, $('potsWhere').value), to = [0, 0]; mark();
+    if (!fresh) { var f = L.shift().pts, b = openSpot(f[1][0] - f[0][0], f[2][1] - f[1][1]); to = Y.mid(b); } // a mapped yard already has ground to stand them on
+    var made = L.map(function (o) { o.id = nextId++; o.pts = o.pts.map(function (p) { return [p[0] + to[0], p[1] + to[1]]; }); if (o.kind === 'pot') { var n = 1; while (doc.objs.some(function (q) { return q.name === 'Pot ' + n; })) n++; o.name = 'Pot ' + n; } doc.objs.push(o); return o; }).filter(function (o) { return o.kind === 'pot'; });
+    made.forEach(function (o) { var a = potFill(o, wants(o)); if (!a.own.length) return; o.own = a.own; o.plants = keysOf(a.own); o.mix = { roll: 0, tallest: 0, natives: false, safe: false, fill: '', made: true, sun: bedHours(o), lo: null, hi: null, back: false, gr: '//' }; });
+    if (fresh) doc.blank = true; doc.goal = 'pots'; doc.noGuide = false; potsOpen = false; started = true; msg('potsMsg', ''); $('pots').hidden = true; sel = null; changed(); fit();
+    var some = made.some(function (o) { return o.own; }); openView().then(function () { if (viewing) V.fit(); $('tip').textContent = some ? 'Here are your pots. ' + TAP + ' one to see what\'s in it, or to try something else.' : 'Your pots are here, but nothing on our list fits them yet. ' + TAP + ' one to pick plants yourself.'; });
   }
   function monthRow(o) {
     var K = (o.plants || []).map(PL.get), B = SG.bloomMonths(K), gap = [], first = B.findIndex(function (b) { return b.length; }); if (first < 0) return '';
@@ -4160,6 +4367,14 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   }
   var LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function needsDrain(p) { return /drain|soggy/i.test(p.soil) || /[Ww]et clay|soggy/.test(p.notes.join(' ')); }
+  function whyPot(o) {
+    var K = (o.plants || []).map(PL.get), L = ['We picked ' + (K.length === 1 ? 'a plant that suits ' : 'plants that suit ') + LIT[o.light || 'full'] + (o.light ? '' : ', which is our guess until you set the light') + ', in a pot this wide. How wide a pot each plant needs is mostly our estimate.'], guess = K.filter(function (p) { return p.pot && p.pot.fit === 'maybe'; });
+    if (K.length > 1) L.push('The tall one goes at the back, with shorter ones in front.');
+    if (guess.length) L.push('No guide we found names ' + guess.map(function (p) { return esc(PL.plain(p.name)); }).join(' or ') + ' for pots. We think ' + (guess.length === 1 ? 'it\'s' : 'they\'re') + ' worth a try, but that\'s our guess.');
+    return '<ul class="why">' + L.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+  }
+  var potCareOpen = false;
+  function potCare() { return '<details id="potCare"' + (potCareOpen ? ' open' : '') + '><summary>Looking after pots</summary><ul>' + window.PotCare.map(function (r) { return '<li>' + r[0] + '</li>'; }).join('') + '</ul><p class="small">From ' + window.PotCare.map(function (r) { return r[1]; }).filter(function (s, i, A) { return A.findIndex(function (q) { return q[1] === s[1]; }) === i; }).map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a>'; }).join('; ') + '.</p></details>'; }
   function whyMix(o) { // true when suggested; any edit by hand clears m.made, so these never go stale
     var m = o.mix, K = (o.plants || []).map(PL.get), L = [], nat = K.filter(function (p) { return PLC.native(p, doc.place).is === 'yes'; }).length;
     L.push(m.sun == null ? 'We don\'t know this bed\'s sun yet, so we didn\'t check for it. Add your address or a sun scan, then try again.' : !some(['house', 'tree']) && Y.bedSun(o.pts, scans()).kind === 'none' ? 'We assumed full sun, since no house or trees are drawn yet.' : o.light ? 'These plants suit ' + LIT[o.light] + ', which is what you chose.' : m.lo != null && Math.round(m.hi) - Math.round(m.lo) >= 2 ? 'We estimate ' + Math.round(m.lo) + ' to ' + Math.round(m.hi) + ' hours of sun a day here, depending on the spot. Each plant is where we think it\'ll do best.' : 'We estimate about ' + Math.round(m.sun) + ' hours of sun a day here, and these plants suit that.');
@@ -4185,15 +4400,15 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     }
     var mine = have.map(PL.get), wet = mine.filter(needsDrain), clay = PLC.soilHere(doc.place) === 'clay' && !o.kind && !(o.ground && o.ground.wet);
     return line + '<h3 id="h-plants">Plants</h3><div class="mix"><button id="f-mix" class="btn primary" type="button"' + lock + '>' + (m.roll != null && hand ? 'Try another mix' : 'Suggest a planting') + '</button><div id="mixMsg" class="msg" role="status" aria-live="polite"></div>' +
-      '<label for="f-fill">How many plants?</label><select id="f-fill"' + lock + '>' + options([['', 'Fill the bed'], ['open', 'Fewer, with wider gaps'], ['start', 'Just a few to start']], m.fill || '') + '</select>' +
-      '<details id="mixMore"' + (m.tallest || m.natives || m.safe || skip.length ? ' open' : '') + '><summary>More choices</summary><label for="f-tallest">Keep it</label><select id="f-tallest"' + lock + '>' + options([['0', 'Any height'], ['2', 'Under 2 ft'], ['3', 'Under 3 ft'], ['4', 'Under 4 ft']], String(m.tallest || 0)) + '</select><label class="check"><input id="f-natives" type="checkbox"' + (m.natives && region() ? ' checked' : '') + (region() ? lock : ' disabled') + '> ' + (region() && region().state !== 'TX' ? 'Only plants that grow wild in ' + (PLC.STATES[region().state] || 'your state') : 'Only plants native here') + '</label>' + (!region() ? '<p class="hint">' + (doc.origin ? 'Look up your soil and native region on the left to use this.' : 'Add your address to use this.') + '</p>' : region().state !== 'TX' ? '<p class="hint">From USDA records, which can include garden escapes.</p>' : '') + '<label class="check"><input id="f-safe" type="checkbox"' + (m.safe ? ' checked' : '') + lock + '> Skip plants known to be toxic</label>' + (skip.length ? '<div class="skips"><h4 id="h-skips">Plants we won\'t suggest in any bed</h4><ul aria-labelledby="h-skips">' + skip.map(function (k) { var p = PL.get(k); return '<li>' + esc(p.name) + ' <button type="button" class="link" data-again="' + k + '" aria-label="Suggest it again: ' + esc(PL.plain(p.name)) + '"' + lock + '>Suggest it again</button></li>'; }).join('') + '</ul></div>' : '') + '</details>' + (have.length ? '<p class="hint">A new suggestion replaces the plants in this bed. Undo brings them back.</p>' : '') + '</div>' +
-      (have.length ? '<div class="yours"><h4>In this bed: ' + L.length + (L.length === 1 ? ' plant' : ' plants') + '</h4><div class="row"><button id="f-list" class="btn primary" type="button">Get the shopping list</button></div><ul class="plants">' + mine.map(row).join('') + '</ul>' +
+      (o.kind === 'pot' ? '' : '<label for="f-fill">How many plants?</label><select id="f-fill"' + lock + '>' + options([['', 'Fill the bed'], ['open', 'Fewer, with wider gaps'], ['start', 'Just a few to start']], m.fill || '') + '</select>') +
+      '<details id="mixMore"' + (m.tallest || m.natives || m.safe || skip.length ? ' open' : '') + '><summary>More choices</summary><label for="f-tallest">Keep it</label><select id="f-tallest"' + lock + '>' + options([['0', 'Any height'], ['2', 'Under 2 ft'], ['3', 'Under 3 ft'], ['4', 'Under 4 ft']], String(m.tallest || 0)) + '</select><label class="check"><input id="f-natives" type="checkbox"' + (m.natives && region() ? ' checked' : '') + (region() ? lock : ' disabled') + '> ' + (region() && region().state !== 'TX' ? 'Only plants that grow wild in ' + (PLC.STATES[region().state] || 'your state') : 'Only plants native here') + '</label>' + (!region() ? '<p class="hint">' + (doc.origin ? 'Look up your soil and native region on the left to use this.' : 'Add your address to use this.') + '</p>' : region().state !== 'TX' ? '<p class="hint">From USDA records, which can include garden escapes.</p>' : '') + '<label class="check"><input id="f-safe" type="checkbox"' + (m.safe ? ' checked' : '') + lock + '> Skip plants known to be toxic</label>' + (skip.length ? '<div class="skips"><h4 id="h-skips">Plants we won\'t suggest in any bed</h4><ul aria-labelledby="h-skips">' + skip.map(function (k) { var p = PL.get(k); return '<li>' + esc(p.name) + ' <button type="button" class="link" data-again="' + k + '" aria-label="Suggest it again: ' + esc(PL.plain(p.name)) + '"' + lock + '>Suggest it again</button></li>'; }).join('') + '</ul></div>' : '') + '</details>' + (have.length ? '<p class="hint">A new suggestion replaces the plants in this ' + (o.kind === 'pot' ? 'pot' : 'bed') + '. Undo brings them back.</p>' : '') + '</div>' +
+      (have.length ? '<div class="yours"><h4>In this ' + (o.kind === 'pot' ? 'pot' : 'bed') + ': ' + L.length + (L.length === 1 ? ' plant' : ' plants') + '</h4><div class="row"><button id="f-list" class="btn primary" type="button">Get the shopping list</button></div><ul class="plants">' + mine.map(row).join('') + '</ul>' +
         (PLC.toxic(mine) ? '<div class="msg warn">' + PLC.toxic(mine) + ' Read their pages before you plant near kids or animals.</div>' : '') +
         swaps(o, mine, bad) +
         (odd.length ? '<div class="msg warn">' + troubles(odd, bad) + '</div>' : '') +
         (o.locked ? '' : '<div class="row">' + (hand ? '<button id="f-auto" class="btn" type="button">Space them out for me</button>' : '<button id="f-hand" class="btn" type="button">Move plants myself</button>') + '</div>') +
         '<p class="hint">' + (hand && !o.locked && !viewing ? 'Drag a plant to move it. To remove one, click it, then press Remove. Untick a plant to take out all of that kind.' : viewing ? '' : 'Switch to View to see them.') + '</p>' +
-        (m.made && hand ? whyMix(o) : '') + (clay && wet.length ? '<p class="small">Clay can stay wet, and these need good drainage: ' + wet.map(function (p) { return esc(PL.plain(p.name)); }).join(', ') + '. A slope or a slightly raised bed helps.</p>' : '') + monthRow(o) + '</div>' : '') +
+        (m.made && hand ? (o.kind === 'pot' ? whyPot(o) : whyMix(o)) : '') + (o.kind === 'pot' ? potCare() : '') + (clay && wet.length ? '<p class="small">Clay can stay wet, and these need good drainage: ' + wet.map(function (p) { return esc(PL.plain(p.name)); }).join(', ') + '. A slope or a slightly raised bed helps.</p>' : '') + monthRow(o) + '</div>' : '') +
       '<details id="allPlants"' + (listOpen == null ? (have.length ? '' : ' open') : listOpen ? ' open' : '') + '><summary>' + (have.length ? 'Add other plants' : 'Or pick your own') + '</summary><label for="plantShow">Show</label><select id="plantShow">' + Object.keys(SHOW).map(function (k) { return '<option value="' + k + '"' + (k === plantShow ? ' selected' : '') + '>' + (SHOW[k][0] || (!region() ? 'Native to North Texas' : region().state === 'TX' ? 'Native here' : 'Grows wild in ' + (PLC.STATES[region().state] || 'your state'))) + '</option>'; }).join('') + '</select><ul class="plants" aria-labelledby="h-plants">' + rest.map(row).join('') + '</ul></details>';
   }
   // ---------- wet spots, slopes and rock ----------
@@ -4326,7 +4541,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   var bedOpen = false; try { bedOpen = localStorage.getItem('yardBedOpen') === '1'; } catch (e) { /* closed is fine */ }
   function bedLine(o) { // the two things that matter most about a bed
     var h = bedHours(o), known = h != null && some(['house', 'tree']), under = doc.objs.some(function (t) { return t.type === 'tree' && !t.planned && o.pts.concat([Y.mid(o.pts)]).some(function (p) { return Y.dist([t.x, t.y], p) < t.r; }); });
-    return '<p class="small">' + r1(Y.area(o.pts)) + ' sq ft. ' + (o.light ? 'You chose ' + LIT[o.light] + '.' : h == null ? (place() ? 'Working out the sun...' : 'Add your address to see how much sun it gets.') : some(['house', 'tree']) ? 'About ' + r1(h) + ' hours of sun a day, ' + Y.category(h).toLowerCase() + '.' + (Y.bedSun(o.pts, scans()).kind === 'none' ? ' That\'s from what you\'ve drawn, so add any other trees or fences nearby.' : '') : 'Draw your house and trees to see how much sun it gets.') + '</p>' + (known || o.light ? '<label for="f-light">How much sun does this bed get?</label><select id="f-light"' + (o.locked ? ' disabled' : '') + '>' + options(LIGHTS, o.light || '') + '</select>' + (under && !o.light ? '<p class="hint">Under a tree, our estimate can run high. If grass won\'t grow here, full shade may be closer.</p>' : '') : '');
+    return '<p class="small">' + (o.kind === 'pot' ? POT.inches(o.pts) + ' inches wide' : r1(Y.area(o.pts)) + ' sq ft') + '. ' + (o.light ? 'You chose ' + LIT[o.light] + '.' : h == null ? (place() ? 'Working out the sun...' : 'Add your address to see how much sun it gets.') : some(['house', 'tree']) ? 'About ' + r1(h) + ' hours of sun a day, ' + Y.category(h).toLowerCase() + '.' + (Y.bedSun(o.pts, scans()).kind === 'none' ? ' That\'s from what you\'ve drawn, so add any other trees or fences nearby.' : '') : 'Draw your house and trees to see how much sun it gets.') + '</p>' + (known || o.light ? '<label for="f-light">How much sun does this ' + (o.kind === 'pot' ? 'pot' : 'bed') + ' get?</label><select id="f-light"' + (o.locked ? ' disabled' : '') + '>' + options(LIGHTS, o.light || '') + '</select>' + (under && !o.light ? '<p class="hint">Under a tree, our estimate can run high. If grass won\'t grow here, full shade may be closer.</p>' : '') : '');
   }
   function bedFacts(o) {
     var a = Y.area(o.pts), s = sunText(o), e = bedEstimate(o), when = $('sunWhen').selectedOptions[0].textContent.toLowerCase();
@@ -4357,7 +4572,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     var by = Math.max(0, Math.min(hi - room, lo - 20)); if (by < 1) by = Math.max(0, (lo + hi) / 2 - room / 2); view.x += by / view.s; render();
   }
   function panel() {
-    quick(); uncover();
+    quick(); uncover(); tickSoon();
     var inList = $('list').contains(document.activeElement) ? document.activeElement.dataset : null;
     var o = get(sel), d = $('detail'), had = d.contains(document.activeElement) ? document.activeElement.id : null;
     d.hidden = !o; $('noSel').hidden = !!o; $('inspect').classList.toggle('none', !o && !doc.sunOn);
@@ -4388,7 +4603,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     if (!doc.objs.length) L.innerHTML = '<p class="small">Nothing yet. Load your photo, then pick Bed above the map.</p>';
     else L.innerHTML = '<ul class="list">' + ['bed', 'scan', 'tree', 'fence', 'line', 'patio', 'house'].map(function (t) {
       return doc.objs.filter(function (q) { return q.type === t; }).map(function (q) {
-        var r = t === 'bed' ? r1(Y.area(q.pts)) + ' sq ft, ' + sunText(q).text : t === 'scan' ? (q.placed ? r1(q.sun) + ' h' : 'needs placing') : t === 'tree' ? r1(q.r * 2) + ' ft across' : OPEN[t] ? r1(long(q)) + ' ft long' : r1(Y.area(q.pts)) + ' sq ft';
+        var r = t === 'bed' ? (q.kind === 'pot' ? POT.inches(q.pts) + ' in' : r1(Y.area(q.pts)) + ' sq ft') + ', ' + sunText(q).text : t === 'scan' ? (q.placed ? r1(q.sun) + ' h' : 'needs placing') : t === 'tree' ? r1(q.r * 2) + ' ft across' : OPEN[t] ? r1(long(q)) + ' ft long' : r1(Y.area(q.pts)) + ' sq ft';
         return '<li><button type="button" data-pick="' + q.id + '"' + (q.id === sel ? ' aria-current="true"' : '') + '><span>' + esc(q.name) + '</span><span>' + esc(r) + '</span></button><button type="button" class="key" data-lock="' + q.id + '" aria-pressed="' + !!q.locked + '" aria-label="Lock ' + esc(q.name) + '" title="' + (q.locked ? 'Unlock' : 'Lock in place') + '">' + (q.locked ? KEY_ON : KEY_OFF) + '</button></li>';
       }).join('');
     }).join('') + '</ul>';
@@ -4455,7 +4670,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function d_plants(o) {
     wireVines(o);
     if (o.type !== 'bed') return; wirePrep(o); wireGround(o); $('bedMore').addEventListener('toggle', function () { bedOpen = this.open; try { localStorage.setItem('yardBedOpen', bedOpen ? '1' : ''); } catch (e) { /* only a preference */ } }); var on = function (id, ev, fn) { if ($(id)) $(id).addEventListener(ev, fn); }, setMix = function (k, v) { mark(); o.mix = Object.assign({ roll: 0, tallest: 0, natives: false }, o.mix); o.mix[k] = v; changed(); };
-    $('allPlants').addEventListener('toggle', function () { listOpen = this.open; }); on('f-list', 'click', openPaper); on('f-fill', 'change', function () { var v = this.value; if (o.mix && o.mix.made && o.own) { o.mix.fill = v; mixUp(o, true); } else setMix('fill', v); });
+    $('allPlants').addEventListener('toggle', function () { listOpen = this.open; }); if ($('potCare')) $('potCare').addEventListener('toggle', function () { potCareOpen = this.open; }); on('f-list', 'click', openPaper); on('f-fill', 'change', function () { var v = this.value; if (o.mix && o.mix.made && o.own) { o.mix.fill = v; mixUp(o, true); } else setMix('fill', v); });
     if ($('f-look')) $('f-look').onclick = async function () { this.disabled = true; this.textContent = 'Looking them up...'; var id = o.id; await learn({ lat: doc.origin.lat, lon: doc.origin.lon }); var b = get(id); if (b && sel === id && region()) mixUp(b, true); };
     on('f-light', 'change', function () { mark(); if (this.value) o.light = this.value; else delete o.light; changed(); $('tip').textContent = 'Got it. ' + (o.mix && o.mix.made ? 'Press Try another mix to get plants for ' : 'Suggested plants will suit ') + (o.light ? LIT[o.light] : 'our estimate') + '.'; });
     on('f-mix', 'click', function () { mixUp(o); }); on('f-tallest', 'change', function () { setMix('tallest', +this.value); }); on('f-natives', 'change', function () { setMix('natives', this.checked); }); on('f-safe', 'change', function () { setMix('safe', this.checked); });
@@ -4598,7 +4813,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     else { o.x = w.x + fx; o.y = w.y + fy; if (o.type === 'scan') o.placed = true; }
     render();
   });
-  function tip() { var o = get(sel), q = !viewing && o && o.own && selQ != null ? o.own[selQ] : null; if (q) { $('tip').textContent = PL.get(q.k).name + ' selected. Drag it to move it, or press Remove.'; return; } $('tip').textContent = viewing ? (o ? o.name + (o.type === 'bed' ? '. Pick its plants on the right.' : '. Edit it on the right.') : VTIP) : !o ? TIPS.select : o.locked ? TIPS.locked : o.pts ? TIPS.shape : o.type === 'tree' ? TIPS.size : TIPS.select; }
+  function tip() { var o = get(sel), q = !viewing && o && o.own && selQ != null ? o.own[selQ] : null; if (q) { $('tip').textContent = PL.get(q.k).name + ' selected. Drag it to move it, or press Remove.'; return; } $('tip').textContent = viewing ? (o ? o.name + (o.type === 'bed' ? '. Pick its plants on the right.' : '. Edit it on the right.') : VTIP) : !o ? TIPS.select : o.locked ? TIPS.locked : o.kind === 'pot' ? 'Drag the pot to move it. Its size and plants are in its details.' : o.pts ? TIPS.shape : o.type === 'tree' ? TIPS.size : TIPS.select; }
   function addCorner(o, i) { mark(); var a = o.pts[i], b = o.pts[(i + 1) % o.pts.length]; o.pts.splice(i + 1, 0, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]); selV = i + 1; return i + 1; }
   function touched(o) { if (o && o.mix) o.mix.made = false; }
   function strays(o) { if (!o.own) return 0; if (o.type === 'fence') { hug(o); return 0; } var n = o.own.length; o.own = o.own.filter(function (q) { return Y.inside([q.x, q.y], o.pts); }); o.plants = keysOf(o.own); return n - o.own.length; }
@@ -4771,6 +4986,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     bed: ['Plant a new bed', 'Turn lawn or bare ground into a bed, with dates and a shopping list.', ['find', 'house', 'shade', 'bed', 'prep', 'plants', 'view', 'list']],
     redo: ['Change a bed I have', 'Draw the bed and tick what\'s in it. We\'ll show Texas native plants that could replace them.', ['find', 'house', 'shade', 'old', 'swap', 'view', 'list']],
     tree: ['Plant a tree', 'See how big it gets and where its shade will fall.', ['find', 'house', 'shade', 'tree', 'kind', 'sun', 'view']],
+    pots: ['Plant in pots', 'For a balcony, porch or patio. There\'s no yard to draw.', ['pots', 'view', 'list']],
     draw: ['Just map my yard', 'See your sun and shade first. Add a bed later if you want one.', ['find', 'house', 'shade', 'sun', 'bed', 'plants', 'view', 'list']]
   }, newTree = false;
   // Things drawn before a goal was picked don't count toward it, so someone with a finished yard still gets walked through a new bed.
@@ -4787,7 +5003,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     ['Draw a bed', 'Drag from one corner to the opposite corner.', function () { return !!since('bed').length; }, function () { setTool('bed'); svg.focus(); }],
     ['Fill it with plants', 'Pick your own or get a suggestion.', function () { return since('bed').some(function (o) { return (o.plants || []).length; }); }, function () { var b = firstBed(); if (!b) { setTool('bed'); svg.focus(); return; } setTool('select'); sel = b.id; render(); panel(); tip(); if ($('h-plants')) $('h-plants').scrollIntoView({ block: 'start' }); if ($('f-mix')) $('f-mix').focus(); }],
     ['See how it will look', 'Press View, then change the season and time of day.', function () { return !!(doc.did && doc.did.view); }, function () { $('toView').click(); }],
-    ['Get your shopping list', 'Print it, or save it with your planting plan.', function () { return !!(doc.did && doc.did.list); }, function () { if (planted()) openPaper(); else $('tip').textContent = 'Fill a bed with plants first, then come back to this step.'; }]
+    ['Get the shopping list', 'Print it, or save it with your planting plan.', function () { return !!(doc.did && doc.did.list); }, function () { if (planted()) openPaper(); else $('tip').textContent = 'Fill a bed with plants first, then come back to this step.'; }]
   ];
   STEPS.push(
     ['Say what\'s there now', 'Choose the grass, weeds or bare dirt, and you\'ll get a plan with dates.', function () { return since('bed').some(function (o) { return o.prep || o.kind; }); }, function () { toBed('f-grass'); }],
@@ -4795,11 +5011,12 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     ['Tick what\'s growing in it', 'If a native could replace a plant, you\'ll see a Swap button.', function () { return !!(doc.did && doc.did.swap); }, function () { var many = doc.objs.filter(function (q) { return q.type === 'bed'; }).length > 1; plantShow = 'store'; listOpen = true; toBed('plantShow'); $('tip').textContent = (many ? 'Click the bed you want to change. Then tick' : 'Tick') + ' the plants you already have. If a native could do the same job here, you\'ll see a Swap button.'; }],
     ['Add the tree you want', 'Click where the trunk would go.', function () { return !!since('tree').length; }, function () { setTool('tree'); newTree = true; $('tip').textContent = 'Click where the new tree\'s trunk would go. Then pick its kind in the tree\'s details.'; svg.focus(); }],
     ['Pick the kind of tree', 'Then press Set to full-grown to see how big it gets.', function () { return since('tree').some(function (o) { return PL.treeKind(o); }); }, function () { var t = since('tree').pop(); if (!t) return; setTool('select'); sel = t.id; centerOn([t.x, t.y]); render(); panel(); $('f-kind').focus(); $('tip').textContent = 'Pick a kind in the tree\'s details. Set to full-grown shows the size it\'ll reach, so you can check the space and the shade.'; }]);
-  var STEP = { find: 0, house: 1, shade: 2, sun: 3, bed: 4, plants: 5, view: 6, list: 7, prep: 8, old: 9, swap: 10, tree: 11, kind: 12 };
+  STEPS.push(['Set out your pots', 'Answer four quick questions, and we\'ll suggest what to plant.', function () { return doc.objs.some(function (o) { return o.kind === 'pot' && (o.plants || []).length; }); }, function () { askPots(); }]);
+  var STEP = { pots: 13, find: 0, house: 1, shade: 2, sun: 3, bed: 4, plants: 5, view: 6, list: 7, prep: 8, old: 9, swap: 10, tree: 11, kind: 12 };
   function guide() {
     $('nextUp').hidden = true;
     var G = $('guide'), path = GOALS[goal()][2].filter(function (k) { return k !== 'find' || !doc.blank || doc.origin; }).map(function (k) { return STEP[k]; }), n = path.map(function (i) { return STEPS[i][2](); }), now = n.indexOf(false);
-    $('hello').hidden = !!(started || visiting || viewing || doc.bg || doc.origin || doc.objs.length || doc.noGuide || doc.blank);
+    $('hello').hidden = !potsOpen && !!(started || visiting || viewing || doc.bg || doc.origin || doc.objs.length || doc.noGuide || doc.blank);
     G.hidden = !$('hello').hidden || !!visiting; if (G.hidden) { G.innerHTML = ''; return; }
     if (doc.noGuide || now < 0) { // done or hidden: one line that starts something new
       var in1 = document.activeElement && document.activeElement.id === 'goalPick'; G.innerHTML = '<label id="h-guide" for="goalPick">' + (now < 0 && doc.goal && !doc.noGuide ? 'That\'s every step. What\'s next?' : 'Walk me through') + '</label><select id="goalPick"><option value="">Choose something to do</option>' + Object.keys(GOALS).map(function (k) { return '<option value="' + k + '">' + GOALS[k][0] + '</option>'; }).join('') + '</select>'; if (in1) $('goalPick').focus(); return;
@@ -4814,17 +5031,21 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   // ---------- the printable plan ----------
   var sheetText = '', paperFrom = null;
   function openPaper() {
-    paperFrom = document.activeElement;
+    paperFrom = document.activeElement; hideCoach();
     var a = PAPER.build({ prep: prepPlan, ground: groundPlan, soilLine: soilLine, soilAmount: soilAmount, objs: doc.objs, place: doc.place || null, turn: doc.turn || 0, covers: COVERS, today: new Date().toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' }) });
     if (!visiting) { did('list'); clearTimeout(saveT); saveT = setTimeout(store, 300); guide(); }
     sheetText = a.text; $('sheet').innerHTML = a.html; $('paperCopy').hidden = !a.plants; $('paperMsg').textContent = ''; $('paper').hidden = false; document.querySelector('.app').inert = true; document.body.classList.add('reading'); $('paper').scrollTop = 0; $('paperPrint').focus();
   }
-  function closePaper() { $('paper').hidden = true; if (paperFrom && document.contains(paperFrom)) setTimeout(function () { paperFrom.focus({ preventScroll: true }); }); document.querySelector('.app').inert = false; document.body.classList.remove('reading'); }
+  function closePaper() { $('paper').hidden = true; if (LSN) { LSN.read = true; tickSoon(); } setTimeout(function () { $('coach').hidden = true; coach('save', $('save'), 'Your map is saved in this browser only. Save a file to keep a copy or move it to another device.'); }); if (paperFrom && document.contains(paperFrom)) setTimeout(function () { paperFrom.focus({ preventScroll: true }); }); document.querySelector('.app').inert = false; document.body.classList.remove('reading'); }
 
   // ---------- looking at a sample or someone's shared design ----------
+  function visitBar() {
+    var what = visiting;
+    $('visit').hidden = false; $('visit').innerHTML = (what === 'sample' ? 'This is a made-up yard. Try anything, since nothing here is saved.' : 'You\'re looking at a design someone shared. Nothing you do here is saved or changes your own map.') + ' <button type="button" class="link" id="goHome">' + (hasMine() ? 'Back to my map' : 'Start my own') + '</button>'; $('goHome').onclick = home;
+  }
   function visit(d, what) {
     clearTimeout(saveT); store(); visiting = what; ['airMsg', 'scanMsg', 'saveMsg'].forEach(function (i) { msg(i, ''); }); past = []; future = []; sel = null; doc = d; setTool('select'); showLoc(); changed(); fit(); document.querySelector('.side').scrollTop = 0;
-    $('visit').hidden = false; $('visit').innerHTML = (what === 'sample' ? 'This is a made-up yard. Try anything, since nothing here is saved.' : 'You\'re looking at a design someone shared. Nothing you do here is saved or changes your own map.') + ' <button type="button" class="link" id="goHome">' + (hasMine() ? 'Back to my map' : 'Start my own') + '</button>'; $('goHome').onclick = home;
+    visitBar();
     ['save', 'share', 'fresh', 'open', 'air'].forEach(function (i) { $(i).disabled = i !== 'save' && i !== 'share'; });
   }
   function mine() { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } }
@@ -4997,14 +5218,90 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   document.querySelectorAll('[data-tell]').forEach(function (b) { b.onclick = function () { $('tell').showModal(); }; }); $('tellClose').onclick = function () { $('tell').close(); }; $('tell').onclick = function (e) { if (e.target === this) this.close(); };
   document.querySelectorAll('.sec').forEach(function (d) { try { d.open = localStorage.getItem(d.id) === '1'; } catch (e) { /* closed is fine */ } d.addEventListener('toggle', function () { try { localStorage.setItem(d.id, d.open ? '1' : ''); } catch (e) { /* only a preference */ } }); });
   $('guide').addEventListener('click', function (e) { if (e.target.id === 'noShade') { did('shade'); changed(); var nx = document.querySelector('#guide .now'); if (nx) nx.focus(); return; } if (e.target.id === 'noGuide') { doc.noGuide = true; changed(); if ($('goalPick')) $('goalPick').focus(); return; } var b = e.target.closest('[data-step]'); if (b) go(+b.dataset.step); });
-  function go(i) { if (viewing && i !== 6 && i !== 7) setMode(false); STEPS[i][3](); guide(); }
+  // ---------- practice yards ----------
+  var LES = window.YardLesson, LSN = null, lesT = null;
+  async function startLesson(k) {
+    var d; hideCoach(); potsOpen = false; if (viewing) setMode(false);
+    if (k === 'june') { d = JSON.parse(JSON.stringify(window.SampleYard)); d.objs = d.objs.filter(function (o) { return o.name !== 'Shade bed'; }); Object.assign(d.objs.find(function (o) { return o.name === 'Pecan'; }), { x: -4, y: -36, r: 21, tall: 46 }); d.objs.push({ type: 'tree', name: 'Neighbor\'s oak', kind: 'liveoak', x: -31, y: -46, r: 15, tall: 38, evergreen: true }); }
+    else {
+      d = { origin: window.SampleYard.origin, place: window.SampleYard.place, objs: [] }; $('practice').disabled = true;
+      try { var b = await (await fetch('lesson-yard.jpg')).blob(); d.bg = { src: await toData(b), x: -38, y: -38 * LES.PEARL.high / LES.PEARL.wide, w: 76, h: 76 * LES.PEARL.high / LES.PEARL.wide, own: true }; } catch (e) { d = null; }
+      $('practice').disabled = false; if (!d) { $('tip').textContent = 'Pearl\'s picture couldn\'t load. Check your connection and try again.'; return; }
+    }
+    visit(clean(d), 'lesson'); $('visit').hidden = true; doc.sunOn = false; LSN = { k: k, i: -1, ok: false }; if (k === 'pearl') { setTool('scale'); fit(); } else { changed(); } drawLesson(); $('lesson').querySelector('.go').focus({ preventScroll: true });
+  }
+  function lessonView() {
+    var side = innerWidth <= 800 ? 'below the map' : 'on the right', b = doc.bg;
+    return { doc: doc, sel: sel, viewing: viewing, season: !!LSN.season, listRead: !!LSN.read, side: side, shown: function (q) { var e = document.querySelector(q); return !!e && !!e.offsetParent; }, toxic: function (K) { return K.some(function (k) { return PL.get(k).tox || PL.get(k).maybeTox; }); },
+      fit: function (r) { var P = LES.PEARL; return r.map(function (n, i) { return i % 2 ? b.y + (n / P.high + 0.5) * b.h : b.x + (n / P.wide + 0.5) * b.w; }); } };
+  }
+  function drawLesson() {
+    if (!LSN) { $('lesson').hidden = true; return; }
+    var S = LES.LESSONS[LSN.k], c = lessonView(), s = S.steps[LSN.i], over = LSN.i >= S.steps.length, face = s && s.face || S.who, had = $('lesson').contains(document.activeElement) ? document.activeElement.className : '', h;
+    var say = over ? S.end[0] : LSN.i < 0 ? S.hello[0] : LSN.ok ? s.yes.replace('{side}', c.side) : s.off && LSN.tries && s.off(c) ? s.no : s.say, act = s && !LSN.ok && say !== s.no ? s.act(c) : ''; if (TAP === 'Tap') { act = act.replace(/\bClick/g, 'Tap').replace(/\bclick/g, 'tap'); say = say.replace(/\bclick/g, 'tap'); }
+    h = '<div class="who"><img alt="" src="' + LES.face(over || !s || LSN.ok && face !== 'biscuit' ? S.who : face) + '"><div role="status" aria-live="polite"><strong class="name">' + S.name + '</strong><p>' + say + '</p></div></div>' + (act ? '<p class="do">' + act + '</p>' : '') + '<div class="row">';
+    if (over) h += (LSN.k === 'june' ? '<button type="button" class="btn primary go" data-end="own">Plan my own yard</button><button type="button" class="btn" data-end="pearl">Learn to draw a yard from a picture</button><button type="button" class="btn" data-end="pots">I only have pots</button>' : '<button type="button" class="btn primary go" data-end="own">Map my own yard</button><button type="button" class="btn" data-end="pic">Use my own picture</button>') + '<button type="button" class="link" data-end="stay">Keep looking around</button>';
+    else h += (LSN.i < 0 ? '<button type="button" class="btn primary go">' + S.hello[1] + '</button>' : LSN.ok ? '<button type="button" class="btn primary go">Next</button>' : '<button type="button" class="btn show">Show me</button>') + '<button type="button" class="link leave">Leave the lesson</button>' + (LSN.i >= 0 ? '<span class="count">Step ' + (LSN.i + 1) + ' of ' + S.steps.length + '</span>' : '');
+    h += '</div>'; if (LSN.html === h) { lightUp(c, s); return; } LSN.html = h; $('lesson').innerHTML = h; $('lesson').hidden = false; if (had) { var f = $('lesson').querySelector('.go, .show'); if (f) f.focus({ preventScroll: true }); }
+    lightUp(c, s);
+  }
+  function lightUp(c, s) { document.querySelectorAll('.lit').forEach(function (e) { e.classList.remove('lit'); }); if (!s || LSN.ok) return; var t = document.querySelector(s.at(c)); if (t && (!t.dataset.tool || tool !== t.dataset.tool)) t.classList.add('lit'); }
+  function lessonTick() { // has the step been done?
+    if (!LSN) return; if (!visiting) { endLesson(); return; } var S = LES.LESSONS[LSN.k], s = S.steps[LSN.i];
+    if (s && !LSN.ok) { var c = lessonView(); if (s.off) LSN.tries = true; if (s.done(c)) { if (s.yes) LSN.ok = true; else { LSN.i++; LSN.ok = false; finishLesson(); } if ($('lesson').querySelector('.go') !== null) LSN.html = ''; } } drawLesson(); if (s) render();
+  }
+  function finishLesson() { var t = tipsSeen(); t.undo = t.mix = t.lock = 1; try { localStorage.setItem('yardTips', JSON.stringify(t)); } catch (e) { /* only a preference */ } }
+  function tickSoon() { if (!LSN) return; clearTimeout(lesT); lesT = setTimeout(lessonTick, 60); }
+  function endLesson() { LSN = null; $('lesson').hidden = true; $('lesson').innerHTML = ''; document.querySelectorAll('.lit').forEach(function (e) { e.classList.remove('lit'); }); }
+  function mineNow() { endLesson(); home(); }
+  $('lesson').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !LSN) return; var S = LES.LESSONS[LSN.k];
+    if (b.dataset.end) {
+      var w = b.dataset.end; if (w === 'pearl') { startLesson('pearl'); return; }
+      if (w === 'stay') { endLesson(); visiting = 'sample'; visitBar(); $('goHome').focus(); return; }
+      mineNow(); if (w === 'pic') { $('ownPic').click(); return; } if (w === 'pots') { askPots(); return; }
+      if (hasMine()) { $('tip').textContent = 'Here\'s your own map. Pick what you\'d like to do under Walk me through.'; if ($('goalPick')) $('goalPick').focus(); return; } $('hello').hidden = false; document.querySelector('[data-goal=' + S.end[1] + ']').click(); return;
+    }
+    if (b.classList.contains('leave')) { mineNow(); var n = document.querySelector('#hello:not([hidden]) #helloLesson') || $('practice'); n.focus(); return; }
+    if (b.classList.contains('show')) { var s = S.steps[LSN.i], t = document.querySelector(s.at(lessonView())); if (t) { t.scrollIntoView({ block: 'center' }); t.focus({ preventScroll: true }); } else { $('map').scrollIntoView({ block: 'center' }); svg.focus(); } return; }
+    if (b.classList.contains('go')) { LSN.i++; LSN.ok = false; LSN.tries = false; LSN.html = ''; var q = S.steps[LSN.i]; if (q && q.mark) { var m = q.mark; look((m[0] + m[2]) / 2 + 8, (m[1] + m[3]) / 2 + 8, 52, 44); } lessonTick(); }
+  });
+
+  // One-time tips, only for someone being walked through. They never take the keyboard's place.
+  var coachAt = null;
+  function tipsSeen() { try { return JSON.parse(localStorage.getItem('yardTips')) || {}; } catch (e) { return {}; } }
+  function coach(id, el, text) {
+    var S = tipsSeen(); if (S.off || S[id] || visiting || doc.noGuide || !doc.goal || !$('coach').hidden || !el || !el.offsetParent) return;
+    S[id] = 1; try { localStorage.setItem('yardTips', JSON.stringify(S)); } catch (e) { return; }
+    coachAt = el; $('coach').innerHTML = '<p>' + text + '</p><div class="row"><button type="button" id="coachOk">Got it</button><button type="button" id="coachOff">Turn off tips</button></div>'; var see = el.getBoundingClientRect(); if (see.top < 0 || see.bottom > innerHeight) el.scrollIntoView({ block: 'center' }); $('coach').hidden = false; placeCoach();
+    $('coachOk').onclick = hideCoach; $('coachOff').onclick = function () { var s = tipsSeen(); s.off = 1; try { localStorage.setItem('yardTips', JSON.stringify(s)); } catch (e) { /* only a preference */ } hideCoach(); };
+  }
+  function hideCoach() { var in1 = $('coach').contains(document.activeElement), el = coachAt; $('coach').hidden = true; coachAt = null; if (in1) { if (el && el.focus && document.contains(el) && !el.disabled) el.focus({ preventScroll: true }); else svg.focus(); } }
+  function placeCoach() {
+    if (!coachAt) return; if (!document.contains(coachAt) || !coachAt.offsetParent) { if (coachAt.id && $(coachAt.id) && $(coachAt.id).offsetParent) coachAt = $(coachAt.id); else { hideCoach(); return; } }
+    var r = coachAt.getBoundingClientRect(), c = $('coach'), w = c.offsetWidth, h = c.offsetHeight, x = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)), y = r.bottom + 10; if (y + h > innerHeight - 8) y = r.top - h - 10; y = Math.max(8, Math.min(innerHeight - h - 12, y));
+    c.style.left = x + 'px'; c.style.top = y + 'px';
+  }
+  addEventListener('resize', placeCoach); addEventListener('scroll', placeCoach, true); addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('coach').hidden) hideCoach(); });
+  function tips() { // what's worth knowing right now
+    if (viewing || !$('paper').hidden || potsOpen) return;
+    if (doc.objs.length && past.length && doc.goal !== 'pots') coach('undo', $('undo'), 'Made a mistake? Undo takes back the last thing you did.');
+    var o = get(sel); if (o && o.mix && o.mix.made && $('f-mix')) coach('mix', $('f-mix'), 'Not what you pictured? Try as many mixes as you like. The i beside a plant opens its page.');
+    if (o && o.type === 'house' && $('f-lock')) coach('lock', $('f-lock'), 'Once something is right, lock it so it can\'t move by accident.');
+  }
+  function glow(el) { if (!el) return; el.classList.add('glow'); setTimeout(function () { el.classList.remove('glow'); }, 2500); }
+  function go(i) { if (viewing && i !== 6 && i !== 7) setMode(false); STEPS[i][3](); guide(); if (!viewing && tool !== 'select') glow(document.querySelector('[data-tool="' + tool + '"]')); }
   $('nextUp').onclick = function () { var i = +this.dataset.step; if (/^(1|2|4|9|11)$/.test(i)) document.querySelector('.stage').scrollIntoView(); go(i); };
-  $('guide').addEventListener('change', function (e) { if (e.target.id !== 'goalPick') return; if (e.target.value) aim(e.target.value); changed(); $('goalPick') && $('goalPick').focus(); });
-  $('goals').innerHTML = Object.keys(GOALS).map(function (k) { return '<button type="button" data-goal="' + k + '"><strong>' + GOALS[k][0] + '</strong><span>' + GOALS[k][1] + '</span></button>'; }).join('');
-  $('goals').onclick = function (e) { var b = e.target.closest('[data-goal]'); if (!b) return; aim(b.dataset.goal); $('ask').hidden = true; $('where').hidden = false; $('hello').setAttribute('aria-labelledby', 'h-where'); $('whereWhy').textContent = 'You\'ll see it from above, and we\'ll look up your soil and frost dates.'; if (matchMedia('(pointer: coarse)').matches) $('h-where').focus(); else $('helloLoc').focus(); };
+  $('guide').addEventListener('change', function (e) { if (e.target.id !== 'goalPick') return; if (e.target.value) aim(e.target.value); changed(); if (e.target.value === 'pots') { askPots(); return; } $('goalPick') && $('goalPick').focus(); });
+  $('goals').innerHTML = '<button type="button" class="new" id="helloLesson"><img alt="" src="' + LES.face('june') + '"><span><strong>New here? Help June with her yard</strong><span>It\'s a practice yard, one small step at a time.</span></span></button>' + Object.keys(GOALS).map(function (k) { return '<button type="button" data-goal="' + k + '"><strong>' + GOALS[k][0] + '</strong><span>' + GOALS[k][1] + '</span></button>'; }).join('');
+  $('helloLesson').onclick = $('practice').onclick = function () { startLesson('june'); };
+  $('helloPic').onclick = function () { $('ownPic').click(); };
+  $('goals').onclick = function (e) { var b = e.target.closest('[data-goal]'); if (!b) return; aim(b.dataset.goal); if (b.dataset.goal === 'pots') { askPots(); return; } $('ask').hidden = true; $('where').hidden = false; $('hello').setAttribute('aria-labelledby', 'h-where'); $('whereWhy').textContent = 'You\'ll see it from above, and we\'ll look up your soil and frost dates.'; if (matchMedia('(pointer: coarse)').matches) $('h-where').focus(); else $('helloLoc').focus(); };
+  $('potsSun').innerHTML = options([['', 'Choose one']].concat(LIGHTS.slice(1)), ''); $('potsSize').innerHTML = options(Object.keys(POT.SIZES).map(function (k) { return [k, POT.SIZES[k][0]]; }), 'medium'); $('potsGo').onclick = setPots; $('potsWhere').onchange = function () { $('potsHeavy').hidden = this.value !== 'deck'; };
+  $('potsBack').onclick = function () { potsOpen = false; $('pots').hidden = true; $('ask').hidden = false; $('hello').setAttribute('aria-labelledby', 'h-hello'); guide(); var b = $('hello').hidden ? $('goalPick') : document.querySelector('[data-goal=pots]'); if (b) b.focus(); };
   $('helloBack').onclick = function () { $('ask').hidden = false; $('where').hidden = true; $('hello').setAttribute('aria-labelledby', 'h-hello'); document.querySelector('[data-goal=' + goal() + ']').focus(); };
   $('hello').addEventListener('submit', async function (e) {
-    e.preventDefault(); if ($('helloGo').disabled) return; $('helloGo').disabled = true; var o = await findSpot($('helloLoc').value, 'helloMsg'); $('helloGo').disabled = false;
+    e.preventDefault(); if (!$('pots').hidden) { setPots(); return; } if ($('helloGo').disabled) return; $('helloGo').disabled = true; var o = await findSpot($('helloLoc').value, 'helloMsg'); $('helloGo').disabled = false;
     if (!o) { $('helloLoc').focus(); return; } focusStep = true;
     msg('helloMsg', ''); $('loc').value = $('helloLoc').value.trim(); doc.origin = { lat: o.lat, lon: o.lon }; changed(); loadAir(o);
   });
@@ -5015,7 +5312,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   $('paper').addEventListener('keydown', function (e) { if (e.key === 'Escape') closePaper(); e.stopPropagation(); });
   $('share').onclick = shareLink; window.addEventListener('hashchange', openShared); openShared();
   $('loc').addEventListener('change', function () { if (doc.sunOn) changed(); });
-  setTool('select'); fit(); freshen(); guide(); if (!$('hello').hidden && !matchMedia('(pointer: coarse)').matches) document.querySelector('[data-goal]').focus();
+  setTool('select'); fit(); freshen(); guide(); if (!$('hello').hidden && !matchMedia('(pointer: coarse)').matches) $('helloLesson').focus();
   new ResizeObserver(render).observe(svg);
 })();
 </script>
