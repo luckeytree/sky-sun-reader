@@ -1267,7 +1267,7 @@ footer.proj { width: calc(100% - 56px); max-width: 1104px; margin: 0 auto; paddi
 
     { key: 'soapberry', tox: 'people', name: 'Western soapberry', sci: 'Sapindus saponaria var. drummondii', kind: 'tree', tree: true, color: '#f0ead2', tall: 30, wide: 20, sun: [6, 24], needs: 'Full sun', bloom: [5, 6], ntx: 'yes', wf: 'SASAD',
       line: 'A tough, sun-loving tree with gold fall leaves and see-through amber berries. The fruit is poisonous, and the tree can sprout from its roots.',
-      size: '10 to 50 ft tall, often 25 to 30. Smaller in shallow soil', grows: 'Slow to moderate', room: 'Half its width, about 10 ft, from the house', light: 'Full sun', water: 'Low to medium', soil: 'Clay, loam, sand or hard chalky soil (caliche), even poorly drained', life: 'Drops its leaves in winter, in zones 6 to 9',
+      size: '10 to 50 ft tall, often 25 to 30 ft. Smaller in shallow soil', grows: 'Slow to moderate', room: 'Half its width, about 10 ft, from the house', light: 'Full sun', water: 'Low to medium', soil: 'Clay, loam, sand or hard chalky soil (caliche), even poorly drained', life: 'Drops its leaves in winter, in zones 6 to 9',
       warn: '<strong>The fruit is poisonous to people,</strong>{1} and can cause nausea, vomiting and diarrhea.{2} The leaves have the same kind of compound, and livestock rarely eat them.{5}',
       when: 'Big clusters of cream flowers from May to June.{1} Amber berries ripen in early fall and often hang on into late winter.{5} The leaves turn gold.{1,4}',
       native: 'Yes, in both the Blackland Prairie and the Cross Timbers.{1}',
@@ -2093,7 +2093,7 @@ footer.proj { width: calc(100% - 56px); max-width: 1104px; margin: 0 auto; paddi
 
     { key: 'privet', tox: 'both', adapted: true, spreads: 'texas', name: 'Wax-leaf and glossy privet', sci: 'Ligustrum japonicum and L. lucidum', kind: 'shrub', evergreen: true, color: '#3d6e45', petal: '#f3efe0', tall: 10, gap: 8, sun: [4.5, 24], needs: 'Sun to part shade', bloom: [4, 6], ntx: 'no', from: 'Japan, China and Korea',
       line: 'Big evergreen hedges, often sold as ligustrum. Both spread into wild land in Texas, and a hard freeze can kill the wax-leaf kind.',
-      size: 'Wax-leaf: 6 to 12 ft tall, 5 to 6 ft wide. Glossy: 12 to 15 ft, and 30 ft or more as a tree', light: 'Full sun to part shade', water: 'Low, and it handles drought', soil: 'Nearly any soil, except constantly wet', life: 'Evergreen in zones 7 to 10',
+      size: 'Wax-leaf: 6 to 12 ft tall, 5 to 6 ft wide; glossy: 12 to 15 ft tall, or 30 ft or more as a tree', light: 'Full sun to part shade', water: 'Low, and it handles drought', soil: 'Nearly any soil, except constantly wet', life: 'Evergreen in zones 7 to 10',
       warn: '<strong>Privet berries and leaves are toxic to people and pets if eaten.</strong> The ASPCA lists wax-leaf privet as toxic to dogs, cats and horses.{7} NC State says the berries and leaves of both kinds can make people sick, with stomach pain, nausea, vomiting and diarrhea.{1,2}',
       when: 'Creamy white flower clusters with a strong smell. Wax-leaf blooms in April and May,{5} and glossy privet in late spring to early summer.{2} Dark berries follow and last into winter.{1,2}', native: 'No. Wax-leaf comes from Japan and Korea.{3} Glossy privet comes from China, Japan and Korea.{4}',
       invasive: 'Both kinds are on the Native Plant Society of Texas invasive list, and both spread by root sprouts and bird-carried seed into dense stands that push out native plants.{3,4} The Texas Invasive Species Institute reports wax-leaf privet in Texas, escaped into fencerows, abandoned pastures and low woods.{5}',
@@ -8019,7 +8019,7 @@ window.PlantPhotos = {
       function end() { clearTimeout(t); removeEventListener('message', got); f.remove(); }
       function got(e) { if (e.source !== f.contentWindow) return; end(); try { ok(readCensus(JSON.parse(e.data))); } catch (x) { no(x); } }
       addEventListener('message', got); f.hidden = true; f.title = 'Address search'; f.setAttribute('sandbox', 'allow-scripts');
-      f.srcdoc = '<script>function cb(d){parent.postMessage(JSON.stringify(d),"*")}<\/script><script src="https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=jsonp&callback=cb&address=' + encodeURIComponent(text).replace(/'/g, '%27') + '"><\/script>';
+      f.srcdoc = '<script>function cb(d){parent.postMessage(JSON.stringify(d),"*")}<\/script><script src="https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=jsonp&callback=cb&address=' + encodeURIComponent(text).replace(/'/g, '%27') + '" onerror="parent.postMessage(\'null\',\'*\')"><\/script>';
       document.body.appendChild(f);
     });
   }
@@ -8041,8 +8041,36 @@ window.PlantPhotos = {
     var got = await Promise.allSettled([osm(text), census(text)]), a = got[0].value || null, b = got[1].value || null;
     if (got[0].status === 'rejected' && got[1].status === 'rejected') throw new Error('down');
     if (a && a.near) { if (!a.zip && b) a.zip = b.zip; return a; }
-    var hit = b || a;
-    return hit;
+    // Both can be a block off, so in Texas ask the state's list of address points for this exact house.
+    var hit = b || a, dot = null;
+    if (hit ? hit.lat > 25.8 && hit.lat < 36.6 && hit.lon > -106.7 && hit.lon < -93.5 : /\b(tx|texas)\b/i.test(text)) dot = await exact(text, hit).catch(function () { return null; });
+    return dot || hit;
+  }
+  // ---------- the exact house, from Texas's statewide address points (TxGIO, CC0) ----------
+  var KINDS = { STREET: 'ST', DRIVE: 'DR', LANE: 'LN', ROAD: 'RD', AVENUE: 'AVE', AV: 'AVE', COURT: 'CT', BOULEVARD: 'BLVD', CIRCLE: 'CIR', TRAIL: 'TRL', PLACE: 'PL', PARKWAY: 'PKWY', TERRACE: 'TER', COVE: 'CV', HIGHWAY: 'HWY', NORTH: 'N', SOUTH: 'S', EAST: 'E', WEST: 'W' };
+  function words(t) { return (String(t || '').toUpperCase().match(/[A-Z0-9]+/g) || []).map(function (w) { return own(KINDS, w) ? KINDS[w] : w; }); }
+  // True when the text is only a number and a street. Without a town, the search can land in another one.
+  function noTown(text) {
+    if (/,|\b\d{5}(-\d{4})?\s*$|^\s*-?\d+\.\d/.test(text) || !/^\s*\d+\s+\S/.test(text)) return false;
+    var W = words(text), last = -1; W.forEach(function (w, i) { if (i > 1 && /^(ST|DR|LN|RD|AVE|CT|BLVD|CIR|TRL|PL|PKWY|TER|CV|WAY|LOOP|RUN|PATH|PASS|XING|SQ)$/.test(w)) last = i; });
+    return last > 0 && W.slice(last + 1).every(function (w) { return /^(N|S|E|W|NE|NW|SE|SW)$/.test(w); });
+  }
+  // The point whose street is the one typed. Close to the rough spot wins, but the wrong kind of street (Oak Dr for Oak Ln) or the wrong side of town (N for S) costs a mile.
+  function choose(L, text, spot) {
+    var W = words(text).slice(1), best = null, low = Infinity;
+    L.forEach(function (f) {
+      var a = f.attributes || {}, g = f.geometry, N = words(a.st_name); if (!g || !isFinite(g.x) || !isFinite(g.y) || !N.length || N.some(function (w) { return W.indexOf(w) < 0; })) return;
+      var town = words(a.post_comm), far = spot ? Math.hypot((g.y - spot.lat) * 69, (g.x - spot.lon) * 58) : town.length && town.every(function (w) { return W.indexOf(w) >= 0; }) ? 0 : Infinity;
+      [a.st_postyp, a.st_predir].forEach(function (k) { if (k && W.indexOf(words(k)[0]) < 0) far += 1; }); if (far < low) { low = far; best = f; }
+    });
+    return best && { lat: best.geometry.y, lon: best.geometry.x, zip: /^\d{5}/.test(best.attributes.post_code || '') ? best.attributes.post_code.slice(0, 5) : spot && spot.zip || '', label: String(best.attributes.full_addr || '').slice(0, 120), near: true };
+  }
+  function exact(text, spot) {
+    var n = text.trim().match(/^(\d{1,6})\s+(.+)/); if (!n) return Promise.resolve(null);
+    var q = { outFields: 'full_addr,st_name,st_postyp,st_predir,post_comm,post_code', outSR: '4326', resultRecordCount: '300', f: 'json', where: "add_number='" + n[1] + "'" };
+    if (spot) Object.assign(q, { geometry: spot.lon + ',' + spot.lat, geometryType: 'esriGeometryPoint', inSR: '4326', spatialRel: 'esriSpatialRelIntersects', distance: '2500', units: 'esriSRUnit_Meter' });
+    else { var w = words(n[2]).filter(function (t) { return !/^(N|S|E|W|NE|NW|SE|SW)$/.test(t); })[0]; if (!w) return Promise.resolve(null); q.where += " AND UPPER(st_name) LIKE '" + w + "%'"; } // words() leaves only letters and digits
+    return timed('https://feature.geographic.texas.gov/arcgis/rest/services/Address_Points/stratmap_address_points_48_most_recent/MapServer/0/query?' + new URLSearchParams(q), spot ? 9000 : 20000).then(function (d) { return choose(d.features || [], text, spot); });
   }
 
   // ---------- frost and rain, from 20 years of daily weather (PRISM, through the Applied Climate Information System) ----------
@@ -8162,7 +8190,7 @@ window.PlantPhotos = {
     if (inGround && p.phMax && place && place.soil && place.soil.ph != null && place.soil.ph > p.phMax) L.push('your soil may be too alkaline');
     return L;
   }
-  g.YardPlace = { find: find, look: look, clean: clean, climate: climate, zoneFor: zoneFor, soil: soil, land: land, landText: landText, askSoil: askSoil, soilText: soilText, soilHere: soilHere, dayName: dayName, toxic: toxic, native: native, doubts: doubts, readCensus: readCensus, STATES: STATES, SOILS: SOILS };
+  g.YardPlace = { choose: choose, noTown: noTown, find: find, look: look, clean: clean, climate: climate, zoneFor: zoneFor, soil: soil, land: land, landText: landText, askSoil: askSoil, soilText: soilText, soilHere: soilHere, dayName: dayName, toxic: toxic, native: native, doubts: doubts, readCensus: readCensus, STATES: STATES, SOILS: SOILS };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
