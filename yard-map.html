@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Crect x='3' y='1' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='8' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='8' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='9' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='9' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='8' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%238a6445'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%238a6445'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3C/svg%3E">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]offline\b/.test(location.search))) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* it only means no signal, no page */ }); });</script>
 <title>Yard Bed Map</title>
 <meta name="description" content="Draw garden beds on a map of your yard, pin your sun scans, and see each bed's size, sun and mulch.">
 <style>
@@ -138,11 +140,14 @@ input[type="checkbox"] { width: 20px; min-height: 20px; height: 20px; accent-col
 .sunCard label { margin-top: 6px; } .sunCard ul { list-style: none; margin: 10px 0 6px; padding: 0; }
 .sunCard li { display: flex; align-items: center; gap: 8px; padding: 2px 0; } .sunCard li b { flex: 1; } .sunCard p { margin: 6px 0; } .rainCard input[type=range] { padding: 0; } .rainCard .row { margin: 10px 0; }
 .chip { width: 22px; height: 16px; border-radius: 4px; border: 1px solid var(--muted); flex: none; }
+#loupe { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: var(--m-ground); border: 3px solid var(--surface); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); pointer-events: none; z-index: 3; } #loupe[hidden] { display: none; }
+.nudge { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0; font-size: 14px; } .nudge > span { flex: 1 0 100%; } .nudge .btn { width: 44px; height: 44px; padding: 0; } .nudge .btn svg { width: 18px; height: 18px; display: block; margin: auto; }
 #view { width: 100%; height: 100%; display: block; position: absolute; inset: 0; touch-action: none; cursor: grab; image-rendering: pixelated; background: linear-gradient(var(--v-sky), var(--v-low)); }
 #view.dusk { background: linear-gradient(#3d4a6d, #b98a78); }
 #view:focus-visible { outline-offset: -3px; }
 .viewBar { position: absolute; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; max-width: calc(100% - 24px); padding: 8px 12px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
 .viewBar[hidden], #view[hidden], .tools[hidden] { display: none; }
+.app:not(.walking) :is(#vStep, #vStandBox), .walking .viewBar :is(.above, #vTurn), .walking :is(#zin, #zout, #fit) { display: none; } #vStandBox select { max-width: 210px; }
 .viewBar label { margin: 0 0 2px; } .viewBar input[type="range"] { width: 116px; min-height: 40px; display: block; } .viewBar select { width: auto; }
 .tools { display: contents; } .mode { display: flex; margin-right: 8px; } .mode .btn:first-child { border-radius: 9px 0 0 9px; border-right: 0; } .mode .btn:last-child { border-radius: 0 9px 9px 0; }
 .link { font: inherit; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; }
@@ -152,19 +157,32 @@ h2 small { font-weight: 400; font-size: 14px; color: var(--muted); }
 #lesson { grid-area: lesson; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 12px 16px; background: var(--surface); border-top: 3px solid var(--accent); font-size: 16px; } #lesson[hidden] { display: none; } /* its own strip, so it never covers what it's pointing at */
 #lesson .who { flex: 1.3 1 320px; display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; } #lesson img, .goals .new img { width: 64px; height: 64px; image-rendering: pixelated; background: var(--accent-soft); border-radius: 10px; } #lesson strong.name { display: block; font-size: 14px; color: var(--muted); } #lesson p { margin: 2px 0 0; } #lesson .do { flex: 1 1 260px; margin: 0; padding: 8px 12px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; } #lesson .row { flex: 0 1 auto; margin: 0; align-items: center; } #lesson .count { font-size: 14px; color: var(--muted); margin-left: auto; }
 .lit { box-shadow: 0 0 0 3px var(--accent), 0 0 0 7px var(--accent-soft) !important; }
-#mapKey { display: none; } @media (max-width: 800px), (max-height: 560px) { #mapKey:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; flex: none; padding: 6px 8px; border-bottom: 1px solid var(--border); background: var(--surface); font-size: 14px; } #mapKey span { display: flex; align-items: center; gap: 5px; } #mapKey .chip { width: 16px; height: 14px; margin: 0; } .viewing #mapKey { display: none; } } /* on a phone the full key is below the map */
+#mapKey { display: none; } @media (max-width: 899px), (max-height: 560px) { #mapKey:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; flex: none; padding: 6px 8px; border-bottom: 1px solid var(--border); background: var(--surface); font-size: 14px; } #mapKey span { display: flex; align-items: center; gap: 5px; } #mapKey .chip { width: 16px; height: 14px; margin: 0; } .viewing #mapKey { display: none; } } /* on a phone the full key is below the map */
 #mineAsk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3); font-weight: 600; position: absolute; z-index: 2; left: 50%; bottom: 44px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); justify-content: center; } #mineAsk[hidden] { display: none; } #mineAsk span { display: flex; gap: 8px; }
 @media (min-width: 1151px) and (max-width: 1500px) { .app > .bar { column-gap: 6px; } .app > .bar .btn { padding-left: 9px; padding-right: 9px; } .app > .bar span { column-gap: 4px; } }
 #homeBox { border: 1px solid var(--border); border-radius: 16px; padding: 20px; color: var(--text); background: var(--surface); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22); width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; } #homeBox h2 { margin: 0 0 10px; } #homeBox h3 { font-size: 15px; margin: 16px 0 6px; } #homeBox ul { list-style: none; margin: 0; padding: 0; } #homeBox li { display: flex; align-items: center; gap: 12px; } #homeBox .big { display: block; width: 100%; text-align: left; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; cursor: pointer; } #homeBox .big.main { background: var(--accent-soft); border-color: var(--accent); } #homeBox .big:hover { border-color: var(--accent); background: var(--accent-soft); } #homeBox .big strong { display: block; font-size: 17px; } #homeBox .big span { font-size: 15px; color: var(--muted); } #homeBox li .big { flex: 1; min-width: 0; } #homeBox .big { overflow-wrap: anywhere; } #homeBox li .link { flex: none; min-height: 44px; padding: 0 6px; } #homeBox .small a { display: inline-block; padding: 12px 0; } #homeBox .btn, #homeBox input { min-height: 44px; } #homeMsg:not(:empty) { margin: 0 0 12px; }
 .goals .new { display: grid !important; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; background: var(--accent-soft) !important; border-color: var(--accent) !important; } .goals .new img { background: none; } .goals + .or { margin: 4px 0; font-weight: 600; }
-@media (max-width: 800px), (max-height: 560px) { #lesson { position: sticky; bottom: 0; order: 9; z-index: 5; gap: 8px; max-height: 46vh; overflow-y: auto; padding: 10px 12px; font-size: 15px; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.18); } #lesson .who, #lesson .do, #lesson .row { flex: 1 1 100%; } #lesson .who { grid-template-columns: 48px 1fr; gap: 10px; } #lesson img { width: 48px; height: 48px; } }
+#lesson .row .link { min-height: 44px; padding: 0 6px; }
+@media (max-width: 380px) { #mapKey:not([hidden]) { column-gap: 8px !important; font-size: 13px !important; } }
+@media (max-width: 899px), (max-height: 560px) { #lesson { position: sticky; bottom: 0; order: 9; z-index: 5; gap: 8px; max-height: 46vh; overflow-y: auto; padding: 10px 12px; font-size: 15px; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.18); } #lesson .who, #lesson .do, #lesson .row { flex: 1 1 100%; } #lesson .who { grid-template-columns: 48px 1fr; gap: 10px; } #lesson img { width: 48px; height: 48px; } }
 @media (max-width: 480px) { .goals .new, .goals .new img { grid-template-columns: 44px 1fr; } .goals .new img { width: 44px; height: 44px; } .goals button:not(.new) span { display: none; } }
 #coach { position: fixed; z-index: 30; width: min(300px, calc(100vw - 24px)); padding: 12px 14px; background: var(--text); color: var(--surface); border-radius: 10px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3); font-size: 15px; } #coach[hidden] { display: none; } #coach p { margin: 0 0 8px; } #coach .row { margin: 0; align-items: center; } #coach button { font: inherit; min-height: 36px; padding: 4px 12px; border-radius: 8px; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; } #coach #coachOff { border-color: transparent; text-decoration: underline; padding: 4px; } #coach button:focus-visible { outline: 3px solid var(--surface); outline-offset: 2px; }
 .lit:is(select, input) { box-shadow: none !important; outline: 3px solid var(--accent); outline-offset: -2px; }
 .lit#mapWrap { box-shadow: none !important; outline: 4px solid var(--accent); outline-offset: -4px; }
 .glow { box-shadow: 0 0 0 3px var(--accent) !important; }
-@media (min-width: 951px) { #hello:has(#ask:not([hidden])) { width: min(700px, calc(100% - 32px)); padding: 16px 24px 12px; } .goals { grid-template-columns: 1fr 1fr; margin: 8px 0; } .goals button:not(.new) { padding: 8px 14px; } .goals .new { grid-column: 1 / -1; } }
+@media (min-width: 951px) { #hello:has(#ask:not([hidden])) { width: min(700px, calc(100% - 32px)); padding: 16px 24px 12px; } .goals { grid-template-columns: 1fr 1fr; margin: 8px 0; } .goals button:not(.new) { padding: 8px 14px; } }
 @media (max-width: 480px) { #pots .hint { font-size: 14px; } #pots label { margin-top: 8px !important; } #pots .row { gap: 8px; margin: 0; } #pots .two { display: grid; grid-template-columns: 112px minmax(0, 1fr); } #pots .two select { width: 100%; } #pots .row:last-child { margin-top: 12px; } }
+#ready .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } #ready .two select { width: 100%; } #ready .hint { margin: 4px 0 0; } #ready fieldset { border: 0; padding: 0; margin: 14px 0 0; min-width: 0; } #ready legend { font-weight: 600; padding: 0; margin: 0 0 6px; }
+#ready fieldset > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; } #ready fieldset label { display: grid; grid-template-columns: auto auto 1fr; gap: 10px; align-items: center; margin: 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); cursor: pointer; font-weight: 400; } #ready fieldset label:hover { border-color: var(--accent); } #ready fieldset label:has(:checked) { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); } #ready fieldset label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; } #ready input[type=radio] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+#ready .art { display: flex; } #ready .art img { width: 26px; height: 34px; object-fit: contain; object-position: bottom; image-rendering: pixelated; } #ready fieldset strong { display: block; font-size: 16px; } #ready fieldset small { display: block; font-size: 14px; color: var(--muted); line-height: 1.35; } #ready > .row:last-child { position: sticky; bottom: -16px; background: var(--surface); padding: 10px 0; margin: 8px 0 0; }
+#guests { border: 1px solid var(--border); border-radius: 16px; padding: 20px; color: var(--text); background: var(--surface); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22); width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; } #guests h2 { margin: 0 0 10px; } #guests h3 { font-size: 17px; margin: 18px 0 4px; } #guests p { margin: 6px 0; } #guests ul { list-style: none; margin: 8px 0; padding: 0; } #guests .who li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); } #guests .young { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; } #guests .young li { padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); } #guests .young strong { display: block; } #guests .young span { font-size: 14px; color: var(--muted); } #guests .young b { color: var(--accent); }
+@media (max-width: 1150px) { .raining:not(.walking) #vMore { display: none; } } /* the rain card needs the room */
+.viewing #mapWrap { display: flex; flex-direction: column; } .viewing #map { position: absolute; } .viewing #view { position: relative; flex: 1 1 0; min-height: 0; height: auto; } .viewBar { position: static; max-width: none; border-width: 1px 0 0; border-radius: 0; } #vMore { white-space: nowrap; } /* the controls sit under the picture, never over it */
+@media (max-width: 899px) and (min-height: 480px) { .viewing:not(.raining) .stage { height: auto !important; } .viewing:not(.raining) #view { flex: none !important; height: 50vh !important; height: 50svh !important; } }
+@media (max-width: 480px) { #guests .who li { grid-template-columns: 1fr; gap: 0; } #ready .two { gap: 8px; } }
+@media (min-width: 900px) { #hello:has(#ready:not([hidden])) { width: min(860px, calc(100% - 32px)); } }
+@media (max-width: 480px) { #ready fieldset > div { grid-template-columns: 1fr 1fr !important; } #ready fieldset label { grid-template-columns: auto 1fr !important; padding: 10px !important; } #ready .art, #ready fieldset small { display: none !important; } #ready fieldset strong { font-size: 15px !important; } }
+
 #pots label { margin-top: 12px; } #pots .hint { margin: 4px 0 0; }
 #tell { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 20px 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); } #tell::backdrop { background: rgba(0, 0, 0, 0.5); } #tell li { margin: 8px 0; } #tell ul { padding-left: 20px; }
 .steps { list-style: none; margin: 0; padding: 0; } .steps button { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: center; width: 100%; text-align: left; font: inherit; font-size: 15px; min-height: 40px; padding: 6px 8px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--text); cursor: pointer; }
@@ -175,10 +193,12 @@ h2 small { font-weight: 400; font-size: 14px; color: var(--muted); }
 #about .bar { position: static; justify-content: flex-end; align-items: center; } #about iframe { width: 100%; height: calc(100% - 57px); border: 0; display: block; }
 .plants label { display: grid; grid-template-columns: 20px 40px minmax(0, 1fr) auto; gap: 8px; align-items: center; margin: 0; min-height: 50px; padding: 5px 0; cursor: pointer; } .plants li + li { border-top: 1px solid var(--border); }
 .plants img { width: 40px; height: 40px; image-rendering: pixelated; } .plants small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+.growBox .grow, .growBox .notes { list-style: none; padding: 0; } .grow > li { padding: 0 0 10px; } .grow > li + li { border-top: 1px solid var(--border); } .grow ul { margin: 8px 0; } .growBox h4 { margin: 16px 0 4px; } .notes li { padding: 6px 0; overflow-wrap: anywhere; } .growBox textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--muted); border-radius: 9px; background: var(--surface); color: inherit; resize: vertical; }
 .prepBox { border: 1px solid var(--border); border-radius: 10px; padding: 0 12px; margin: 12px 0; background: var(--surface-2); } .prepBox summary { padding: 12px 0; } .prepBox summary small { display: block; font-weight: 400; font-size: 14px; color: var(--muted); } .prepBox ul { margin: 0 0 12px; padding-left: 18px; } .prep { list-style: none; margin: 0 0 12px; padding: 0; } .prep li { margin: 0 0 10px; } .prep b { display: block; margin: 14px 0 4px; padding-top: 10px; border-top: 1px solid var(--border); color: var(--accent); }
 .vines { list-style: none; margin: 4px 0 8px; padding: 0; } .vines li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 8px; padding: 10px 0; } .vines li + li { border-top: 1px solid var(--border); } .vines img { width: 40px; height: 40px; image-rendering: pixelated; } .vines small { display: block; font-size: 13px; color: var(--muted); } .vines .row { margin-top: 8px; }
 .swaps ul { list-style: none; margin: 0 0 12px; padding: 0; } .swaps li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 0; } .swaps li + li { border-top: 1px solid var(--border); } .swaps img { width: 40px; height: 40px; image-rendering: pixelated; } .swaps small { display: block; font-size: 13px; color: var(--muted); }
 #quick { display: flex; gap: 8px; position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 1; } #quick .btn { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); white-space: nowrap; }
+#offNote { background: var(--accent-soft); padding: 8px 12px; font-size: 14px; border-bottom: 1px solid var(--border); } #offNote[hidden] { display: none; }
 #visit { background: var(--warn-bg); color: var(--warn-ink); padding: 8px 12px; font-size: 15px; } #visit .link { color: inherit; font-weight: 600; margin-left: 6px; }
 .credit { position: absolute; right: 0; bottom: 0; font-size: 12px; background: var(--surface); color: var(--text); padding: 2px 8px; }
 .msg { font-size: 14px; border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
@@ -208,7 +228,7 @@ dt { color: var(--muted); } dd { margin: 0; font-weight: 600; } .place dd small 
 .sec { border-top: 1px solid var(--border); padding: 4px 0; } .sec summary h2 { margin: 0; } .sec[open] { padding-bottom: 14px; }
 details summary { cursor: pointer; font-weight: 600; min-height: 40px; display: flex; align-items: center; gap: 9px; list-style: none; } details summary::-webkit-details-marker { display: none; }
 details > summary::before { content: ''; flex: none; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); margin: 0 2px 0 1px; } details[open] > summary::before { transform: rotate(45deg) translate(-2px, -2px); }
-#nextUp { display: none; } @media (max-width: 800px), (max-height: 560px) { #nextUp:not([hidden]) { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--border); background: var(--accent-soft); color: var(--text); font: inherit; font-weight: 600; text-align: left; cursor: pointer; } #nextUp b { color: var(--accent); text-decoration: underline; white-space: nowrap; } }
+#nextUp { display: none; } @media (max-width: 899px), (max-height: 560px) { #nextUp:not([hidden]) { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--border); background: var(--accent-soft); color: var(--text); font: inherit; font-weight: 600; text-align: left; cursor: pointer; } #nextUp b { color: var(--accent); text-decoration: underline; white-space: nowrap; } }
 .hide { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); }
 .lab { font: 600 13px system-ui, sans-serif; fill: var(--m-ink); stroke: var(--m-halo); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; text-anchor: middle; pointer-events: none; }
 #paper { position: fixed; inset: 0; z-index: 10; overflow-y: auto; background: var(--surface-2); } #paper[hidden] { display: none; }
@@ -227,7 +247,7 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
 #sheet .pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0; } #sheet figure { margin: 0; break-inside: avoid; } #sheet figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; display: block; } #sheet figcaption { font-size: 14px; margin-top: 4px; } #sheet .cred { font-size: 12px; color: #555; }
 @media (max-width: 700px) { .paperBar { padding: 8px; gap: 6px; } .paperBar .btn { padding-left: 9px; padding-right: 9px; font-size: 14px; } #paperMsg:empty { display: none; } #sheet { margin: 0; padding: 18px 16px; border: 0; } #sheet table { font-size: 14px; } #sheet th, #sheet td { padding-right: 6px; } @media (max-width: 360px) { #sheet { padding: 16px 10px; } #sheet table { font-size: 13px; } #sheet th { font-size: 13px; } #sheet th, #sheet td { padding-right: 4px; } } #sheet dl div { display: block; } #sheet .draw { overflow-x: auto; } #sheet .draw svg { width: 720px; max-height: none; } #sheet .potpage .draw svg { width: 100%; } #sheet dd { text-align: left; } #sheet .year { grid-template-columns: 1fr; } #sheet .pics { grid-template-columns: 1fr 1fr; } #letter { padding: 4px 12px; } }
 @media print { .noprint { display: none !important; } #letter { border: 0; padding: 0; } #sheet .buy dt a::after { content: ' (' attr(href) ')'; font-weight: 400; font-size: 12px; word-break: break-all; } #sheet a { color: inherit; } @page { margin: 14mm; } html, body { background: #fff; } body.reading .app, .paperBar { display: none; } #paper { position: static; overflow: visible; background: none; } #sheet { margin: 0; padding: 0; border: 0; max-width: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; } #sheet svg { max-height: 150mm; } .bedpage, #sheet .steps div { break-inside: avoid; } #sheet .bedpage svg { max-height: 105mm; } #sheet .bedpage div:not(.draw) > svg { max-height: 150mm; } #sheet .potpage svg { max-height: 65mm; } #sheet tr, #sheet svg, #sheet .stuff, #sheet li { break-inside: avoid; } #sheet h3 { break-after: avoid; } #sheet h2 { break-after: avoid; } }
-@media (min-width: 801px) and (max-width: 1150px) and (min-height: 561px) { .app:has(.inspect:not(.none)) #quick { left: calc((100% - 320px) / 2); width: max-content; max-width: calc(100% - 336px); flex-wrap: wrap; justify-content: center; } } /* clear of the options panel */
+@media (min-width: 900px) and (max-width: 1150px) and (min-height: 561px) { .app:has(.inspect:not(.none)) #quick { left: calc((100% - 320px) / 2); width: max-content; max-width: calc(100% - 336px); flex-wrap: wrap; justify-content: center; } } /* clear of the options panel */
 @media (max-width: 1150px) { /* no room for three columns: the inspector floats over the map while something is selected */
   .app { grid-template: "bar bar" auto "side stage" minmax(0, 1fr) "lesson lesson" auto / 280px minmax(0, 1fr); }
   .inspect { grid-area: stage; justify-self: end; align-self: start; width: 310px; max-height: calc(100% - 90px); margin: 48px 10px 0 0; border: 1px solid var(--border); border-radius: 12px; z-index: 2; }
@@ -238,22 +258,22 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
   .viewing #mapWrap { display: flex; flex-direction: column; } .viewing #map { position: absolute; } .viewing #view { position: relative; flex: 1 1 0; min-height: 0; height: auto; } .viewBar { position: static; max-width: none; border-width: 1px 0 0; border-radius: 0; gap: 6px 14px; }
   #rainRun:not([hidden]) { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; } #rainRun > * { flex: 1 1 100%; margin: 4px 0; } #rainRun > .row { flex: 0 0 auto; order: -3; } #rainRun > #rainTime { flex: 1 1 180px; order: -2; } #rainTime ul { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 2px 0; } #rainTime li b { flex: none; } #rainTime input { min-height: 32px; } #rainTime label { margin: 0; } #rainTime .hint { margin: 0; }
 }
-@media (max-width: 800px), (max-height: 560px) {
+@media (max-width: 899px), (max-height: 560px) {
   .app { display: flex; flex-direction: column; height: auto; }
-  .stage { height: 64vh; height: 64svh; } .app:has(#hello:not([hidden])) .stage { height: 70vh; }
+  .stage { height: 64vh; height: 64svh; } .app:has(#hello:not([hidden])) .stage { height: auto; min-height: 64vh; } #mapWrap:has(#hello:not([hidden])) { display: block; } #mapWrap:has(#hello:not([hidden])) > svg { position: absolute; inset: 0; width: 100%; height: 100%; } #hello { position: relative; left: auto; top: auto; transform: none; width: auto !important; max-width: 560px; max-height: none; margin: 12px auto; } #ready > .row:last-child { position: static !important; }
   .viewing .stage { height: 88vh; } .raining:not(.viewing) .stage { height: calc(100dvh - 210px); } .viewing.raining .stage { height: calc(100dvh - 130px); } .app:has(#lesson:not([hidden])) .stage { height: max(300px, calc(100dvh - 285px)); } .viewBar input[type="range"] { width: 130px; } .viewBar .grp { order: -2; } .viewBar div:has(select) { order: -1; }
   .inspect, :is(.viewing, .raining) .inspect { width: auto; max-height: none; margin: 0; border-width: 1px 0; border-radius: 0; align-self: stretch; }
   .side { border-right: 0; overflow: visible; order: 3; } .inspect { order: 2; }
   .bar { flex-wrap: nowrap; overflow-x: auto; } .bar .btn { flex: none; white-space: nowrap; } .bar .gap { display: none; }
 }
-@media (min-width: 1000px) and (max-width: 1150px) { .viewBar { flex-wrap: nowrap; justify-content: space-between; } .viewBar label { white-space: nowrap; } .viewBar input[type="range"] { width: 92px; } .viewBar .grp { display: flex; gap: 6px; } }
-@media (min-width: 801px) and (max-width: 1439px) { .bar .btn { padding-left: 9px; padding-right: 9px; } } /* every tool on one row on a laptop */
-@media (max-height: 560px) and (min-width: 480px) { .app .stage, .viewing .stage { height: max(300px, calc(100dvh - 20px)); } .raining:not(.viewing) .stage { height: max(230px, calc(100dvh - 130px)); } .viewing.raining .stage { height: max(230px, calc(100dvh - 116px)); } .viewing.raining .tips { display: none; } .raining .lab { display: none; } .rainCard h2 { font-size: 16px; margin: 0; } .inspect:has(#rainCard:not([hidden])) { padding-top: 8px; } .app:has(#hello:not([hidden])) .stage { height: 700px; } }
+@media (min-width: 1000px) and (max-width: 1150px) { .viewBar { gap: 8px 12px; } .viewBar label { white-space: nowrap; } .viewBar input[type="range"] { width: 92px; } .viewBar .grp { display: flex; gap: 6px; } }
+@media (min-width: 900px) and (max-width: 1439px) { .bar .btn { padding-left: 9px; padding-right: 9px; } } /* every tool on one row on a laptop */
+@media (max-height: 560px) and (min-width: 480px) { .app .stage { height: max(300px, calc(100dvh - 20px)); } .viewing:not(.raining) .stage { height: 440px; } .raining:not(.viewing) .stage { height: max(230px, calc(100dvh - 130px)); } .viewing.raining .stage { height: max(230px, calc(100dvh - 116px)); } .viewing.raining .tips { display: none; } .raining .lab { display: none; } .rainCard h2 { font-size: 16px; margin: 0; } .inspect:has(#rainCard:not([hidden])) { padding-top: 8px; } .app:has(#hello:not([hidden])) .stage { height: 700px; } }
 @media (max-height: 560px) and (min-width: 600px) { /* a phone on its side: the lesson is one thin row, and so are the View controls */
-  .viewBar { flex-wrap: nowrap; gap: 10px; padding: 4px 12px 6px; justify-content: space-between; } .viewBar label { font-size: 13px; white-space: nowrap; } .viewBar input[type="range"] { width: 88px; min-height: 34px; } .viewBar .btn { padding-left: 9px; padding-right: 9px; font-size: 14px; } .viewBar .grp { display: flex; gap: 6px; } .viewing #tip { min-height: 0; padding-top: 4px; padding-bottom: 4px; }
+  .viewBar { gap: 6px 10px; padding: 4px 12px 6px; } .viewBar label { font-size: 13px; white-space: nowrap; } .viewBar input[type="range"] { width: 88px; min-height: 34px; } .viewBar .btn { padding-left: 9px; padding-right: 9px; font-size: 14px; } .viewBar .grp { display: flex; gap: 6px; } .viewing #tip { min-height: 0; padding-top: 4px; padding-bottom: 4px; }
   .app:has(#lesson:not([hidden])) .stage { height: max(230px, calc(100dvh - 112px)); } .app:has(#hello:not([hidden])) .stage { height: 640px; }
   #lesson { flex-wrap: nowrap; align-items: center; gap: 12px; padding: 6px 12px; font-size: 14px; max-height: 52vh; } #lesson .who { flex: 1 1 0; display: block; } #lesson img { display: none; } #lesson .do { flex: 1.2 1 0; padding: 4px 10px; } #lesson .row { flex: 0 0 auto; max-width: 40%; gap: 4px 12px; } #lesson .count { margin: 0; } #lesson strong.name { display: inline; margin-right: 6px; } #lesson .who p { display: inline; }
-  #hello:has(#ask:not([hidden])) { width: calc(100% - 24px); padding: 12px 16px; } #hello .goals { grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; } .goals .new { grid-column: 1 / -1; } .goals button:not(.new) { padding: 6px 12px; }
+  #hello:has(#ask:not([hidden])) { width: calc(100% - 24px); padding: 12px 16px; } #hello .goals { grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; } .goals button:not(.new) { padding: 6px 12px; }
 }
 .app:has(#lesson:not([hidden])) .viewBar > div:not(:has(#vWhen)) { display: none; } /* a lesson only needs turning and the season */
 </style>
@@ -324,6 +344,7 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
     </section>
 
     <section id="totals" aria-label="Totals" hidden></section>
+    <div class="row" id="guestBox" hidden><button id="guestGo" class="btn" type="button">Who might visit?</button></div>
     <section id="planBox" aria-labelledby="h-plan" hidden><h2 id="h-plan">Take it outside</h2><p class="small">Three pages to print or save, made from your map.</p><div class="row"><button id="planGo" class="btn" type="button">Plan and shopping list</button><button id="careGo" class="btn" type="button">Care through the year</button><button id="hoaGo" class="btn" type="button">Request for your HOA</button></div><p class="hint">Can you name the plants on your map? <a href="quiz.html?of=mine">Play Name that plant</a>.</p></section>
 
     <details class="sec" id="sec-turn"><summary><h2 id="h-turn">Which way is up</h2></summary>
@@ -344,6 +365,8 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
     <section aria-labelledby="h-save">
       <h2 id="h-save">Save</h2>
       <p class="small">This map saves itself in this browser. Save a file to back it up or move it. The file includes your yard's location.</p>
+      <p class="small" id="iosNote" hidden>On an iPhone or iPad, Safari can clear this map if you go about a week without opening it. Save a file so you don't lose it.</p>
+      <p class="small" id="offReady" hidden>This page also opens without a signal, so you can bring your plan to the nursery.</p>
       <div class="row"><button id="save" class="btn" type="button">Save a file</button><label class="btn" for="open" style="margin:0">Open a file</label><input id="open" class="hide" type="file" accept=".json,.txt,application/json"><button id="fresh" class="btn" type="button">Start over</button></div>
       <div class="row"><button id="share" class="btn" type="button">Copy a link to this design</button><button id="demo" class="btn" type="button">See the sample yard</button></div>
       <p class="hint">Anyone with the link can see your design, the names you gave things, and your general area, within about half a mile. It leaves out your photo, your scans and your exact location.</p>
@@ -353,7 +376,7 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
   </main>
 
   <div class="stage">
-    <div id="visit" hidden></div>
+    <div id="visit" hidden></div><div id="offNote" role="status" hidden>You're offline. Your map still works and still saves. Finding an address, loading the aerial photo and looking up your soil need a signal.</div>
     <button type="button" id="nextUp" hidden></button>
     <div id="mapKey" hidden><b>Hours of sun</b><span><i class="chip" style="background:var(--sun-full)"></i>6+</span><span><i class="chip" style="background:var(--sun-part)"></i>4.5+</span><span><i class="chip" style="background:var(--sun-low)"></i>3+</span><span><i class="chip" style="background:var(--sun-shade)"></i>Under 3</span></div>
     <div class="tips"><div id="tip" role="status" aria-live="polite"></div></div>
@@ -378,12 +401,21 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
         <div class="row two"><div><label for="potsN">How many pots?</label><select id="potsN"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></div><div><label for="potsSize">How big?</label><select id="potsSize"></select></div></div>
         <div id="potsMsg" class="msg" role="status" aria-live="polite"></div>
         <div class="row"><button type="button" class="btn primary" id="potsGo">Plan my pots</button></div></div>
-      </form><svg id="map" tabindex="0" role="application" aria-label="Map of your yard. Arrow keys move the selected item one foot, or the map when nothing is selected."></svg><div class="credit" id="credit" hidden></div><div id="mineAsk" hidden>Is your house in the middle of the photo? <span><button type="button" class="btn" id="mineYes">Yes</button><button type="button" class="btn" id="mineNo">No, find mine</button></span></div><div id="quick" hidden><button id="f-off" class="btn primary" type="button" hidden></button><button id="f-done" class="btn primary" type="button" hidden></button><button id="f-end" class="btn primary" type="button" hidden>Finish</button><button id="f-back" class="btn" type="button" hidden>Undo last point</button><button id="f-fits" class="btn primary" type="button" hidden>It matches</button></div>
+        <div id="ready" hidden><button type="button" class="link" id="readyBack">Back</button><h2 id="h-ready" tabindex="-1">Pick a garden</h2>
+        <div class="row two"><div><label for="readySun">Direct sun in summer</label><select id="readySun" aria-describedby="readySunHint"></select></div><div><label for="readySize">Size</label><select id="readySize"></select></div></div>
+        <p class="hint" id="readySunHint">Not sure about the sun? On a clear day, check the spot every hour and count the hours it's sunny.</p>
+        <fieldset id="readyLooks"><legend>What do you want most?</legend><div></div></fieldset>
+        <div id="readyMsg" class="msg" role="status" aria-live="polite"></div>
+        <div class="row"><button type="button" class="btn primary" id="readyGo">Show me this garden</button></div></div>
+      </form><svg id="map" tabindex="0" role="application" aria-label="Map of your yard. Arrow keys move the selected item one foot, or the map when nothing is selected."></svg><svg id="loupe" aria-hidden="true" hidden></svg><div class="credit" id="credit" hidden></div><div id="mineAsk" hidden>Is your house in the middle of the photo? <span><button type="button" class="btn" id="mineYes">Yes</button><button type="button" class="btn" id="mineNo">No, find mine</button></span></div><div id="quick" hidden><button id="f-off" class="btn primary" type="button" hidden></button><button id="f-done" class="btn primary" type="button" hidden></button><button id="f-end" class="btn primary" type="button" hidden>Finish</button><button id="f-back" class="btn" type="button" hidden>Undo last point</button><button id="f-fits" class="btn primary" type="button" hidden>It matches</button></div>
       <canvas id="view" tabindex="0" role="application" aria-label="View of your yard. Arrow keys slide it, Q and E turn it, plus and minus zoom." hidden></canvas>
       <div class="viewBar" id="viewBar" hidden>
-        <span class="grp"><button class="btn" type="button" id="vLeft">Turn left</button><button class="btn" type="button" id="vRight">Turn right</button></span>
-        <div><label for="vTilt">Tilt</label><input id="vTilt" type="range" min="15" max="65" step="1" value="32"></div>
+        <span class="grp" id="vTurn"><button class="btn" type="button" id="vLeft">Turn left</button><button class="btn" type="button" id="vRight">Turn right</button></span>
+        <span class="grp" id="vStep"><button class="btn" type="button" id="vFwd">Walk forward</button><button class="btn" type="button" id="vBack">Step back</button></span>
+        <div id="vStandBox"><label for="vStand">Stand</label><select id="vStand"></select></div>
+        <div class="above"><label for="vTilt">Tilt</label><input id="vTilt" type="range" min="15" max="65" step="1" value="32"></div>
         <div><label for="vWhen">Time of year</label><select id="vWhen"><option value="4">Spring</option><option value="7" selected>Summer</option><option value="10">Fall</option><option value="1">Winter</option></select></div>
+        <span class="grp" id="vMore"><button class="btn" type="button" id="vYear">Watch a year</button><button class="btn" type="button" id="vWalk" aria-pressed="false">Stand in the yard</button></span>
         <div><label for="vAge">Plants</label><select id="vAge"><option value="0.35">Just planted</option><option value="0.65">After a year</option><option value="1" selected>Full-grown</option></select></div>
         <div><label for="vHour">Time of day: <span id="vClock"></span></label><input id="vHour" type="range" min="6" max="20" step="0.25" value="10"></div>
       </div></div>
@@ -469,14 +501,17 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <dialog id="about" aria-label="About this plant"><div class="bar"><a id="aboutLink" class="btn" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Open as its own page</a><button id="aboutClose" class="btn primary" type="button">Close</button></div><iframe id="aboutFrame" title="Plant"></iframe></dialog>
-<div id="paper" role="dialog" aria-modal="true" aria-label="Pages to print" hidden><div class="paperBar"><div class="tabs" role="group" aria-label="Page"><button type="button" class="btn" data-page="plan" aria-pressed="true">Plan</button><button type="button" class="btn" data-page="care" aria-pressed="false">Care</button><button type="button" class="btn" data-page="hoa" aria-pressed="false">HOA request</button></div><button id="paperPrint" class="btn primary" type="button">Print or save as PDF</button><button id="paperCopy" class="btn" type="button">Copy the shopping list</button><span id="paperMsg" role="status" aria-live="polite"></span><button id="paperClose" class="btn" type="button">Close</button></div><article id="sheet" tabindex="-1"></article></div>
+<div id="paper" role="dialog" aria-modal="true" aria-label="Pages to print" hidden><div class="paperBar"><div class="tabs" role="group" aria-label="Page"><button type="button" class="btn" data-page="plan" aria-pressed="true">Plan</button><button type="button" class="btn" data-page="care" aria-pressed="false">Care</button><button type="button" class="btn" data-page="hoa" aria-pressed="false">HOA request</button></div><button id="paperPrint" class="btn primary" type="button">Print or save as PDF</button><button id="paperCopy" class="btn" type="button">Copy the shopping list</button><button id="paperCal" class="btn" type="button" hidden>Save a calendar file</button><span id="paperMsg" role="status" aria-live="polite"></span><button id="paperClose" class="btn" type="button">Close</button></div><article id="sheet" tabindex="-1"></article></div>
 <dialog id="homeBox" aria-labelledby="h-home"><h2 id="h-home" tabindex="-1">Where to?</h2><div id="homeMsg" class="msg" role="status" aria-live="polite"></div><div id="homeList"></div>
   <div class="row"><button id="homeClose" class="btn" type="button">Close</button></div></dialog>
+<dialog id="guests" aria-labelledby="h-guests"><h2 id="h-guests" tabindex="-1">Who might visit</h2><div id="guestBody"></div><div id="guestMsg" class="msg" role="status" aria-live="polite"></div>
+  <div class="row"><button id="guestClose" class="btn primary" type="button">Close</button></div></dialog>
 <dialog id="tell" aria-labelledby="h-tell"><h2 id="h-tell">Where your address goes</h2>
   <p>There's no account and no server of ours. Your browser asks public services directly, and your map stays on this device.</p>
   <ul><li><strong>Your address</strong> goes to OpenStreetMap and the US Census Bureau to find the spot. In Texas, if OpenStreetMap doesn't have your exact house, we also ask the state's map office. It gets your house number and the rough spot. If there's no rough spot, it gets the first word of your street name instead.</li>
   <li><strong>The spot on the map</strong> goes to the US Geological Survey for the photo and the shape of your ground, to Esri or OpenStreetMap for building outlines, and to the USDA, the EPA and the Regional Climate Centers for soil, native region and weather. In and near Texas it also goes to the state's map office.</li>
-  <li><strong>Your ZIP code</strong> goes to phzmapi.org to find your hardiness zone.</li></ul>
+  <li><strong>Your ZIP code</strong> goes to phzmapi.org to find your hardiness zone.</li>
+  <li><strong>Your general area,</strong> within about 5 miles, goes to iNaturalist, but only if you ask what's been spotted near you.</li></ul>
   <div class="row"><button id="tellClose" class="btn primary" type="button">Close</button></div></dialog>
 <script id="sky-math">
 (function (g) {
@@ -4569,6 +4604,65 @@ window.PotCare = [
   function key(d) { return '<svg class="keyDot" viewBox="-11 -11 22 22" aria-hidden="true">' + mark(d, 0, 0) + '</svg>'; }
   g.YardSoil = { classOf: classOf, nameOf: nameOf, kindOf: kindOf, fromJar: fromJar, fromMarks: fromMarks, clean: clean, says: says, draw: draw, key: key, AREAS: AREAS };
 })(typeof window !== 'undefined' ? window : globalThis);
+// Written by scripts/make_wild.js from plant-more.js. w: who it feeds (h hummingbirds, b bees, u butterflies, m moths, c caterpillars, s birds). d: how often deer eat it. n: scented.
+window.PlantWild = {"milkweed":{"w":"hbumc","d":"rarely","n":0},"coneflower":{"w":"shbuc","d":"rarely","n":0},"susan":{"w":"sbuc","d":"sometimes","n":0},"sage":{"w":"shbu","d":"rarely","n":1},"zexmenia":{"w":"suc","d":"sometimes","n":0},"aster":{"w":"sbumc","d":"rarely","n":1},"bluestem":{"w":"sbumc","d":"rarely","n":0},"muhly":{"w":"suc","d":"rarely","n":0},"oats":{"w":"suc","d":"rarely","n":0},"turkscap":{"w":"shumc","d":"rarely","n":0},"bluebonnet":{"w":"hbuc","d":"sometimes","n":1},"honeysuckle":{"w":"shbumc","d":"sometimes","n":0},"beautyberry":{"w":"suc","d":"often","n":0},"coralberry":{"w":"sbmc","d":"often","n":0},"sumac":{"w":"sumc","d":"rarely","n":1},"yaupon":{"w":"buc","d":"rarely","n":1},"autumnsage":{"w":"shbu","d":"rarely","n":1},"cenizo":{"w":"umc","d":"rarely","n":0},"redyucca":{"w":"hum","d":"sometimes","n":0},"acanthus":{"w":"huc","d":"rarely","n":0},"pigeonberry":{"w":"sbuc","d":"rarely","n":0},"lyreleaf":{"w":"shbu","d":"sometimes","n":1},"sedge":{"w":"umc","d":"rarely","n":0},"groundsel":{"w":"bumc","d":"rarely","n":0},"mistflower":{"w":"buc","d":"often","n":0},"frogfruit":{"w":"hbuc","d":"rarely","n":0},"penstemon":{"w":"hbu","d":"rarely","n":0},"cedarsage":{"w":"shbu","d":"rarely","n":1},"winecup":{"w":"buc","d":"sometimes","n":0},"rockrose":{"w":"shbum","d":"sometimes","n":0},"blackfoot":{"w":"sbu","d":"rarely","n":0},"fournerve":{"w":"u","d":"rarely","n":0},"sideoats":{"w":"sbumc","d":"sometimes","n":0},"lindheimer":{"w":"s","d":"rarely","n":0},"indianblanket":{"w":"sbu","d":"sometimes","n":1},"sunflower":{"w":"sbuc","d":"often","n":0},"crossvine":{"w":"hbu","d":"sometimes","n":1},"passionflower":{"w":"shbuc","d":"sometimes","n":1},"indiangrass":{"w":"sbuc","d":"rarely","n":0},"switchgrass":{"w":"suc","d":"rarely","n":0},"coreopsis":{"w":"sbu","d":"rarely","n":0},"rainlily":{"w":"m","d":"","n":1},"horseherb":{"w":"su","d":"rarely","n":0},"wildrye":{"w":"sumc","d":"sometimes","n":0},"buffalograss":{"w":"suc","d":"sometimes","n":0},"bigbluestem":{"w":"sbuc","d":"sometimes","n":0},"elbowbush":{"w":"sbuc","d":"","n":0},"primrose":{"w":"sbumc","d":"sometimes","n":0},"verbena":{"w":"sbu","d":"rarely","n":1},"mexhat":{"w":"sbumc","d":"sometimes","n":1},"beebalm":{"w":"hbu","d":"rarely","n":1},"engelmann":{"w":"sbu","d":"often","n":0},"asperula":{"w":"sbuc","d":"rarely","n":0},"cobaea":{"w":"hbumc","d":"rarely","n":0},"partridgepea":{"w":"sbuc","d":"sometimes","n":0},"gayfeather":{"w":"sbu","d":"sometimes","n":0},"cypressflower":{"w":"hbu","d":"rarely","n":0},"frostweed":{"w":"bumc","d":"rarely","n":0},"yellowstar":{"w":"bu","d":"sometimes","n":0},"squarebud":{"w":"sbu","d":"","n":0},"mozprimrose":{"w":"bhm","d":"","n":1},"spiderwort":{"w":"b","d":"sometimes","n":0},"goldenrod":{"w":"sbuc","d":"rarely","n":1},"giantconeflower":{"w":"sbuc","d":"rarely","n":0},"wildpetunia":{"w":"uc","d":"","n":0},"scarletsage":{"w":"hbu","d":"rarely","n":1},"bushybluestem":{"w":"sumc","d":"sometimes","n":0},"canadarye":{"w":"suc","d":"sometimes","n":0},"texaslantana":{"w":"sbu","d":"","n":1},"paleyucca":{"w":"sumc","d":"rarely","n":1},"elderberry":{"w":"sbu","d":"sometimes","n":1},"agarita":{"w":"sbu","d":"sometimes","n":1},"leatherflower":{"w":"shbu","d":"rarely","n":0},"virginiacreeper":{"w":"sbmc","d":"sometimes","n":0},"flamesumac":{"w":"sbuc","d":"","n":0},"desertwillow":{"w":"shbumc","d":"rarely","n":1},"redcedar":{"w":"sumc","d":"sometimes","n":1},"persimmon":{"w":"sbmc","d":"sometimes","n":1},"liveoak":{"w":"sumc","d":"sometimes","n":0},"shumard":{"w":"sumc","d":"","n":0},"buroak":{"w":"sumc","d":"often","n":0},"cypress":{"w":"smc","d":"rarely","n":0},"cedarelm":{"w":"suc","d":"","n":0},"pecan":{"w":"sumc","d":"often","n":1},"redbud":{"w":"shbuc","d":"sometimes","n":0},"mexplum":{"w":"sbumc","d":"","n":1},"possumhaw":{"w":"sbumc","d":"","n":0},"antelopehorn":{"w":"hbumc","d":"rarely","n":0},"swampmilkweed":{"w":"hbuc","d":"rarely","n":1},"cardinal":{"w":"shu","d":"sometimes","n":1},"obedient":{"w":"hbu","d":"rarely","n":1},"gamagrass":{"w":"suc","d":"","n":0},"buttonbush":{"w":"shbumc","d":"sometimes","n":1},"palmetto":{"w":"s","d":"rarely","n":1},"spiderlily":{"w":"sbu","d":"rarely","n":1},"emorysedge":{"w":"sbu","d":"rarely","n":0},"ironweed":{"w":"sbum","d":"rarely","n":1},"blackhaw":{"w":"sbuc","d":"sometimes","n":0},"evesnecklace":{"w":"sb","d":"sometimes","n":1},"mexbuckeye":{"w":"shbumc","d":"rarely","n":1},"chinquapin":{"w":"shumc","d":"sometimes","n":0},"soapberry":{"w":"suc","d":"","n":0},"commonsunflower":{"w":"sbuc","d":"sometimes","n":1},"wildonion":{"w":"sbuh","d":"rarely","n":1},"barbarasbuttons":{"w":"bu","d":"","n":1},"phlox":{"w":"sbuh","d":"rarely","n":1},"babyblueeyes":{"w":"bum","d":"","n":0},"bluecurls":{"w":"bu","d":"rarely","n":0},"goldenwave":{"w":"sbu","d":"","n":0},"narrowconeflower":{"w":"sbuc","d":"rarely","n":0},"scarletpea":{"w":"uc","d":"often","n":0},"snakeherb":{"w":"u","d":"","n":0},"hibiscus":{"w":"bsuhmc","d":"often","n":0},"bluemistflower":{"w":"bsum","d":"rarely","n":0},"texasaster":{"w":"bsumc","d":"sometimes","n":0},"gaura":{"w":"buhmc","d":"rarely","n":1},"prairieblazingstar":{"w":"bsuhmc","d":"sometimes","n":0},"giantspiderwort":{"w":"bu","d":"sometimes","n":0},"giantrainlily":{"w":"bu","d":"","n":1},"heartskullcap":{"w":"buhm","d":"rarely","n":0},"bushyskullcap":{"w":"buh","d":"","n":0},"chocolatedaisy":{"w":"bsuh","d":"sometimes","n":1},"columbine":{"w":"shbumc","d":"rarely","n":0},"riverfern":{"w":"","d":"rarely","n":0},"ponyfoot":{"w":"s","d":"rarely","n":0},"chilepequin":{"w":"sb","d":"","n":0},"wildpoinsettia":{"w":"bumc","d":"","n":0},"goldeneye":{"w":"sbuc","d":"rarely","n":0},"greeneyes":{"w":"bu","d":"","n":0},"boneset":{"w":"shumc","d":"rarely","n":1},"lizardtail":{"w":"sc","d":"rarely","n":1},"dewberry":{"w":"sbu","d":"sometimes","n":0},"texasgrama":{"w":"suc","d":"","n":0},"texasbluegrass":{"w":"su","d":"","n":0},"creeksedge":{"w":"sbu","d":"rarely","n":0},"hairygrama":{"w":"sbuc","d":"","n":0},"bluegrama":{"w":"suc","d":"rarely","n":0},"feathergrass":{"w":"s","d":"rarely","n":0},"purpletop":{"w":"suc","d":"sometimes","n":0},"trumpetcreeper":{"w":"bhmc","d":"sometimes","n":0},"yellowpassion":{"w":"sbuhc","d":"rarely","n":0},"jessamine":{"w":"hbum","d":"rarely","n":1},"arkansasyucca":{"w":"mc","d":"","n":0},"mountainlaurel":{"w":"uhmc","d":"","n":1},"waferash":{"w":"sbuc","d":"rarely","n":1},"redbuckeye":{"w":"hub","d":"rarely","n":0},"blackdalea":{"w":"buc","d":"sometimes","n":0},"waxmyrtle":{"w":"sbuc","d":"rarely","n":1},"osageorange":{"w":"msc","d":"rarely","n":0},"mesquite":{"w":"bsuc","d":"","n":0},"postoak":{"w":"sumc","d":"sometimes","n":0},"cherrylaurel":{"w":"busc","d":"sometimes","n":1},"texasredoak":{"w":"s","d":"","n":0}};
+// Ready-made gardens: what someone wants from a bed, and which plants help. Also who a set of plants may bring in.
+// Pure rules, no page access. "Known to" means a source on the plant's own page says so.
+(function (g) {
+  'use strict';
+  var W = g.PlantWild || {};
+  function has(p, c) { return !!W[p.key] && W[p.key].w.indexOf(c) >= 0; }
+  function hue(p) { // the flower's color family, from the color we draw it in
+    var c = p.petal || p.color, r = parseInt(c.slice(1, 3), 16) / 255, G = parseInt(c.slice(3, 5), 16) / 255, b = parseInt(c.slice(5, 7), 16) / 255, hi = Math.max(r, G, b), lo = Math.min(r, G, b), d = hi - lo, s = hi ? d / hi : 0;
+    if (s < 0.22) return hi > 0.8 ? 'white' : 'gray';
+    var h = hi === r ? ((G - b) / d + 6) % 6 : hi === G ? (b - r) / d + 2 : (r - G) / d + 4; h *= 60;
+    return h < 18 || h >= 348 ? 'red' : h < 40 ? 'orange' : h < 68 ? 'yellow' : h < 170 ? 'green' : h < 285 ? 'blue' : 'pink';
+  }
+  function flower(p) { return !p.grass && !p.bloomWord; }
+  function monarch(p) { return (p.eats || []).some(function (e) { return e[0] === 'Monarch'; }); }
+  function months(p, a, b) { for (var m = a; m <= b; m++) if (p.bloom[0] <= p.bloom[1] ? m >= p.bloom[0] && m <= p.bloom[1] : m >= p.bloom[0] || m <= p.bloom[1]) return true; return false; }
+  // name, one line, how well a plant fits (0 no, 1 yes, more is better), what the fit means, and what's left out entirely
+  var T = {
+    butterfly: ['Butterflies', 'Flowers to drink from, and leaves for their caterpillars.', function (p) { return (has(p, 'c') ? 0.8 : 0) + (has(p, 'u') ? 0.4 : 0) + (monarch(p) ? 0.5 : 0); }, ['feeds butterflies or their caterpillars', 'feed butterflies or their caterpillars'], function (p) { return has(p, 'c') || has(p, 'u'); }],
+    hummer: ['Hummingbirds', 'Flowers they\'re known to visit.', function (p) { return has(p, 'h') ? 1 + (/red|orange/.test(hue(p)) ? 0.2 : 0) : 0; }, ['is known to feed hummingbirds', 'are known to feed hummingbirds'], function (p) { return has(p, 'h'); }],
+    bird: ['Songbirds', 'Seeds and berries, and grasses to hide in.', function (p) { return has(p, 's') ? 1 : 0; }, ['is known to feed or shelter birds', 'are known to feed or shelter birds'], function (p) { return has(p, 's'); }],
+    bee: ['Bees', 'Something in flower for as much of the year as we can manage.', function (p) { return has(p, 'b') ? 1 : 0; }, ['is known to feed bees', 'are known to feed bees'], function (p) { return has(p, 'b'); }],
+    prairie: ['Pocket prairie', 'Native grasses with wildflowers mixed through them.', function (p) { return p.grass ? 1 : flower(p) && p.kind !== 'shrub' ? 0.6 : 0; }, ['is a grass or wildflower', 'are grasses or wildflowers'], function (p) { return p.kind !== 'shrub'; }],
+    tidy: ['Neat and tidy', 'Lower plants, fewer kinds and no hard spreaders. A good fit for a front yard.', function (p) { return p.tall <= 2 ? 1 : 0.4; }, ['stays under 3 ft', 'stay under 3 ft'], function (p) { return p.tall < 3; }, function (p) { return p.tall < 3 && !p.runs && !p.annual; }],
+    deer: ['Deer country', 'Plants that deer seldom eat. A hungry deer may still try them.', function (p) { return W[p.key] && W[p.key].d === 'rarely' ? 1 : 0; }, ['is one that deer seldom eat', 'are ones that deer seldom eat'], function (p) { return !!W[p.key] && W[p.key].d === 'rarely'; }, function (p) { return !W[p.key] || !/sometimes|often/.test(W[p.key].d); }],
+    scent: ['Scented', 'Flowers or leaves with a scent, for a path, a door or a bench.', function (p) { return W[p.key] && W[p.key].n ? 1 : 0; }, ['has scented flowers or leaves', 'have scented flowers or leaves'], function (p) { return !!W[p.key] && !!W[p.key].n; }],
+    dry: ['Low water', 'Plants that need little water after their first year or two.', function (p) { return /^(very )?low(?! to)/i.test(p.water) ? 1 : 0; }, ['needs little water once it\'s settled', 'need little water once they\'ve settled'], function (p) { return /^(very )?low(?! to)/i.test(p.water); }, function (p) { return /^(very )?low/i.test(p.water); }],
+    spring: ['Spring show', 'Most of the flowers come between March and May.', function (p) { return flower(p) && months(p, 3, 5) ? 1 : 0; }, ['flowers in spring', 'flower in spring'], function (p) { return flower(p) && months(p, 3, 5); }],
+    fall: ['Fall show', 'Late flowers for September to November, when a lot of beds are done.', function (p) { return flower(p) && months(p, 9, 11) ? (p.bloom[0] >= 7 ? 1.2 : 0.8) : p.grass && months(p, 9, 11) ? 0.6 : 0; }, ['flowers in fall', 'flower in fall'], function (p) { return months(p, 9, 11); }],
+    warm: ['Hot colors', 'Reds, oranges and yellows.', function (p) { return flower(p) && /red|orange|yellow/.test(hue(p)) ? 1 : 0; }, ['has red, orange or yellow flowers', 'have red, orange or yellow flowers'], function (p) { return flower(p) && /red|orange|yellow/.test(hue(p)); }, function (p) { return !flower(p) || /red|orange|yellow/.test(hue(p)); }],
+    cool: ['Cool colors', 'Blues, purples and pinks.', function (p) { return flower(p) && /blue|pink/.test(hue(p)) ? 1 : 0; }, ['has blue, purple or pink flowers', 'have blue, purple or pink flowers'], function (p) { return flower(p) && /blue|pink/.test(hue(p)); }, function (p) { return !flower(p) || /blue|pink|white|gray/.test(hue(p)); }],
+    pale: ['White and cream', 'Pale flowers that show up at dusk.', function (p) { return flower(p) && /white|gray/.test(hue(p)) ? 1 : 0; }, ['has white or cream flowers', 'have white or cream flowers'], function (p) { return flower(p) && /white|gray/.test(hue(p)); }]
+  };
+  var NAMES = { butterfly: 'Butterfly garden', hummer: 'Hummingbird garden', bird: 'Songbird garden', bee: 'Bee garden', prairie: 'Pocket prairie', tidy: 'Tidy garden', deer: 'Deer country garden', scent: 'Scented garden', dry: 'Low-water garden', spring: 'Spring garden', fall: 'Fall garden', warm: 'Hot color garden', cool: 'Cool color garden', pale: 'White and cream garden' };
+  var SIZES = { small: ['8 by 4 ft', 8, 4], medium: ['12 by 6 ft', 12, 6], large: ['20 by 8 ft', 20, 8] };
+  function likes(k, p) { return T[k] ? T[k][2](p) : 0; }
+  function allows(k, p) { return !T[k] || !T[k][5] || T[k][5](p); }
+  function tells(k, L) { // the honest count, for "why these plants"
+    if (!T[k] || !L.length) return ''; var n = L.filter(T[k][4]).length, all = n === L.length;
+    return (n === 0 ? 'We found nothing for this spot that' : all ? (n === 1 ? 'It' : n === 2 ? 'Both' : 'All ' + n + ' kinds') : n + ' of the ' + L.length + ' kinds') + ' ' + T[k][3][n < 2 ? 0 : 1] + '.' + (all || !n ? '' : ' The rest suit the spot and fill it out.');
+  }
+  var ALSO = { buckeye: 'common buckeye', 'northern hairstreak': 'southern hairstreak', 'hickory horndevil': 'hickory horned devil', 'tiger swallowtail': 'eastern tiger swallowtail' }, MOVED = { 'papilio cresphontes': 'heraclides rumiko', 'eurema nicippe': 'abaeis nicippe', 'atrytone logan': 'anatrytone logan', 'euptychia hermes': 'hermeuptychia hermes' }; // names that sources and sighting logs give differently
+  function plain(n) { n = n.toLowerCase().replace(/[-\u2019']/g, function (c) { return c === '-' ? ' ' : ''; }).replace(/ (moth|butterfly)$/, ''); return ALSO[n] || n; }
+  // Who a plan may bring in. K: plants. Many entries in the records are groups ("Skippers"), so only named kinds are counted.
+  var GROUP = /^(many|various|butterflies|hairstreak butterflies|elfin butterflies|sulphur butterflies|skippers|branded skippers|satyr butterflies|dogface butterflies|yucca moths|spring and summer azure)\b/i;
+  function guests(K) {
+    var seen = {}, list = [], by = function (c) { return K.filter(function (p) { return has(p, c); }); };
+    K.forEach(function (p) { (p.eats || []).forEach(function (e) { if (GROUP.test(e[0])) return; var k = plain(e[0]), r = seen[k]; if (!r) { r = seen[k] = { name: e[0], sci: '', on: [] }; list.push(r); } if (e[1]) r.sci = e[1]; if (r.on.indexOf(p) < 0) r.on.push(p); }); });
+    list.sort(function (a, b) { return (b.name === 'Monarch') - (a.name === 'Monarch') || b.on.length - a.on.length || (a.name < b.name ? -1 : 1); });
+    return { young: list, butterflies: by('u'), hummingbirds: by('h'), bees: by('b'), birds: by('s'), moths: by('m') };
+  }
+  // Match our list against what people have logged nearby. seen: [{ name, common, n }]
+  function nearby(young, seen) {
+    var S = {}, C = {}; seen.forEach(function (t) { S[t.name.toLowerCase()] = t; if (t.common) C[plain(t.common)] = t; });
+    return young.map(function (y) { var c = y.sci.toLowerCase(), t = c && (S[c] || S[MOVED[c]]) || C[plain(y.name)]; return { y: y, n: t ? t.n : 0 }; });
+  }
+  g.YardGardens = { THEMES: T, NAMES: NAMES, SIZES: SIZES, likes: likes, allows: allows, tells: tells, guests: guests, nearby: nearby, hue: hue };
+})(typeof window !== 'undefined' ? window : globalThis);
 // Fills a bed with plants that fit its sun, soil and size: tall ones at the back, each kind grouped, something in bloom for as long as possible.
 // Pure rules, no page access. Same input and roll, same answer.
 (function (g) {
@@ -4610,8 +4704,8 @@ window.PotCare = [
   }
   // have and gone: replace one plant. have are the kinds staying, gone is the one leaving, and only its replacement comes back.
   function pick(o, wide, have, gone) {
-    var area = Y.area(o.pts), want = area < 6 ? 1 : area < 20 ? 2 : area < 45 ? 3 : area < 90 ? 4 : area < 180 ? 5 : area < 350 ? 6 : 7, R = dice((o.roll || 0) * 101 + 17), got = [], months = {}, spots = o.spots && o.spots.length ? o.spots : null, open = spots ? spots.map(function () { return true; }) : null;
-    var pool = o.list.filter(function (p) { return !p.vine && !p.adapted && !p.byHand && (!o.pot || g.YardPots.suits(p)) && !fits(p, o).length && p.gap <= Math.max(1.5, wide * 1.15); }).map(function (p) { return { p: p, luck: R() * (o.roll ? 3 : 0.4) }; });
+    var area = Y.area(o.pts), want = area < 6 ? 1 : area < 20 ? 2 : area < 45 ? 3 : area < 90 || o.theme === 'tidy' ? 4 : area < 180 ? 5 : area < 350 ? 6 : 7, R = dice((o.roll || 0) * 101 + 17), got = [], months = {}, spots = o.spots && o.spots.length ? o.spots : null, open = spots ? spots.map(function () { return true; }) : null;
+    var pool = o.list.filter(function (p) { return !p.vine && !p.adapted && !p.byHand && (!o.theme || g.YardGardens.allows(o.theme, p)) && (!o.pot || g.YardPots.suits(p)) && !fits(p, o).length && p.gap <= Math.max(1.5, wide * 1.15); }).map(function (p) { return { p: p, luck: R() * (o.roll ? 4 : 1.6) }; });
     function take(p) { got.push(p); if (spots) spots.forEach(function (h, i) { if (!off(p, h)) open[i] = false; }); if (form(p) !== 'grass') for (var m = p.bloom[0]; m <= p.bloom[1]; m++) months[m] = 1; }
     if (have) { have.forEach(take); if (spots) open = spots.map(function () { return true; }); want = have.length + 1; pool = pool.filter(function (c) { return c.p !== gone && have.indexOf(c.p) < 0; }); }
     while (got.length < want && pool.length) {
@@ -4620,10 +4714,11 @@ window.PotCare = [
         if (f !== 'grass') for (var m = p.bloom[0]; m <= p.bloom[1]; m++) if (!months[m]) fresh++;
         c.score = c.luck + (n === 'yes' ? 3 : n === 'state' ? 1.5 : n === 'near' ? -1.5 : 0) + Math.min(4, fresh) * 0.6 - same * (f === 'flower' ? 0.7 : 2.2) + (f === 'grass' && !same && want > 2 ? 2 : 0) + (f === 'shrub' && !same && area > 60 ? 1.6 : f === 'shrub' && area < 40 ? -2 : 0);
         if (g.YardGround && o.inGround) c.score += g.YardGround.score(p, o.ground);
-        if (p.runs) c.score -= 2.5; // takes over a tended bed
+        if (o.theme) c.score += 6 * g.YardGardens.likes(o.theme, p); // what they asked for comes first, after what will live here
+        if (p.runs) c.score -= area < 120 ? 2.5 : 1.2; // takes over a small tended bed
         if (area < 30 && p.tall > 5) c.score -= 3; // towers over a small bed
-        if (p.annual) c.score -= 1.5; // leaves a gap once it's gone
-        if (area > 150 && f !== 'shrub' && p.gap <= 1) c.score -= 1 + 1.5 * got.filter(function (q) { return q.gap <= 1; }).length; // one plant per square foot adds up fast in a big bed
+        if (p.annual) c.score -= area < 60 ? 1.5 : 0.2; // leaves a gap once it's gone, which a bigger bed can hide
+        if (area > 150 && f !== 'shrub' && p.gap <= 1) c.score -= (area > 300 ? 2.5 : 1) + (area > 300 ? 4 : 1.5) * got.filter(function (q) { return q.gap <= 1; }).length; // one plant per square foot adds up fast in a big bed
         if (n === 'unknown' && o.texas) c.score += (p.ntx === 'yes' ? 3 : 0) - (o.inGround && p.ground && p.ground.indexOf('clay') < 0 ? 2.5 : 0); // nothing looked up yet: lean toward North Texas natives that take clay
         if (spots) c.score += 4 * spots.filter(function (h, i) { return open[i] && !off(p, h); }).length / spots.length + 2 * share(p, spots); // cover the parts of the bed nothing suits yet
         else if (o.sun != null) c.score -= Math.max(0, p.sun[0] - o.sun + 0.5) * 2; // right at the edge of what it takes
@@ -4910,11 +5005,11 @@ window.PotCare = [
   }
   g.YardTurf = { KINDS: KINDS, SRC: SRC, clean: clean, fit: fit, amount: amount, sowing: sowing, firstYear: firstYear, cautions: cautions, pick: function (sun) { return 'mix'; } };
 })(typeof window !== 'undefined' ? window : globalThis);
-// A design as a short piece of text for a link. The photo, scans and exact location stay behind.
+// A design as a short piece of text for a link. The photo, scans, notes and exact location stay behind.
 (function (g) {
   'use strict';
   function slim(d) {
-    var o = { objs: d.objs.filter(function (q) { return q.type !== 'scan'; }).map(function (q) { var n = Object.assign({}, q); delete n.id; delete n.locked; ['pts', 'own'].forEach(function (k) { if (Array.isArray(n[k])) n[k] = n[k].map(function (p) { return Array.isArray(p) ? p.map(near) : Object.assign({}, p, { x: near(p.x), y: near(p.y) }); }); }); ['x', 'y'].forEach(function (k) { if (typeof n[k] === 'number') n[k] = near(n[k]); }); return n; }) };
+    var o = { objs: d.objs.filter(function (q) { return q.type !== 'scan'; }).map(function (q) { var n = Object.assign({}, q); delete n.id; delete n.locked; delete n.grow; ['pts', 'own'].forEach(function (k) { if (Array.isArray(n[k])) n[k] = n[k].map(function (p) { return Array.isArray(p) ? p.map(near) : Object.assign({}, p, { x: near(p.x), y: near(p.y) }); }); }); ['x', 'y'].forEach(function (k) { if (typeof n[k] === 'number') n[k] = near(n[k]); }); return n; }) };
     ['turn', 'lawn', 'sunOn', 'sunWhen'].forEach(function (k) { if (d[k] != null) o[k] = d[k]; });
     if (d.origin) o.origin = { lat: rough(d.origin.lat), lon: rough(d.origin.lon) }; // about half a mile: close enough for the sun, not for finding the house
     if (d.place) { o.place = JSON.parse(JSON.stringify(d.place)); o.place.at = d.place.at.map(rough); }
@@ -5089,6 +5184,60 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   };
   g.YardCare = { SRC: SRC, MONTHS: MONTHS, JOBS: JOBS, kind: kind, calendar: calendar, firstYear: firstYear, sources: sources, buy: buy, ASK: ASK, HOA: HOA };
 })(typeof window !== 'undefined' ? window : globalThis);
+// After a bed is planted: when that was, how each plant is doing, dated notes, and a calendar file of the year's jobs.
+// Pure rules, no page access. Saved with the map, and left out of shared links.
+(function (g) {
+  'use strict';
+  var HOW = { good: 'Growing well', slow: 'Struggling', died: 'Died' };
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var MONTH = /^(20\d\d)-(0[1-9]|1[0-2])$/, DAY = /^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+  // Keep only what we understand, since a saved file could hold anything. known: is this a plant we have?
+  function clean(w, known) {
+    if (!w || typeof w !== 'object') return null; var out = {};
+    if (MONTH.test(w.at)) out.at = w.at;
+    if (w.how && typeof w.how === 'object') { var how = {}; Object.keys(w.how).slice(0, 200).forEach(function (k) { if (known(k) && Object.prototype.hasOwnProperty.call(HOW, w.how[k])) how[k] = w.how[k]; }); if (Object.keys(how).length) out.how = how; }
+    if (Array.isArray(w.notes)) { var n = w.notes.filter(function (q) { return q && DAY.test(q.d) && typeof q.t === 'string' && q.t.trim(); }).slice(0, 100).map(function (q) { return { d: q.d, t: q.t.trim().slice(0, 500) }; }); if (n.length) out.notes = n; }
+    return Object.keys(out).length ? out : null;
+  }
+  function count(at) { var m = MONTH.exec(at || ''); return m ? +m[1] * 12 + +m[2] - 1 : null; } // months since year 0
+  function said(at) { var m = MONTH.exec(at || ''); return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : ''; }
+  function day(d) { return MONTHS[+d.slice(5, 7) - 1] + ' ' + +d.slice(8) + ', ' + d.slice(0, 4); }
+  // What to check when a plant is struggling or gone. o: { at, now (both in months), resting, why (reasons it doesn't suit the bed) }
+  function check(p, how, o) {
+    var L = [], age = o.at == null ? null : o.now - o.at, month = o.at == null ? null : o.at % 12 + 1;
+    if (o.resting) L.push(p.annual ? 'It lives for one season, so this may be its normal end. Watch for seedlings where it stood.' : 'It normally goes brown or disappears at this time of year. It may only be resting, so look again in late spring before you replace it.');
+    if (o.why.length) L.push('It may not suit this bed: ' + o.why.slice(0, 2).map(function (t) { return t.replace(/^it /, ''); }).join(', and ') + '.');
+    if (age != null && age >= 0 && age <= 12) L.push(how === 'died' ? 'It was in its first year, when roots are short. New plants need a deep watering once or twice a week in dry spells.' : 'It\'s still in its first year, when roots are short. In dry spells it needs a deep watering once or twice a week. Feel the soil first, and wait if it\'s damp.');
+    if (month >= 6 && month <= 8 && !o.south) L.push('You planted in summer, which is hard on new roots. Fall is easier on most plants here.');
+    if (how === 'slow') L.push('Look under the leaves for insects. A few chewed leaves are fine, and often mean caterpillars.');
+    return L;
+  }
+
+  // ---------- a calendar file ----------
+  function esc(t) { return String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+  function fold(line) { // calendar files allow 75 bytes a line, and a longer one continues after a space
+    var out = '', n = 0; Array.from(line).forEach(function (c) { var b = c.charCodeAt(0) < 128 ? 1 : c.length > 1 ? 4 : c.charCodeAt(0) < 2048 ? 2 : 3; if (n + b > 74) { out += '\r\n '; n = 1; } out += c; n += b; }); return out;
+  }
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  // year: YardCare.calendar(...). first: [[title, text, sources]] watering advice. o: { now: Date, beds: [{ name, at }], names(list) }
+  function events(year, o) {
+    var Y0 = o.now.getFullYear(), M0 = o.now.getMonth(), L = [];
+    year.forEach(function (m) {
+      var J = m.jobs.filter(function (j) { return j.first && !j.quiet; }); if (!J.length) return; var y = m.m - 1 > M0 ? Y0 : Y0 + 1; // the next one that hasn't started yet
+      L.push({ id: 'month-' + m.m, y: y, m: m.m, every: true, title: J.length === 1 ? 'Yard: ' + J[0].title : 'Yard jobs for ' + m.name, text: J.map(function (j) { return j.title + '. ' + j.text + (j.who.length ? ' For ' + o.names(j.who) + '.' : ''); }).join('\n\n') });
+    });
+    var now = Y0 * 12 + M0, dry = {}; o.beds.forEach(function (b) { var at = count(b.at); if (at == null) return; for (var k = Math.max(at, now + 1); k <= at + 12; k++) if (k % 12 >= 3 && k % 12 <= 9) (dry[k] = dry[k] || []).push(b.name); });
+    Object.keys(dry).forEach(function (k) { L.push({ id: 'water-' + k, y: Math.floor(k / 12), m: k % 12 + 1, title: 'Yard: water new plants in dry spells', text: 'First-year plants in ' + dry[k].join(', ') + '.\n\n' + o.water }); });
+    return L;
+  }
+  function ics(L, o) {
+    var t = o.now, stamp = t.getUTCFullYear() + two(t.getUTCMonth() + 1) + two(t.getUTCDate()) + 'T' + two(t.getUTCHours()) + two(t.getUTCMinutes()) + '00Z';
+    var out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Yard Bed Map//Care calendar//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Yard care'];
+    L.forEach(function (e) { out.push('BEGIN:VEVENT', 'UID:' + e.id + '-' + o.id + '@yard-bed-map', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + e.y + two(e.m) + '01', 'DTEND;VALUE=DATE:' + e.y + two(e.m) + '02', 'SUMMARY:' + esc(e.title), 'DESCRIPTION:' + esc(e.text), 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(e.title), 'TRIGGER:PT9H', 'END:VALARM'); if (e.every) out.push('RRULE:FREQ=YEARLY'); out.push('END:VEVENT'); });
+    out.push('END:VCALENDAR'); return out.map(fold).join('\r\n') + '\r\n';
+  }
+  g.YardGrow = { HOW: HOW, clean: clean, count: count, said: said, day: day, check: check, events: events, ics: ics };
+})(typeof window !== 'undefined' ? window : globalThis);
 // The printable plan: the yard to scale, each bed with numbered plants, and a shopping list.
 (function (g) {
   'use strict';
@@ -5175,7 +5324,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     });
     var text = 'SHOPPING LIST\n\n' + keys.map(function (k) { return total[k] + ' x ' + PL.get(k).name + ' (' + PL.get(k).sci + ')'; }).join('\n') + (things.length ? '\n\n' + things.map(function (t) { return t[0] + ': ' + t[1]; }).join('\n') : '');
     var kinds = keys.map(PL.get);
-    return { html: h, text: text, plants: keys.length, care: careSheet(kinds, a), hoa: function (P) { return hoaSheet(a, { beds: beds, runs: runs, lawns: lawns, num: num, keys: keys, total: total, tags: tags, tag: tag, yard: yardPic(a.objs, beds, a.turn, runs, num), covers: mat, edging: edging }, P); } };
+    return { html: h, text: text, plants: keys.length, kinds: kinds, care: careSheet(kinds, a), hoa: function (P) { return hoaSheet(a, { beds: beds, runs: runs, lawns: lawns, num: num, keys: keys, total: total, tags: tags, tag: tag, yard: yardPic(a.objs, beds, a.turn, runs, num), covers: mat, edging: edging }, P); } };
   }
   function where(a) { // Texas, North Texas or somewhere else
     var r = a.place && a.place.region; return { known: !!r, texas: !!r && r.state === 'TX', north: !!r && r.state === 'TX' && /^(27|29|32)$/.test(r.l3) };
@@ -5232,11 +5381,11 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   'use strict';
   var Y = window.YardMath, PL = window.YardPlants, PLC = window.YardPlace, SG = window.YardSuggest, PAPER = window.YardPaper, SHARE = window.YardShare, $ = function (id) { return document.getElementById(id); }, svg = $('map'), NS = 'http://www.w3.org/2000/svg';
   var KEY = 'yardMap', AIR_FT = 400, NAMES = { bed: 'Bed', lawn: 'New planting', patio: 'Patio', house: 'House', tree: 'Tree', scan: 'Scan', fence: 'Fence', line: 'Property line' }, OPEN = { fence: 1, line: 1 }, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var STACK = matchMedia('(max-width: 800px), (max-height: 560px)'); function stacked() { return STACK.matches; } // the map on top and everything else below it
-  var TAP = matchMedia('(pointer: coarse)').matches ? 'tap' : 'click', CORNERS = 'Drag from one corner to the opposite corner. Or ' + TAP + ' each corner, then choose Finish.';
+  var STACK = matchMedia('(max-width: 899px), (max-height: 560px)'); function stacked() { return STACK.matches; } // the map on top and everything else below it
+  var FINGER = matchMedia('(pointer: coarse)').matches, TAP = FINGER ? 'tap' : 'click', CORNERS = 'Drag from one corner to the opposite corner. Or ' + TAP + ' each corner, then choose Finish.';
   var TIPS = {
     home: 'Tap your house. Drag the map to look around.',
-    select: 'Click something to change it. Drag it to move it, or drag the map to look around.', shape: 'Drag a corner to move it, or a small dot to add one. To remove a corner, click it and choose Remove this corner.', locked: 'This is locked in place. Dragging it moves the map. Unlock it to change it.', size: 'Drag the round handle on the edge to size the tree. Drag anywhere else on it to move it.',
+    select: FINGER ? 'Tap something first, then drag it to move it. Otherwise, dragging moves the map.' : 'Click something to change it. Drag it to move it, or drag the map to look around.', shape: 'Drag a corner to move it, or a small dot to add one. To remove a corner, click it and choose Remove this corner.', locked: 'This is locked in place. Dragging it moves the map. Unlock it to change it.', size: 'Drag the round handle on the edge to size the tree. Drag anywhere else on it to move it.',
     bed: CORNERS,
     lawn: 'Mark the part of the lawn you want to replace. ' + CORNERS,
     patio: CORNERS,
@@ -5261,9 +5410,23 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function changed() { freshen(); rainSoon(); render(); panel(); guide(); clearTimeout(coachT); coachT = setTimeout(function () { placeCoach(); tips(); }, 400); if (!$('placeBox').innerHTML && doc.origin) placeCard(); viewSoon(); clearTimeout(saveT); saveT = setTimeout(store, 300); }
   function store() {
     if (visiting) return; // a sample or a shared design never replaces your own map
+    keepPhotos();
     try { localStorage.setItem(KEY, JSON.stringify(doc)); if ($('saveMsg').dataset.full) { msg('saveMsg', ''); delete $('saveMsg').dataset.full; } }
     catch (e) { msg('saveMsg', 'This browser couldn\'t save your map. Save a file so you don\'t lose it.', 'error'); $('saveMsg').dataset.full = '1'; }
   }
+  // No signal: web/sw.js keeps the pages, and this sends it the photos for the plants in the plan.
+  var SWC = 'serviceWorker' in navigator ? navigator.serviceWorker : null, photosT = null, photosSent = '';
+  function keepPhotos() {
+    clearTimeout(photosT); photosT = setTimeout(function () {
+      if (!SWC || !SWC.controller || visiting) return; var K = {}; doc.objs.forEach(function (o) { (o.plants || []).forEach(function (k) { K[k] = 1; }); }); K = Object.keys(K).slice(0, 40); if (!K.length || K.join() === photosSent) return; photosSent = K.join();
+      SWC.controller.postMessage({ photos: [].concat.apply([], K.map(function (k) { return [1, 2, 3].map(function (n) { return new URL('plants/' + k + '-' + n + '.jpg', location.href).pathname; }); })) });
+    }, 4000);
+  }
+  var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1; $('iosNote').hidden = !IOS;
+  function arrange() { if (stacked()) $('toView').parentNode.after($('undo')); else $('redo').before($('undo')); } STACK.addEventListener('change', arrange); arrange(); // on a phone the end of the toolbar is out of sight, and Undo is needed most
+  function signal() { $('offNote').hidden = navigator.onLine !== false; }
+  addEventListener('online', signal); addEventListener('offline', signal); signal();
+  if (SWC) SWC.ready.then(function () { $('offReady').hidden = false; keepPhotos(); });
   // Accepts only what this page understands, so a damaged or hostile file can't break it.
   var LAWNS = { any: 'Not sure', bermuda: 'Bermuda grass', augustine: 'St. Augustine', zoysia: 'Zoysia', buffalo: 'Buffalograss', fescue: 'Fescue', none: 'No lawn, bare ground' };
   var FLOORS = [['stone', 'Concrete or stone'], ['gravel', 'Gravel'], ['granite', 'Decomposed granite'], ['rock', 'River rock'], ['deck', 'Wood deck'], ['chips', 'Wood chips'], ['mulch', 'Mulch'], ['bare', 'Bare ground']],
@@ -5322,10 +5485,11 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
         if (o.type === 'fence') { n.tall = num(o.tall, 0, 40) ? o.tall : 6; if (Array.isArray(o.own)) { n.own = o.own.filter(function (q) { return q && PL.get(q.k) && PL.get(q.k).vine && num(q.x, -B, B) && num(q.y, -B, B); }).slice(0, 300).map(function (q) { return { k: q.k, x: q.x, y: q.y }; }); hug(n); } }
         if (o.type === 'bed' && Array.isArray(o.plants)) n.plants = PL.LIST.map(function (p) { return p.key; }).filter(function (k) { return o.plants.indexOf(k) >= 0; });
         if (o.type === 'bed' && Array.isArray(o.own)) { n.own = o.own.filter(function (q) { return q && PL.get(q.k) && num(q.x, -B, B) && num(q.y, -B, B); }).slice(0, 800).map(function (q) { return { k: q.k, x: q.x, y: q.y }; }); n.plants = keysOf(n.own); }
-        if (o.type === 'bed' && o.mix) n.mix = { roll: num(o.mix.roll, 0, 1e6) ? Math.floor(o.mix.roll) : 0, tallest: num(o.mix.tallest, 0, 20) ? o.mix.tallest : 0, natives: !!o.mix.natives, safe: !!o.mix.safe, fill: /^(open|start)$/.test(o.mix.fill) ? o.mix.fill : '', back: !!o.mix.back, sun: num(o.mix.sun, 0, 24) ? o.mix.sun : null, lo: num(o.mix.lo, 0, 24) ? o.mix.lo : null, hi: num(o.mix.hi, 0, 24) ? o.mix.hi : null, made: !!o.mix.made, gr: /^[a-z]*\/[a-z]*\/[a-z]*$/.test(o.mix.gr) ? o.mix.gr : '//' };
+        if (o.type === 'bed' && o.mix) n.mix = { theme: Object.prototype.hasOwnProperty.call(GD.THEMES, o.mix.theme) ? o.mix.theme : '', roll: num(o.mix.roll, 0, 1e6) ? Math.floor(o.mix.roll) : 0, tallest: num(o.mix.tallest, 0, 20) ? o.mix.tallest : 0, natives: !!o.mix.natives, safe: !!o.mix.safe, fill: /^(open|start)$/.test(o.mix.fill) ? o.mix.fill : '', back: !!o.mix.back, sun: num(o.mix.sun, 0, 24) ? o.mix.sun : null, lo: num(o.mix.lo, 0, 24) ? o.mix.lo : null, hi: num(o.mix.hi, 0, 24) ? o.mix.hi : null, made: !!o.mix.made, gr: /^[a-z]*\/[a-z]*\/[a-z]*$/.test(o.mix.gr) ? o.mix.gr : '//' };
         if ((o.type === 'bed' || o.type === 'lawn') && LIGHT[o.light]) n.light = o.light;
         if (o.type === 'lawn' && window.YardTurf.clean(o.turf)) n.turf = o.turf;
         if (o.type === 'bed' && window.YardGround.clean(o.ground)) n.ground = window.YardGround.clean(o.ground);
+        if (o.type === 'bed' && window.YardGrow.clean(o.grow, PL.get)) n.grow = window.YardGrow.clean(o.grow, PL.get);
         if ((o.type === 'bed' || o.type === 'lawn') && window.YardPrep.clean(o.prep)) n.prep = window.YardPrep.clean(o.prep);
         if (o.type === 'bed') { n.mulch = num(o.mulch, 0, 48) ? o.mulch : 3; n.soil = num(o.soil, 0, 48) ? o.soil : 0; }
       }
@@ -5432,10 +5596,11 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
           if (type === 'bed' && on && (o.plants || []).length) { /* its name is in the panel, so the plants stay readable */ }
           else if (fence ? false : type !== 'house' || on) g.appendChild(el('text', { x: c[0], y: c[1] + 4, 'class': 'lab' }, short(o.name)));
           if (on && tool === 'select' && !o.locked && o.kind !== 'pot') {
+            if (FINGER) o.pts.forEach(function (p, i) { var q = sx(p); grips.appendChild(el('circle', { cx: q[0], cy: q[1], r: 22, fill: 'transparent', 'data-v': i })); }); // room for a fingertip
             o.pts.forEach(function (p, i) {
               if (ends && i === o.pts.length - 1) return;
               var a = sx(p), b = sx(o.pts[(i + 1) % o.pts.length]); if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 44) return;
-              grips.appendChild(el('circle', { cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, r: 12, fill: 'transparent', 'data-m': i, style: 'cursor:copy' }));
+              grips.appendChild(el('circle', { cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, r: FINGER ? 18 : 12, fill: 'transparent', 'data-m': i, style: 'cursor:copy' }));
               grips.appendChild(el('circle', { cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, r: 5, fill: C('sel'), stroke: C('halo'), 'stroke-width': 2, 'pointer-events': 'none' }));
             });
             o.pts.forEach(function (p, i) { var q = sx(p); grips.appendChild(el('circle', { cx: q[0], cy: q[1], r: i === selV ? 10 : 8, fill: i === selV ? C('sel') : C('halo'), stroke: i === selV ? C('halo') : C('sel'), 'stroke-width': 3, 'data-v': i, style: 'cursor:move' })); });
@@ -5445,7 +5610,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
           g.appendChild(el('circle', Object.assign({ cx: t[0], cy: t[1], r: Math.max(6, o.r * view.s), fill: C('tree'), 'fill-opacity': doc.sunOn ? 0.06 : 0.35 }, line, o.evergreen ? {} : { 'stroke-dasharray': '7 5' })));
           g.appendChild(el('circle', { cx: t[0], cy: t[1], r: 5, fill: C('tree'), stroke: C('halo'), 'stroke-width': 2 }));
           g.appendChild(el('text', { x: t[0], y: t[1] + 20, 'class': 'lab' }, short(o.name) + (o.planned ? ' (planned)' : '')));
-          if (on && tool === 'select' && !o.locked) { var R = Math.max(6, o.r * view.s); grips.appendChild(el('text', { x: t[0], y: t[1] - 12, 'class': 'lab' }, r1(o.r * 2) + ' ft across')); grips.appendChild(el('circle', { cx: t[0] + R, cy: t[1], r: 9, fill: C('halo'), stroke: C('sel'), 'stroke-width': 3, 'data-r': 1, style: 'cursor:ew-resize' })); }
+          if (on && tool === 'select' && !o.locked) { var R = Math.max(6, o.r * view.s); grips.appendChild(el('text', { x: t[0], y: t[1] - 12, 'class': 'lab' }, r1(o.r * 2) + ' ft across')); if (FINGER) grips.appendChild(el('circle', { cx: t[0] + R, cy: t[1], r: 22, fill: 'transparent', 'data-r': 1 })); grips.appendChild(el('circle', { cx: t[0] + R, cy: t[1], r: 9, fill: C('halo'), stroke: C('sel'), 'stroke-width': 3, 'data-r': 1, style: 'cursor:ew-resize' })); }
         } else {
           var s = sx([o.x, o.y]);
           g.appendChild(el('circle', { cx: s[0], cy: s[1], r: 19, fill: C('halo'), stroke: on ? C('sel') : C('ink'), 'stroke-width': on ? 5 : 3, 'stroke-dasharray': o.placed ? 'none' : '5 4' }));
@@ -5628,13 +5793,13 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   var V = null, seen = 1, viewing = false, viewT = null, viewJob = 0, viewAsk = null, VTIP = matchMedia('(pointer: coarse)').matches ? 'Drag to turn your yard. Use two fingers to slide or zoom. Tap anything to change it.' : 'Drag to turn your yard, scroll to zoom. To slide it, drag with the right mouse button or hold Shift. Click anything to change it.';
   function south() { return !!place() && place().lat < 0; }
   function getViewer() { // the 3D code is big, so it only loads when someone opens View
-    return viewAsk = viewAsk || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'yard-view.js?v=36c61860dd'; s.onload = ok; s.onerror = function () { viewAsk = null; s.remove(); no(new Error('load')); }; document.head.appendChild(s); });
+    return viewAsk = viewAsk || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'yard-view.js?v=6960250782'; s.onload = ok; s.onerror = function () { viewAsk = null; s.remove(); no(new Error('load')); }; document.head.appendChild(s); });
   }
   async function buildView(first) {
     var job = ++viewJob, at = place() || { lat: 40, lon: -90 }, objs = JSON.parse(JSON.stringify(doc.objs, function (k, v) { return k === 'pic' ? undefined : v; })), eyes = doc.noScans ? [] : await readScans(objs, at);
     if (job !== viewJob || !viewing || !V) return;
     var heights = sun && sunKey === shapeKey() ? sun.fit : SM.fitHeights(objs.filter(function (q) { return !q.planned; }), eyes);
-    V.build({ objs: objs, turn: doc.turn || 0, lawn: doc.lawn, heights: heights, lat: at.lat, lon: at.lon }); setTime(); if (rain.on) rainWater(); if (first) V.fit();
+    V.build({ objs: objs, turn: doc.turn || 0, lawn: doc.lawn, heights: heights, lat: at.lat, lon: at.lon }); setTime(); if (rain.on) rainWater(); if (first) V.fit(); if (walking) standList();
   }
   function viewSoon() { if (!viewing) return; clearTimeout(viewT); viewT = setTimeout(function () { if (!modelable()) { setMode(false); return; } buildView(); }, 120); }
   function modelable() { return doc.objs.some(function (o) { return o.type !== 'scan' && o.type !== 'line'; }); }
@@ -5643,7 +5808,33 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     $('view').classList.toggle('dusk', V.alt() < 10);
     $('vClock').textContent = V.clock().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); $('vHour').setAttribute('aria-valuetext', $('vClock').textContent);
   }
+  // ---------- standing in the yard ----------
+  var walking = false, yearT = null;
+  function standAt(o, fromHouse) { // a clear spot with a good look at the bed: from the house's side when there is one
+    var c = o.type === 'house' ? null : Y.mid(o.pts || [[o.x, o.y]]), h = doc.objs.filter(function (q) { return q.type === 'house' && (q.tall || 18) >= 13; })[0], r = o.pts ? Math.max.apply(null, o.pts.map(function (p) { return Y.dist(p, c); })) : 4, best = null, b = Infinity;
+    if (fromHouse && h) h.pts.forEach(function (p, i) { var q = h.pts[(i + 1) % h.pts.length], L = Y.dist(p, q) || 1, m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; [1, -1].forEach(function (k) { var s = [m[0] - (q[1] - p[1]) / L * 4 * k, m[1] + (q[0] - p[0]) / L * 4 * k], d = Y.dist(s, c); if (V.free(s[0], s[1]) && d < b) { b = d; best = s; } }); });
+    var to = h ? Y.mid(h.pts) : [c[0], c[1] + 50], a0 = Math.atan2(to[1] - c[1], to[0] - c[0]);
+    if (!best) for (var d = r + 7; d > r && !best; d -= 2) for (var k = 0; k < 24 && !best; k++) { var a = a0 + (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 0.262, s = [c[0] + Math.cos(a) * d, c[1] + Math.sin(a) * d]; if (V.free(s[0], s[1])) best = s; }
+    best = best || [c[0], c[1] + r + 6]; V.stand(best[0], best[1], c[0], c[1]);
+  }
+  function views() { return doc.objs.filter(function (o) { return o.type === 'bed' && (o.plants || []).length; }).concat(doc.objs.filter(function (o) { return o.type === 'bed' && !(o.plants || []).length || o.type === 'lawn' && o.turf; }), doc.objs.filter(function (o) { return o.type === 'tree'; }).slice(0, 6)).slice(0, 16); }
+  function standList() { var L = views(), h = some('house') && L.length, was = $('vStand').value; $('vStand').innerHTML = options((h ? [['h' + L[0].id, 'By the house']] : []).concat(L.map(function (o) { return ['b' + o.id, (o.type === 'tree' ? 'Near ' : 'In front of ') + o.name]; })), was); if (!$('vStand').value && L.length) $('vStand').value = 'b' + L[0].id; }
+  function setWalk(on) {
+    if (on && !views().length) { $('tip').textContent = 'Draw a bed or a tree first, so there\'s something to look at.'; return; }
+    walking = on; document.querySelector('.app').classList.toggle('walking', on); $('vWalk').setAttribute('aria-pressed', on); $('vWalk').textContent = on ? 'Look from above' : 'Stand in the yard'; $('view').setAttribute('aria-label', on ? 'Your yard from the ground. Up and down arrows walk, left and right arrows turn.' : 'View of your yard. Arrow keys slide it, Q and E turn it, plus and minus zoom.');
+    if (!on) { V.stand(null); tip(); return; }
+    standList(); if (sel != null && $('vStand').querySelector('[value="b' + sel + '"]')) $('vStand').value = 'b' + sel; standHere(); $('tip').textContent = GTIP;
+  }
+  var GTIP = matchMedia('(pointer: coarse)').matches ? 'Drag to look around. Tap the ground to walk there. Tap a plant to see what it is.' : 'Drag to look around. Click the ground or use the arrow keys to walk. Click a plant to see what it is.';
+  function standHere() { var v = $('vStand').value, o = get(+v.slice(1)); if (o) standAt(o.type === 'tree' ? { type: 'tree', x: o.x, y: o.y, pts: [[o.x - 5, o.y - 5], [o.x + 5, o.y - 5], [o.x + 5, o.y + 5], [o.x - 5, o.y + 5]] } : o, v[0] === 'h'); }
+  function endYear() { if (!yearT) return; clearInterval(yearT); yearT = null; $('vYear').textContent = 'Watch a year'; if (viewing && V) { setTime(); tip(); } }
+  function playYear() { // twelve still pictures, one a month, then back to the season that was picked
+    if (yearT) { endYear(); return; } var m = +$('vWhen').value, n = 0; $('vYear').textContent = 'Stop';
+    function show() { if (n > 12) { endYear(); return; } var k = (m + n - 1) % 12 + 1, L = doc.objs.reduce(function (a, o) { return a.concat(o.plants || []); }, []).filter(function (q, i, A) { return A.indexOf(q) === i; }).map(PL.get).filter(function (p) { return p && !p.grass && !p.bloomWord && SG.bloomMonths([p])[(south() ? (k + 5) % 12 : k - 1)].length; }); V.time(k, +$('vHour').value); $('tip').innerHTML = '<strong>' + LONG[k - 1] + '.</strong> ' + (L.length ? 'In bloom: ' + names(L, 4) + '.' : 'Nothing in bloom.'); n++; }
+    show(); yearT = setInterval(show, 1600);
+  }
   function setMode(on) {
+    endYear(); if (!on && walking) { walking = false; document.querySelector('.app').classList.remove('walking'); $('vWalk').setAttribute('aria-pressed', false); $('vWalk').textContent = 'Stand in the yard'; if (V) V.stand(null); }
     viewing = on; viewJob++; if (on) hideCoach(); if (on) { did('view'); guide(); } document.querySelector('.app').classList.toggle('viewing', on); $('toPlan').setAttribute('aria-pressed', !on); $('toView').setAttribute('aria-pressed', on);
     $('view').hidden = $('viewBar').hidden = !on; $('tools').hidden = $('tools2').hidden = on; svg.style.visibility = on ? 'hidden' : '';
     render(); panel(); tip();
@@ -5669,24 +5860,26 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     c.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     c.addEventListener('pointermove', function (e) {
       var was = P.get(e.pointerId); if (!was) return;
-      if (P.size === 2) { var o = Array.from(P.entries()).find(function (q) { return q[0] !== e.pointerId; })[1], a = Math.hypot(was[0] - o[0], was[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if (a > 10) V.zoom(b / a, (e.clientX + o[0]) / 2, (e.clientY + o[1]) / 2); V.pan((e.clientX - was[0]) / 2, (e.clientY - was[1]) / 2); }
-      else if (d && (d.far || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 5)) { d.far = true; if (d.slide) V.pan(e.clientX - was[0], e.clientY - was[1]); else $('vTilt').value = V.spin(e.clientX - was[0], e.clientY - was[1]); }
+      if (P.size === 2 && !walking) { var o = Array.from(P.entries()).find(function (q) { return q[0] !== e.pointerId; })[1], a = Math.hypot(was[0] - o[0], was[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if (a > 10) V.zoom(b / a, (e.clientX + o[0]) / 2, (e.clientY + o[1]) / 2); V.pan((e.clientX - was[0]) / 2, (e.clientY - was[1]) / 2); }
+      else if (d && (d.far || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 5)) { d.far = true; if (walking) V.look(e.clientX - was[0], e.clientY - was[1]); else if (d.slide) V.pan(e.clientX - was[0], e.clientY - was[1]); else $('vTilt').value = V.spin(e.clientX - was[0], e.clientY - was[1]); }
       P.set(e.pointerId, [e.clientX, e.clientY]);
     });
     function up(e) {
       P.delete(e.pointerId); if (!d || d.far || d.slide || e.type !== 'pointerup') { d = null; return; } d = null;
-      var h = V.hit(e.clientX, e.clientY), o = h && get(h.id); sel = o ? o.id : null; selV = null; panel();
+      var h = V.hit(e.clientX, e.clientY), o = h && get(h.id); if (walking && !(h && h.plant)) { V.goTo(e.clientX, e.clientY); return; } sel = o ? o.id : null; selV = null; panel();
       var p = h && h.plant && PL.get(h.plant); $('tip').textContent = p ? p.name + '. ' + p.needs + ', about ' + Math.round(p.tall) + ' ft tall.' : ''; if (!p) tip();
     }
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
-    c.addEventListener('wheel', function (e) { e.preventDefault(); V.zoom(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+    c.addEventListener('wheel', function (e) { e.preventDefault(); if (walking) { V.walk(-Math.sign(e.deltaY) * 1.2); return; } V.zoom(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
     c.addEventListener('keydown', function (e) {
       var k = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] }[e.key];
+      if (walking) { var w = { ArrowUp: 2, w: 2, ArrowDown: -2, s: -2 }[e.key], t = { ArrowLeft: 1, a: 1, ArrowRight: -1, d: -1 }[e.key]; if (w) V.walk(w); else if (t) V.look(t * 36, 0); else return; e.preventDefault(); return; }
       if (k) V.pan(k[0], k[1]); else if (e.key === 'q' || e.key === 'Q') V.turn(-90); else if (e.key === 'e' || e.key === 'E') V.turn(90); else if (e.key === '+' || e.key === '=') V.zoom(1.3); else if (e.key === '-') V.zoom(1 / 1.3); else return;
       e.preventDefault();
     });
+    $('vWalk').onclick = function () { setWalk(!walking); }; $('vStand').onchange = standHere; $('vFwd').onclick = function () { V.walk(4); }; $('vBack').onclick = function () { V.walk(-4); }; $('vYear').onclick = playYear;
     $('vLeft').onclick = function () { V.turn(-90); }; $('vRight').onclick = function () { V.turn(90); };
-    $('vTilt').oninput = function () { V.tilt(+this.value); }; $('vHour').oninput = setTime; $('vWhen').onchange = function () { setTime(); if (LSN) { LSN.season = true; tickSoon(); } }; $('vAge').onchange = function () { V.age(+this.value); };
+    $('vTilt').oninput = function () { V.tilt(+this.value); }; $('vHour').oninput = function () { endYear(); setTime(); }; $('vWhen').onchange = function () { endYear(); setTime(); if (LSN) { LSN.season = true; tickSoon(); } }; $('vAge').onchange = function () { V.age(+this.value); };
     new ResizeObserver(function () { if (viewing && V) V.ask(); }).observe(c);
   }
   var icons = {}, plantShow = 'all', INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
@@ -5709,13 +5902,14 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     for (var r = 0; r < G.ny; r++) for (var c = 0; c < G.nx; c++) { var p = [G.x + (c + 0.5) * G.cell, G.y + (r + 0.5) * G.cell]; if (sun.H[(r * G.nx + c) * 12] >= 0 && Y.inside(p, o.pts)) L.push(at(p[0], p[1])); }
     return L.length > 3 ? { L: L, at: at } : null;
   }
+  var GD = window.YardGardens;
   function northTexas() { var a = place(); return !region() && !!a && a.lat > 31.3 && a.lat < 34 && a.lon > -98.8 && a.lon < -95.3; } // worked out here, so nothing is sent anywhere
-  function wants(o) { var m = o.mix || {}, Q = sunSpots(o); return { spots: Q && Q.L, sunAt: Q && Q.at, texas: northTexas(), pts: o.pts, list: PL.LIST, sun: bedHours(o), place: doc.place || null, inGround: !o.kind, ground: o.kind ? null : groundNow(o), rock: rockHere(), tallest: m.tallest || 0, fill: m.fill || '', natives: !!m.natives && !!region(), safe: !!m.safe, skip: doc.skip || [], roll: m.roll || 0, pot: o.kind === 'pot' ? POT.inches(o.pts) : 0, backs: doc.objs.filter(function (q) { return q.type === 'house' || q.type === 'fence'; }).map(function (q) { return q.type === 'house' || q.loop ? q.pts.concat([q.pts[0]]) : q.pts; }) }; }
-  async function mixUp(o, same) { // same: redo this mix with a new choice, instead of rolling another
+  function wants(o) { var m = o.mix || {}, Q = sunSpots(o); return { spots: Q && Q.L, sunAt: Q && Q.at, texas: northTexas(), pts: o.pts, list: PL.LIST, sun: bedHours(o), place: doc.place || null, inGround: !o.kind, ground: o.kind ? null : groundNow(o), rock: rockHere(), tallest: m.tallest || 0, fill: m.fill || '', theme: GD.THEMES[m.theme] ? m.theme : '', natives: !!m.natives && !!region(), safe: !!m.safe, skip: doc.skip || [], roll: m.roll || 0, pot: o.kind === 'pot' ? POT.inches(o.pts) : 0, backs: doc.objs.filter(function (q) { return q.type === 'house' || q.type === 'fence'; }).map(function (q) { return q.type === 'house' || q.loop ? q.pts.concat([q.pts[0]]) : q.pts; }) }; }
+  async function mixUp(o, same, set) { // same: redo this mix with a new choice, instead of rolling another
     if (Y.crosses(o.pts) || Y.area(o.pts) < (o.kind === 'pot' ? 0.34 : 0.8)) { msg('mixMsg', Y.crosses(o.pts) ? 'This bed\'s outline crosses itself. Drag a corner to untangle it, then try again.' : o.kind === 'pot' ? 'This pot is too small to plant. Make it at least 8 inches wide.' : 'This bed is too small to plant. Drag a corner to make it bigger.', 'warn'); return; }
     var again = !same && !!(o.mix && o.mix.roll != null && o.own), id = o.id; took = null;
     if (place() && !(sun && sunKey === shapeKey())) { $('mixMsg').textContent = 'Working out the sun first...'; sunKey = shapeKey(); await workOut(); o = get(id); if (!o || sel !== id) return; }
-    var m = Object.assign({ tallest: 0, natives: false, roll: 0 }, o.mix); if (again) m.roll++;
+    var m = Object.assign({ tallest: 0, natives: false, roll: 0 }, o.mix, set); if (again) m.roll++;
     mark(); o.mix = m; var w = wants(o), a = o.kind === 'pot' ? potFill(o, w) : SG.suggest(w); for (var tries = 0, had = (o.plants || []).slice().sort().join(); again && o.kind === 'pot' && a.own.length && keysOf(a.own).slice().sort().join() === had && tries < 12; tries++) { m.roll++; w = wants(o); a = potFill(o, w); } if (!Y.crosses(o.pts)) listOpen = false;
     if (!a.own.length) { past.pop(); o.mix = Object.assign({}, m, { made: false }); panel(); msg('mixMsg', 'Nothing on our list fits this ' + (o.kind === 'pot' ? 'pot' : 'bed') + ' yet' + ((doc.skip || []).length ? '. Under More choices, change a choice or let us suggest a plant again.' : m.natives || m.tallest || m.safe ? '. Try loosening one of the choices below.' : (w.sun != null && w.sun < 2 ? ', since it gets very little sun' : '') + (o.kind === 'pot' ? '. Try a bigger pot, or pick plants yourself from the list.' : '. Check your soil setting, or pick plants yourself from the list.')), 'warn'); $('f-mix').focus(); return; }
     o.own = a.own; o.plants = keysOf(a.own); m.made = true; m.gr = GR.sig(o.kind ? null : groundNow(o)); m.back = a.back; m.sun = w.sun; m.lo = m.hi = null; if (w.spots) { var U = w.spots.slice().sort(function (a, b) { return a - b; }); m.lo = U[Math.floor(U.length * 0.1)]; m.hi = U[Math.floor(U.length * 0.9)]; } selQ = null; changed(); if ($('f-mix')) $('f-mix').focus();
@@ -5727,7 +5921,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     var used = {}, at = 0; doc.objs.filter(function (q) { return q.kind === 'pot'; }).forEach(function (q, i) { if (q === o) at = i; else (q.plants || []).forEach(function (k) { used[k] = (used[k] || 0) + 1; }); });
     return POT.fill(Object.assign({}, w, { used: used, seat: at }));
   }
-  function askPots() { if (viewing) setMode(false); potsOpen = true; $('ask').hidden = $('where').hidden = true; $('pots').hidden = false; $('hello').setAttribute('aria-labelledby', 'h-pots'); guide(); $('hello').scrollTop = 0; document.querySelector('.stage').scrollIntoView({ block: 'nearest' }); $('h-pots').focus(); }
+  function askPots() { if (viewing) setMode(false); potsOpen = true; readyOpen = false; $('ask').hidden = $('where').hidden = $('ready').hidden = true; $('pots').hidden = false; $('hello').setAttribute('aria-labelledby', 'h-pots'); guide(); $('hello').scrollTop = 0; document.querySelector('.stage').scrollIntoView({ block: 'nearest' }); $('h-pots').focus(); }
   function setPots() {
     if (!LIGHT[$('potsSun').value]) { msg('potsMsg', 'Choose how much sun the spot gets, so we can pick plants that suit it.', 'error'); $('potsSun').focus(); return; }
     var fresh = !doc.objs.length, L = POT.setUp(+$('potsN').value, $('potsSize').value, $('potsSun').value, $('potsWhere').value), to = [0, 0]; mark();
@@ -5736,6 +5930,49 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     made.forEach(function (o) { var a = potFill(o, wants(o)); if (!a.own.length) return; o.own = a.own; o.plants = keysOf(a.own); o.mix = { roll: 0, tallest: 0, natives: false, safe: false, fill: '', made: true, sun: bedHours(o), lo: null, hi: null, back: false, gr: '//' }; });
     if (fresh) doc.blank = true; doc.goal = 'pots'; doc.noGuide = false; potsOpen = false; started = true; msg('potsMsg', ''); $('pots').hidden = true; sel = null; changed(); fit();
     var some = made.some(function (o) { return o.own; }); openView().then(function () { if (viewing) V.fit(); $('tip').textContent = some ? 'Here are your pots. ' + Tap + ' one to see what\'s in it, or to try something else.' : 'Your pots are here, but nothing on our list fits them yet. ' + Tap + ' one to pick plants yourself.'; });
+  }
+  // ---------- ready-made gardens ----------
+  var readyOpen = false;
+  function askReady() {
+    if (viewing) setMode(false); readyOpen = true; potsOpen = false; $('ask').hidden = $('where').hidden = $('pots').hidden = true; $('ready').hidden = false; $('hello').setAttribute('aria-labelledby', 'h-ready');
+    var had = $('readySun').value, G = $('readyLooks').lastElementChild; $('readySun').innerHTML = options([['', 'Choose one']].concat(place() && some(['house', 'tree', 'fence']) ? [['map', 'Use my map\'s estimate']] : [], LIGHTS.slice(1)), had);
+    if (!G.children.length) G.innerHTML = Object.keys(GD.THEMES).map(function (k, i) { var t = GD.THEMES[k], K = PL.LIST.filter(function (p) { return !p.adapted && !p.vine && !p.byHand && !p.runs && GD.allows(k, p); }).sort(function (a, b) { return GD.likes(k, b) - GD.likes(k, a) || !!a.grass - !!b.grass; }).filter(function (p, n) { return n % 4 === i % 4; }).slice(0, 3); return '<label><input type="radio" name="look" value="' + k + '"' + (i ? '' : ' checked') + '><span class="art" aria-hidden="true">' + K.map(function (p) { return '<img alt="" src="' + icon(p.key) + '">'; }).join('') + '</span><span><strong>' + t[0] + '</strong><small>' + t[1] + '</small></span></label>'; }).join('');
+    guide(); $('hello').scrollTop = 0; document.querySelector('.stage').scrollIntoView({ block: 'nearest' }); $('h-ready').focus();
+  }
+  async function setReady() {
+    var k = document.querySelector('[name=look]:checked').value, light = $('readySun').value, S = GD.SIZES[$('readySize').value], fresh = !doc.objs.length;
+    if (!light) { msg('readyMsg', 'Choose how much sun the spot gets, so we can pick plants that suit it.', 'error'); $('readySun').focus(); return; }
+    var name = GD.NAMES[k], n = 2; while (doc.objs.some(function (q) { return q.name === name; })) name = GD.NAMES[k] + ' ' + n++;
+    var o = add({ type: 'bed', name: name, pts: fresh ? [[-S[1] / 2, -S[2] / 2], [S[1] / 2, -S[2] / 2], [S[1] / 2, S[2] / 2], [-S[1] / 2, S[2] / 2]] : openSpot(S[1], S[2]) }), id = o.id; if (light !== 'map') o.light = light; o.mix = { tallest: 0, natives: false, roll: 0, theme: k };
+    if (fresh) doc.blank = true; doc.goal = 'ready'; doc.noGuide = false; readyOpen = false; started = true; msg('readyMsg', ''); $('ready').hidden = true; sel = id; changed(); if (fresh) fit(); else centerOn(Y.mid(o.pts));
+    await mixUp(o, true); o = get(id); if (!o || !o.own) return; // the panel says why nothing fit
+    past.pop(); sel = null; changed(); await openView(); if (viewing) { if (fresh) { V.fit(); V.zoom(1.7); } $('tip').textContent = 'Here\'s your ' + (o.own.length === 1 ? 'plant' : o.own.length + ' plants') + '. ' + Tap + ' the bed to see what they are, or to try another mix.' + (fresh ? ' It isn\'t on a map of your yard yet. You can add your address any time.' : ''); }
+  }
+  // ---------- who might visit ----------
+  var spotted = null; // what people have logged nearby, kept only while the page is open
+  function planned() { var S = {}, L = []; doc.objs.forEach(function (o) { var K = (o.plants || []).map(PL.get); if (o.type === 'tree') { var t = PL.treeKind(o); K = t && PL.any(t.key) ? [PL.any(t.key)] : []; } K.forEach(function (p) { if (p && !S[p.key]) { S[p.key] = 1; L.push(p); } }); }); return L; }
+  function names(K, most) { var L = K.map(function (p) { return esc(PL.plain(p.name)); }), n = L.length; return n > most ? L.slice(0, most).join(', ') + ' and ' + (n - most) + ' more' : L.join(', ').replace(/, ([^,]*)$/, ' and $1'); }
+  function guestList() {
+    var K = planned(), G = GD.guests(K), B = SG.bloomMonths(K.filter(function (p) { return !p.vine || p.bloom; })), gap = [], near = spotted ? GD.nearby(G.young, spotted) : null, h = '';
+    for (var m = 2; m <= 9; m++) if (!B[m].length) gap.push(LONG[m]);
+    if (!K.length) return '<p>Add some plants to your map first. Then you\'ll see who they might bring in.</p>';
+    [['Hummingbirds', G.hummingbirds], ['Butterflies', G.butterflies], ['Bees', G.bees], ['Moths', G.moths], ['Birds', G.birds]].forEach(function (r) { h += '<li><strong>' + r[0] + '</strong><span>' + (r[1].length ? names(r[1], 5).replace(/^./, function (c) { return c.toUpperCase(); }) : 'None of your plants are listed for them yet.') + '</span></li>'; });
+    h = '<ul class="who">' + h + '</ul><p>' + (gap.length ? 'Nothing on your map blooms in ' + gap.join(', ').replace(/, ([^,]*)$/, ' or $1') + '. A plant that does would keep visitors fed.' : 'Something should be in bloom from March to October, so there\'s food all season.') + '</p>';
+    if (G.young.length) {
+      if (near) near.sort(function (a, b) { return b.n - a.n; }); var L = near || G.young.map(function (y) { return { y: y, n: 0 }; }), some1 = near ? near.filter(function (r) { return r.n; }).length : 0, all = guestsAll || L.length <= 9;
+      h += '<h3>Caterpillars your plants can feed</h3><p>Most caterpillars can only eat certain plants. Yours can feed ' + (L.length === 1 ? 'this kind' : 'these ' + L.length + ' kinds') + ' of butterfly or moth.' + (near ? (some1 ? ' Sightings within about 25 miles of you include ' + some1 + ' of them.' : ' We didn\'t find any of them in sightings within about 25 miles, but they may still be around.') : '') + '</p><ul class="young">' + (all ? L : L.slice(0, 8)).map(function (r) { return '<li><strong>' + esc(r.y.name) + '</strong><span>On ' + names(r.y.on, 3) + (r.n ? '<br><b>Seen near you.</b> Logged ' + r.n.toLocaleString() + (r.n === 1 ? ' time' : ' times') : '') + '</span></li>'; }).join('') + '</ul>' + (all ? '' : '<button type="button" class="link" id="guestAll">Show all ' + L.length + '</button>');
+      h += near ? '<p class="hint">Sightings are from <a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a>, where people log what they see. If one isn\'t marked, it may still be around.</p>' : doc.origin && !visiting ? '<div class="row"><button type="button" class="btn" id="guestNear">See which ones were spotted near me</button></div><p class="hint">This sends your general area, within about 5 miles, to iNaturalist, a site where people log the wildlife they see.</p>' : '<p class="hint">Add your address to see which ones people have logged near you.</p>';
+    }
+    return h + '<p class="hint">These are visitors known for each plant, so there\'s no promise they\'ll come. Each plant\'s page lists its sources.</p>';
+  }
+  var guestsAll = false;
+  function openGuests() { guestsAll = false; $('guestBody').innerHTML = guestList(); msg('guestMsg', ''); if (!$('guests').open) $('guests').showModal(); $('guests').scrollTop = 0; $('h-guests').focus(); }
+  async function lookNear() {
+    var a = doc.origin; msg('guestMsg', 'Looking for sightings...'); $('guestNear').disabled = true;
+    try {
+      var r = await fetch('https://api.inaturalist.org/v2/observations/species_counts?taxon_id=47157&lat=' + (Math.round(a.lat * 10) / 10) + '&lng=' + (Math.round(a.lon * 10) / 10) + '&radius=40&quality_grade=research&per_page=500&fields=(count:!t,taxon:(name:!t,preferred_common_name:!t))', { signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }); if (!r.ok) throw new Error(r.status);
+      spotted = (await r.json()).results.map(function (t) { return { n: +t.count || 0, name: String(t.taxon.name || ''), common: String(t.taxon.preferred_common_name || '') }; }); $('guestBody').innerHTML = guestList(); msg('guestMsg', ''); $('guests').querySelector('.young').scrollIntoView({ block: 'nearest' });
+    } catch (e) { msg('guestMsg', navigator.onLine === false ? 'You\'re offline. Try this again when you have a signal.' : 'iNaturalist isn\'t answering right now. Try again in a few minutes.', 'warn'); $('guestNear').disabled = false; $('guestNear').focus(); }
   }
   function monthRow(o) {
     var K = (o.plants || []).map(PL.get), B = SG.bloomMonths(K), gap = [], first = B.findIndex(function (b) { return b.length; }); if (first < 0) return '';
@@ -5754,11 +5991,12 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function potCare() { return '<details id="potCare"' + (potCareOpen ? ' open' : '') + '><summary>Looking after pots</summary><ul>' + window.PotCare.map(function (r) { return '<li>' + r[0] + '</li>'; }).join('') + '</ul><p class="small">From ' + window.PotCare.map(function (r) { return r[1]; }).filter(function (s, i, A) { return A.findIndex(function (q) { return q[1] === s[1]; }) === i; }).map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + s[0] + '</a>'; }).join('; ') + '.</p></details>'; }
   function whyMix(o) { // true when suggested; any edit by hand clears m.made, so these never go stale
     var m = o.mix, K = (o.plants || []).map(PL.get), L = [], nat = K.filter(function (p) { return PLC.native(p, doc.place).is === 'yes'; }).length;
-    L.push(m.sun == null ? 'We don\'t know this bed\'s sun yet, so we didn\'t check for it. Add your address or a sun scan, then try again.' : !some(['house', 'tree']) && Y.bedSun(o.pts, scans()).kind === 'none' ? 'We assumed full sun, since no house or trees are drawn yet.' : o.light ? 'These plants suit ' + LIT[o.light] + ', which is what you chose.' : m.lo != null && Math.round(m.hi) - Math.round(m.lo) >= 2 ? 'We estimate ' + Math.round(m.lo) + ' to ' + Math.round(m.hi) + ' hours of sun a day here, depending on the spot. Each plant is where we think it\'ll do best.' : 'We estimate about ' + Math.round(m.sun) + ' hours of sun a day here, and these plants suit that.');
+    L.push(m.sun == null ? 'We don\'t know this bed\'s sun yet, so we didn\'t check for it. Add your address or a sun scan, then try again.' : o.light ? 'These plants suit ' + LIT[o.light] + ', which is what you chose.' : !some(['house', 'tree']) && Y.bedSun(o.pts, scans()).kind === 'none' ? 'We assumed full sun, since no house or trees are drawn yet.' : m.lo != null && Math.round(m.hi) - Math.round(m.lo) >= 2 ? 'We estimate ' + Math.round(m.lo) + ' to ' + Math.round(m.hi) + ' hours of sun a day here, depending on the spot. Each plant is where we think it\'ll do best.' : 'We estimate about ' + Math.round(m.sun) + ' hours of sun a day here, and these plants suit that.');
     if (!o.kind && (m.gr || '//') !== GR.sig(groundNow(o))) L.unshift('<strong>You\'ve changed your answers since we picked these.</strong> Press Try another mix to get plants that suit this spot.');
     else if (!o.kind && GR.soggy(groundNow(o))) L.push('They can all take ground that stays wet for a day or more.'); else if (o.ground && o.ground.wet === 'hours' && !o.kind) L.push('None of them are known to mind a few hours of standing water.');
     if (o.ground && o.ground.slope === 'steep' && !o.kind && (m.gr || '//') === GR.sig(groundNow(o))) L.push('We leaned toward plants that hold soil on a slope.');
     var g = PLC.soilHere(doc.place); if (g && !o.kind && !(g === 'clay' && K.some(needsDrain))) L.push(g === 'clay' ? 'We found nothing that rules them out in clay.' : 'None of them are known to dislike ' + (g === 'sand' ? 'sandy soil' : 'loam') + '.');
+    if (GD.THEMES[m.theme]) L.unshift(GD.tells(m.theme, K));
     if (K.length > 1) L.push(m.back ? 'The tallest are at the back, by the house or fence.' : 'The tallest are in the middle, so it looks good from every side.');
     if (doc.place && doc.place.region && doc.place.region.state === 'TX') L.push(nat === K.length ? (K.length === 1 ? 'It\'s native to your region.' : 'All ' + K.length + ' are native to your region.') : nat + ' of ' + K.length + (nat === 1 ? ' is' : ' are') + ' native to your region. The rest are adapted, which means they aren\'t native here but your zone and soil should suit them.');
     if (!region() && doc.origin && !visiting) L.push('We haven\'t looked up your soil or native region yet' + (northTexas() ? ', so we leaned toward North Texas natives that do well in clay' : '') + '. Looking them up sends your yard\'s location to the USDA, the EPA and a weather service. <button type="button" class="link" id="f-look">Look them up and suggest again</button>');
@@ -5778,7 +6016,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     }
     var mine = have.map(PL.get), wet = mine.filter(needsDrain), clay = PLC.soilHere(doc.place) === 'clay' && !o.kind && !(o.ground && o.ground.wet);
     return line + '<h3 id="h-plants">Plants</h3><div class="mix"><button id="f-mix" class="btn primary" type="button"' + lock + '>' + (m.roll != null && hand ? 'Try another mix' : 'Suggest a planting') + '</button><div id="mixMsg" class="msg" role="status" aria-live="polite"></div>' +
-      (o.kind === 'pot' ? '' : '<label for="f-fill">How many plants?</label><select id="f-fill"' + lock + '>' + options([['', 'Fill the bed'], ['open', 'Fewer, with wider gaps'], ['start', 'Just a few to start']], m.fill || '') + '</select>') +
+      (o.kind === 'pot' ? '' : '<label for="f-theme">What do you want most?</label><select id="f-theme"' + lock + '>' + options([['', 'A good mix']].concat(Object.keys(GD.THEMES).map(function (k) { return [k, GD.THEMES[k][0]]; })), m.theme || '') + '</select><label for="f-fill">How many plants?</label><select id="f-fill"' + lock + '>' + options([['', 'Fill the bed'], ['open', 'Fewer, with wider gaps'], ['start', 'Just a few to start']], m.fill || '') + '</select>') +
       '<details id="mixMore"' + (m.tallest || m.natives || m.safe || skip.length ? ' open' : '') + '><summary>More choices</summary><label for="f-tallest">Keep it</label><select id="f-tallest"' + lock + '>' + options([['0', 'Any height'], ['2', 'Under 2 ft'], ['3', 'Under 3 ft'], ['4', 'Under 4 ft']], String(m.tallest || 0)) + '</select><label class="check"><input id="f-natives" type="checkbox"' + (m.natives && region() ? ' checked' : '') + (region() ? lock : ' disabled') + '> ' + (region() && region().state !== 'TX' ? 'Only plants that grow wild in ' + (PLC.STATES[region().state] || 'your state') : 'Only plants native here') + '</label>' + (!region() ? '<p class="hint">' + (doc.origin ? 'Look up your soil and native region on the left to use this.' : 'Add your address to use this.') + '</p>' : region().state !== 'TX' ? '<p class="hint">From USDA records, which can include garden escapes.</p>' : '') + '<label class="check"><input id="f-safe" type="checkbox"' + (m.safe ? ' checked' : '') + lock + '> Skip plants known to be toxic</label>' + (skip.length ? '<div class="skips"><h4 id="h-skips">Plants we won\'t suggest in any bed</h4><ul aria-labelledby="h-skips">' + skip.map(function (k) { var p = PL.get(k); return '<li>' + esc(p.name) + ' <button type="button" class="link" data-again="' + k + '" aria-label="Suggest it again: ' + esc(PL.plain(p.name)) + '"' + lock + '>Suggest it again</button></li>'; }).join('') + '</ul></div>' : '') + '</details>' + (have.length ? '<p class="hint">A new suggestion replaces the plants in this ' + (o.kind === 'pot' ? 'pot' : 'bed') + '. Undo brings them back.</p>' : '') + '</div>' +
       (have.length ? '<div class="yours"><h4>In this ' + (o.kind === 'pot' ? 'pot' : 'bed') + ': ' + L.length + (L.length === 1 ? ' plant' : ' plants') + '</h4><div class="row"><button id="f-list" class="btn primary" type="button">Get the shopping list</button></div><ul class="plants">' + mine.map(row).join('') + '</ul>' +
         (PLC.toxic(mine) ? '<div class="msg warn">' + PLC.toxic(mine) + ' Read their pages before you plant near kids or animals.</div>' : '') +
@@ -5816,6 +6054,45 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     var set = function (id, fn) { if ($(id)) $(id).addEventListener('change', function () { mark(); var w = Object.assign({}, o.ground); fn(w, this.value); if (w.wet !== 'days') { delete w.fix; delete w.dip; } groundOpen = true; if (GR.clean(w)) o.ground = GR.clean(w); else delete o.ground; changed(); if (o.mix && o.mix.made) $('tip').textContent = 'Got it. Press Try another mix to get plants that suit it.'; }); };
     set('f-wet', function (w, v) { if (v) w.wet = v; else delete w.wet; }); set('f-slope', function (w, v) { if (v) w.slope = v; else delete w.slope; }); set('f-fix', function (w, v) { if (v) w.fix = v; else delete w.fix; });
     set('f-dip', function (w, v) { w.dip = Math.max(1, Math.min(24, Math.round(+v) || 4)); });
+  }
+
+  // ---------- after it's planted ----------
+  var GW = window.YardGrow, growOpen = false;
+  function growBox(o) {
+    if (!(o.plants || []).length) return ''; var w = o.grow || {}, how = w.how || {}, now = thisMonth(), d = new Date(), top = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), died = o.plants.filter(function (k) { return how[k] === 'died'; }).length, S = null;
+    var rows = o.plants.map(PL.get).map(function (p) {
+      var v = how[p.key] || '', tips = ''; if (v === 'slow' || v === 'died') { S = S || wants(o); var at = GW.count(w.at), mm = d.getMonth() + 1, st = PL.season(p.key, south() ? (mm + 5) % 12 + 1 : mm), T = GW.check(p, v, { at: at, now: now, south: south(), resting: /^(gone|dry|winter)/.test(st) && !p.evergreen && !/evergreen/i.test(p.life || ''), why: SG.fits(p, Object.assign({}, S, { skip: [], tallest: 0, natives: false, safe: false })) });
+        tips = (T.length ? '<ul>' + T.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '') + (v === 'died' ? '<div class="row"><button type="button" class="btn" data-replace="' + p.key + '">Replace it for me</button></div>' : ''); }
+      return '<li><label for="hw-' + p.key + '">' + p.name + '</label><select id="hw-' + p.key + '" data-how="' + p.key + '">' + options([['', 'Haven\'t checked']].concat(Object.keys(GW.HOW).map(function (k) { return [k, GW.HOW[k]]; })), v) + '</select>' + tips + '</li>';
+    }).join('');
+    return '<details class="prepBox growBox" id="growMore"' + (growOpen ? ' open' : '') + '><summary><span>After you plant<small>' + (w.at ? 'Planted in ' + GW.said(w.at) + (died ? '. ' + died + (died === 1 ? ' kind' : ' kinds') + ' died' : '') : 'Keep track of what lives, and add notes') + '</small></span></summary>' +
+      '<label for="f-planted">When did you plant it?</label><input id="f-planted" type="month" min="2000-01" max="' + top + '" placeholder="' + top + '" value="' + (w.at || '') + '">' +
+      '<h4>How is each plant doing?</h4><ul class="grow">' + rows + '</ul>' +
+      '<h4>Notes</h4>' + (w.notes ? '<ul class="notes">' + w.notes.map(function (q, i) { return '<li><b>' + GW.day(q.d) + '</b> ' + esc(q.t) + ' <button type="button" class="link" data-note="' + i + '" aria-label="Delete the note from ' + GW.day(q.d) + '">Delete</button></li>'; }).join('') + '</ul>' : '') +
+      '<label for="f-note">Add a note</label><textarea id="f-note" rows="2" maxlength="500"></textarea><div class="row"><button type="button" class="btn" id="f-noteGo">Save note</button></div><p class="hint">Notes are saved with your map, and in any file you save. Links you share leave them out.</p></details>';
+  }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function keepGrow(o, w) { growOpen = true; w = GW.clean(w, PL.get); if (w) o.grow = w; else delete o.grow; }
+  function wireGrow(o) {
+    if (!$('growMore')) return; var box = $('growMore'), copy = function () { return JSON.parse(JSON.stringify(o.grow || {})); };
+    box.addEventListener('toggle', function () { growOpen = this.open; });
+    $('f-planted').addEventListener('change', function () { var w = copy(); if (this.value) w.at = this.value; else delete w.at; mark(); keepGrow(o, w); changed(); if (this.value && !(o.grow && o.grow.at)) $('tip').textContent = 'Type the date as a year and a month, like 2026-10.'; });
+    box.querySelectorAll('[data-how]').forEach(function (s) { s.addEventListener('change', function () { var w = copy(); w.how = w.how || {}; if (this.value) w.how[this.dataset.how] = this.value; else delete w.how[this.dataset.how]; mark(); keepGrow(o, w); changed(); }); });
+    box.querySelectorAll('[data-replace]').forEach(function (b) { b.onclick = function () { replaceDead(o, b.dataset.replace); }; });
+    box.querySelectorAll('[data-note]').forEach(function (b) { b.onclick = function () { var w = copy(); w.notes.splice(+b.dataset.note, 1); mark(); keepGrow(o, w); changed(); $('tip').textContent = 'Note deleted. Press Undo to bring it back.'; if ($('f-note')) $('f-note').focus({ preventScroll: true }); }; });
+    $('f-noteGo').onclick = function () { var t = $('f-note').value.trim(); if (!t) { $('f-note').focus(); return; } var w = copy(); w.notes = [{ d: today(), t: t }].concat(w.notes || []); mark(); keepGrow(o, w); changed(); $('tip').textContent = 'Note saved.'; if ($('f-note')) $('f-note').focus({ preventScroll: true }); };
+  }
+  function replaceDead(o, k) { // the next best plant takes its spots, and a note remembers what was there
+    var p = PL.get(k), at = standing(o).filter(function (q) { return q.k === k; }), b = SG.instead(wants(o), (o.plants || []).filter(function (q) { return q !== k; }).map(PL.get), p, at), name = PL.plain(p.name);
+    if (!b) { $('tip').textContent = 'Nothing else on our list fits there. You can choose one yourself from the plant list.'; return; }
+    swapIn(o, k, b.key, true); var w = JSON.parse(JSON.stringify(o.grow || {})); if (w.how) delete w.how[k]; w.notes = [{ d: today(), t: p.name + ' died. ' + b.name + ' goes there next.' }].concat(w.notes || []); keepGrow(o, w); changed();
+    $('tip').textContent = b.name + ' takes over from ' + name + '. We added a note, so you\'ll remember.'; if ($('hw-' + b.key)) $('hw-' + b.key).focus({ preventScroll: true });
+  }
+  function careFile() { // the year's jobs as a file any calendar app can open
+    var a = paperMade, now = new Date(), K = a.kinds, say = function (L) { return L.map(function (p, i) { return i ? PL.plain(p.name) : p.name; }).join(', '); }, id = Math.random().toString(36).slice(2, 10);
+    var L = GW.events(window.YardCare.calendar(K), { now: now, beds: doc.objs.filter(function (o) { return o.type === 'bed' && (o.plants || []).length && o.grow && o.grow.at; }).map(function (o) { return { name: o.name, at: o.grow.at }; }), names: say, water: window.YardCare.firstYear(K).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n\n') });
+    var f = document.createElement('a'); f.href = URL.createObjectURL(new Blob([GW.ics(L, { now: now, id: id })], { type: 'text/calendar' })); f.download = 'yard-care.ics'; f.click(); setTimeout(function () { URL.revokeObjectURL(f.href); }, 5000);
+    $('paperMsg').textContent = 'Saved yard-care.ics to your downloads. Open it to add ' + L.length + ' entries to your calendar, on the first day of the month. Some calendar apps won\'t send an alert.';
   }
 
   // ---------- making a new bed ----------
@@ -5973,8 +6250,8 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     var o = get(sel), d = $('detail'), had = d.contains(document.activeElement) ? document.activeElement.id : null;
     d.hidden = !o; $('noSel').hidden = !!o; $('inspect').classList.toggle('none', !o && !doc.sunOn && !rain.on);
     if (o) {
-      var h = '<div class="head"><h2 id="h-detail">' + esc(o.name) + '</h2><button id="f-lock" class="btn lock" type="button" aria-pressed="' + !!o.locked + '">' + (o.locked ? KEY_ON + 'Locked' : KEY_OFF + 'Lock') + '</button></div><label for="f-name">Name</label><input id="f-name" type="text" maxlength="60" value="' + esc(o.name) + '">';
-      if (o.type === 'bed') h += prepBox(o, bedLine(o) + groundBox(o)) + plantPicks(o, '') + '<details id="bedMore"' + (bedOpen ? ' open' : '') + '><summary>' + (o.kind === 'pot' ? 'Size and potting mix' : 'Size, mulch and soil') + '</summary>';
+      var h = '<div class="head"><h2 id="h-detail">' + esc(o.name) + '</h2><button id="f-lock" class="btn lock" type="button" aria-pressed="' + !!o.locked + '">' + (o.locked ? KEY_ON + 'Locked' : KEY_OFF + 'Lock') + '</button></div>' + (FINGER && !viewing && !o.locked ? '<div class="nudge" role="group" aria-label="Move it 1 foot"><span>Move it 1 foot</span>' + [['Left', '-1,0', 'M11 3L5 9l6 6'], ['Up', '0,-1', 'M3 11l6-6 6 6'], ['Down', '0,1', 'M3 7l6 6 6-6'], ['Right', '1,0', 'M7 3l6 6-6 6']].map(function (n) { return '<button type="button" class="btn" data-nudge="' + n[1] + '" aria-label="Move ' + n[0].toLowerCase() + ' 1 foot"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="' + n[2] + '" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'; }).join('') + '</div>' : '') + '<label for="f-name">Name</label><input id="f-name" type="text" maxlength="60" value="' + esc(o.name) + '">';
+      if (o.type === 'bed') h += prepBox(o, bedLine(o) + groundBox(o)) + plantPicks(o, '') + growBox(o) + '<details id="bedMore"' + (bedOpen ? ' open' : '') + '><summary>' + (o.kind === 'pot' ? 'Size and potting mix' : 'Size, mulch and soil') + '</summary>';
       if (o.type === 'lawn') h += turfBox(o);
       if (o.pts && !OPEN[o.type] && o.kind !== 'pot') h += '<label for="f-type">What is it?</label><select id="f-type">' + options([['bed', 'Bed'], ['lawn', 'Native lawn or meadow'], ['patio', 'Patio, path or bare ground'], ['house', 'House or building']], o.type) + '</select>';
       if (o.kind === 'pot') h += '<div class="row"><div><label for="f-pot">Width (ft)</label><input id="f-pot" type="number" min="0.5" max="10" step="0.25" value="' + Math.round(potR(o) * 200) / 100 + '"></div><div><label for="f-deep">Height (in)</label><input id="f-deep" type="number" min="3" max="72" step="1" value="' + o.high + '"></div></div><label for="f-wallc">Color</label><input id="f-wallc" type="color" value="' + (o.wallColor || '#b5673f') + '">';
@@ -6008,7 +6285,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     var back = inList && (inList.pick ? L.querySelector('[data-pick="' + inList.pick + '"]') : inList.lock ? L.querySelector('[data-lock="' + inList.lock + '"]') : null); if (back) back.focus({ preventScroll: true });
     var loose = doc.objs.filter(function (q) { return !q.locked && (q.type !== 'scan' || q.placed); }).length;
     $('lockAll').hidden = !doc.objs.length; $('lockAll').textContent = loose ? 'Lock everything in place' : 'Unlock everything';
-    var all = doc.objs.filter(function (q) { return q.type === 'bed'; }), pots = all.filter(function (q) { return q.kind === 'pot'; }), beds = all.filter(function (q) { return q.kind !== 'pot'; }), T = $('totals'); $('planBox').hidden = !all.length && !some(['lawn']);
+    var all = doc.objs.filter(function (q) { return q.type === 'bed'; }), pots = all.filter(function (q) { return q.kind === 'pot'; }), beds = all.filter(function (q) { return q.kind !== 'pot'; }), T = $('totals'); $('planBox').hidden = !all.length && !some(['lawn']); $('guestBox').hidden = !planned().length;
     T.hidden = beds.length < 2 && pots.length < 2; T.innerHTML = '';
     if (beds.length > 1) {
       var sum = function (k) { return beds.reduce(function (n, b) { return n + Y.area(b.pts) * (k ? b[k] / 12 : 1); }, 0); }, v = function (cf) { return cf ? vol(Y.volume(cf, 12)) : 'None'; };
@@ -6069,10 +6346,12 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function d_plants(o) {
     wireVines(o);
     if ($('f-light')) $('f-light').addEventListener('change', function () { mark(); if (this.value) o.light = this.value; else delete o.light; changed(); $('tip').textContent = o.type === 'lawn' ? 'Got it. We\'ll use ' + (o.light ? LIT[o.light] : 'our estimate') + ' for this area.' : 'Got it. ' + (o.mix && o.mix.made ? 'Press Try another mix to get plants for ' : 'Suggested plants will suit ') + (o.light ? LIT[o.light] : 'our estimate') + '.'; });
-    if (o.type !== 'bed') return; wirePrep(o); wireGround(o); $('bedMore').addEventListener('toggle', function () { bedOpen = this.open; try { localStorage.setItem('yardBedOpen', bedOpen ? '1' : ''); } catch (e) { /* only a preference */ } }); var on = function (id, ev, fn) { if ($(id)) $(id).addEventListener(ev, fn); }, setMix = function (k, v) { mark(); o.mix = Object.assign({ roll: 0, tallest: 0, natives: false }, o.mix); o.mix[k] = v; changed(); };
-    $('allPlants').addEventListener('toggle', function () { listOpen = this.open; }); if ($('potCare')) $('potCare').addEventListener('toggle', function () { potCareOpen = this.open; }); on('f-list', 'click', openPaper); on('f-fill', 'change', function () { var v = this.value; if (o.mix && o.mix.made && o.own) { o.mix.fill = v; mixUp(o, true); } else setMix('fill', v); });
+    document.querySelectorAll('[data-nudge]').forEach(function (b) { b.onclick = function () { var to = b.dataset.nudge; nudge(to.split(',').map(Number), selQ != null ? 2 : 1); // a plant's own step is half a foot
+      var n = document.querySelector('[data-nudge="' + to + '"]'); if (n) n.focus({ preventScroll: true }); }; });
+    if (o.type !== 'bed') return; wirePrep(o); wireGround(o); wireGrow(o); $('bedMore').addEventListener('toggle', function () { bedOpen = this.open; try { localStorage.setItem('yardBedOpen', bedOpen ? '1' : ''); } catch (e) { /* only a preference */ } }); var on = function (id, ev, fn) { if ($(id)) $(id).addEventListener(ev, fn); }, setMix = function (k, v) { mark(); o.mix = Object.assign({ roll: 0, tallest: 0, natives: false }, o.mix); o.mix[k] = v; changed(); };
+    $('allPlants').addEventListener('toggle', function () { listOpen = this.open; }); if ($('potCare')) $('potCare').addEventListener('toggle', function () { potCareOpen = this.open; }); on('f-list', 'click', openPaper); on('f-fill', 'change', function () { var v = this.value; if (o.mix && o.mix.made && o.own) { mixUp(o, true, { fill: v }); } else setMix('fill', v); });
     if ($('f-look')) $('f-look').onclick = async function () { this.disabled = true; this.textContent = 'Looking them up...'; var id = o.id; await learn({ lat: doc.origin.lat, lon: doc.origin.lon }); var b = get(id); if (b && sel === id && region()) mixUp(b, true); };
-    on('f-mix', 'click', function () { mixUp(o); }); on('f-tallest', 'change', function () { setMix('tallest', +this.value); }); on('f-natives', 'change', function () { setMix('natives', this.checked); }); on('f-safe', 'change', function () { setMix('safe', this.checked); });
+    on('f-mix', 'click', function () { mixUp(o); }); on('f-theme', 'change', function () { var v = this.value; if (o.mix && o.mix.made && o.own) { mixUp(o, true, { theme: v }).then(function () { if ($('f-theme')) $('f-theme').focus(); }); } else setMix('theme', v); }); on('f-tallest', 'change', function () { setMix('tallest', +this.value); }); on('f-natives', 'change', function () { setMix('natives', this.checked); }); on('f-safe', 'change', function () { setMix('safe', this.checked); });
     on('f-hand', 'click', function () { mark(); o.own = PL.layout(o).map(function (q) { return { k: q.k, x: q.x, y: q.y }; }); if (o.mix) o.mix.made = false; changed(); if (viewing) setMode(false); $('tip').textContent = 'Drag a plant to move it. To remove one, click it, then press Remove.'; });
     on('f-auto', 'click', function () { mark(); delete o.own; if (o.mix) o.mix.made = false; selQ = null; changed(); });
     document.querySelectorAll('[data-swap]').forEach(function (b) { b.onclick = function () { var k = b.dataset.swap.split(','); swapIn(o, k[0], k[1]); }; });
@@ -6182,11 +6461,12 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   svg.addEventListener('pointerdown', function (e) {
     if (e.button > 1) return;
     svg.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]);
-    if (ptr.size === 2) { if (drag && drag.box) { pts = []; hover = null; render(); } drag = null; return; }
+    if (ptr.size === 2) { if (drag && drag.box) { pts = []; hover = null; render(); } drag = null; loupe(); return; }
     var g = e.target.closest('[data-id]'), o = g && tool === 'select' ? get(+g.dataset.id) : null; if (o && o.locked && e.target.dataset.q != null && o.id !== sel) o = get(+g.dataset.id);
-    var on = e.target; if (on.dataset.m != null && on.getAttribute('fill') === 'transparent') { var B = on.getBoundingClientRect(), under = Math.hypot(e.clientX - B.left - B.width / 2, e.clientY - B.top - B.height / 2) > 7 && document.elementsFromPoint(e.clientX, e.clientY).find(function (n) { return n.dataset && n.dataset.q != null; }); if (under) on = under; } // beside a grip, the plant you can see wins
+    var on = e.target; if ((on.dataset.m != null || on.dataset.v != null) && on.getAttribute('fill') === 'transparent') { var B = on.getBoundingClientRect(), under = Math.hypot(e.clientX - B.left - B.width / 2, e.clientY - B.top - B.height / 2) > 7 && document.elementsFromPoint(e.clientX, e.clientY).find(function (n) { return n.dataset && n.dataset.q != null; }); if (under) on = under; } // beside a grip, the plant you can see wins
     if (on.dataset.q != null) on = document.elementsFromPoint(e.clientX, e.clientY).filter(function (n) { return n.dataset && n.dataset.q != null && n.closest('[data-id]') === g; }).map(function (n) { var B = n.getBoundingClientRect(); return { n: n, d: Math.hypot(e.clientX - B.left - B.width / 2, e.clientY - B.top - B.height / 2) }; }).sort(function (a, b) { return a.d - b.d; }).map(function (x) { return x.n; })[0] || on; // packed close together: the nearest one
-    drag = { from: [e.clientX, e.clientY], vx: view.x, vy: view.y, moved: false, o: o, v: on.dataset.v, m: on.dataset.m, q: on.dataset.q, r: e.target.dataset.r, was: o ? JSON.stringify(o) : null }; drag.dash = inDash(world(e));
+    drag = { from: [e.clientX, e.clientY], vx: view.x, vy: view.y, moved: false, o: o, v: on.dataset.v, m: on.dataset.m, q: on.dataset.q, r: e.target.dataset.r, was: o ? JSON.stringify(o) : null }; drag.dash = inDash(world(e)); drag.finger = e.pointerType === 'touch';
+    drag.scroll = drag.finger && o && o.id !== sel && !(o.type === 'scan' && !o.placed); // a finger moves the map until something is picked, so nothing gets dragged by accident
   });
   svg.addEventListener('pointermove', function (e) {
     if (ptr.has(e.pointerId) && ptr.size === 2) {
@@ -6201,6 +6481,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     if (!drag.moved && Math.hypot(dx, dy) < 6) return;
     if (drag.dash && tool === 'select') return; // don't slide the map out from under it
     if (!drag.moved) {
+      if (drag.scroll) { drag.o = null; drag.v = drag.m = drag.q = drag.r = undefined; }
       if (drag.o && drag.o.locked) { // locked things let the selected item under them move, or else the map
         var under = get(sel), b = svg.getBoundingClientRect(), at0 = spin([(drag.from[0] - b.left) / view.s + view.x, (drag.from[1] - b.top) / view.s + view.y], true);
         drag.o = under && under !== drag.o && !under.locked && under.pts && !OPEN[under.type] && Y.inside(at0, under.pts) ? under : null; drag.was = drag.o ? JSON.stringify(drag.o) : null;
@@ -6217,9 +6498,16 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     else if (drag.q != null) { var to = [w.own[drag.q].x + fx, w.own[drag.q].y + fy]; if (Y.inside(to, o.pts)) { o.own[drag.q].x = to[0]; o.own[drag.q].y = to[1]; touched(o); } }
     else if (o.pts) slide(o, w, fx, fy);
     else { o.x = w.x + fx; o.y = w.y + fy; if (o.type === 'scan') o.placed = true; }
-    render();
+    render(); if (drag.finger && (drag.v != null || drag.q != null)) loupe(e, drag.v != null ? o.pts[+drag.v] : [o.own[drag.q].x, o.own[drag.q].y]);
   });
-  function tip() { var o = get(sel), q = !viewing && o && o.own && selQ != null ? o.own[selQ] : null; if (q) { $('tip').textContent = PL.get(q.k).name + ' selected. Drag it to move it, or press Remove.'; return; } $('tip').textContent = viewing ? (o ? o.name + (o.type === 'bed' ? '. Pick its plants on the right.' : '. Edit it on the right.') : VTIP) : !o ? TIPS.select : o.locked ? TIPS.locked : o.kind === 'pot' ? 'Drag the pot to move it. Its size and plants are in its details.' : o.pts ? TIPS.shape : o.type === 'tree' ? TIPS.size : TIPS.select; }
+  // Your finger hides what it's moving, so a round window shows that spot twice as big, off to the side.
+  function loupe(e, p) {
+    var L = $('loupe'); L.toggleAttribute('hidden', !e); if (!e) { L.textContent = ''; return; }
+    var b = svg.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, q = sx(p);
+    L.style.left = Math.max(4, Math.min(b.width - 124, x - 60)) + 'px'; L.style.top = (y > 170 ? y - 165 : Math.min(b.height - 124, y + 50)) + 'px';
+    L.setAttribute('viewBox', [q[0] - 30, q[1] - 30, 60, 60].join(' ')); L.replaceChildren(el('use', { href: '#map', width: svg.clientWidth, height: svg.clientHeight }));
+  }
+  function tip() { var o = get(sel), q = !viewing && o && o.own && selQ != null ? o.own[selQ] : null; if (q) { $('tip').textContent = PL.get(q.k).name + ' selected. Drag it to move it, or press Remove.'; return; } $('tip').textContent = viewing ? (walking ? GTIP : o ? o.name + (o.type === 'bed' ? '. Pick its plants on the right.' : '. Edit it on the right.') : VTIP) : !o ? TIPS.select : o.locked ? TIPS.locked : o.kind === 'pot' ? 'Drag the pot to move it. Its size and plants are in its details.' : o.pts ? TIPS.shape : o.type === 'tree' ? TIPS.size : TIPS.select; }
   function addCorner(o, i) { mark(); var a = o.pts[i], b = o.pts[(i + 1) % o.pts.length]; o.pts.splice(i + 1, 0, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]); selV = i + 1; return i + 1; }
   function touched(o) { if (o && o.mix) o.mix.made = false; }
   function strays(o) { if (!o.own) return 0; if (o.type === 'fence') { hug(o); return 0; } var n = o.own.length; o.own = o.own.filter(function (q) { return Y.inside([q.x, q.y], o.pts); }); o.plants = keysOf(o.own); return n - o.own.length; }
@@ -6230,7 +6518,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     mark(); o.pts.splice(selV, 1); selV = null; if (o.type === 'fence') hug(o); changed(); $('tip').textContent = 'Corner removed. Undo brings it back.'; svg.focus();
   }
   function up(e) {
-    ptr.delete(e.pointerId); var d = drag; drag = null; if (!d) return;
+    ptr.delete(e.pointerId); var d = drag; drag = null; loupe(); if (!d) return;
     if (d.dash && e.type !== 'pointercancel') { pts = []; fillDash(); return; } // however they go at the dashed box, it becomes the bed
     if (d.box) { hover = null; if (e.type === 'pointercancel' || Y.dist(pts[0], pts[1]) < 0.5 || Y.dist(pts[1], pts[2]) < 0.5) { pts = []; render(); quick(); return; } pts = pts.map(function (p) { return [Math.round(p[0] * 100) / 100, Math.round(p[1] * 100) / 100]; }); finish(); return; }
     if (d.moved) { if (d.o && d.o.type === 'house') did('house'); if (d.o) { var lost = d.v != null ? strays(d.o) : 0; changed(); if (tool === 'select') tip(); if (lost) $('tip').textContent = lost === 1 ? '1 plant ended up outside the bed, so it was removed. Undo brings it back.' : lost + ' plants ended up outside the bed, so they were removed. Undo brings them back.'; } return; }
@@ -6271,21 +6559,21 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     if (e.key === 'Backspace' && pts.length) { e.preventDefault(); backOne(); return; }
     if ((e.key === 'Delete' || e.key === 'Backspace') && get(sel) && (e.target === svg || e.target === document.body || $('list').contains(e.target))) { e.preventDefault(); if (selQ != null) dropPlant(); else if (selV != null) dropCorner(); else remove(); return; }
     var a = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
-    if (a && e.target === svg) {
-      e.preventDefault(); var o = get(sel), k = e.shiftKey ? 5 : 1;
-      if (!o) { view.x += a[0] * 40 / view.s; view.y += a[1] * 40 / view.s; render(); return; }
+    if (a && e.target === svg) { e.preventDefault(); nudge(a, e.shiftKey ? 5 : 1, e.repeat); }
+    if (e.key === '+' || e.key === '=') zoom(1.25);
+    if (e.key === '-') zoom(0.8);
+  });
+  function nudge(a, k, again) { // one step on the screen, whichever way the map is turned
+      var o = get(sel); if (!o) { view.x += a[0] * 40 / view.s; view.y += a[1] * 40 / view.s; render(); return; }
       if (held(o)) return;
-      if (!e.repeat) mark();
+      if (!again) mark();
       a = spin(a, true);
       if (selQ != null && o.own && o.own[selQ]) { var at = o.own[selQ], half = k / 2; if (o.type === 'fence') { var c1 = PL.cling(o, [at.x + a[0] * half, at.y + a[1] * half]); at.x = c1.x; at.y = c1.y; } else if (Y.inside([at.x + a[0] * half, at.y + a[1] * half], o.pts)) { at.x += a[0] * half; at.y += a[1] * half; } }
       else if (o.pts && selV == null) slide(o, o, a[0] * k, a[1] * k);
       else if (o.pts) o.pts = o.pts.map(function (p, i) { return i === selV ? [p[0] + a[0] * k, p[1] + a[1] * k] : p; }); else { o.x += a[0] * k; o.y += a[1] * k; if (o.type === 'scan') o.placed = true; }
       if (o.type === 'fence' && selV != null) hug(o);
       changed();
-    }
-    if (e.key === '+' || e.key === '=') zoom(1.25);
-    if (e.key === '-') zoom(0.8);
-  });
+  }
 
   // ---------- photo ----------
   function toData(blob) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = no; r.readAsDataURL(blob); }); }
@@ -6407,8 +6695,9 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function planted() { return doc.objs.find(function (o) { return o.type === 'bed' && (o.plants || []).length || o.type === 'lawn' && o.turf; }); }
   // What someone came to do. Each goal is its own short path through the steps below.
   var GOALS = {
+    ready: ['Start with a ready-made garden', 'Pick one for butterflies, birds, color and more. We\'ll fit the plants to your sun.', ['ready', 'view', 'list']],
     bed: ['Plant a new bed', 'Turn lawn or bare ground into a bed, with dates and a shopping list.', ['find', 'house', 'shade', 'bed', 'prep', 'plants', 'view', 'list']],
-    redo: ['Change a bed I have', 'Draw the bed and tick what\'s in it. We\'ll show Texas native plants that could replace them.', ['find', 'house', 'shade', 'old', 'swap', 'view', 'list']],
+    redo: ['Change a bed I have', 'Tick what\'s in it and see Texas native plants that could replace them.', ['find', 'house', 'shade', 'old', 'swap', 'view', 'list']],
     tree: ['Plant a tree', 'See how big it gets and where its shade will fall.', ['find', 'house', 'shade', 'tree', 'kind', 'sun', 'view']],
     lawn: ['Replace some lawn', 'Swap it for a native lawn or meadow, with dates and how much seed to buy.', ['find', 'house', 'shade', 'patch', 'turf', 'now', 'view', 'list']],
     pots: ['Plant in pots', 'For a balcony, porch or patio. There\'s no yard to draw.', ['pots', 'view', 'list']],
@@ -6416,7 +6705,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   }, newTree = false;
   // Things drawn before a goal was picked don't count toward it, so someone with a finished yard still gets walked through a new bed.
   function since(what) { return doc.objs.filter(what !== 'tree' ? function (o) { return o.type === what; } : function (o) { return o.type === 'tree' && o.planned; }).filter(function (o) { return (doc.had || []).indexOf(o.id) < 0; }); }
-  function aim(k) { doc.goal = k; doc.had = []; doc.had = (k === 'bed' || k === 'lawn' ? since(k) : []).concat(since('tree')).map(function (o) { return o.id; }); doc.noGuide = false; if (doc.did) { delete doc.did.view; delete doc.did.list; delete doc.did.swap; } }
+  function aim(k) { doc.goal = k; doc.had = []; doc.had = (k === 'bed' || k === 'lawn' || k === 'ready' ? since(k === 'ready' ? 'bed' : k) : []).concat(since('tree')).map(function (o) { return o.id; }); doc.noGuide = false; if (doc.did) { delete doc.did.view; delete doc.did.list; delete doc.did.swap; } }
   function goal() { return GOALS[doc.goal] ? doc.goal : 'draw'; }
   function firstBed() { var o = get(sel); return o && o.type === 'bed' && since('bed').indexOf(o) >= 0 ? o : since('bed').pop(); }
   function toBed(id) { var b = firstBed(); if (!b) { setTool('bed'); svg.focus(); return; } setTool('select'); sel = b.id; centerOn(Y.mid(b.pts)); render(); panel(); tip(); if ($(id)) { $(id).scrollIntoView({ block: 'center' }); $(id).focus({ preventScroll: true }); } }
@@ -6442,11 +6731,12 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     ['Mark the part to replace', 'Drag from one corner to the opposite corner.', function () { return !!since('lawn').length; }, function () { setTool('lawn'); svg.focus(); }],
     ['Pick what goes there', 'Choose a native lawn or meadow, and see how much seed it takes.', function () { return since('lawn').some(function (o) { return o.turf; }); }, function () { toLawn('f-turf'); }],
     ['Say what\'s there now', 'You\'ll get steps with dates for clearing it and sowing seed.', function () { return since('lawn').some(function (o) { return o.prep; }); }, function () { toLawn('f-grass'); }]);
-  var STEP = { patch: 14, turf: 15, now: 16, pots: 13, find: 0, house: 1, shade: 2, sun: 3, bed: 4, plants: 5, view: 6, list: 7, prep: 8, old: 9, swap: 10, tree: 11, kind: 12 };
+  STEPS.push(['Pick a garden', 'Choose what you want most, a size, and how sunny the spot is.', function () { return since('bed').some(function (o) { return (o.plants || []).length; }); }, function () { askReady(); }]);
+  var STEP = { ready: 17, patch: 14, turf: 15, now: 16, pots: 13, find: 0, house: 1, shade: 2, sun: 3, bed: 4, plants: 5, view: 6, list: 7, prep: 8, old: 9, swap: 10, tree: 11, kind: 12 };
   function guide() {
     $('nextUp').hidden = true; $('notMine').hidden = !!visiting || !doc.origin || !doc.bg || !!doc.bg.own; if (visiting || !doc.bg) $('mineAsk').hidden = true;
     var G = $('guide'), path = GOALS[goal()][2].filter(function (k) { return k !== 'find' || !doc.blank || doc.origin; }).map(function (k) { return STEP[k]; }), n = path.map(function (i) { return STEPS[i][2](); }), now = n.indexOf(false);
-    $('hello').hidden = !potsOpen && !!(started || visiting || viewing || doc.bg || doc.origin || doc.objs.length || doc.noGuide || doc.blank);
+    $('hello').hidden = !potsOpen && !readyOpen && !!(started || visiting || viewing || doc.bg || doc.origin || doc.objs.length || doc.noGuide || doc.blank);
     G.hidden = !$('hello').hidden || !!visiting; if (G.hidden) { G.innerHTML = ''; return; }
     if (doc.noGuide || now < 0) { // done or hidden: one line that starts something new
       var in1 = document.activeElement && document.activeElement.id === 'goalPick'; G.innerHTML = '<label id="h-guide" for="goalPick">' + (now < 0 && doc.goal && !doc.noGuide ? 'That\'s every step. What\'s next?' : 'Walk me through') + '</label><select id="goalPick"><option value="">Choose something to do</option>' + Object.keys(GOALS).map(function (k) { return '<option value="' + k + '">' + GOALS[k][0] + '</option>'; }).join('') + '</select>'; if (in1) $('goalPick').focus(); return;
@@ -6473,7 +6763,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     var a = paperMade, H = page === 'hoa' ? a.hoa(window.PlantPhotos) : null; $('paper').dataset.page = page;
     document.querySelectorAll('.paperBar [data-page]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.page === page)); });
     $('sheet').innerHTML = H ? H.html : page === 'care' ? a.care : a.html; sheetText = H ? H.text : a.text; $('paperMsg').textContent = ''; $('paper').scrollTop = 0;
-    $('paperCopy').hidden = page === 'care' || page === 'plan' && !a.plants; $('paperCopy').textContent = H ? 'Copy the letter' : 'Copy the shopping list';
+    $('paperCal').hidden = page !== 'care' || !a.plants; $('paperCopy').hidden = page === 'care' || page === 'plan' && !a.plants; $('paperCopy').textContent = H ? 'Copy the letter' : 'Copy the shopping list';
     if (H && !window.PlantPhotos) photos().then(function (P) { if (!P || $('paper').hidden || $('paper').dataset.page !== 'hoa' || paperMade !== a) return; var t = document.createElement('div'); t.innerHTML = a.hoa(P).html; var s = t.querySelector('.pics'); if (s) $('sheet').appendChild(s.closest('section')); }); // added at the end, so a letter being typed stays put
   }
   function closePaper() { $('paper').hidden = true; if (LSN) { LSN.read = true; tickSoon(); } setTimeout(function () { $('coach').hidden = true; coach('save', $('save'), 'Your map is saved in this browser only. To keep a copy or move it to another device, choose <strong>Save a file</strong>, under Save.', true); }); if (paperFrom && document.contains(paperFrom)) setTimeout(function () { paperFrom.focus({ preventScroll: true }); }); document.querySelector('.app').inert = false; document.body.classList.remove('reading'); }
@@ -6504,7 +6794,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
       localStorage.setItem(KEY, JSON.stringify(next));
     } catch (e) { msg('homeMsg', 'This browser is out of room for another yard. Delete one you don\'t need. To keep a copy, open it and save it as a file first.', 'error'); $('homeBox').scrollTop = 0; return; }
     if (it) try { localStorage.setItem(SHELF, JSON.stringify(shelf().filter(function (y) { return y.id !== id; }))); } catch (e) { /* it stays listed twice, which is harmless */ }
-    endLesson(); if (viewing) setMode(false); $('homeBox').close(); $('mineAsk').hidden = true; doc = next; past = []; future = []; sel = null; started = false; potsOpen = false; $('pots').hidden = $('where').hidden = true; $('ask').hidden = false; $('hello').setAttribute('aria-labelledby', 'h-hello');
+    endLesson(); if (viewing) setMode(false); $('homeBox').close(); $('mineAsk').hidden = true; doc = next; past = []; future = []; sel = null; started = false; potsOpen = readyOpen = false; $('pots').hidden = $('ready').hidden = $('where').hidden = true; $('ask').hidden = false; $('hello').setAttribute('aria-labelledby', 'h-hello');
     $('helloLoc').value = ''; ['airMsg', 'scanMsg', 'saveMsg', 'helloMsg'].forEach(function (i) { msg(i, ''); }); setTool('select'); showLoc(); changed(); fit(); if (stacked()) scrollTo(0, 0);
     if (it && it.photo && doc.origin) loadAir({ lat: doc.origin.lat, lon: doc.origin.lon, near: true, again: true, homes: String(it.homes || '').slice(0, 40) }); if (!it && !$('hello').hidden) $('h-hello').focus();
   }
@@ -6513,6 +6803,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     if (has) h += '<button type="button" class="big main" data-to="back"><strong>' + (visiting ? 'Go back to my yard' : 'Keep working on this yard') + '</strong><span>' + esc(nameOf(own)) + '. ' + tally(own) + '.</span></button>';
     if (L.length) h += '<h3>My other yards</h3><ul>' + L.map(function (y) { return '<li><button type="button" class="big" data-open="' + esc(y.id) + '"><strong>' + esc(y.doc.name || 'Yard') + '</strong><span>' + tally(y.doc) + '. Saved ' + new Date(y.when).toLocaleDateString([], { month: 'long', day: 'numeric' }) + '.</span></button><button type="button" class="link" data-drop="' + esc(y.id) + '" aria-label="Delete ' + esc(y.doc.name || 'Yard') + '">Delete</button></li>'; }).join('') + '</ul>';
     h += '<h3>' + (has ? 'Or do something else' : 'Pick a place to start') + '</h3><button type="button" class="big" data-to="june"><strong>Practice in June\'s yard</strong><span>A step-by-step lesson. Your own yard won\'t change.</span></button><button type="button" class="big" data-to="new"><strong>Start a new yard</strong><span>' + (has ? 'This one moves to My other yards.' : 'We\'ll take you through it.') + '</span></button><button type="button" class="big" data-to="sample"><strong>Look around a sample yard</strong><span>See what a finished one looks like.</span></button><p class="small"><a href="learn.html">Learn about native plants</a></p>';
+    if (has && IOS) h += '<p class="small">On an iPhone or iPad, Safari can clear your map if you go about a week without opening it.' + (visiting ? '' : ' <button type="button" class="link" data-to="file">Save a file to keep it</button>') + '</p>';
     if (has && !visiting) h += '<label for="yardName">Name of this yard</label><input id="yardName" type="text" maxlength="40" autocomplete="off" value="' + esc(nameOf(own)) + '">';
     $('homeList').innerHTML = h; if (!$('homeBox').open) $('homeBox').showModal(); $('h-home').focus(); $('homeBox').scrollTop = 0; if ($('yardName')) $('yardName').onchange = function () { doc.name = this.value.trim().slice(0, 40) || undefined; store(); this.value = nameOf(doc); $('homeList').querySelector('.main span').textContent = nameOf(doc) + '. ' + tally(doc) + '.'; };
   }
@@ -6687,13 +6978,13 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   if (planted() && !doc.did) doc.noGuide = true; // someone who was already past the first steps
   showLoc();
   window.addEventListener('pagehide', store);
-  document.querySelectorAll('[data-tell]').forEach(function (b) { b.onclick = function () { $('tell').showModal(); }; }); $('tellClose').onclick = function () { $('tell').close(); }; $('tell').onclick = function (e) { if (e.target === this) this.close(); };
+  document.querySelectorAll('[data-tell]').forEach(function (b) { b.onclick = function () { $('tell').showModal(); }; }); $('tellClose').onclick = function () { $('tell').close(); }; $('guestGo').onclick = openGuests; $('guestClose').onclick = function () { $('guests').close(); }; $('guests').onclick = function (e) { if (e.target === this) this.close(); else if (e.target.id === 'guestNear') lookNear(); else if (e.target.id === 'guestAll') { guestsAll = true; $('guestBody').innerHTML = guestList(); $('guests').querySelector('.young li:nth-child(9)').scrollIntoView({ block: 'nearest' }); } }; $('tell').onclick = function (e) { if (e.target === this) this.close(); };
   document.querySelectorAll('.sec').forEach(function (d) { try { d.open = localStorage.getItem(d.id) === '1'; } catch (e) { /* closed is fine */ } d.addEventListener('toggle', function () { try { localStorage.setItem(d.id, d.open ? '1' : ''); } catch (e) { /* only a preference */ } }); });
   $('guide').addEventListener('click', function (e) { if (e.target.id === 'noShade') { did('shade'); changed(); var nx = document.querySelector('#guide .now'); if (nx) nx.focus(); return; } if (e.target.id === 'noGuide') { doc.noGuide = true; changed(); if ($('goalPick')) $('goalPick').focus(); return; } var b = e.target.closest('[data-step]'); if (b) go(+b.dataset.step); });
   // ---------- practice yards ----------
   var LES = window.YardLesson, LSN = null, lesT = null;
   async function startLesson(k) {
-    var d; hideCoach(); potsOpen = false; if (viewing) setMode(false);
+    var d; hideCoach(); potsOpen = readyOpen = false; if (viewing) setMode(false);
     if (k === 'june') { d = JSON.parse(JSON.stringify(window.SampleYard)); d.objs = d.objs.filter(function (o) { return o.name !== 'Shade bed'; }); Object.assign(d.objs.find(function (o) { return o.name === 'Pecan'; }), { x: -4, y: -36, r: 21, tall: 46 }); d.objs.push({ type: 'tree', name: 'Neighbor\'s oak', kind: 'liveoak', x: -31, y: -46, r: 15, tall: 38, evergreen: true }); }
     else {
       d = { origin: window.SampleYard.origin, place: window.SampleYard.place, objs: [] }; $('practice').disabled = true;
@@ -6738,7 +7029,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
     if (b.dataset.end) {
       var w = b.dataset.end; if (w === 'pearl') { startLesson('pearl'); return; }
       if (w === 'stay') { endLesson(); visiting = 'sample'; visitBar(); $('goHome').focus(); return; }
-      mineNow(); if (w === 'pic') { $('ownPic').click(); return; } if (w === 'pots') { askPots(); return; }
+      mineNow(); if (w === 'pic') { $('ownPic').click(); return; } if (w === 'pots') { askPots(); return; } if (w === 'ready') { askReady(); return; }
       if (hasMine()) { $('tip').textContent = 'Here\'s your own map. Pick what you\'d like to do under Walk me through.'; if ($('goalPick')) $('goalPick').focus(); return; } $('hello').hidden = false; document.querySelector('[data-goal=' + S.end[1] + ']').click(); return;
     }
     if (b.classList.contains('leave')) { mineNow(); var n = document.querySelector('#hello:not([hidden]) #helloLesson') || $('practice'); n.focus(); return; }
@@ -6765,7 +7056,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   if (Tap === 'Tap') new MutationObserver(function () { var t = $('tip').textContent, s = t.replace(/\bClick/g, 'Tap').replace(/\bclick/g, 'tap'); if (s !== t) $('tip').textContent = s; }).observe($('tip'), { childList: true, characterData: true, subtree: true });
   addEventListener('resize', placeCoach); addEventListener('scroll', placeCoach, true); addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('coach').hidden) hideCoach(); });
   function tips() { // what's worth knowing right now
-    if (viewing || !$('paper').hidden || potsOpen) return;
+    if (viewing || !$('paper').hidden || potsOpen || readyOpen) return;
     if (doc.objs.length && past.length && doc.goal !== 'pots') coach('undo', $('undo'), 'Made a mistake? Undo takes back the last thing you did.');
     var o = get(sel); if (o && o.mix && o.mix.made && $('f-mix')) coach('mix', $('f-mix'), 'Not what you pictured? Try as many mixes as you like. The i beside a plant opens its page.');
     if (o && o.type === 'house' && $('f-lock')) coach('lock', $('f-lock'), 'Once something is right, lock it so it can\'t move by accident.');
@@ -6773,21 +7064,23 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function glow(el) { if (!el) return; el.classList.add('glow'); setTimeout(function () { el.classList.remove('glow'); }, 2500); }
   function go(i) { if (viewing && i !== 6 && i !== 7) setMode(false); STEPS[i][3](); guide(); if (!viewing && tool !== 'select') glow(document.querySelector('[data-tool="' + tool + '"]')); }
   $('nextUp').onclick = function () { var i = +this.dataset.step; if (/^(1|2|4|9|11)$/.test(i)) document.querySelector('.stage').scrollIntoView(); go(i); };
-  $('guide').addEventListener('change', function (e) { if (e.target.id !== 'goalPick') return; if (e.target.value) aim(e.target.value); changed(); if (e.target.value === 'pots') { askPots(); return; } $('goalPick') && $('goalPick').focus(); });
+  $('guide').addEventListener('change', function (e) { if (e.target.id !== 'goalPick') return; if (e.target.value) aim(e.target.value); changed(); if (e.target.value === 'pots') { askPots(); return; } if (e.target.value === 'ready') { askReady(); return; } $('goalPick') && $('goalPick').focus(); });
   $('goals').innerHTML = '<button type="button" class="new" id="helloLesson"><img alt="" src="' + LES.face('june') + '"><span><strong>New here? Help June with her yard</strong><span>It\'s a practice yard, one small step at a time.</span></span></button>' + Object.keys(GOALS).map(function (k) { return '<button type="button" data-goal="' + k + '"><strong>' + GOALS[k][0] + '</strong><span>' + GOALS[k][1] + '</span></button>'; }).join('');
   $('toHome').onclick = openHome; $('homeClose').onclick = function () { $('homeBox').close(); $('toHome').focus(); }; $('homeBox').onclick = function (e) { if (e.target === this) this.close(); };
   $('homeList').onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.open) { swapTo(b.dataset.open); return; }
     if (b.dataset.drop) { if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Delete for good?'; b.setAttribute('aria-label', 'Delete for good? ' + b.parentNode.querySelector('strong').textContent); return; } try { localStorage.setItem(SHELF, JSON.stringify(shelf().filter(function (y) { return y.id !== b.dataset.drop; }))); } catch (x) { return; } openHome(); msg('homeMsg', 'Deleted.', 'ok'); return; }
-    var to = b.dataset.to; if (to === 'new') { if (worth(visiting ? mine() : doc)) swapTo(''); else { $('homeBox').close(); if (visiting) mineNow(); } return; }
+    var to = b.dataset.to; if (to === 'file') { $('save').click(); msg('homeMsg', 'File saved. To use it later, choose Open a file, under Save.', 'ok'); $('homeBox').scrollTop = 0; return; } if (to === 'new') { if (worth(visiting ? mine() : doc)) swapTo(''); else { $('homeBox').close(); if (visiting) mineNow(); } return; }
     $('homeBox').close(); if (to === 'back') { if (visiting) mineNow(); return; } if (LSN) mineNow(); if (to === 'june') startLesson('june'); else if (to === 'sample') $('helloDemo').click();
   };
   $('mineYes').onclick = function () { $('mineAsk').hidden = true; $('tip').textContent = 'Good. If the outline on your house doesn\'t line up with the photo, drag it until it does.'; svg.focus({ preventScroll: true }); }; $('mineNo').onclick = $('notMine').onclick = function () { findMine(''); };
   $('helloLesson').onclick = $('practice').onclick = function () { startLesson('june'); };
   $('helloPic').onclick = function () { $('ownPic').click(); };
-  $('goals').onclick = function (e) { var b = e.target.closest('[data-goal]'); if (!b) return; aim(b.dataset.goal); if (b.dataset.goal === 'pots') { askPots(); return; } $('ask').hidden = true; $('where').hidden = false; $('hello').setAttribute('aria-labelledby', 'h-where'); $('whereWhy').textContent = 'You\'ll see it from above, and we\'ll look up your soil and frost dates.'; if (matchMedia('(pointer: coarse)').matches) $('h-where').focus(); else $('helloLoc').focus(); };
+  $('goals').onclick = function (e) { var b = e.target.closest('[data-goal]'); if (!b) return; aim(b.dataset.goal); if (b.dataset.goal === 'pots') { askPots(); return; } if (b.dataset.goal === 'ready') { askReady(); return; } $('ask').hidden = true; $('where').hidden = false; $('hello').setAttribute('aria-labelledby', 'h-where'); $('whereWhy').textContent = 'You\'ll see it from above, and we\'ll look up your soil and frost dates.'; if (matchMedia('(pointer: coarse)').matches) $('h-where').focus(); else $('helloLoc').focus(); };
   $('potsSun').innerHTML = options([['', 'Choose one']].concat(LIGHTS.slice(1)), ''); $('potsSize').innerHTML = options(Object.keys(POT.SIZES).map(function (k) { return [k, POT.SIZES[k][0]]; }), 'medium'); $('potsGo').onclick = setPots; $('potsWhere').onchange = function () { $('potsHeavy').hidden = this.value !== 'deck'; };
+  $('readySize').innerHTML = options(Object.keys(GD.SIZES).map(function (k) { return [k, GD.SIZES[k][0]]; }), 'medium'); $('readyGo').onclick = setReady; $('readySun').onchange = function () { msg('readyMsg', ''); };
+  $('readyBack').onclick = function () { readyOpen = false; $('ready').hidden = true; $('ask').hidden = false; $('hello').setAttribute('aria-labelledby', 'h-hello'); guide(); var b = $('hello').hidden ? $('goalPick') : document.querySelector('[data-goal=ready]'); if (b) b.focus(); };
   $('potsBack').onclick = function () { potsOpen = false; $('pots').hidden = true; $('ask').hidden = false; $('hello').setAttribute('aria-labelledby', 'h-hello'); guide(); var b = $('hello').hidden ? $('goalPick') : document.querySelector('[data-goal=pots]'); if (b) b.focus(); };
   $('helloBack').onclick = function () { $('ask').hidden = false; $('where').hidden = true; $('hello').setAttribute('aria-labelledby', 'h-hello'); document.querySelector('[data-goal=' + goal() + ']').focus(); };
   $('hello').addEventListener('submit', async function (e) {
@@ -6797,6 +7090,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   });
   $('helloBlank').onclick = function () { doc.blank = true; doc.noGuide = false; doc.objs = []; $('hello').hidden = true; started = true; guide(); $('tip').textContent = 'Start by drawing your house: choose House, then drag from one corner to the opposite corner. Or go straight to Bed.'; document.querySelector('[data-tool=house]').focus(); };
   $('helloDemo').onclick = $('demo').onclick = function () { if (visiting !== 'sample') visit(clean(JSON.parse(JSON.stringify(window.SampleYard))), 'sample'); };
+  $('paperCal').onclick = careFile;
   $('planGo').onclick = function () { openPaper('plan'); }; $('careGo').onclick = function () { openPaper('care'); }; $('hoaGo').onclick = function () { openPaper('hoa'); };
   document.querySelectorAll('.paperBar [data-page]').forEach(function (b) { b.onclick = function () { if ($('paper').dataset.page !== b.dataset.page) showPage(b.dataset.page); }; });
   $('paperClose').onclick = closePaper; $('paperPrint').onclick = function () { window.print(); };
