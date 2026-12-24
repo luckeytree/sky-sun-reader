@@ -90,6 +90,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 24px 28px 56px; } a { color: 
 details { margin: 0 0 14px; } summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0; } .names { column-width: 190px; column-gap: 24px; list-style: none; padding: 0; max-width: none; } .names li { margin: 0; break-inside: avoid; } .names a { display: block; padding: 4px 0; }
 .note { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; white-space: pre-line; max-width: 66ch; margin: 0 0 12px; } .copy { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; } .src { font-size: 15px; } .src li { margin-bottom: 5px; }
 @media (max-width: 800px) { main { padding: 16px 16px 40px; } h1 { font-size: 30px; } .top, .read { grid-template-columns: minmax(0, 1fr); gap: 22px; } .read { gap: 12px; padding: 28px 0 18px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+footer.proj { width: calc(100% - 56px); max-width: 1024px; margin: 0 auto; padding: 18px 0 32px; border-top: 1px solid var(--border); font-size: 15px; color: var(--muted); } footer.proj strong { color: var(--text); } footer.proj a { color: var(--accent); } @media (max-width: 860px) { footer.proj { width: calc(100% - 32px); padding: 16px 0 28px; } }
 </style></head><body><main>
 <p class="nav"><a href="yard-map.html">Yard map</a><a href="plant.html">Plant list</a></p>
 <div class="top"><div><h1>Learn about native plants</h1><ul class="jump"><li><a href="#why">Why grow native plants?</a></li><li><a href="#tidy">Can native plants look tidy?</a></li><li><a href="#deer">What about deer?</a></li><li><a href="#bed">How do I start a new bed?</a></li><li><a href="#hoa">What if I have an HOA?</a></li></ul></div>
@@ -150,6 +151,7 @@ Thank you,
 
 <section class="read src" id="sources"><h2>Sources</h2><ol id="srcs"></ol></section>
 </main>
+<footer class="proj"><strong>Native Texas Yard Planner</strong> is free, and anyone can help improve it. <a href="https://github.com/luckeytree/native-texas-yard-planner/issues/new/choose">Suggest a plant or report a mistake</a> (you'll need a free GitHub account), or <a href="https://github.com/luckeytree/native-texas-yard-planner">see the source code</a>.</footer>
 <script>
 // Plant facts. Each {1} points at that plant's src list. Every fact here was read on the page it cites; research/plants holds the drafts.
 // tox: who it's known to be toxic to if eaten (people, pets, both or livestock), from its warn text. petsOk: a sourced line saying it isn't toxic. Vines: climbs is feet, bare means it dies back in winter. Trees (tree: true) go on the map with the Tree tool, and have wide, grows and room instead of gap. maybeTox: one weaker source calls it toxic, so "skip toxic" leaves it out. petal is the flower color when color is a berry or leaf. tall and gap (feet) size the plant in the yard; sun is the range of hours a day it accepts; bloom is Texas months.

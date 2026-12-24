@@ -342,6 +342,7 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
       <p class="hint">Anyone with the link can see your design, the names you gave things, and your general area, within about half a mile. It leaves out your photo, your scans and your exact location.</p>
       <div id="saveMsg" class="msg" role="status" aria-live="polite"></div>
     </section>
+    <p class="small"><strong>Native Texas Yard Planner</strong> is free, and anyone can help improve it. <a href="https://github.com/luckeytree/native-texas-yard-planner/issues/new/choose">Suggest a plant or report a mistake</a> (you'll need a free GitHub account), or <a href="https://github.com/luckeytree/native-texas-yard-planner">see the source code</a>.</p>
   </main>
 
   <div class="stage">
@@ -4332,7 +4333,7 @@ window.PotCare = [
     return { w: w, h: h, z: z };
   }
   async function grid(lat, lon, n, side) {
-    var r = await fetch(url(lat, lon, n, side), { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error('status ' + r.status);
+    var u = url(lat, lon, n, side), ask = function () { return fetch(u, { signal: AbortSignal.timeout(20000) }); }, r = await ask().catch(ask); // the service can be slow to wake, so ask twice if (!r.ok) throw new Error('status ' + r.status);
     var d = read(await r.arrayBuffer()), min = Infinity, max = -Infinity; d.z.forEach(function (q) { min = Math.min(min, q); max = Math.max(max, q); });
     if (!(min > -500 && max < 7000)) throw new Error('no elevation here');
     d.cell = side / n; d.flat = max - min < 0.005; return d; // flat: probably water, or nothing measured
@@ -5512,7 +5513,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   function rainOff() { rain.on = false; rainHalt(); if (rain.stop) rain.stop(); rain.stop = null; rain.frames = []; rain.cv = null; rain.res = null; rain.key = ''; $('rainTime').hidden = true; $('rainSay').innerHTML = ''; $('rainGo').textContent = 'Make it rain'; if (V) V.water(null); }
   function rainHalt() { clearTimeout(rain.timer); rain.playing = false; $('rainGo').textContent = rain.frames.length ? 'Play it again' : 'Make it rain'; if (V && viewing) rainWater(); }
   async function rainLook() {
-    var b = $('rainLook'), P = rainSpots(), R = RN.reach(P); b.disabled = true; b.textContent = 'Looking it up...'; $('rainNeed').textContent = 'This can take a few seconds.';
+    var b = $('rainLook'), P = rainSpots(), R = RN.reach(P); b.disabled = true; b.textContent = 'Looking it up...'; $('rainNeed').textContent = 'This can take up to a minute.';
     try {
       if (visiting) { var z = new Float64Array(R.n * R.n); for (var i = 0; i < z.length; i++) { var x = (i % R.n) / R.n - 0.5, y = (i / R.n | 0) / R.n - 0.5; z[i] = -1.1 * y - 0.25 * x - 0.16 * Math.exp(-(Math.pow(x + 0.13, 2) + Math.pow(y + 0.2, 2)) * 160); } rain.ground = { z: z, w: R.n, h: R.n }; }
       else { var s = RN.spot(place(), R), got = await RN.grid(s.lat, s.lon, R.n, R.side * 0.3048); if (got.flat) throw new Error('flat'); rain.ground = got; }
@@ -5563,7 +5564,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
   var V = null, seen = 1, viewing = false, viewT = null, viewJob = 0, viewAsk = null, VTIP = matchMedia('(pointer: coarse)').matches ? 'Drag to turn your yard. Use two fingers to slide or zoom. Tap anything to change it.' : 'Drag to turn your yard, scroll to zoom. To slide it, drag with the right mouse button or hold Shift. Click anything to change it.';
   function south() { return !!place() && place().lat < 0; }
   function getViewer() { // the 3D code is big, so it only loads when someone opens View
-    return viewAsk = viewAsk || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'yard-view.js?v=70b9f1f7bb'; s.onload = ok; s.onerror = function () { viewAsk = null; s.remove(); no(new Error('load')); }; document.head.appendChild(s); });
+    return viewAsk = viewAsk || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'yard-view.js?v=36c61860dd'; s.onload = ok; s.onerror = function () { viewAsk = null; s.remove(); no(new Error('load')); }; document.head.appendChild(s); });
   }
   async function buildView(first) {
     var job = ++viewJob, at = place() || { lat: 40, lon: -90 }, objs = JSON.parse(JSON.stringify(doc.objs, function (k, v) { return k === 'pic' ? undefined : v; })), eyes = doc.noScans ? [] : await readScans(objs, at);
