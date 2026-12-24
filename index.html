@@ -6,6 +6,29 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Crect x='3' y='1' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='8' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='8' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='9' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='9' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='8' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%238a6445'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%238a6445'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3C/svg%3E">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]offline\b/.test(location.search))) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* it only means no signal, no page */ }); });</script>
+<script>
+// Bigger text and stronger contrast, on every page. The choice stays in this browser. Runs in the head, so a page never flashes small first.
+// The build turns every text size into calc(size * var(--big)), which is all "bigger" does.
+(function () {
+  'use strict';
+  var KEY = 'yard-see-v1', D = document.documentElement, SIZE = [1, 1.2, 1.4], now = { big: 0, strong: false }, box = null, from = null;
+  try { var was = JSON.parse(localStorage.getItem(KEY)); if (was) now = { big: SIZE[was.big] ? was.big : 0, strong: !!was.strong }; } catch (e) { /* start with the regular look */ }
+  function put() { D.style.setProperty('--big', SIZE[now.big]); D.dataset.big = now.big; D.classList.toggle('strong', now.strong); dispatchEvent(new Event('resize')); }
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) { /* it lasts until the page closes */ } put(); }
+  function make() {
+    box = document.createElement('dialog'); box.id = 'seeBox'; box.setAttribute('aria-labelledby', 'h-see');
+    box.innerHTML = '<h2 id="h-see" tabindex="-1">Text and contrast</h2><fieldset><legend>Text size</legend>' + ['Regular', 'Bigger', 'Biggest'].map(function (t, i) { return '<label><input type="radio" name="seeBig" value="' + i + '"> <span style="font-size:' + 16 * SIZE[i] + 'px">' + t + '</span></label>'; }).join('') + '</fieldset><label><input type="checkbox" id="seeStrong"> Stronger contrast</label><p>We\'ll remember this in this browser. It works on every page here.</p><button type="button" class="btn primary" id="seeDone">Done</button>';
+    document.body.appendChild(box);
+    box.addEventListener('change', function (e) { if (e.target.name === 'seeBig') now.big = +e.target.value; else now.strong = e.target.checked; keep(); });
+    box.querySelector('#seeDone').onclick = function () { box.close(); }; box.addEventListener('close', function () { if (from && document.contains(from)) from.focus(); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-see]'); if (!b) return; if (!box) make(); from = b;
+    box.querySelector('[name=seeBig][value="' + now.big + '"]').checked = true; box.querySelector('#seeStrong').checked = now.strong; box.showModal(); box.querySelector('#h-see').focus();
+  });
+  put();
+})();
+</script>
 <title>Sky Sun Reader</title>
 <meta name="description" content="Read one upward photo of the sky and count the hours of direct sun a garden spot gets each month.">
 <style>
@@ -89,16 +112,16 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: calc(16px * var(--big))/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
 }
 main { max-width: 720px; margin: 0 auto; padding: 16px 16px 48px; }
-h1 { font-size: 26px; line-height: 1.2; margin: 8px 0 4px; }
-h2 { font-size: 20px; line-height: 1.25; margin: 0; }
-h3 { font-size: 16px; margin: 16px 0 6px; }
+h1 { font-size: calc(26px * var(--big)); line-height: 1.2; margin: 8px 0 4px; }
+h2 { font-size: calc(20px * var(--big)); line-height: 1.25; margin: 0; }
+h3 { font-size: calc(16px * var(--big)); margin: 16px 0 6px; }
 p { margin: 8px 0; }
 .lede { color: var(--muted); margin: 0 0 16px; }
-.small { font-size: 14px; color: var(--muted); }
+.small { font-size: calc(14px * var(--big)); color: var(--muted); }
 a { color: var(--accent); }
 
 .step {
@@ -117,16 +140,16 @@ a { color: var(--accent); }
   color: var(--accent-ink);
   font-weight: 700;
   display: grid; place-items: center;
-  font-size: 16px;
+  font-size: calc(16px * var(--big));
 }
 ol.howto { padding-left: 22px; margin: 8px 0; }
 ol.howto li { margin: 4px 0; }
 
-label, .label { display: block; font-weight: 600; font-size: 15px; margin: 12px 0 4px; }
-.hint { font-size: 14px; color: var(--muted); margin: 2px 0 6px; }
+label, .label { display: block; font-weight: 600; font-size: calc(15px * var(--big)); margin: 12px 0 4px; }
+.hint { font-size: calc(14px * var(--big)); color: var(--muted); margin: 2px 0 6px; }
 input[type="text"], input[type="number"], input[type="datetime-local"] {
   font: inherit;
-  font-size: 16px;
+  font-size: calc(16px * var(--big));
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -142,7 +165,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--accent); width
 
 .btn {
   font: inherit;
-  font-size: 15px;
+  font-size: calc(15px * var(--big));
   font-weight: 600;
   min-height: 44px;
   padding: 8px 14px;
@@ -185,12 +208,12 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--accent); width
 .choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 .choice input { margin-top: 2px; }
 .choice span { font-weight: 600; }
-.choice small { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
+.choice small { display: block; font-weight: 400; font-size: calc(14px * var(--big)); color: var(--muted); }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-legend { font-weight: 600; font-size: 15px; padding: 0; margin: 12px 0 4px; }
+legend { font-weight: 600; font-size: calc(15px * var(--big)); padding: 0; margin: 12px 0 4px; }
 
 .seg { display: flex; flex-wrap: wrap; gap: 6px; }
-.seg label { margin: 0; font-weight: 600; font-size: 15px; }
+.seg label { margin: 0; font-weight: 600; font-size: calc(15px * var(--big)); }
 .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .seg span {
   display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px;
@@ -199,7 +222,7 @@ legend { font-weight: 600; font-size: 15px; padding: 0; margin: 12px 0 4px; }
 .seg input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-.msg { font-size: 15px; border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+.msg { font-size: calc(15px * var(--big)); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
 .msg:empty { display: none; }
 .msg.error { background: var(--error-bg); color: var(--error); }
 .msg.warn { background: var(--warn-bg); color: var(--warn-ink); }
@@ -210,9 +233,9 @@ legend { font-weight: 600; font-size: 15px; padding: 0; margin: 12px 0 4px; }
 .viewer canvas.painting { touch-action: none; cursor: crosshair; }
 .viewer-empty {
   border: 2px dashed var(--border); border-radius: 10px; padding: 28px 16px; text-align: center;
-  color: var(--muted); font-size: 15px; margin: 12px 0;
+  color: var(--muted); font-size: calc(15px * var(--big)); margin: 12px 0;
 }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--muted); margin: 8px 0; padding: 0; list-style: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: calc(14px * var(--big)); color: var(--muted); margin: 8px 0; padding: 0; list-style: none; }
 .legend li { display: flex; align-items: center; gap: 6px; }
 .key { display: inline-block; width: 28px; height: 14px; border-radius: 3px; flex: none; }
 .key-blocked { background: repeating-linear-gradient(45deg, var(--photo-blocked) 0 4px, var(--photo-blocked-soft) 4px 9px); border: 1px solid var(--photo-blocked); }
@@ -233,24 +256,24 @@ summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; al
 .empty-state ul { margin: 6px 0 0; padding-left: 20px; }
 .headline { display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
 .headline svg { width: 40px; height: 40px; flex: none; color: var(--chart-sun); }
-.headline .cat { font-size: 22px; font-weight: 700; line-height: 1.2; margin: 0; }
+.headline .cat { font-size: calc(22px * var(--big)); font-weight: 700; line-height: 1.2; margin: 0; }
 .headline p { margin: 4px 0 0; }
 
 .chart-wrap { margin: 16px 0 8px; }
 .chart { position: relative; display: flex; padding-left: 30px; height: 236px; }
 .chart .grid { position: absolute; left: 30px; right: 0; border-top: 1px dashed var(--bar-line); }
-.chart .grid span { position: absolute; left: -30px; top: -9px; font-size: 11px; color: var(--muted); width: 26px; text-align: right; }
+.chart .grid span { position: absolute; left: -30px; top: -9px; font-size: calc(11px * var(--big)); color: var(--muted); width: 26px; text-align: right; }
 .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-.col .val { font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); height: 16px; line-height: 16px; }
+.col .val { font-size: calc(11px * var(--big)); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); height: 16px; line-height: 16px; }
 .col .track { width: 70%; max-width: 34px; display: flex; flex-direction: column-reverse; border: 1.5px solid var(--bar-line); border-radius: 3px 3px 0 0; background: var(--bar-track); overflow: hidden; }
 .col .seg-sun { background: var(--chart-sun); }
 .col .seg-out { background: repeating-linear-gradient(45deg, var(--chart-out) 0 2px, transparent 2px 6px); }
-.col .mon { font-size: 11px; color: var(--muted); height: 20px; line-height: 20px; }
+.col .mon { font-size: calc(11px * var(--big)); color: var(--muted); height: 20px; line-height: 20px; }
 .chart-legend .key-sun { background: var(--chart-sun); }
 .chart-legend .key-outh { background: repeating-linear-gradient(45deg, var(--chart-out) 0 2px, transparent 2px 6px); border: 1px solid var(--bar-line); }
 .chart-legend .key-shade { background: var(--bar-track); border: 1.5px solid var(--bar-line); }
 
-table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+table { border-collapse: collapse; width: 100%; font-size: calc(14px * var(--big)); font-variant-numeric: tabular-nums; }
 th, td { text-align: right; padding: 6px 6px; border-bottom: 1px solid var(--border); }
 th:first-child, td:first-child { text-align: left; }
 .table-scroll { overflow-x: auto; }
@@ -266,16 +289,30 @@ th:first-child, td:first-child { text-align: left; }
 .scan-top { top: 0; padding-top: max(12px, env(safe-area-inset-top)); }
 .scan-bottom { bottom: 0; padding-bottom: max(12px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .scan-top p { margin: 0; }
-#scanHint { font-size: 20px; font-weight: 700; line-height: 1.3; }
-#scanCount { font-size: 15px; }
+#scanHint { font-size: calc(20px * var(--big)); font-weight: 700; line-height: 1.3; }
+#scanCount { font-size: calc(15px * var(--big)); }
 #scan .btn { background: var(--scan-btn); color: var(--scan-ink); border-color: var(--scan-line); }
 #scan .btn.primary { background: var(--scan-go); color: var(--scan-go-ink); border-color: var(--scan-go); }
 #scan :focus-visible { outline-color: var(--scan-focus); }
 .spots { list-style: none; margin: 0; padding: 0; }
 .spots li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border); padding: 6px 0; }
 a.btn { text-decoration: none; }
-.btn.wide { width: 100%; min-height: 56px; font-size: 17px; margin: 12px 0 4px; }
-footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 24px; }
+.btn.wide { width: 100%; min-height: 56px; font-size: calc(17px * var(--big)); margin: 12px 0 4px; }
+footer { font-size: calc(14px * var(--big)); color: var(--muted); text-align: center; margin-top: 24px; }
+/* bigger text, stronger contrast, and Windows contrast themes. Added to every page by the build. */
+:root { --big: 1; }
+:root.strong { --text: #000000; --muted: #26302a; --border: #56635a; --accent: #14491f; --focus: #0b3f97; --error: #8a150c; --warn-ink: #402b00; }
+@media (prefers-contrast: more) { :root { --text: #000000; --muted: #26302a; --border: #56635a; --accent: #14491f; --focus: #0b3f97; } }
+@media (prefers-color-scheme: dark) {
+  :root.strong:not([data-theme="light"]) { --bg: #000000; --surface: #0c100d; --text: #ffffff; --muted: #dbe4db; --border: #a3b1a7; --accent: #a9e6b1; --accent-ink: #000000; --focus: #a9cbff; --error: #ffb4a9; --warn-ink: #ffe2a3; }
+}
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) { :root:not([data-theme="light"]) { --bg: #000000; --surface: #0c100d; --text: #ffffff; --muted: #dbe4db; --border: #a3b1a7; --accent: #a9e6b1; --accent-ink: #000000; --focus: #a9cbff; } }
+@media (forced-colors: active) { [aria-pressed="true"], [aria-current="true"], [aria-selected="true"] { outline: 3px solid Highlight; outline-offset: -3px; } }
+@media (max-width: 480px) { #sheet table { --big: 1.05; font-size: calc(15px * var(--big)); } #sheet td, #sheet th { overflow-wrap: anywhere; hyphens: auto; } }
+#seeBox { width: min(420px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow-y: auto; padding: 18px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); font-size: calc(16px * var(--big)); }
+#seeBox::backdrop { background: rgba(0, 0, 0, 0.45); } #seeBox h2 { font-size: calc(21px * var(--big)); margin: 0 0 12px; } #seeBox fieldset { border: 1px solid var(--border); border-radius: 10px; margin: 0 0 10px; padding: 6px 14px 8px; } #seeBox legend { font-weight: 600; padding: 0 6px; } #seeBox label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-weight: 400; } #seeBox input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--accent); } #seeBox p { font-size: calc(15px * var(--big)); color: var(--muted); margin: 4px 0 14px; }
+.seeGo { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+@media (pointer: coarse) { .seeGo { min-height: 44px; } }
 </style>
 </head>
 <body>
@@ -458,7 +495,7 @@ footer { font-size: 14px; color: var(--muted); text-align: center; margin-top: 2
       <li><strong>Clouds are not counted.</strong> These are hours of direct sun on a clear day.</li>
     </ul>
   </section>
-  <footer>Your pictures stay on this device unless you send them. This page uploads nothing.<p style="margin:10px 0 0;text-wrap:balance"><strong>Native Texas Yard Planner</strong> is free, and anyone can help improve it. <a href="https://github.com/luckeytree/native-texas-yard-planner/issues/new/choose">Suggest a plant or report a mistake</a> (you'll need a free GitHub account), or <a href="https://github.com/luckeytree/native-texas-yard-planner">see the source code</a>.</p></footer>
+  <footer>Your pictures stay on this device unless you send them. This page uploads nothing. <button type="button" class="seeGo" data-see>Text and contrast</button><p style="margin:10px 0 0;text-wrap:balance"><strong>Native Texas Yard Planner</strong> is free, and anyone can help improve it. <a href="https://github.com/luckeytree/native-texas-yard-planner/issues/new/choose">Suggest a plant or report a mistake</a> (you'll need a free GitHub account), or <a href="https://github.com/luckeytree/native-texas-yard-planner">see the source code</a>.</p></footer>
 </main>
 
 <div id="scan" role="dialog" aria-modal="true" aria-label="Guided sky scan" hidden>

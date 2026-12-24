@@ -4783,5 +4783,1513 @@ window.PlantPhotos = {
    "lurl": "https://creativecommons.org/licenses/by/4.0/",
    "page": "https://www.inaturalist.org/observations/176132040"
   }
+ ],
+ "damianita": [
+  {
+   "alt": "Damianita as a low, rounded mound covered in small yellow daisies",
+   "cap": "",
+   "who": "Gary Bowers",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/207482724"
+  },
+  {
+   "alt": "Damianita yellow flowers above short needle-like leaves",
+   "cap": "Damianita flowers and needle-like leaves",
+   "who": "macro_biologist",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/343261340"
+  },
+  {
+   "alt": "Damianita needle-like leaves dotted with pale, star-shaped dry seed heads",
+   "cap": "Damianita after the seeds ripen",
+   "who": "Craig Martin",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/63854531"
+  }
+ ],
+ "desertmarigold": [
+  {
+   "alt": "Desert marigold clump with many yellow flowers on long pale stems",
+   "cap": "",
+   "who": "Eliseo D Moreno",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/21893502"
+  },
+  {
+   "alt": "Desert marigold flower close up, with layers of yellow petals",
+   "cap": "Desert marigold has layers of petals",
+   "who": "ozy_jackrabbit",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/138539511"
+  },
+  {
+   "alt": "Back of a desert marigold flower showing its woolly base and stem",
+   "cap": "Desert marigold stems and buds are woolly",
+   "who": "Joey Santore",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/102901139"
+  }
+ ],
+ "greggdalea": [
+  {
+   "alt": "Gregg's dalea trailing over the ground with small gray-green leaves and purple flowers",
+   "cap": "",
+   "who": "Juan Cruzado Cortés",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/574903"
+  },
+  {
+   "alt": "Gregg's dalea flower head close up, with purple blooms and silky hairs",
+   "cap": "Gregg's dalea flower head",
+   "who": "Joey Santore",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/247828946"
+  },
+  {
+   "alt": "Gregg's dalea spreading in a wide, silvery gray mat over rocky ground",
+   "cap": "Gregg's dalea makes a silvery mat",
+   "who": "Liren Varghese",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/277819663"
+  }
+ ],
+ "desertgoldeneye": [
+  {
+   "alt": "Skeleton-leaf goldeneye as a rounded bush with yellow daisies and very thin leaves",
+   "cap": "",
+   "who": "Leticia Jiménez Hernández",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/28558225"
+  },
+  {
+   "alt": "Skeleton-leaf goldeneye flower with an orange-yellow center and thread-thin leaves",
+   "cap": "Skeleton-leaf goldeneye has thread-thin leaves",
+   "who": "Nicola van Berkel",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/143214142"
+  },
+  {
+   "alt": "Skeleton-leaf goldeneye with bare gray stems and brown dry seed heads",
+   "cap": "Skeleton-leaf goldeneye in its dry season",
+   "who": "CK2AZ",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/42067049"
+  }
+ ],
+ "globemallow": [
+  {
+   "alt": "Globemallow with many upright stems, narrow leaves and small orange flowers",
+   "cap": "",
+   "who": "Coryn Fox Corvus",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/420103233"
+  },
+  {
+   "alt": "Globemallow orange cup-shaped flowers beside a narrow leaf with wavy edges",
+   "cap": "Globemallow flowers and wavy-edged leaf",
+   "who": "Oscar Israel Rodríguez Ortiz",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/125323238"
+  },
+  {
+   "alt": "Globemallow single orange flower with a yellow-green center",
+   "cap": "Inside a globemallow flower",
+   "who": "Jo Roberts",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/82772797"
+  }
+ ],
+ "fleabane": [
+  {
+   "alt": "Prairie fleabane clump with small white daisies and pink buds on thin stems",
+   "cap": "",
+   "who": "Gary Bowers",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/152972601"
+  },
+  {
+   "alt": "Prairie fleabane flower close up, with many narrow white petals and a yellow center",
+   "cap": "Prairie fleabane petals are thin and many",
+   "who": "Jo Roberts",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/96964773"
+  },
+  {
+   "alt": "Prairie fleabane open flower next to a deep pink bud",
+   "cap": "Prairie fleabane buds can be bright pink",
+   "who": "Michelle W. （鍾偉瑋）",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/39691941"
+  }
+ ],
+ "rockpenstemon": [
+  {
+   "alt": "Rock penstemon growing from cracks in pale rock, with red flowers on upright stems",
+   "cap": "",
+   "who": "Laura Gaudette",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/207521985"
+  },
+  {
+   "alt": "Rock penstemon tube-shaped red flowers on a slim stem",
+   "cap": "Rock penstemon flowers are narrow tubes",
+   "who": "Michelle W. （鍾偉瑋）",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/156164848"
+  },
+  {
+   "alt": "Rock penstemon low clump of small toothed leaves on bare rock",
+   "cap": "Rock penstemon leaves hug the rock",
+   "who": "Matt Berger",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/71409400"
+  }
+ ],
+ "silversunflower": [
+  {
+   "alt": "Silverleaf sunflower plants with pale silvery leaves and yellow flowers in a meadow",
+   "cap": "",
+   "who": "Jody Shugart",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/137213585"
+  },
+  {
+   "alt": "Silverleaf sunflower yellow flower with a dark center against silvery plants",
+   "cap": "Silverleaf sunflower bloom",
+   "who": "Joey Santore",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/31194223"
+  },
+  {
+   "alt": "Silverleaf sunflower leaves covered in soft white hairs",
+   "cap": "Silverleaf sunflower leaves look silver from soft hairs",
+   "who": "Joey Santore",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/31194223"
+  }
+ ],
+ "clammyweed": [
+  {
+   "alt": "Clammyweed plants with white flower clusters and long green seed pods",
+   "cap": "",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/183129160"
+  },
+  {
+   "alt": "Clammyweed white flowers with very long pink-red threads sticking out",
+   "cap": "Clammyweed threads reach past the petals",
+   "who": "Jody Shugart",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/19894153"
+  },
+  {
+   "alt": "Clammyweed stem tip with upright, hairy, reddish seed pods",
+   "cap": "Clammyweed seed pods are sticky",
+   "who": "Tom Norton",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/60481411"
+  }
+ ],
+ "paperflower": [
+  {
+   "alt": "Paperflower as a neat, rounded mound covered in yellow flowers",
+   "cap": "",
+   "who": "Andrew Tree",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/127880120"
+  },
+  {
+   "alt": "Paperflower yellow flowers, each with a few broad petals notched at the tips",
+   "cap": "Paperflower petals are broad and notched",
+   "who": "Tom Kennedy",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/105314181"
+  },
+  {
+   "alt": "Paperflower covered in pale, dry, papery old blooms",
+   "cap": "Paperflower blooms dry and stay on",
+   "who": "CK2AZ",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/36587658"
+  }
+ ],
+ "prairiegoldenrod": [
+  {
+   "alt": "Prairie goldenrod clump with arching yellow flower plumes over gray-green leaves",
+   "cap": "",
+   "who": "Mary Krieger",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/59183782"
+  },
+  {
+   "alt": "Prairie goldenrod tiny yellow flowers lined up along one side of a stem",
+   "cap": "Prairie goldenrod flowers sit along one side",
+   "who": "Douglas Goldman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/137763471"
+  },
+  {
+   "alt": "Prairie goldenrod stem tip with fluffy, pale seed heads",
+   "cap": "Prairie goldenrod goes to fluff",
+   "who": "andrew2285",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/416949025"
+  }
+ ],
+ "kidneywood": [
+  {
+   "alt": "Texas kidneywood shrub with upright spikes of creamy white flowers at a woodland edge",
+   "cap": "",
+   "who": "Alison Northup",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/8000019"
+  },
+  {
+   "alt": "Texas kidneywood spike of small white flowers and buds",
+   "cap": "Texas kidneywood flower spike",
+   "who": "Michelle W. （鍾偉瑋）",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/91614507"
+  },
+  {
+   "alt": "Texas kidneywood leaves made of many small oval leaflets",
+   "cap": "Each Texas kidneywood leaf has many tiny leaflets",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/194076531"
+  }
+ ],
+ "evergreensumac": [
+  {
+   "alt": "Evergreen sumac as a dense green shrub on a rocky slope",
+   "cap": "",
+   "who": "CK2AZ",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/141251596"
+  },
+  {
+   "alt": "Evergreen sumac glossy, rounded leaflets on reddish stems with small buds",
+   "cap": "Evergreen sumac leaves are glossy",
+   "who": "Annika Lindqvist",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/64019023"
+  },
+  {
+   "alt": "Evergreen sumac cluster of fuzzy red fruit among dark leaves",
+   "cap": "Evergreen sumac fruit",
+   "who": "Sophia K",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/64974698"
+  }
+ ],
+ "esperanza": [
+  {
+   "alt": "Esperanza as a large, leafy shrub full of yellow flowers",
+   "cap": "",
+   "who": "Sebastián de Jesús Herrera Buenfil",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/104885780"
+  },
+  {
+   "alt": "Esperanza cluster of yellow trumpet-shaped flowers among pointed leaflets",
+   "cap": "Esperanza flowers are yellow trumpets",
+   "who": "Bruno - Yolande Zanette",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/317179044"
+  },
+  {
+   "alt": "Esperanza long, thin green seed pods hanging in a bunch",
+   "cap": "Esperanza seed pods",
+   "who": "Robert Taylor",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/13697471"
+  }
+ ],
+ "barbadoscherry": [
+  {
+   "alt": "A leafy Barbados cherry shrub loaded with small red fruit",
+   "cap": "",
+   "who": "johnyochum",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/3909341"
+  },
+  {
+   "alt": "Barbados cherry with a cluster of frilly pink flowers and round buds",
+   "cap": "Frilly pink flowers",
+   "who": "Center for Urban Ecology",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/100173802"
+  },
+  {
+   "alt": "Glossy red Barbados cherry fruit hanging from a leafy twig",
+   "cap": "Red fruit",
+   "who": "Alexis López Hernández",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/142790853"
+  }
+ ],
+ "whitebrush": [
+  {
+   "alt": "A wide, twiggy whitebrush shrub with thin spikes of white flowers",
+   "cap": "",
+   "who": "johnyochum",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/11841051"
+  },
+  {
+   "alt": "Slim spikes of tiny white whitebrush flowers on bare-looking twigs",
+   "cap": "Spikes of tiny white flowers",
+   "who": "José Belem Hernández Díaz",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/7798845"
+  },
+  {
+   "alt": "Small narrow gray-green whitebrush leaves along a thin twig",
+   "cap": "Small narrow leaves",
+   "who": "José Belem Hernández Díaz",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/7798845"
+  }
+ ],
+ "fragrantmimosa": [
+  {
+   "alt": "A fragrant mimosa shrub with pink puffball flowers and finely divided leaves",
+   "cap": "",
+   "who": "Sue Ann Kendall",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/353876646"
+  },
+  {
+   "alt": "Pink and cream fragrant mimosa puffballs along a prickly stem",
+   "cap": "Puffball flowers on a thorny stem",
+   "who": "Michelle W. （鍾偉瑋）",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/208049329"
+  },
+  {
+   "alt": "Flat pointed fragrant mimosa seed pods on a thorny gray twig",
+   "cap": "Seed pods and thorns",
+   "who": "saltyhiker",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/220302984"
+  }
+ ],
+ "coralbean": [
+  {
+   "alt": "A coralbean shrub with many spikes of rosy red flowers on pale bare stems",
+   "cap": "",
+   "who": "johnyochum",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/3909484"
+  },
+  {
+   "alt": "A spike of long, narrow red coralbean flowers",
+   "cap": "Long, narrow red flowers",
+   "who": "Jay Horn",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/207003957"
+  },
+  {
+   "alt": "Arrowhead-shaped coralbean leaflets beside open dark pods holding red seeds",
+   "cap": "The red seeds are poisonous",
+   "who": "Joey Santore",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/61803691"
+  }
+ ],
+ "apacheplume": [
+  {
+   "alt": "A rounded Apache plume shrub covered in feathery pink seed plumes",
+   "cap": "",
+   "who": "Andrew Tree",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/119121203"
+  },
+  {
+   "alt": "Feathery pink Apache plume seed heads with a few white flowers",
+   "cap": "Feathery pink seed plumes",
+   "who": "Coryn Fox Corvus",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/420435151"
+  },
+  {
+   "alt": "A white five-petaled Apache plume flower with a yellow center",
+   "cap": "The flower looks like a small white rose",
+   "who": "Craig Martin",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/125998373"
+  }
+ ],
+ "woollybutterflybush": [
+  {
+   "alt": "A silvery woolly butterfly-bush with round orange flower heads",
+   "cap": "",
+   "who": "Luis Fuentes Castillo",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/226574735"
+  },
+  {
+   "alt": "A round head of tiny orange woolly butterfly-bush flowers above fuzzy leaves",
+   "cap": "Balls of tiny orange flowers",
+   "who": "Rocío Miranda Briones",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/134602238"
+  },
+  {
+   "alt": "Woolly butterfly-bush twigs with scalloped, fuzzy gray leaves",
+   "cap": "Soft gray leaves",
+   "who": "Juan Cruzado Cortés",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/519704"
+  }
+ ],
+ "whiteplumbago": [
+  {
+   "alt": "A leafy white plumbago with clusters of small white flowers",
+   "cap": "",
+   "who": "Shaan Aroeste",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/109626494"
+  },
+  {
+   "alt": "White plumbago flowers with five narrow petals beside green bristly buds",
+   "cap": "White flowers and bristly buds",
+   "who": "葉子",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/255378306"
+  },
+  {
+   "alt": "A green white plumbago seed case covered in tiny sticky knobs",
+   "cap": "The seed case is sticky",
+   "who": "葉子",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/105843226"
+  }
+ ],
+ "spicebush": [
+  {
+   "alt": "Spicebush branches full of broad, smooth-edged green leaves",
+   "cap": "",
+   "who": "Kailey Alderfer",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/127895414"
+  },
+  {
+   "alt": "A tight bunch of glossy red spicebush fruit among yellowing leaves",
+   "cap": "Red fruit in early fall",
+   "who": "Sandy Wolkenberg",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/92831180"
+  },
+  {
+   "alt": "Small yellow spicebush flower clusters on bare twigs",
+   "cap": "Flowers open before the leaves",
+   "who": "protopianpicklejar",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/4480671"
+  }
+ ],
+ "texaspersimmon": [
+  {
+   "alt": "A dense, rounded Texas persimmon tree in a dry field",
+   "cap": "",
+   "who": "Reid Hardin",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/244023150"
+  },
+  {
+   "alt": "Smooth gray Texas persimmon trunk with thin strips of bark curling off",
+   "cap": "Smooth bark that peels in curls",
+   "who": "Gary Rogers",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/38480661"
+  },
+  {
+   "alt": "Small cream bell-shaped Texas persimmon flowers among new leaves",
+   "cap": "Little bell-shaped flowers",
+   "who": "Lisa Winnett-Pequeno",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/10386720"
+  }
+ ],
+ "maidenhair": [
+  {
+   "alt": "A cascading mound of southern maidenhair fern with many tiny leaflets",
+   "cap": "",
+   "who": "Brooke Smith",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/65841857"
+  },
+  {
+   "alt": "Fan-shaped southern maidenhair fern leaflets on thin black stems",
+   "cap": "Fan-shaped leaflets on black stems",
+   "who": "Kate Harper",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/103461703"
+  },
+  {
+   "alt": "Close view of southern maidenhair fern leaflets with pale folded edges",
+   "cap": "Spores form under the folded edges",
+   "who": "Kate Harper",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/103461703"
+  }
+ ],
+ "blueflag": [
+  {
+   "alt": "Virginia blueflag with tall sword-shaped leaves and pale blue flowers in wet ground",
+   "cap": "",
+   "who": "Samuel A Schmid, PhD, PWS",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/117921924"
+  },
+  {
+   "alt": "A purple Virginia blueflag flower with yellow patches and dark veins",
+   "cap": "Yellow patches with dark veins",
+   "who": "aarongunnar",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/48675129"
+  },
+  {
+   "alt": "A Virginia blueflag flower beside its flat, upright leaves",
+   "cap": "Flat leaves shaped like blades",
+   "who": "Dawn VanDeman",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/26838547"
+  }
+ ],
+ "saltmarshmallow": [
+  {
+   "alt": "A tall saltmarsh mallow covered in pink flowers",
+   "cap": "",
+   "who": "Annika Lindqvist",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/15711022"
+  },
+  {
+   "alt": "A pink saltmarsh mallow flower with a long yellow column in the middle",
+   "cap": "A yellow column sticks out from the center",
+   "who": "Clay Gibbons",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/133142560"
+  },
+  {
+   "alt": "A fuzzy green saltmarsh mallow seed pod shaped like a flattened star",
+   "cap": "Seed pod",
+   "who": "Daniel Atha",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/312683002"
+  }
+ ],
+ "scarletleather": [
+  {
+   "alt": "Scarlet leatherflower vine with red urn-shaped flowers trailing over pale rock",
+   "cap": "",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/304870954"
+  },
+  {
+   "alt": "A nodding red scarlet leatherflower bloom on a long dark stalk",
+   "cap": "Thick red petals form a little urn",
+   "who": "Tom Field",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/209388194"
+  },
+  {
+   "alt": "A scarlet leatherflower seed head with long curling tails",
+   "cap": "Seed head with curly tails",
+   "who": "Abra Zobel",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/24895627"
+  }
+ ],
+ "snapdragonvine": [
+  {
+   "alt": "Two purple snapdragon vine flowers among small pointed leaves",
+   "cap": "",
+   "who": "Jared Shorma",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/102394159"
+  },
+  {
+   "alt": "A purple snapdragon vine flower with a pale ridged throat, seen from the front",
+   "cap": "The flower has two lips",
+   "who": "Joey Santore",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/125242408"
+  },
+  {
+   "alt": "Arrowhead-shaped snapdragon vine leaves twining over a dry stem",
+   "cap": "Arrowhead-shaped leaves",
+   "who": "Rachel Stringham",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/409111400"
+  }
+ ],
+ "wisteria": [
+  {
+   "alt": "An American wisteria vine draped over bare branches with hanging lavender flower clusters",
+   "cap": "",
+   "who": "Lauren McLaurin",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/111922375"
+  },
+  {
+   "alt": "A hanging cluster of lavender American wisteria flowers",
+   "cap": "Flowers hang in a tight cluster",
+   "who": "Lauren McLaurin",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/111922375"
+  },
+  {
+   "alt": "A smooth green American wisteria seed pod hanging among leaflets",
+   "cap": "Smooth seed pods, poisonous",
+   "who": "Emily Franzen",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/233317753"
+  }
+ ],
+ "texassotol": [
+  {
+   "alt": "Texas sotol as spiky round clumps of long narrow leaves on a rocky slope",
+   "cap": "",
+   "who": "CK2AZ",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/144529220"
+  },
+  {
+   "alt": "Texas sotol leaves very close up with small hooked teeth along the edges",
+   "cap": "Hooked teeth line Texas sotol leaves",
+   "who": "Alix Kosmala",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/149263480"
+  },
+  {
+   "alt": "Texas sotol with a very tall thin flower stalk in front of trees",
+   "cap": "Texas sotol sends up a tall flower stalk",
+   "who": "Sam Kieschnick",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/31316654"
+  }
+ ],
+ "sacahuista": [
+  {
+   "alt": "Sacahuista as two low mounds of thin grassy leaves below a juniper",
+   "cap": "",
+   "who": "CK2AZ",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/129769365"
+  },
+  {
+   "alt": "Sacahuista cluster of tiny creamy white flowers among thin leaves",
+   "cap": "Sacahuista flowers sit down among the leaves",
+   "who": "Alison Northup",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/10299539"
+  },
+  {
+   "alt": "Sacahuista tan seed head standing in long arching leaves",
+   "cap": "Sacahuista turns tan after flowering",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/303710496"
+  }
+ ],
+ "twistleafyucca": [
+  {
+   "alt": "Twist-leaf yucca with a round clump of long pointed green leaves",
+   "cap": "",
+   "who": "Suanne Pyle",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/417278263"
+  },
+  {
+   "alt": "Twist-leaf yucca leaves with yellow edges, curling and twisting",
+   "cap": "Twist-leaf yucca leaves curl as they grow",
+   "who": "Michelle W. （鍾偉瑋）",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/153644221"
+  },
+  {
+   "alt": "Twist-leaf yucca leaning flower stalk hung with creamy bell flowers",
+   "cap": "Twist-leaf yucca in bloom",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/215142544"
+  }
+ ],
+ "candelilla": [
+  {
+   "alt": "Candelilla as a dense clump of upright, pale, leafless stems in the desert",
+   "cap": "",
+   "who": "Anders Hastings",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/259087762"
+  },
+  {
+   "alt": "Candelilla stem close up with small white flowers that have brown centers",
+   "cap": "Candelilla flowers hug the stems",
+   "who": "Joey Santore",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/242378062"
+  },
+  {
+   "alt": "Candelilla waxy gray green stems, some with dark red tips",
+   "cap": "Candelilla stems can turn red at the tips",
+   "who": "Anders Hastings",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/259087762"
+  }
+ ],
+ "leatherstem": [
+  {
+   "alt": "Leatherstem as a loose clump of upright stems with small green leaves",
+   "cap": "",
+   "who": "Evelyn Lazzaretti 🏳️‍⚧️",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/192959651"
+  },
+  {
+   "alt": "Leatherstem cluster of small cream and pink urn shaped flowers",
+   "cap": "Leatherstem flowers up close",
+   "who": "Jo Roberts",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/118281011"
+  },
+  {
+   "alt": "Leatherstem branch with a round green seed pod and oval leaves",
+   "cap": "A leatherstem seed pod",
+   "who": "Gary Bowers",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/222040537"
+  }
+ ],
+ "pricklypear": [
+  {
+   "alt": "Spineless prickly pear as a large shrub of stacked, rounded gray green pads",
+   "cap": "",
+   "who": "Clifton Ladd, C.W.B.",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/369161874"
+  },
+  {
+   "alt": "Spineless prickly pear pads close up with small dots and no long spines",
+   "cap": "Spineless prickly pear pads still carry tiny bristles",
+   "who": "Clifton Ladd, C.W.B.",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/369161874"
+  },
+  {
+   "alt": "Spineless prickly pear with orange flowers along the edge of a pad",
+   "cap": "Spineless prickly pear flowers",
+   "who": "Cliff Tyllick",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/364033359"
+  }
+ ],
+ "claretcup": [
+  {
+   "alt": "Claret cup cactus mound covered in bright red flowers on gray rock",
+   "cap": "",
+   "who": "Casey Cowan",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/201621941"
+  },
+  {
+   "alt": "Claret cup cactus red cup shaped flowers with green centers",
+   "cap": "Claret cup cactus flowers look like little cups",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/294852465"
+  },
+  {
+   "alt": "Claret cup cactus ribbed green stem with long pale spines",
+   "cap": "Claret cup cactus spines are long and sharp",
+   "who": "Jo Roberts",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/100511503"
+  }
+ ],
+ "lacecactus": [
+  {
+   "alt": "Lace cactus with one large pink flower above a small spiny stem",
+   "cap": "",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/384564045"
+  },
+  {
+   "alt": "Lace cactus stems wrapped in a lacy pattern of short white spines",
+   "cap": "Lace cactus spines lie flat like lace",
+   "who": "Michelle W. （鍾偉瑋）",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/21548953"
+  },
+  {
+   "alt": "Lace cactus with pink flowers growing from cracks in a rock ledge",
+   "cap": "Lace cactus blooming on limestone",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/209400263"
+  }
+ ],
+ "centuryplant": [
+  {
+   "alt": "Century plant with a big clump of thick, pointed, blue gray leaves",
+   "cap": "",
+   "who": "Ben Machado",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/2914301"
+  },
+  {
+   "alt": "Century plant leaves close up with small sharp teeth along the edges",
+   "cap": "Century plant leaves have toothed edges",
+   "who": "Eric Knight",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/44966308"
+  },
+  {
+   "alt": "Century plant sending a tall flower stalk up beside a house",
+   "cap": "A century plant flower stalk can top a house",
+   "who": "Jay Pruett",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/217047858"
+  }
+ ],
+ "spicelily": [
+  {
+   "alt": "Spice lily as a low clump of long, narrow, spotted leaves with flower stalks",
+   "cap": "",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/386782251"
+  },
+  {
+   "alt": "Spice lily young plant with blue green leaves marked by dark spots",
+   "cap": "Spots on spice lily leaves",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/244810666"
+  },
+  {
+   "alt": "Spice lily cream flower with long dark red tips sticking out",
+   "cap": "A spice lily flower up close",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/386766798"
+  }
+ ],
+ "whitetopsedge": [
+  {
+   "alt": "White-topped sedge growing thickly, many thin stems topped with white",
+   "cap": "",
+   "who": "Jason Leduc",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/290755922"
+  },
+  {
+   "alt": "White-topped sedge flower head shaped like a white star with long green tips",
+   "cap": "White-topped sedge looks like a white star",
+   "who": "Dominic",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/380750584"
+  },
+  {
+   "alt": "White-topped sedge stem standing in shallow water",
+   "cap": "White-topped sedge can grow in standing water",
+   "who": "Michelle W. （鍾偉瑋）",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/81396976"
+  }
+ ],
+ "texassedge": [
+  {
+   "alt": "Texas sedge as a small fine leaved green clump in a shady spot",
+   "cap": "",
+   "who": "Dan Johnson",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/155499507"
+  },
+  {
+   "alt": "Texas sedge seed stalks with little star shaped clusters",
+   "cap": "Texas sedge seed heads look like tiny stars",
+   "who": "Nathan Aaron",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/349918626"
+  },
+  {
+   "alt": "Texas sedge thin seed stalk with small clusters spaced along it",
+   "cap": "A Texas sedge seed stalk",
+   "who": "Dan Johnson",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/155499507"
+  }
+ ],
+ "gulfcordgrass": [
+  {
+   "alt": "Gulf cordgrass as a big round mound of stiff, narrow, blue green leaves",
+   "cap": "",
+   "who": "jim isleib",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/88812960"
+  },
+  {
+   "alt": "Gulf cordgrass slim yellow green flower spike",
+   "cap": "Gulf cordgrass flowers in a narrow spike",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/303753574"
+  },
+  {
+   "alt": "Gulf cordgrass clumps covering a flat beside dark water",
+   "cap": "Gulf cordgrass along the water",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/303753574"
+  }
+ ],
+ "alkalisacaton": [
+  {
+   "alt": "Alkali sacaton clump under a soft cloud of tan seed heads",
+   "cap": "",
+   "who": "Yuliana Dimas",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/102203879"
+  },
+  {
+   "alt": "Alkali sacaton airy seed head with many tiny seeds on fine branches",
+   "cap": "Alkali sacaton has airy seed heads",
+   "who": "Eliseo D Moreno",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/15462850"
+  },
+  {
+   "alt": "Alkali sacaton as a rounded clump of thin gray green leaves",
+   "cap": "An alkali sacaton clump",
+   "who": "Yuliana Dimas",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/102206651"
+  }
+ ],
+ "blackgrama": [
+  {
+   "alt": "Black grama as low, wiry, gray clumps on rocky desert ground",
+   "cap": "",
+   "who": "Cecelia Alexander",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/9895532"
+  },
+  {
+   "alt": "Black grama stem with slim purplish seed spikes",
+   "cap": "Black grama seed spikes",
+   "who": "Jared Shorma",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/318990387"
+  },
+  {
+   "alt": "Black grama woolly white stems held in someone's fingers",
+   "cap": "Black grama stems are white and woolly",
+   "who": "Cecelia Alexander",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/19914548"
+  }
+ ],
+ "leadtree": [
+  {
+   "alt": "A shrubby goldenball leadtree covered in round yellow-orange flower balls on a rocky slope",
+   "cap": "",
+   "who": "Cody Stricker",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/333107035"
+  },
+  {
+   "alt": "Fluffy yellow balls of goldenball leadtree among small rounded leaflets",
+   "cap": "Round yellow puffs",
+   "who": "Jo Roberts",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/321698738"
+  },
+  {
+   "alt": "Long flat green goldenball leadtree seed pods hanging below the leaves",
+   "cap": "Long flat seed pods",
+   "who": "Kane Sandoval",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/98302561"
+  }
+ ],
+ "bigtoothmaple": [
+  {
+   "alt": "A small bigtooth maple in orange fall color against a pale rock cliff",
+   "cap": "",
+   "who": "Zion National Park",
+   "lic": "Public domain",
+   "lurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bigtooth_Maple_(8119749210).jpg"
+  },
+  {
+   "alt": "Paired winged seeds and broad bigtooth maple leaves with blunt lobes",
+   "cap": "Big blunt teeth and winged seeds",
+   "who": "Andrey Zharkikh from Salt Lake City, USA",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2016.06.01_18.53.30_DSC04634_-_Flickr_-_andrey_zharkikh.jpg"
+  },
+  {
+   "alt": "Bright red bigtooth maple leaves filling the frame",
+   "cap": "Red fall color",
+   "who": "Zion National Park",
+   "lic": "Public domain",
+   "lurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Autumn_in_Zion_(8119749546).jpg"
+  }
+ ],
+ "escarpmentoak": [
+  {
+   "alt": "A wide, dense escarpment live oak with a rounded crown beside a country road",
+   "cap": "",
+   "who": "Larry D. Moore",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Matrimonial_Oak_San_Saba_County_Texas.jpg"
+  },
+  {
+   "alt": "A slim brown escarpment live oak acorn in its cup among narrow leaves",
+   "cap": "Narrow acorn and small leaves",
+   "who": "Michelle W. （鍾偉瑋）",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/143620244"
+  },
+  {
+   "alt": "Dark limbs of old escarpment live oaks spreading over deep green shade",
+   "cap": "Old limbs spread wide",
+   "who": "Larry D. Moore",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Seiders_Oaks_Austin_Texas_2024.jpg"
+  }
+ ],
+ "dogwood": [
+  {
+   "alt": "Flowering dogwood trees in white bloom under taller trees beside a dirt road",
+   "cap": "",
+   "who": "Austin Pursley",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/42501723"
+  },
+  {
+   "alt": "One flowering dogwood bloom with four white, notched, petal-like parts around a yellow-green center",
+   "cap": "Four notched petal-like parts around tiny flowers",
+   "who": "John P Friel",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/40805159"
+  },
+  {
+   "alt": "A cluster of red flowering dogwood fruit among leaves turning red",
+   "cap": "Red fruit and fall leaves",
+   "who": "Laura Clark",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/4650906"
+  }
+ ],
+ "sweetgum": [
+  {
+   "alt": "A full-grown sweetgum in golden fall color in a park",
+   "cap": "",
+   "who": "AnRo0002",
+   "lic": "CC0",
+   "lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:20161031Liquidambar_styraciflua.jpg"
+  },
+  {
+   "alt": "Spiky round sweetgum seed balls hanging beside a star-shaped leaf",
+   "cap": "Spiky balls and star leaves",
+   "who": "Steve Taylor",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/46789279"
+  },
+  {
+   "alt": "Red star-shaped sweetgum leaves in fall",
+   "cap": "Star leaves turned red",
+   "who": "Daniel Estabrooks",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/322654315"
+  }
+ ],
+ "loblolly": [
+  {
+   "alt": "Loblolly pine trees with rough trunks and open green crowns on a rocky rise",
+   "cap": "",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/306071328"
+  },
+  {
+   "alt": "A young green loblolly pine cone among long needles",
+   "cap": "Long needles and a young cone",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/164921790"
+  },
+  {
+   "alt": "The straight loblolly pine trunk with thick plated bark",
+   "cap": "Plated bark",
+   "who": "Michael J. Papay",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/82306108"
+  }
+ ],
+ "magnolia": [
+  {
+   "alt": "A huge southern magnolia with a dense dark crown beside a street",
+   "cap": "",
+   "who": "Ebyabe",
+   "lic": "CC BY-SA 3.0",
+   "lurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:DeFuniak_Springs_Hist_Dist_CD0350_magnolia02.jpg"
+  },
+  {
+   "alt": "A large cream-white southern magnolia bloom among glossy leaves",
+   "cap": "Big white blooms and glossy leaves",
+   "who": "Bob",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/145681843"
+  },
+  {
+   "alt": "Southern magnolia seed cones with red seeds among leaves with rusty undersides",
+   "cap": "Red seeds on the cones",
+   "who": "Nonbinary-Naturalist",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/185315268"
+  }
+ ],
+ "arizonacypress": [
+  {
+   "alt": "A cone-shaped Arizona cypress standing in dry grassland under a blue sky",
+   "cap": "",
+   "who": "JOE BLOWE from Bountiful, Utah, Iran",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hadley_Draw,_North_of_Cookes_Peak_DSC_0330_(37719671825).jpg"
+  },
+  {
+   "alt": "Round woody Arizona cypress cones on blue-green scaly sprigs",
+   "cap": "Round cones and blue-gray scales",
+   "who": "JOE BLOWE from Bountiful, Utah, Iran",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hadley_Draw,_North_of_Cookes_Peak_DSC_0342_(26830879709).jpg"
+  },
+  {
+   "alt": "The stringy, peeling trunk and pale limbs of an Arizona cypress",
+   "cap": "Shreddy bark",
+   "who": "JOE BLOWE from Bountiful, Utah, Iran",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hadley_Draw,_North_of_Cookes_Peak_DSC_0340_(26830880629).jpg"
+  }
+ ],
+ "mexicanolive": [
+  {
+   "alt": "A leafy Mexican olive shrub dotted with white flowers",
+   "cap": "",
+   "who": "Cat",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/23371559"
+  },
+  {
+   "alt": "Crinkled white Mexican olive flowers with yellow throats above fuzzy leaves",
+   "cap": "Crinkled white flowers with yellow throats",
+   "who": "Center for Urban Ecology",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/115784995"
+  },
+  {
+   "alt": "A cluster of pale green Mexican olive fruit among broad leaves",
+   "cap": "The fruit, which is not an olive",
+   "who": "Center for Urban Ecology",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/123114756"
+  }
+ ],
+ "huisache": [
+  {
+   "alt": "A huisache tree with airy branches turned gold with bloom against the sky",
+   "cap": "",
+   "who": "Linda Jo Conn",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/265603015"
+  },
+  {
+   "alt": "Huisache branches with long white paired thorns and small orange-yellow flower balls",
+   "cap": "Sharp white thorns and round puffs",
+   "who": "Greg Tasney",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/394806951"
+  },
+  {
+   "alt": "Two dark, plump huisache seed pods among fine leaves",
+   "cap": "Dark seed pods",
+   "who": "Joseph Aubert",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/173715182"
+  }
+ ],
+ "smoketree": [
+  {
+   "alt": "The broad crown of an American smoketree in bright red fall color in a park",
+   "cap": "",
+   "who": "David Hawgood",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Chittamwood_(Cotinus_obovatus)_-_autumn_colour_at_Kew_-_geograph.org.uk_-_3213442.jpg"
+  },
+  {
+   "alt": "Rounded blue-green American smoketree leaves around small yellowish flower clusters",
+   "cap": "Rounded leaves and tiny flowers",
+   "who": "pintobeans",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/112095183"
+  },
+  {
+   "alt": "Gray scaly bark on the trunks of an American smoketree",
+   "cap": "Flaky gray bark",
+   "who": "peganum from Small Dole, England",
+   "lic": "CC BY-SA 2.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cotinus_obovatus_(20768184104).jpg"
+  }
+ ],
+ "mustanggrape": [
+  {
+   "alt": "Mustang grape vines draping leafy stems over other plants",
+   "cap": "",
+   "who": "Linda Jo Conn",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/277232227"
+  },
+  {
+   "alt": "The felty white underside of a lobed mustang grape leaf",
+   "cap": "White, felted leaf undersides",
+   "who": "sonnia hill",
+   "lic": "CC BY 2.0",
+   "lurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:VItis_mustangensis.jpg"
+  },
+  {
+   "alt": "Heavy bunches of dark purple mustang grape fruit",
+   "cap": "Dark ripe fruit",
+   "who": "Turner Brockman",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/176549003"
+  }
+ ],
+ "stemodia": [
+  {
+   "alt": "A low silvery mat of woolly stemodia with a few small purple flowers",
+   "cap": "",
+   "who": "Justin Quintanilla",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/113894281"
+  },
+  {
+   "alt": "A small purple woolly stemodia flower on a white-fuzzy stem",
+   "cap": "Small purple flowers on woolly stems",
+   "who": "Joseph Aubert",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/207706457"
+  },
+  {
+   "alt": "Silvery-white, toothed woolly stemodia leaves seen close",
+   "cap": "Soft silver leaves",
+   "who": "Chet Burrier",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/186785093"
+  }
+ ],
+ "mountainmint": [
+  {
+   "alt": "An upright white-leaf mountain mint with silvery leaves around its flower heads",
+   "cap": "",
+   "who": "lejones417",
+   "lic": "CC BY-SA 4.0",
+   "lurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://www.inaturalist.org/observations/129447673"
+  },
+  {
+   "alt": "White-leaf mountain mint flower buds in a tight head ringed by pale leaves",
+   "cap": "Pale leaves frame each flower head",
+   "who": "Laura Clark",
+   "lic": "CC BY 4.0",
+   "lurl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://www.inaturalist.org/observations/3752706"
+  },
+  {
+   "alt": "Tiny white, purple-dotted white-leaf mountain mint flowers above frosted leaves",
+   "cap": "Tiny dotted flowers",
+   "who": "Miranda Kohout",
+   "lic": "CC0",
+   "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.inaturalist.org/observations/55962848"
+  }
  ]
 };
