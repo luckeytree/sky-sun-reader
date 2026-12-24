@@ -7539,7 +7539,7 @@ window.SampleYard = {"origin":{"lat":32.82,"lon":-96.72},"place":{"at":[32.82,-9
       fit: function (r) { var P = LES.PEARL; return r.map(function (n, i) { return i % 2 ? b.y + (n / P.high + 0.5) * b.h : b.x + (n / P.wide + 0.5) * b.w; }); } };
   }
   // June's words type out, like a game. Every word is on the page from the start, so a screen reader gets the whole line, nothing moves as it fills in, and the buttons never wait.
-  var talk = null, said = '', TALK = 110, canTalk = window.Highlight && window.CSS && CSS.highlights, still = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  var talk = null, said = '', TALK = 55, canTalk = window.Highlight && window.CSS && CSS.highlights, still = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
   function hush() { if (talk) cancelAnimationFrame(talk.f); talk = null; if (canTalk) CSS.highlights.delete('unsaid'); }
   function speak(say) {
     if (said === say) { if (talk) ink(); return; } hush(); said = say; if (!canTalk || still.matches) return;
