@@ -699,7 +699,8 @@ window.PlantPhotos = {
    "who": "Eric Hunt",
    "lic": "CC BY-SA 4.0",
    "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Pentsemon_tenuis.jpg"
+   "page": "https://commons.wikimedia.org/wiki/File:Pentsemon_tenuis.jpg",
+   "doubt": true
   }
  ],
  "cedarsage": [
@@ -847,7 +848,8 @@ window.PlantPhotos = {
    "who": "Daderot",
    "lic": "CC0 1.0",
    "lurl": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Bouteloua_curtipendula_-_Botanical_Garden_in_Kaisaniemi,_Helsinki_-_DSC03559.JPG"
+   "page": "https://commons.wikimedia.org/wiki/File:Bouteloua_curtipendula_-_Botanical_Garden_in_Kaisaniemi,_Helsinki_-_DSC03559.JPG",
+   "doubt": true
   },
   {
    "alt": "Close-up of sideoats grama spikes with orange anthers hanging down",
@@ -873,7 +875,8 @@ window.PlantPhotos = {
    "who": "Cody Stricker",
    "lic": "CC BY 4.0",
    "lurl": "https://creativecommons.org/licenses/by/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Muhlenbergia_lindheimeri.jpg"
+   "page": "https://commons.wikimedia.org/wiki/File:Muhlenbergia_lindheimeri.jpg",
+   "doubt": true
   },
   {
    "alt": "A field of Lindheimer muhly clumps, mostly dry and tan with some green",
