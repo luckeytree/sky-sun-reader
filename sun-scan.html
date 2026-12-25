@@ -1,0 +1,1740 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-odnS06tAWJ6CylditTo+pGL/+0He0tUhJ/jLhjya26E=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw=' 'sha256-LlEk95vKiQrbWm9/ze4AtLwobdKkNziK7BI2S3dEHek=' 'sha256-aA8aShxXb1IEz7PPZcCSGDsDM9sJtVe/iHcmb3l4oRw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Crect x='3' y='1' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='8' y='2' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='8' y='3' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='9' y='3' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%237fb75a'/%3E%3Crect x='9' y='4' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='8' y='5' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%232f6d3a'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%238a6445'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%238a6445'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%235c3f2a'/%3E%3C/svg%3E">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]offline\b/.test(location.search))) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* it only means no signal, no page */ }); });</script>
+<script>
+// When something breaks that nothing else caught, say so in plain words. On every page, and first in the head, so it also catches a page that never finishes starting.
+// Nothing is sent on its own. The details leave the device only if the person copies them, opens the report form, or presses Send on a copy that has tell.js, so they never hold a yard, a name or an address.
+(function () {
+  'use strict';
+  var SOURCE = 'https://github.com/luckeytree/native-texas-yard-planner', BUILD = 'b3417f18', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
+  function tidy(s) {
+    return String(s || '').slice(0, 1500).replace(/(?:https?|file|blob):[^\s)]*?([\w.-]*)(?:[?#][^\s)]*?)?((?::\d+){0,2})(?=[\s)]|$)/g, '$1$2') // web addresses can hold a whole shared design, so only the file name stays
+      .replace(/(JSON[^\n]*?)(?:\.\.\.|")[^\n]*/g, '$1...').replace(/(Unexpected (?:token|non-whitespace)[^\n]{0,14})[^\n]*/g, '$1').replace(/(["'`])((?:(?!\1)[^\n]){1,400})\1/g, function (a, q, t) { return /^[\w$#.-]{1,24}$/.test(t) ? a : q + '...' + q; }).replace(/-?\d+\.\d{3,}/g, '#');
+  }
+  function notes(name, stack) {
+    return ['Page: ' + (location.pathname.split('/').pop() || 'index.html') + ' (version ' + BUILD + ')', 'Problem: ' + name, 'Where: ' + (stack || 'not known'), 'Browser: ' + navigator.userAgent, 'Window: ' + innerWidth + ' by ' + innerHeight].join('\n');
+  }
+  var UNSAFE = { say: 'Your last changes may not be saved. Save your yards to a file before you reload.', file: true };
+  function safe() { // what's true about the yard right now, in one line. { say, stuck, file }
+    var map = !!document.getElementById('homeBox') || /yard-map\.html$/.test(location.pathname), raw = null, ok = false; if (!map) return { say: 'Reloading the page usually fixes it.' };
+    if (window.YardSaved) { try { var is = window.YardSaved(); return is === 'visiting' ? { say: 'Your own yard is safe. Changes to a tutorial, sample or shared yard aren\'t saved. Reloading the page usually fixes this.' } : is ? { say: 'Your yard is saved. Reloading the page usually fixes this.' } : UNSAFE; } catch (e) { return UNSAFE; } }
+    try { raw = localStorage.getItem('yardMap'); ok = !!raw && Array.isArray(JSON.parse(raw).objs); } catch (e) { ok = false; }
+    var aside = ok && !!window.YardCopies; return { say: ok ? 'Your saved yard is still in this browser.' + (aside ? ' If reloading doesn\'t help, choose Set this yard aside. You\'ll start with an empty map, and we\'ll keep the old yard as a file you can save. It may not open here again.' : '') : 'Reloading the page usually fixes it.', stuck: aside };
+  }
+  function close() { if (!box) return; box.remove(); box = null; if (from && document.contains(from)) from.focus(); }
+  function show() {
+    var T = window.YardTell; if (!document.body) { addEventListener('DOMContentLoaded', show, { once: true }); return; }
+    var s = safe(), top = document.querySelector('dialog:modal'), at = document.activeElement; if (!box) { from = at && at !== document.body ? at : null; box = document.createElement('div'); box.id = 'oops'; box.setAttribute('role', 'alert'); }
+    box.innerHTML = '<p><strong>Something on this page stopped working.</strong> <span id="oopsSay"></span></p><div class="oopsRow"><button type="button" id="oopsLoad">Reload the page</button>' + (s.file && window.YardFile ? '<button type="button" id="oopsFile">Save my yards</button>' : '') + (s.stuck ? '<button type="button" id="oopsAside">Set this yard aside</button>' : '') + '<button type="button" id="oopsShut">Close</button></div>' +
+      '<details><summary>Report this problem</summary><p>This is everything the report holds. We leave out your yard. Check that your address isn\'t in it.</p><pre tabindex="0"></pre>' + (T ? '<label for="oopsSaid">What were you doing? You can leave this blank.</label><textarea id="oopsSaid" rows="2" maxlength="1000"></textarea>' : '') + '<div class="oopsRow">' + (T ? '<button type="button" id="oopsSend">Send this report</button>' : '') + '<button type="button" id="oopsCopy">Copy the details</button>' + (SOURCE ? '<a target="_blank" rel="noopener noreferrer">Open a report on GitHub</a>' : '') + '</div>' + (SOURCE ? '<p>' + (T ? 'GitHub needs a free account' : 'You\'ll need a free GitHub account') + ', and anyone can read what you post there.</p>' : '') + '<p id="oopsDid" role="status"></p></details>';
+    box.querySelector('#oopsSay').textContent = s.say; box.querySelector('pre').textContent = text; var a = box.querySelector('a'); if (a) a.href = SOURCE + '/issues/new?template=something-broke.yml&details=' + encodeURIComponent(text);
+    box.querySelector('#oopsLoad').onclick = function () { location.reload(); }; box.querySelector('#oopsShut').onclick = close;
+    box.querySelector('#oopsCopy').onclick = function () { var did = box.querySelector('#oopsDid'), pre = box.querySelector('pre'); Promise.resolve().then(function () { return navigator.clipboard.writeText(text); }).then(function () { did.textContent = 'Copied.'; }, function () { getSelection().selectAllChildren(pre); did.textContent = 'We couldn\'t copy it. It\'s highlighted, so you can copy it yourself.'; }); };
+    if (T) box.querySelector('#oopsSend').onclick = function () { var b = this, did = box.querySelector('#oopsDid'); b.disabled = true; did.textContent = 'Sending...'; T.report(text, box.querySelector('#oopsSaid').value).then(function () { did.textContent = 'Sent. Thank you.'; }, function () { b.disabled = false; did.textContent = 'It didn\'t send. Check your connection and try again, or copy the details.'; }); };
+    if (box.querySelector('#oopsFile')) box.querySelector('#oopsFile').onclick = function () { try { window.YardFile(); box.querySelector('#oopsSay').textContent = 'Look for my-yards.json in your downloads. If it\'s there, you can reload the page.'; } catch (e) { box.querySelector('#oopsSay').textContent = 'The file couldn\'t be saved. Leave this page open and take a picture of your plan.'; } };
+    if (s.stuck) box.querySelector('#oopsAside').onclick = function () { // the page can't start with this yard, so keep it as a copy and start without it
+      var raw = localStorage.getItem('yardMap'); window.YardCopies.put({ name: 'Damaged', text: raw, broken: true }).then(function (ok) { if (ok) { localStorage.removeItem('yardMap'); try { sessionStorage.setItem('yardAside', '1'); } catch (e) { /* then the map just says the yard is missing */ } location.reload(); } else box.querySelector('#oopsSay').textContent = 'It couldn\'t be copied, so we left it where it is. Try again after closing other tabs.'; });
+    };
+    (top || document.body).appendChild(box); // a page behind an open dialog can't be clicked, so sit inside the dialog
+    if (top) top.addEventListener('close', function () { if (box) document.body.appendChild(box); }, { once: true });
+  }
+  function caught(e, where) {
+    var name = tidy(e && (e.message !== undefined ? (e.name || 'Error') + ': ' + e.message : e)) || 'not known', stack = e && e.stack || where || '';
+    if (/ResizeObserver loop/.test(name) || (e && e.name === 'AbortError') || /(?:^|[\s(@])(?:chrome|moz|safari-web|webkit-masked)?-?extension:/.test(stack + ' ' + where) || /^Script error\.?$/.test(name)) return; // the browser's own chatter, or an add-on's
+    if (name === last) { count++; return; } if (shown >= MAX) return; shown++; last = name; count = 1;
+    text = notes(name, tidy(stack).split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l && l.indexOf(name) < 0; }).slice(0, 4).join(' < ')); if (window.YardTell) window.YardTell.broke((location.pathname.split('/').pop() || 'index').replace(/\.html$/, '')); show();
+  }
+  addEventListener('error', function (e) { if (e.target && e.target !== window) return; caught(e.error || e.message, (e.filename || '') + ':' + e.lineno + ':' + e.colno); });
+  addEventListener('unhandledrejection', function (e) { caught(e.reason, ''); });
+})();
+</script>
+<script>
+// Bigger text and stronger contrast, on every page. The choice stays in this browser. Runs in the head, so a page never flashes small first.
+// The build turns every text size into calc(size * var(--big)), which is all "bigger" does.
+(function () {
+  'use strict';
+  var KEY = 'yard-see-v1', D = document.documentElement, SIZE = [1, 1.2, 1.4], now = { big: 0, strong: false }, box = null, from = null;
+  try { var was = JSON.parse(localStorage.getItem(KEY)); if (was) now = { big: SIZE[was.big] ? was.big : 0, strong: !!was.strong }; } catch (e) { /* start with the regular look */ }
+  function put() { D.style.setProperty('--big', SIZE[now.big]); D.dataset.big = now.big; D.classList.toggle('strong', now.strong); dispatchEvent(new Event('resize')); }
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(now)); } catch (e) { /* it lasts until the page closes */ } put(); }
+  function make() {
+    box = document.createElement('dialog'); box.id = 'seeBox'; box.setAttribute('aria-labelledby', 'h-see');
+    box.innerHTML = '<h2 id="h-see" tabindex="-1">Text size and contrast</h2><fieldset><legend>Text size</legend>' + ['Regular', 'Bigger', 'Biggest'].map(function (t, i) { return '<label><input type="radio" name="seeBig" value="' + i + '"> <span style="font-size:' + 16 * SIZE[i] + 'px">' + t + '</span></label>'; }).join('') + '</fieldset><label><input type="checkbox" id="seeStrong"> Stronger contrast</label><p>We\'ll remember this in this browser. It works on every page here.</p><button type="button" class="btn primary" id="seeDone">Done</button>';
+    document.body.appendChild(box);
+    box.addEventListener('change', function (e) { if (e.target.name === 'seeBig') now.big = +e.target.value; else now.strong = e.target.checked; keep(); });
+    box.querySelector('#seeDone').onclick = function () { box.close(); }; box.addEventListener('close', function () { if (from && document.contains(from)) from.focus(); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-see]'); if (!b) return; if (!box) make(); from = b;
+    box.querySelector('[name=seeBig][value="' + now.big + '"]').checked = true; box.querySelector('#seeStrong').checked = now.strong; box.showModal(); box.querySelector('#h-see').focus();
+  });
+  put();
+})();
+</script>
+<title>Sky Sun Reader</title>
+<meta name="description" content="Read one upward photo of the sky and count the hours of direct sun a garden spot gets each month.">
+<style>
+:root {
+  --bg: #f6f5ef;
+  --surface: #ffffff;
+  --surface-2: #eeede4;
+  --border: #c9c7b8;
+  --text: #1c2620;
+  --muted: #4c5a50;
+  --accent: #2c6a3a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3efe2;
+  --focus: #1f5fbf;
+  --error: #a3261b;
+  --error-bg: #fbeae7;
+  --warn-ink: #5e4100;
+  --warn-bg: #fbf0d4;
+  --chart-sun: #b26d12;
+  --chart-out: #6d6a5f;
+  --bar-track: #fbfaf5;
+  --bar-line: #4c5a50;
+  --photo-bg: #000000;
+  --photo-blocked: #c2185b;
+  --photo-blocked-soft: rgba(194, 24, 91, 0.25);
+  --path-jun: #f2b400;
+  --path-dec: #ff8a65;
+  --path-eq: #ffffff;
+  --sun-on-dark: #e3a43c;
+  --out-on-dark: #a19e92;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121713;
+    --surface: #1b221c;
+    --surface-2: #242c25;
+    --border: #45524a;
+    --text: #e6ece4;
+    --muted: #a9b6aa;
+    --accent: #86c98f;
+    --accent-ink: #10210f;
+    --accent-soft: #233528;
+    --focus: #8db8ff;
+    --error: #ff9a8a;
+    --error-bg: #3a1c18;
+    --warn-ink: #f3d58a;
+    --warn-bg: #33290f;
+    --chart-sun: var(--sun-on-dark);
+    --chart-out: var(--out-on-dark);
+    --bar-track: #161c17;
+    --bar-line: #a9b6aa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121713;
+  --surface: #1b221c;
+  --surface-2: #242c25;
+  --border: #45524a;
+  --text: #e6ece4;
+  --muted: #a9b6aa;
+  --accent: #86c98f;
+  --accent-ink: #10210f;
+  --accent-soft: #233528;
+  --focus: #8db8ff;
+  --error: #ff9a8a;
+  --error-bg: #3a1c18;
+  --warn-ink: #f3d58a;
+  --warn-bg: #33290f;
+  --chart-sun: var(--sun-on-dark);
+  --chart-out: var(--out-on-dark);
+  --bar-track: #161c17;
+  --bar-line: #a9b6aa;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: calc(16px * var(--big))/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+main { max-width: 720px; margin: 0 auto; padding: 16px 16px 48px; }
+h1 { font-size: calc(26px * var(--big)); line-height: 1.2; margin: 8px 0 4px; }
+h2 { font-size: calc(20px * var(--big)); line-height: 1.25; margin: 0; }
+h3 { font-size: calc(16px * var(--big)); margin: 16px 0 6px; }
+p { margin: 8px 0; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.small { font-size: calc(14px * var(--big)); color: var(--muted); }
+a { color: var(--accent); }
+
+.step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 0 0 16px;
+}
+.step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.num {
+  flex: none;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  display: grid; place-items: center;
+  font-size: calc(16px * var(--big));
+}
+ol.howto { padding-left: 22px; margin: 8px 0; }
+ol.howto li { margin: 4px 0; }
+
+label, .label { display: block; font-weight: 600; font-size: calc(15px * var(--big)); margin: 12px 0 4px; }
+.hint { font-size: calc(14px * var(--big)); color: var(--muted); margin: 2px 0 6px; }
+input[type="text"], input[type="number"], input[type="datetime-local"] {
+  font: inherit;
+  font-size: calc(16px * var(--big));
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+}
+input[type="number"] { max-width: 140px; }
+input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 44px; }
+input[type="radio"], input[type="checkbox"] { accent-color: var(--accent); width: 20px; height: 20px; margin: 0; flex: none; }
+
+.btn {
+  font: inherit;
+  font-size: calc(15px * var(--big));
+  font-weight: 600;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.row .btn[data-heading] { min-width: 48px; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn svg { width: 20px; height: 20px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.file-pick {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 18px 12px;
+  background: var(--surface-2);
+  font-weight: 600;
+  cursor: pointer;
+  margin: 12px 0 4px;
+  min-height: 64px;
+  text-align: center;
+}
+.file-pick svg { width: 24px; height: 24px; flex: none; }
+.file-pick:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.choice { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+.choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.choice input { margin-top: 2px; }
+.choice span { font-weight: 600; }
+.choice small { display: block; font-weight: 400; font-size: calc(14px * var(--big)); color: var(--muted); }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { font-weight: 600; font-size: calc(15px * var(--big)); padding: 0; margin: 12px 0 4px; }
+
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg label { margin: 0; font-weight: 600; font-size: calc(15px * var(--big)); }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seg span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); cursor: pointer;
+}
+.seg input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.msg { font-size: calc(15px * var(--big)); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+.msg:empty { display: none; }
+.msg.error { background: var(--error-bg); color: var(--error); }
+.msg.warn { background: var(--warn-bg); color: var(--warn-ink); }
+.msg.ok { background: var(--accent-soft); color: var(--text); }
+
+.viewer { position: relative; margin: 12px -4px 4px; border-radius: 10px; overflow: hidden; background: var(--photo-bg); }
+.viewer canvas { display: block; width: 100%; height: auto; touch-action: auto; }
+.viewer canvas.painting { touch-action: none; cursor: crosshair; }
+.viewer-empty {
+  border: 2px dashed var(--border); border-radius: 10px; padding: 28px 16px; text-align: center;
+  color: var(--muted); font-size: calc(15px * var(--big)); margin: 12px 0;
+}
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: calc(14px * var(--big)); color: var(--muted); margin: 8px 0; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.key { display: inline-block; width: 28px; height: 14px; border-radius: 3px; flex: none; }
+.key-blocked { background: repeating-linear-gradient(45deg, var(--photo-blocked) 0 4px, var(--photo-blocked-soft) 4px 9px); border: 1px solid var(--photo-blocked); }
+.key-out { background: var(--photo-bg); border: 1px solid var(--muted); }
+/* path keys sit on a dark chip, the way the lines sit on the photo */
+.key-line { background: var(--photo-bg); position: relative; }
+.key-line::after { content: ""; position: absolute; left: 3px; right: 3px; top: 5px; border-top: 3px solid; }
+.key-jun::after { border-color: var(--path-jun); }
+.key-eq::after { border-color: var(--path-eq); border-top-style: dashed; }
+.key-dec::after { border-color: var(--path-dec); border-top-style: dotted; border-top-width: 4px; top: 4px; }
+
+details { margin: 10px 0; }
+summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.panel { border: 1px solid var(--border); border-radius: 10px; padding: 4px 12px 12px; background: var(--surface-2); }
+
+/* results */
+.empty-state { border: 2px dashed var(--border); border-radius: 12px; padding: 16px; }
+.empty-state ul { margin: 6px 0 0; padding-left: 20px; }
+.headline { display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+.headline svg { width: 40px; height: 40px; flex: none; color: var(--chart-sun); }
+.headline .cat { font-size: calc(22px * var(--big)); font-weight: 700; line-height: 1.2; margin: 0; }
+.headline p { margin: 4px 0 0; }
+
+.chart-wrap { margin: 16px 0 8px; }
+.chart { position: relative; display: flex; padding-left: 30px; height: 236px; }
+.chart .grid { position: absolute; left: 30px; right: 0; border-top: 1px dashed var(--bar-line); }
+.chart .grid span { position: absolute; left: -30px; top: -9px; font-size: calc(11px * var(--big)); color: var(--muted); width: 26px; text-align: right; }
+.col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.col .val { font-size: calc(11px * var(--big)); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); height: 16px; line-height: 16px; }
+.col .track { width: 70%; max-width: 34px; display: flex; flex-direction: column-reverse; border: 1.5px solid var(--bar-line); border-radius: 3px 3px 0 0; background: var(--bar-track); overflow: hidden; }
+.col .seg-sun { background: var(--chart-sun); }
+.col .seg-out { background: repeating-linear-gradient(45deg, var(--chart-out) 0 2px, transparent 2px 6px); }
+.col .mon { font-size: calc(11px * var(--big)); color: var(--muted); height: 20px; line-height: 20px; }
+.chart-legend .key-sun { background: var(--chart-sun); }
+.chart-legend .key-outh { background: repeating-linear-gradient(45deg, var(--chart-out) 0 2px, transparent 2px 6px); border: 1px solid var(--bar-line); }
+.chart-legend .key-shade { background: var(--bar-track); border: 1.5px solid var(--bar-line); }
+
+table { border-collapse: collapse; width: 100%; font-size: calc(14px * var(--big)); font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 6px 6px; border-bottom: 1px solid var(--border); }
+th:first-child, td:first-child { text-align: left; }
+.table-scroll { overflow-x: auto; }
+
+.limits li { margin: 6px 0; }
+/* always dark, over live video */
+#scan { --scan-ink: #ffffff; --scan-btn: #242c25; --scan-line: #a9b6aa; --scan-go: #86c98f; --scan-go-ink: #10210f; --scan-focus: #8db8ff;
+  position: fixed; inset: 0; z-index: 10; background: var(--photo-bg); color: var(--scan-ink); }
+#scan[hidden] { display: none; }
+#scan video, #scan canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#scan video { object-fit: contain; }
+.scan-top, .scan-bottom { position: absolute; left: 0; right: 0; padding: 12px 16px; background: rgba(0, 0, 0, 0.72); }
+.scan-top { top: 0; padding-top: max(12px, env(safe-area-inset-top)); }
+.scan-bottom { bottom: 0; padding-bottom: max(12px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.scan-top p { margin: 0; }
+#scanHint { font-size: calc(20px * var(--big)); font-weight: 700; line-height: 1.3; }
+#scanCount { font-size: calc(15px * var(--big)); }
+#scan .btn { background: var(--scan-btn); color: var(--scan-ink); border-color: var(--scan-line); }
+#scan .btn.primary { background: var(--scan-go); color: var(--scan-go-ink); border-color: var(--scan-go); }
+#scan :focus-visible { outline-color: var(--scan-focus); }
+.spots { list-style: none; margin: 0; padding: 0; }
+.spots li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border); padding: 6px 0; }
+a.btn { text-decoration: none; }
+.btn.wide { width: 100%; min-height: 56px; font-size: calc(17px * var(--big)); margin: 12px 0 4px; }
+footer { font-size: calc(14px * var(--big)); color: var(--muted); text-align: center; margin-top: 24px; }
+/* bigger text, stronger contrast, and Windows contrast themes. Added to every page by the build. */
+:root { --big: 1; }
+:root.strong { --text: #000000; --muted: #26302a; --border: #56635a; --accent: #14491f; --focus: #0b3f97; --error: #8a150c; --warn-ink: #402b00; }
+@media (prefers-contrast: more) { :root { --text: #000000; --muted: #26302a; --border: #56635a; --accent: #14491f; --focus: #0b3f97; } }
+@media (prefers-color-scheme: dark) {
+  :root.strong:not([data-theme="light"]) { --bg: #000000; --surface: #0c100d; --text: #ffffff; --muted: #dbe4db; --border: #a3b1a7; --accent: #a9e6b1; --accent-ink: #000000; --focus: #a9cbff; --error: #ffb4a9; --warn-ink: #ffe2a3; }
+}
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) { :root:not([data-theme="light"]) { --bg: #000000; --surface: #0c100d; --text: #ffffff; --muted: #dbe4db; --border: #a3b1a7; --accent: #a9e6b1; --accent-ink: #000000; --focus: #a9cbff; } }
+@media (forced-colors: active) { [aria-pressed="true"], [aria-current="true"], [aria-selected="true"] { outline: 3px solid Highlight; outline-offset: -3px; } }
+#seeBox { width: min(420px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow-y: auto; padding: 18px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); font-size: calc(16px * var(--big)); }
+#seeBox::backdrop { background: rgba(0, 0, 0, 0.45); } #seeBox h2 { font-size: calc(21px * var(--big)); margin: 0 0 12px; } #seeBox fieldset { border: 1px solid var(--border); border-radius: 10px; margin: 0 0 10px; padding: 6px 14px 8px; } #seeBox legend { font-weight: 600; padding: 0 6px; } #seeBox label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-weight: 400; } #seeBox input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--accent); } #seeBox p { font-size: calc(15px * var(--big)); color: var(--muted); margin: 4px 0 14px; }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: calc(15px * var(--big)); } .nav [aria-current] { color: var(--text); font-weight: 600; text-decoration: none; } @media (pointer: coarse) { .nav a { display: inline-flex; align-items: center; min-height: 44px; } .nav { row-gap: 0; } }
+.seeGo { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+@media (pointer: coarse) { .seeGo { min-height: 44px; } }
+/* the message when something breaks */
+#oops { position: fixed; z-index: 90; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; box-sizing: border-box; padding: 16px 18px; border: 1px solid var(--error); border-radius: 14px; background: var(--surface); color: var(--text); font-size: calc(16px * var(--big)); line-height: 1.45; text-align: left; box-shadow: 0 10px 36px rgba(0, 0, 0, 0.28); }
+#oops p { margin: 0 0 12px; font-size: calc(16px * var(--big)); color: var(--text); } #oops details p { font-size: calc(15px * var(--big)); margin: 8px 0; } #oops .oopsRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } #oops button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); cursor: pointer; } #oops #oopsLoad { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+#oops summary { display: list-item; list-style: disclosure-closed inside; margin-top: 6px; padding: 11px 0; cursor: pointer; color: var(--accent); font-weight: 600; } #oops pre { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text); font: calc(13px * var(--big))/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 180px; overflow-y: auto; } #oops a { display: inline-block; padding: 10px 0; color: var(--accent); } #oops summary::before { content: none; } #oops details[open] > summary { list-style-type: disclosure-open; } #oops summary::-webkit-details-marker { display: inline; }
+#oops label { display: block; font-size: calc(15px * var(--big)); font-weight: 600; margin: 0 0 6px; } #oops textarea { font: inherit; box-sizing: border-box; width: 100%; padding: 8px 10px; margin: 0 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+#oops textarea:focus-visible, #oops button:focus-visible, #oops summary:focus-visible, #oops a:focus-visible, #oops pre:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } @media print { #oops { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="nav" aria-label="Site"><a href="yard-map.html">Yard map</a><a href="plant.html">Plant list</a><a href="learn.html">Learn</a><button type="button" class="seeGo" data-see>Text size and contrast</button></nav>
+  <header>
+    <h1>Sky Sun Reader</h1>
+    <p class="lede">Scan the sky from where you want to plant and see how many hours of direct sun that spot gets each month.</p>
+  </header>
+
+  <!-- STEP 1 -->
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="num" aria-hidden="true">1</span><h2 id="s1">Capture the sky</h2></div>
+    <p><strong>Guided scan.</strong> Stand where you want to plant, hold the phone upright, and aim at each dot. It takes the pictures for you and sees the whole sky, winter sun included. There are 17 dots. Your phone will ask to use the camera and your location, which sets the sun's path.</p>
+    <button id="scanBtn" class="btn primary wide" type="button">Start the guided scan</button>
+    <div id="scanMsg" class="msg" role="status" aria-live="polite"></div>
+    <details id="onePhoto"><summary>Use one photo instead</summary>
+    <ol class="howto">
+      <li>Stand where you want to plant.</li>
+      <li>Lay the phone on the ground with its top pointing north. A compass app helps. North is easiest because it's the starting setting in step 3; another direction works if you note it.</li>
+      <li>Set a 3 to 5 second timer and step back. Two ways to shoot:
+        <ul>
+          <li><strong>Easier:</strong> screen up, front (selfie) camera. You can see the photo get taken.</li>
+          <li><strong>More sky:</strong> screen down, back camera on 0.5x. It sees lower sun, but you can't watch it.</li>
+        </ul>
+      </li>
+    </ol>
+    <p class="hint">Cleanest results come from an overcast sky, or with the sun hidden behind something. Hold the phone upright (portrait) so the photo's top is the phone's top.</p>
+    <label class="file-pick" for="file">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"/><path d="m16 5 3-3 3 3"/><path d="M19 2v6"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+      <span id="fileLabel">Choose a sky photo</span>
+    </label>
+    <input id="file" class="visually-hidden" type="file" accept="image/*">
+    <div id="fileMsg" class="msg" role="status" aria-live="polite"></div>
+    </details>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="num" aria-hidden="true">2</span><h2 id="s2">Where is it?</h2></div>
+    <p class="small">The sun's path depends on where you are. A JPEG photo often carries its own location; otherwise use your phone's location or type it in.</p>
+    <label for="latlon">Latitude, longitude</label>
+    <p class="hint" id="latlonHint">For example 40.71, -74.01. In a maps app, press and hold your yard to copy these numbers.</p>
+    <input id="latlon" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="latlonHint locMsg" placeholder="40.71, -74.01">
+    <div class="row" style="margin-top:8px">
+      <button id="geoBtn" class="btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+        Use my location
+      </button>
+    </div>
+    <div id="locMsg" class="msg" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="num" aria-hidden="true">3</span><h2 id="s3">Lens and direction</h2></div>
+    <div id="scanOpts" hidden>
+      <label for="scanFov">Camera width (degrees along the long side)</label>
+      <p class="hint" id="scanFovHint"></p>
+      <input id="scanFov" type="range" min="45" max="100" step="1" value="67" aria-describedby="scanFovHint">
+      <p class="small"><span id="scanFovVal">67</span> degrees. If trees look doubled or cut where pictures meet, slide until they line up.</p>
+    </div>
+    <div id="photoOpts">
+    <fieldset>
+      <legend>Which lens took the photo?</legend>
+      <label class="choice"><input type="radio" name="lens" value="rect" checked><div><span>Phone camera (front or back)</span><small>The back 0.5x lens sees about 120 degrees corner to corner; front cameras see less. Both miss low sun near the horizon.</small></div></label>
+      <label class="choice"><input type="radio" name="lens" value="fish"><div><span>Clip-on fisheye (180 degrees)</span><small>Sees the whole sky down to the horizon in a circle.</small></div></label>
+    </fieldset>
+    <label class="choice"><input type="checkbox" id="mirror"><div><span>The photo is flipped left to right</span><small>Some phones save selfie-camera photos flipped. To check once: take a selfie with words in it. If the words read backward in the saved photo, tick this.</small></div></label>
+    <div id="rectOpts">
+      <label for="fovRect">Field of view, corner to corner (degrees)</label>
+      <input id="fovRect" type="number" min="60" max="170" step="1" value="120" aria-describedby="fovRectHint">
+      <p class="hint" id="fovRectHint">120 is a typical back 0.5x lens. A JPEG usually sets this for you.</p>
+    </div>
+    <div id="fishOpts" hidden>
+      <label for="fovFish">Field of view of the circle (degrees)</label>
+      <input id="fovFish" type="number" min="100" max="240" step="1" value="180">
+      <label for="circlePct">Circle width, as a percent of the photo's short side</label>
+      <input id="circlePct" type="number" min="40" max="160" step="1" value="100" aria-describedby="circleHint">
+      <p class="hint" id="circleHint">100 means the circle just touches the photo's sides. Check the dark ring on the photo in step 4 and adjust.</p>
+    </div>
+
+    </div>
+    <label for="heading" id="headingLabel">Which way did the top of the phone point? (compass degrees)</label>
+    <p class="hint" id="headingHint">0 is north, 90 east, 180 south, 270 west. Sun visible in the photo? Use "Tap the sun" in step 4 to set this for you.</p>
+    <div class="row">
+      <input id="heading" type="number" min="0" max="359" step="1" value="0" aria-describedby="headingHint">
+      <div class="row" role="group" aria-label="Quick directions">
+        <button class="btn" type="button" data-heading="0">N</button>
+        <button class="btn" type="button" data-heading="90">E</button>
+        <button class="btn" type="button" data-heading="180">S</button>
+        <button class="btn" type="button" data-heading="270">W</button>
+      </div>
+    </div>
+    <label for="headingRange" class="visually-hidden">Fine-tune direction</label>
+    <input id="headingRange" type="range" min="0" max="359" step="1" value="0" aria-describedby="headingHint">
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" aria-labelledby="s4">
+    <div class="step-head"><span class="num" aria-hidden="true">4</span><h2 id="s4">Check the sky and shade</h2></div>
+    <p class="small">Stripes mark what blocks the sun: trees, roofs, fences. The lines are the sun's path on three days of the year. Letters around the edge show compass directions; looking up, east sits on the left when north is at the top (on the right if the photo is flipped).</p>
+    <div id="viewerEmpty" class="viewer-empty">Your photo shows up here after step 1.</div>
+    <div id="viewer" class="viewer" hidden>
+      <canvas id="view" role="img" aria-label="Sky photo with blocked areas striped and the sun's paths drawn on it"></canvas>
+    </div>
+    <ul class="legend" aria-label="Photo key">
+      <li><span class="key key-blocked" aria-hidden="true"></span>Blocked (striped)</li>
+      <li><span class="key key-out" aria-hidden="true"></span>Outside the lens</li>
+      <li><span class="key key-line key-jun" aria-hidden="true"></span>Jun 21 (solid)</li>
+      <li><span class="key key-line key-eq" aria-hidden="true"></span>Mar 20 and Sep 22 (dashed)</li>
+      <li><span class="key key-line key-dec" aria-hidden="true"></span>Dec 21 (dotted)</li>
+    </ul>
+    <p class="hint">Hour labels are sun time: 12 is when the sun is highest. Clock time can differ by an hour or more, depending on daylight saving and where you are in your time zone.</p>
+    <div id="pathMsg" class="msg warn" role="status" aria-live="polite"></div>
+
+    <div class="row">
+      <label class="choice" style="margin:0"><input id="showMask" type="checkbox" checked><div><span>Show stripes</span></div></label>
+      <label class="choice" style="margin:0"><input id="showPaths" type="checkbox" checked><div><span>Show sun paths</span></div></label>
+    </div>
+
+    <label for="sens">Sky detection</label>
+    <p class="hint" id="sensHint">Slide right if sky is being striped as blocked; slide left if leaves are being missed.</p>
+    <input id="sens" type="range" min="0" max="100" step="1" value="50" aria-describedby="sensHint">
+
+    <fieldset>
+      <legend>What a touch on the photo does</legend>
+      <div class="seg">
+        <label><input type="radio" name="tool" value="look" checked><span>Nothing (scroll)</span></label>
+        <label><input type="radio" name="tool" value="sky"><span>Paint sky</span></label>
+        <label><input type="radio" name="tool" value="blocked"><span>Paint blocked</span></label>
+        <label><input type="radio" name="tool" value="sun"><span>Tap the sun</span></label>
+      </div>
+    </fieldset>
+    <label for="brush">Brush size</label>
+    <input id="brush" type="range" min="4" max="60" step="1" value="20">
+    <div class="row" style="margin-top:8px">
+      <button id="undoBtn" class="btn" type="button" disabled>Undo last stroke</button>
+      <button id="clearBtn" class="btn" type="button" disabled>Clear painting</button>
+    </div>
+
+    <details id="sunDetails">
+      <summary>Set the direction from the sun</summary>
+      <div class="panel">
+        <p class="small">If the sun shows in the photo, this beats a compass. It needs when the photo was taken. Then choose "Tap the sun" above and tap the middle of the sun.</p>
+        <label for="photoTime">Date and time the photo was taken</label>
+        <input id="photoTime" type="datetime-local" step="60">
+        <label for="tzOffset">Time zone offset from UTC (hours)</label>
+        <input id="tzOffset" type="number" min="-12" max="14" step="0.25" aria-describedby="tzHint">
+        <p class="hint" id="tzHint">Filled in from your phone for that date. For example, -5 or 1.</p>
+        <div id="sunMsg" class="msg" role="status" aria-live="polite"></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" aria-labelledby="s5">
+    <div class="step-head"><span class="num" aria-hidden="true">5</span><h2 id="s5">Sun hours</h2></div>
+    <div id="results" aria-live="polite"></div>
+    <div id="spotForm" hidden>
+      <label for="spotName">Name this spot</label>
+      <input id="spotName" type="text" maxlength="60" autocomplete="off" placeholder="By the back fence">
+      <button id="spotSave" class="btn primary wide" type="button">Save this spot</button>
+    </div>
+    <div id="spotMsg" class="msg" role="status" aria-live="polite"></div>
+    <div id="spots" hidden>
+      <h3>Saved spots</h3>
+      <ul id="spotList" class="spots"></ul>
+      <div class="row"><button id="spotSend" class="btn" type="button">Send to my laptop</button><a class="btn" href="yard-map.html">Open the bed map</a></div>
+      <p class="hint">Spots are saved in this browser only. Sending makes one file with each spot's sun hours, sky picture and location, so anyone you give it to can see where your yard is.</p>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s6">
+    <h2 id="s6">How accurate is this?</h2>
+    <ul class="limits">
+      <li><strong>Leaves come and go.</strong> A winter photo sees through bare branches, so summer shade under a deciduous tree will be worse than this says. Paint bare trees as blocked, or take the photo again in summer.</li>
+      <li><strong>Compass error moves the sun.</strong> A phone compass can be off by 10 degrees or more. Tapping the sun in step 4 fixes the direction, and works after a scan too.</li>
+      <li><strong>The lens size is an estimate.</strong> Phones differ. If a tap on the sun lands farther from the center than the math expects, the field of view setting is off.</li>
+      <li><strong>Low sun may be missing.</strong> A phone lens can't see near the horizon, so early morning, late evening and most winter sun is listed as out of view, not counted. The front camera sees less sky than the back 0.5x lens. The guided scan covers the whole sky.</li>
+      <li><strong>Clouds are not counted.</strong> These are hours of direct sun on a clear day.</li>
+    </ul>
+  </section>
+  <footer>Your pictures stay on this device unless you send them. This page uploads nothing. <button type="button" class="seeGo" data-see>Text and contrast</button><p style="margin:10px 0 0;text-wrap:balance"><strong>Native Texas Yard Planner</strong> is free, and anyone can help improve it. <a href="https://github.com/luckeytree/native-texas-yard-planner/issues/new/choose">Suggest a plant or report a mistake</a> (you'll need a free GitHub account), or <a href="https://github.com/luckeytree/native-texas-yard-planner">see the source code</a>. <a href="privacy.html">Your privacy</a>.</p></footer>
+</main>
+
+<div id="scan" role="dialog" aria-modal="true" aria-label="Guided sky scan" hidden>
+  <video id="scanVideo" playsinline muted autoplay></video>
+  <canvas id="scanCanvas" aria-hidden="true"></canvas>
+  <div class="scan-top"><p id="scanHint" role="status" aria-live="polite"></p><p id="scanCount"></p></div>
+  <div class="scan-bottom">
+    <button id="scanCancel" class="btn" type="button">Cancel</button>
+    <button id="scanUndo" class="btn" type="button" disabled>Undo last</button>
+    <button id="scanSnap" class="btn" type="button">Take it now</button>
+    <button id="scanDone" class="btn primary" type="button" disabled>Finish</button>
+  </div>
+</div>
+
+<!-- Pure math: solar position, lens projection, EXIF, sky classification. No DOM use, so a test harness can eval this block on its own. -->
+<script id="sky-math">
+(function (g) {
+  'use strict';
+  var D2R = Math.PI / 180, R2D = 180 / Math.PI;
+  function mod(a, n) { return ((a % n) + n) % n; }
+
+  // ---------- Solar position (NOAA Solar Calculator algorithm, Meeus-based) ----------
+  function julianDay(date) { return date.getTime() / 86400000 + 2440587.5; }
+
+  // Declination (deg) and equation of time (minutes) for a Julian day.
+  function solarParams(jd) {
+    var T = (jd - 2451545.0) / 36525.0;
+    var L0 = mod(280.46646 + T * (36000.76983 + T * 0.0003032), 360);
+    var M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+    var e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+    var Mr = M * D2R;
+    var C = Math.sin(Mr) * (1.914602 - T * (0.004817 + 0.000014 * T)) +
+            Math.sin(2 * Mr) * (0.019993 - 0.000101 * T) +
+            Math.sin(3 * Mr) * 0.000289;
+    var trueLong = L0 + C;
+    var omega = 125.04 - 1934.136 * T;
+    var lambda = trueLong - 0.00569 - 0.00478 * Math.sin(omega * D2R);
+    var eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60;
+    var eps = eps0 + 0.00256 * Math.cos(omega * D2R);
+    var decl = Math.asin(Math.sin(eps * D2R) * Math.sin(lambda * D2R)) * R2D;
+    var y = Math.pow(Math.tan(eps * D2R / 2), 2);
+    var L0r = L0 * D2R;
+    var eqTime = 4 * R2D * (y * Math.sin(2 * L0r) - 2 * e * Math.sin(Mr) +
+      4 * e * y * Math.sin(Mr) * Math.cos(2 * L0r) - 0.5 * y * y * Math.sin(4 * L0r) -
+      1.25 * e * e * Math.sin(2 * Mr));
+    return { decl: decl, eqTime: eqTime };
+  }
+
+  // Geometric (no refraction) sun altitude and azimuth. lat/lon in degrees, lon east positive.
+  // Azimuth is compass degrees clockwise from true north.
+  function solarPosition(date, lat, lon) {
+    var p = solarParams(julianDay(date));
+    var utcMin = mod(date.getTime(), 86400000) / 60000;
+    var tst = mod(utcMin + p.eqTime + 4 * lon, 1440);
+    var ha = tst / 4 - 180;
+    var latR = lat * D2R, dR = p.decl * D2R, haR = ha * D2R;
+    var cosZ = Math.sin(latR) * Math.sin(dR) + Math.cos(latR) * Math.cos(dR) * Math.cos(haR);
+    cosZ = Math.max(-1, Math.min(1, cosZ));
+    var zen = Math.acos(cosZ) * R2D;
+    var az = mod(Math.atan2(Math.sin(haR), Math.cos(haR) * Math.sin(latR) - Math.tan(dR) * Math.cos(latR)) * R2D + 180, 360);
+    return { altitude: 90 - zen, azimuth: az, declination: p.decl, eqTime: p.eqTime, hourAngle: ha };
+  }
+
+  // UTC Date for a given local APPARENT solar time (hours, 12 = solar noon) on a calendar day.
+  // Hours of sun don't need a time zone, so everything downstream runs on sun time.
+  function dateFromSolarTime(year, month, day, solarHours, lon) {
+    var base = Date.UTC(year, month - 1, day);
+    var eq = solarParams(julianDay(new Date(base + (12 * 60 - 4 * lon) * 60000))).eqTime;
+    var utcMin = solarHours * 60 - 4 * lon - eq;
+    var d = new Date(base + utcMin * 60000);
+    eq = solarParams(julianDay(d)).eqTime; // one refinement pass
+    return new Date(base + (solarHours * 60 - 4 * lon - eq) * 60000);
+  }
+
+  // Day length in hours from the sunrise hour angle. zenithDeg 90.833 is the standard
+  // sunrise/sunset definition (refraction plus the sun's radius); 90 is the sun's centre on the horizon.
+  function dayLengthHours(year, month, day, lat, lon, zenithDeg) {
+    if (zenithDeg == null) zenithDeg = 90.833;
+    var decl = solarParams(julianDay(dateFromSolarTime(year, month, day, 12, lon))).decl;
+    var latR = lat * D2R, dR = decl * D2R;
+    var c = Math.cos(zenithDeg * D2R) / (Math.cos(latR) * Math.cos(dR)) - Math.tan(latR) * Math.tan(dR);
+    if (c >= 1) return 0;
+    if (c <= -1) return 24;
+    return 2 * Math.acos(c) * R2D / 15;
+  }
+
+  // ---------- Lens projection ----------
+  // cam = { W, H, heading, mirror, lens: { type: 'rect'|'fish', fov, circlePct } }
+  // mirror: the saved photo is flipped left to right (some phones save selfies that way).
+  // 'rect' (phone ultra-wide): rectilinear r = f * tan(zenith); fov is the DIAGONAL field of view.
+  // 'fish' (clip-on fisheye): equidistant r = f * zenith; the image circle's diameter is
+  //   circlePct % of the short side, and its edge is at zenith = fov / 2.
+  function lensGeometry(cam) {
+    var W = cam.W, H = cam.H, L = cam.lens;
+    if (L.type === 'fish') {
+      var R = Math.min(W, H) / 2 * (L.circlePct || 100) / 100;
+      var half = L.fov / 2 * D2R;
+      return { f: R / half, R: R, maxZen: Math.min(half, Math.PI * 0.999) };
+    }
+    var halfDiag = Math.hypot(W, H) / 2;
+    return { f: halfDiag / Math.tan(L.fov / 2 * D2R), R: Infinity, maxZen: 89.5 * D2R };
+  }
+
+  // IMAGE GEOMETRY (mirroring). The camera looks UP, so the photo is the sky seen from below.
+  // Lie on your back with the top of your head pointing north and look up: east is on your LEFT,
+  // west on your right. So with the image top at compass heading H, a sky direction at azimuth az
+  // has rel = az - H, and sits at image offset
+  //     dx = -r * sin(rel)   (x grows to the right)
+  //     dy = -r * cos(rel)   (y grows downward)
+  // Check, H = 0: north (rel 0) -> top; east (rel 90) -> LEFT; south -> bottom; west -> RIGHT.
+  // This is the mirror image of a map, where east is on the right.
+  function skyToPixel(altDeg, azDeg, cam) {
+    var g = lensGeometry(cam);
+    var zen = (90 - altDeg) * D2R;
+    var cx = cam.W / 2, cy = cam.H / 2;
+    if (zen < 0) zen = 0;
+    if (zen > g.maxZen) return { x: NaN, y: NaN, inView: false };
+    var r = cam.lens.type === 'fish' ? g.f * zen : g.f * Math.tan(zen);
+    var rel = (azDeg - cam.heading) * D2R;
+    var x = cx - (cam.mirror ? -1 : 1) * r * Math.sin(rel);
+    var y = cy - r * Math.cos(rel);
+    var inView = x >= 0 && x < cam.W && y >= 0 && y < cam.H && r <= g.R;
+    return { x: x, y: y, inView: inView };
+  }
+
+  function pixelToSky(x, y, cam) {
+    var g = lensGeometry(cam);
+    var dx = (cam.mirror ? -1 : 1) * (x - cam.W / 2), dy = y - cam.H / 2;
+    var r = Math.hypot(dx, dy);
+    var rel = r === 0 ? 0 : Math.atan2(-dx, -dy);
+    var zen = cam.lens.type === 'fish' ? r / g.f : Math.atan(r / g.f);
+    return {
+      altitude: 90 - zen * R2D,
+      azimuth: mod(cam.heading + rel * R2D, 360),
+      inView: r <= g.R && x >= 0 && x < cam.W && y >= 0 && y < cam.H
+    };
+  }
+
+  // Heading that puts the known sun direction under the tapped pixel.
+  function solveHeading(sunAlt, sunAz, x, y, cam) {
+    var c0 = { W: cam.W, H: cam.H, lens: cam.lens, heading: 0, mirror: cam.mirror };
+    var s = pixelToSky(x, y, c0);
+    return { heading: mod(sunAz - s.azimuth, 360), tapAltitude: s.altitude, altitudeError: s.altitude - sunAlt };
+  }
+
+  // ---------- Sun-hour counting ----------
+  // Samples every stepMin minutes of sun time (midpoints) and sorts each daylight sample into
+  // sun (lands on sky), shade (lands on blocked) or out (outside what the photo sees).
+  function sunHoursForDay(year, month, day, lat, lon, cam, isSky, stepMin) {
+    stepMin = stepMin || 5;
+    var sun = 0, shade = 0, out = 0;
+    for (var t = stepMin / 2; t < 1440; t += stepMin) {
+      var p = solarPosition(dateFromSolarTime(year, month, day, t / 60, lon), lat, lon);
+      if (p.altitude <= 0) continue;
+      var px = skyToPixel(p.altitude, p.azimuth, cam);
+      if (!px.inView || (cam.seen && !cam.seen(Math.floor(px.x), Math.floor(px.y)))) out += stepMin;
+      else if (isSky(Math.floor(px.x), Math.floor(px.y))) sun += stepMin;
+      else shade += stepMin;
+    }
+    return { sun: sun / 60, shade: shade / 60, out: out / 60, daylight: (sun + shade + out) / 60 };
+  }
+
+  function monthlySunHours(year, lat, lon, cam, isSky) {
+    var res = [];
+    for (var m = 1; m <= 12; m++) res.push(sunHoursForDay(year, m, 15, lat, lon, cam, isSky, 5));
+    return res;
+  }
+
+  // Growing season: April to September north of the equator, October to March south of it.
+  function seasonMonths(lat) { return lat >= 0 ? [4, 5, 6, 7, 8, 9] : [10, 11, 12, 1, 2, 3]; }
+  function seasonAverage(months, lat) {
+    var ms = seasonMonths(lat), s = { sun: 0, shade: 0, out: 0, daylight: 0 };
+    ms.forEach(function (m) { var r = months[m - 1]; s.sun += r.sun; s.shade += r.shade; s.out += r.out; s.daylight += r.daylight; });
+    ['sun', 'shade', 'out', 'daylight'].forEach(function (k) { s[k] /= ms.length; });
+    return s;
+  }
+  function category(h) { return h >= 6 ? 'full' : h >= 3 ? 'part' : 'shade'; }
+
+  // ---------- Sky classification ----------
+  // 1 = sky, 0 = blocked. Sky is bright and bluish, or bright and low-saturation (white or grey cloud).
+  // sens 0..100: higher calls more pixels sky.
+  function classifyPixels(rgba, n, sens) {
+    var s = sens / 100;
+    var tBlue = 170 - 110 * s;      // brightness floor for blue sky
+    var tWhite = 215 - 90 * s;      // brightness floor for white or grey sky
+    var sMax = 0.10 + 0.18 * s;     // max saturation for white or grey sky
+    var out = new Uint8Array(n);
+    for (var i = 0, j = 0; i < n; i++, j += 4) {
+      var r = rgba[j], gg = rgba[j + 1], b = rgba[j + 2];
+      var Y = 0.299 * r + 0.587 * gg + 0.114 * b;
+      var mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
+      var sat = mx === 0 ? 0 : (mx - mn) / mx;
+      var blue = b >= r + 12 && b >= gg - 8 && Y > tBlue;
+      var white = sat < sMax && Y > tWhite;
+      out[i] = (blue || white) ? 1 : 0;
+    }
+    return out;
+  }
+
+  // ---------- EXIF (JPEG only) ----------
+  function ascii(v, o, n) { var s = ''; for (var i = 0; i < n && o + i < v.byteLength; i++) s += String.fromCharCode(v.getUint8(o + i)); return s; }
+
+  function parseExif(buf) {
+    var v = new DataView(buf), out = { format: 'other' };
+    if (buf.byteLength < 12) return out;
+    if (v.getUint16(0) !== 0xFFD8) {
+      if (ascii(v, 4, 4) === 'ftyp' && /hei|mif|hev|avif/i.test(ascii(v, 8, 4))) out.format = 'heic';
+      else if (v.getUint32(0) === 0x89504E47) out.format = 'png';
+      return out;
+    }
+    out.format = 'jpeg';
+    var off = 2;
+    while (off + 4 <= buf.byteLength) {
+      if (v.getUint8(off) !== 0xFF) break;
+      var marker = v.getUint8(off + 1);
+      if (marker === 0xFF) { off++; continue; }
+      if (marker === 0xD9 || marker === 0xDA) break;
+      if ((marker >= 0xD0 && marker <= 0xD7) || marker === 0x01) { off += 2; continue; }
+      var len = v.getUint16(off + 2);
+      if (marker === 0xE1 && len >= 16 && ascii(v, off + 4, 6) === 'Exif\0\0') {
+        try { readTiff(v, off + 10, Math.min(len - 8, buf.byteLength - off - 10), out); } catch (e) { out.exifError = true; }
+        break;
+      }
+      off += 2 + len;
+    }
+    return out;
+  }
+
+  function readTiff(v, start, len, out) {
+    var bo = v.getUint16(start), le = bo === 0x4949;
+    if (!le && bo !== 0x4D4D) return;
+    function u16(o) { return v.getUint16(start + o, le); }
+    function u32(o) { return v.getUint32(start + o, le); }
+    if (u16(2) !== 42) return;
+    var SIZES = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
+    function readIFD(o) {
+      var tags = {};
+      if (!o || o + 2 > len) return tags;
+      var n = u16(o);
+      for (var i = 0; i < n; i++) {
+        var e = o + 2 + i * 12;
+        if (e + 12 > len) break;
+        tags[u16(e)] = { type: u16(e + 2), count: u32(e + 4), at: e + 8 };
+      }
+      return tags;
+    }
+    function val(t) {
+      if (!t || !SIZES[t.type]) return null;
+      var size = SIZES[t.type] * t.count;
+      var o = size <= 4 ? t.at : u32(t.at);
+      if (o + size > len) return null;
+      var a = [], i;
+      if (t.type === 2) { var s = ''; for (i = 0; i < t.count; i++) { var c = v.getUint8(start + o + i); if (!c) break; s += String.fromCharCode(c); } return s; }
+      for (i = 0; i < t.count; i++) {
+        if (t.type === 3) a.push(u16(o + i * 2));
+        else if (t.type === 4) a.push(u32(o + i * 4));
+        else if (t.type === 5) { var den = u32(o + i * 8 + 4); a.push(den ? u32(o + i * 8) / den : 0); }
+        else if (t.type === 10) { var dn = v.getInt32(start + o + i * 8 + 4, le); a.push(dn ? v.getInt32(start + o + i * 8, le) / dn : 0); }
+        else a.push(v.getUint8(start + o + i));
+      }
+      return a;
+    }
+    var ifd0 = readIFD(u32(4));
+    var dt = val(ifd0[0x0132]);
+    if (ifd0[0x8769]) {
+      var ex = readIFD((val(ifd0[0x8769]) || [0])[0]);
+      var dto = val(ex[0x9003]); if (dto) dt = dto;
+      var ofs = val(ex[0x9011]); if (typeof ofs === 'string' && /^[+-]\d\d:\d\d$/.test(ofs)) out.offset = ofs;
+      var f35 = val(ex[0xA405]); if (f35 && f35[0]) out.focal35 = f35[0];
+    }
+    if (typeof dt === 'string' && /^\d{4}:\d\d:\d\d \d\d:\d\d/.test(dt)) out.dateTime = dt;
+    if (ifd0[0x8825]) {
+      var gps = readIFD((val(ifd0[0x8825]) || [0])[0]);
+      var lat = val(gps[2]), lon = val(gps[4]), latRef = val(gps[1]), lonRef = val(gps[3]);
+      if (lat && lon && lat.length === 3 && lon.length === 3) {
+        var la = lat[0] + lat[1] / 60 + lat[2] / 3600, lo = lon[0] + lon[1] / 60 + lon[2] / 3600;
+        if (latRef === 'S') la = -la;
+        if (lonRef === 'W') lo = -lo;
+        if (isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180 && !(la === 0 && lo === 0)) { out.lat = la; out.lon = lo; }
+      }
+    }
+  }
+
+  // "lat, lon" text, also "40.7 N, 74.0 W".
+  function parseLatLon(text) {
+    var s = String(text || '').trim();
+    if (!s) return { empty: true };
+    var parts = s.replace(/[°]/g, ' ').split(/[,;]|\s{2,}|\s+(?=[-+]?\d)/).map(function (p) { return p.trim(); }).filter(Boolean);
+    if (parts.length !== 2) return { error: 'Type two numbers: latitude, then longitude, with a comma between.' };
+    function num(p, pos, neg) {
+      var m = p.match(/^([-+]?\d+(?:\.\d+)?)\s*([NSEWnsew])?$/);
+      if (!m) return NaN;
+      var x = parseFloat(m[1]);
+      if (m[2]) { var h = m[2].toUpperCase(); if (h === neg) x = -Math.abs(x); else if (h !== pos) return NaN; }
+      return x;
+    }
+    var lat = num(parts[0], 'N', 'S'), lon = num(parts[1], 'E', 'W');
+    if (!isFinite(lat) || !isFinite(lon)) return { error: 'Those numbers did not read. Try something like 40.71, -74.01.' };
+    if (Math.abs(lat) > 90) return { error: 'Latitude must be between -90 and 90.' };
+    if (Math.abs(lon) > 180) return { error: 'Longitude must be between -180 and 180.' };
+    return { lat: lat, lon: lon };
+  }
+
+  function fovFromFocal35(f35) { return 2 * Math.atan(Math.hypot(36, 24) / 2 / f35) * R2D; }
+
+  // ---------- Guided scan ----------
+  // World axes: x east, y north, z up. A rotation is 9 numbers, row by row, taking phone axes to world axes
+  // (W3C deviceorientation: Z-X'-Y''). The back camera looks along the phone's -z, with +y up in the picture.
+  function orientationMatrix(alpha, beta, gamma) {
+    var cA = Math.cos(alpha * D2R), sA = Math.sin(alpha * D2R), cB = Math.cos(beta * D2R), sB = Math.sin(beta * D2R),
+      cG = Math.cos(gamma * D2R), sG = Math.sin(gamma * D2R);
+    return [cA * cG - sA * sB * sG, -sA * cB, cA * sG + sA * sB * cG,
+      sA * cG + cA * sB * sG, cA * cB, sA * sG - cA * sB * cG,
+      -cB * sG, sB, cB * cG];
+  }
+  function dirOf(alt, az) { var c = Math.cos(alt * D2R); return [c * Math.sin(az * D2R), c * Math.cos(az * D2R), Math.sin(alt * D2R)]; }
+  function cameraAim(R) { return { altitude: Math.asin(Math.max(-1, Math.min(1, -R[8]))) * R2D, azimuth: mod(Math.atan2(-R[2], -R[5]) * R2D, 360) }; }
+  // Turn about the vertical (degrees, counterclockwise from above) from rotation B to rotation A, as [cos, sin] sums.
+  function yawBetween(A, B) {
+    var m00 = 0, m11 = 0, m10 = 0, m01 = 0;
+    for (var k = 0; k < 3; k++) { m00 += A[k] * B[k]; m11 += A[3 + k] * B[3 + k]; m10 += A[3 + k] * B[k]; m01 += A[k] * B[3 + k]; }
+    return [m00 + m11, m10 - m01];
+  }
+  // Picture position of world direction d, for a w x h picture whose long side spans fov degrees.
+  function projectShot(d, R, w, h, fov) {
+    var cx = R[0] * d[0] + R[3] * d[1] + R[6] * d[2], cy = R[1] * d[0] + R[4] * d[1] + R[7] * d[2], cz = R[2] * d[0] + R[5] * d[1] + R[8] * d[2];
+    if (cz > -0.05) return null;
+    var f = Math.max(w, h) / 2 / Math.tan(fov / 2 * D2R);
+    return [w / 2 - f * cx / cz, h / 2 + f * cy / cz];
+  }
+  function scanTargets() {
+    var t = [], i;
+    for (i = 0; i < 10; i++) t.push({ alt: 20, az: i * 36 });
+    for (i = 0; i < 6; i++) t.push({ alt: 60, az: i * 60 });
+    t.push({ alt: 88, az: 0 });
+    return t;
+  }
+  // shots: [{ R, w, h, rgba }]. Returns the whole sky as an upward 180 degree fisheye picture whose top is the
+  // scan's own zero direction, plus seen[] (1 where some shot covers that pixel).
+  function stitchScan(shots, fov, size) {
+    var rgba = new Uint8ClampedArray(size * size * 4), seen = new Uint8Array(size * size), i, x, y;
+    var c = { W: size, H: size, heading: 0, mirror: false, lens: { type: 'fish', fov: 180, circlePct: 100 } };
+    for (y = 0; y < size; y++) for (x = 0; x < size; x++) {
+      var o = y * size + x, j = o * 4, p = pixelToSky(x + 0.5, y + 0.5, c);
+      rgba[j + 3] = 255;
+      if (!p.inView) continue;
+      var d = dirOf(p.altitude, p.azimuth), best = 0, bs = null, bx = 0, by = 0;
+      for (i = 0; i < shots.length; i++) {
+        var s = shots[i], q = projectShot(d, s.R, s.w, s.h, fov);
+        if (!q) continue;
+        var edge = Math.min(q[0], q[1], s.w - q[0], s.h - q[1]) / Math.min(s.w, s.h);
+        if (edge > best) { best = edge; bs = s; bx = Math.floor(q[0]); by = Math.floor(q[1]); }
+      }
+      if (!bs) continue;
+      var k = (by * bs.w + bx) * 4;
+      rgba[j] = bs.rgba[k]; rgba[j + 1] = bs.rgba[k + 1]; rgba[j + 2] = bs.rgba[k + 2]; seen[o] = 1;
+    }
+    return { rgba: rgba, seen: seen };
+  }
+  // Finds the camera's field of view by how well overlapping pictures agree. Null when the overlap is too plain to tell.
+  function estimateFov(shots) {
+    var small = shots.map(function (s) {
+      var k = Math.max(1, Math.floor(Math.max(s.w, s.h) / 80)), w = Math.floor(s.w / k), h = Math.floor(s.h / k), L = new Float32Array(w * h);
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+        var t = 0;
+        for (var b = 0; b < k; b++) for (var a = 0; a < k; a++) { var j = ((y * k + b) * s.w + x * k + a) * 4; t += 0.3 * s.rgba[j] + 0.6 * s.rgba[j + 1] + 0.1 * s.rgba[j + 2]; }
+        L[y * w + x] = t / (k * k);
+      }
+      return { R: s.R, w: w, h: h, L: L };
+    });
+    var pairs = [];
+    for (var i = 0; i < small.length; i++) for (var j = i + 1; j < small.length; j++) {
+      var A = small[i].R, B = small[j].R;
+      if (A[2] * B[2] + A[5] * B[5] + A[8] * B[8] > 0.6) pairs.push([small[i], small[j]]);
+    }
+    function score(fov) {
+      var tot = 0, wt = 0;
+      pairs.forEach(function (pr) {
+        var a = pr[0], b = pr[1], R = a.R, f = Math.max(a.w, a.h) / 2 / Math.tan(fov / 2 * D2R);
+        var n = 0, sa = 0, sb = 0, saa = 0, sbb = 0, sab = 0;
+        for (var y = 1; y < a.h; y += 2) for (var x = 1; x < a.w; x += 2) {
+          var u = (x + 0.5 - a.w / 2) / f, v = -(y + 0.5 - a.h / 2) / f;
+          var q = projectShot([R[0] * u + R[1] * v - R[2], R[3] * u + R[4] * v - R[5], R[6] * u + R[7] * v - R[8]], b.R, b.w, b.h, fov);
+          if (!q || q[0] < 0 || q[1] < 0 || q[0] >= b.w || q[1] >= b.h) continue;
+          var p = a.L[y * a.w + x], r = b.L[Math.floor(q[1]) * b.w + Math.floor(q[0])];
+          n++; sa += p; sb += r; saa += p * p; sbb += r * r; sab += p * r;
+        }
+        if (n < 60) return;
+        var va = saa / n - sa * sa / n / n, vb = sbb / n - sb * sb / n / n;
+        if (va < 100 || vb < 100) return; // plain sky says nothing
+        tot += (sab / n - sa * sb / n / n) / Math.sqrt(va * vb); wt++;
+      });
+      return wt >= 3 ? tot / wt : -1;
+    }
+    var best = -1, bf = 0, all = [], fov, sc;
+    for (fov = 46; fov <= 98; fov += 2) { sc = score(fov); all.push(sc); if (sc > best) { best = sc; bf = fov; } }
+    all.sort(function (a, b) { return a - b; });
+    if (best < 0.5 || best - all[all.length >> 1] < 0.08 || bf <= 46 || bf >= 98) return null;
+    for (fov = bf - 1; fov <= bf + 1; fov += 2) { sc = score(fov); if (sc > best) { best = sc; bf = fov; } }
+    return bf;
+  }
+
+  var SkyMath = {
+    orientationMatrix: orientationMatrix, dirOf: dirOf, cameraAim: cameraAim, yawBetween: yawBetween, projectShot: projectShot,
+    scanTargets: scanTargets, stitchScan: stitchScan, estimateFov: estimateFov,
+    julianDay: julianDay, solarParams: solarParams, solarPosition: solarPosition,
+    dateFromSolarTime: dateFromSolarTime, dayLengthHours: dayLengthHours,
+    lensGeometry: lensGeometry, skyToPixel: skyToPixel, pixelToSky: pixelToSky, solveHeading: solveHeading,
+    sunHoursForDay: sunHoursForDay, monthlySunHours: monthlySunHours, seasonMonths: seasonMonths,
+    seasonAverage: seasonAverage, category: category, classifyPixels: classifyPixels,
+    parseExif: parseExif, parseLatLon: parseLatLon, fovFromFocal35: fovFromFocal35, mod: mod
+  };
+  g.SkyMath = SkyMath;
+
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<!-- UI -->
+<script>
+(function () {
+  'use strict';
+  var M = window.SkyMath;
+  var MAX_SIDE = 1000;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var ICONS = {
+    full: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+    part: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>',
+    shade: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>'
+  };
+  var CAT_NAME = { full: 'Full sun', part: 'Part sun, part shade', shade: 'Full shade' };
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  var S = {
+    W: 0, H: 0, photo: null, rgba: null, auto: null, corr: null,
+    overlay: null, overlayData: null,
+    lat: null, lon: null,
+    lens: { type: 'rect', fovRect: 120, fovFish: 180, circlePct: 100 },
+    heading: 0, mirror: false, sens: 50, tool: 'look', brush: 20,
+    showMask: true, showPaths: true,
+    scan: null, // { shots, fov, matched, seen } after a guided scan
+    undo: [], sunTap: null, paths: null
+  };
+
+  // ---------- storage (preferences only, never location) ----------
+  function loadPrefs() {
+    try {
+      var p = JSON.parse(localStorage.getItem('skyReaderPrefs') || '{}');
+      if (p.lensType === 'rect' || p.lensType === 'fish') S.lens.type = p.lensType;
+      if (isFinite(p.fovRect)) S.lens.fovRect = p.fovRect;
+      if (isFinite(p.fovFish)) S.lens.fovFish = p.fovFish;
+      if (isFinite(p.circlePct)) S.lens.circlePct = p.circlePct;
+      if (isFinite(p.sens)) S.sens = p.sens;
+      if (typeof p.mirror === 'boolean') S.mirror = p.mirror;
+    } catch (e) { /* storage blocked: defaults are fine */ }
+  }
+  function savePrefs() {
+    try {
+      localStorage.setItem('skyReaderPrefs', JSON.stringify({ lensType: S.lens.type, fovRect: S.lens.fovRect, fovFish: S.lens.fovFish, circlePct: S.lens.circlePct, sens: S.sens, mirror: S.mirror }));
+    } catch (e) { /* ignore */ }
+  }
+
+  function isFish() { return !!S.scan || S.lens.type === 'fish'; }
+  function seenAt(x, y) { return !!S.scan.seen[y * S.W + x]; }
+  function cam() {
+    var L = S.lens;
+    if (S.scan) return { W: S.W, H: S.H, heading: S.heading, mirror: false, seen: seenAt, lens: { type: 'fish', fov: 180, circlePct: 100 } };
+    return { W: S.W, H: S.H, heading: S.heading, mirror: S.mirror, lens: L.type === 'fish' ? { type: 'fish', fov: L.fovFish, circlePct: L.circlePct } : { type: 'rect', fov: L.fovRect } };
+  }
+  function isSkyAt(x, y) {
+    if (x < 0 || y < 0 || x >= S.W || y >= S.H) return false;
+    var i = y * S.W + x, c = S.corr[i];
+    return c ? c === 1 : S.auto[i] === 1;
+  }
+  function token(name, fallback) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return v || fallback;
+  }
+  function setMsg(el, text, kind) { el.textContent = text || ''; el.className = 'msg' + (text && kind ? ' ' + kind : ''); }
+  function fmt(h) { return (Math.round(h * 10) / 10).toFixed(1); }
+
+  // ---------- debounce helpers ----------
+  var resultsTimer = null;
+  function scheduleResults() { clearTimeout(resultsTimer); resultsTimer = setTimeout(renderResults, 200); }
+  var drawPending = false;
+  function scheduleDraw() { if (drawPending) return; drawPending = true; requestAnimationFrame(function () { drawPending = false; draw(); }); }
+
+  // ---------- photo loading ----------
+  function setPicture(pc, data) {
+    var W = pc.width, H = pc.height;
+    S.W = W; S.H = H; S.photo = pc; S.rgba = data;
+    S.corr = new Uint8Array(W * H); S.undo = []; S.sunTap = null;
+    S.overlay = document.createElement('canvas'); S.overlay.width = W; S.overlay.height = H;
+    S.overlayData = S.overlay.getContext('2d').createImageData(W, H);
+    reclassify();
+    var view = $('view'); view.width = W; view.height = H;
+    $('viewer').hidden = false; $('viewerEmpty').hidden = true;
+    updateUndoButtons();
+  }
+  async function loadFile(file) {
+    var msg = $('fileMsg');
+    if (!file) return;
+    if (file.type && !/^image\//.test(file.type)) { setMsg(msg, 'That file is not a photo. Choose a JPEG or PNG image.', 'error'); return; }
+    setMsg(msg, 'Reading the photo...', '');
+    var exif = {};
+    try { exif = M.parseExif(await file.slice(0, 262144).arrayBuffer()); } catch (e) { exif = {}; }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.src = url;
+    try { await img.decode(); } catch (e) {
+      URL.revokeObjectURL(url);
+      setMsg(msg, exif.format === 'heic'
+        ? 'This is a HEIC photo, and this browser can\'t open it. On iPhone, set Camera > Formats to Most Compatible, or share the photo as a JPEG, then try again.'
+        : 'This photo couldn\'t be opened. Try a JPEG or PNG.', 'error');
+      return;
+    }
+    var nw = img.naturalWidth, nh = img.naturalHeight;
+    if (!nw || !nh) { URL.revokeObjectURL(url); setMsg(msg, 'This photo couldn\'t be opened. Try a JPEG or PNG.', 'error'); return; }
+    var scale = Math.min(1, MAX_SIDE / Math.max(nw, nh));
+    var W = Math.max(1, Math.round(nw * scale)), H = Math.max(1, Math.round(nh * scale));
+    var pc = document.createElement('canvas'); pc.width = W; pc.height = H;
+    var pctx = pc.getContext('2d', { willReadFrequently: true });
+    pctx.drawImage(img, 0, 0, W, H);
+    URL.revokeObjectURL(url);
+    var data;
+    try { data = pctx.getImageData(0, 0, W, H).data; } catch (e) { setMsg(msg, 'This photo couldn\'t be read. Try a different file.', 'error'); return; }
+
+    S.scan = null; syncLensUI();
+    setPicture(pc, data);
+    $('fileLabel').textContent = 'Choose a different photo';
+    $('scanBtn').textContent = 'Start the guided scan'; setMsg($('scanMsg'), '', '');
+
+    var notes = [];
+    if (Math.min(nw, nh) < 300) notes.push('This photo is small, so results will be rough.');
+    if (exif.format === 'jpeg') {
+      if (exif.lat != null) {
+        $('latlon').value = exif.lat.toFixed(5) + ', ' + exif.lon.toFixed(5);
+        applyLocation(true);
+        notes.push('Location found in the photo.');
+      } else notes.push('No location in this photo. Add it in step 2.');
+      if (exif.dateTime) {
+        var m = exif.dateTime.match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)/);
+        $('photoTime').value = m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5];
+        if (exif.offset) {
+          var sign = exif.offset[0] === '-' ? -1 : 1;
+          $('tzOffset').value = String(sign * (parseInt(exif.offset.substr(1, 2), 10) + parseInt(exif.offset.substr(4, 2), 10) / 60));
+        } else fillOffsetFromDevice();
+      }
+      if (exif.focal35 && !isFish() && exif.focal35 >= 8 && exif.focal35 <= 30) {
+        var fov = Math.round(M.fovFromFocal35(exif.focal35));
+        S.lens.fovRect = fov; $('fovRect').value = fov;
+        $('fovRectHint').textContent = 'Set to ' + fov + ' from the photo\'s lens data (' + exif.focal35 + ' mm equivalent). For a clip-on fisheye, pick the fisheye option instead.';
+      }
+    } else if (exif.format === 'heic') {
+      notes.push('HEIC photos can be shown but their location can\'t be read here. Add the location in step 2.');
+    } else {
+      notes.push('Only JPEG photos carry a location this page can read. Add it in step 2.');
+    }
+    setMsg(msg, 'Photo loaded. ' + notes.join(' '), 'ok');
+    rebuildPaths();
+    scheduleDraw();
+    scheduleResults();
+  }
+
+  // ---------- mask ----------
+  function reclassify() {
+    if (!S.rgba) return;
+    S.auto = M.classifyPixels(S.rgba, S.W * S.H, S.sens);
+    rebuildOverlay(0, 0, S.W, S.H);
+  }
+  function rebuildOverlay(x0, y0, x1, y1) {
+    var W = S.W, d = S.overlayData.data;
+    x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0));
+    x1 = Math.min(S.W, Math.ceil(x1)); y1 = Math.min(S.H, Math.ceil(y1));
+    var fish = isFish(), g = fish ? M.lensGeometry(cam()) : null;
+    var cx = S.W / 2, cy = S.H / 2, R2 = g ? g.R * g.R : 0;
+    for (var y = y0; y < y1; y++) {
+      for (var x = x0; x < x1; x++) {
+        var i = y * W + x, j = i * 4;
+        if (fish && ((x - cx) * (x - cx) + (y - cy) * (y - cy) > R2)) { d[j] = 20; d[j + 1] = 20; d[j + 2] = 20; d[j + 3] = 190; continue; }
+        if (S.scan && !S.scan.seen[i]) { d[j] = 20; d[j + 1] = 20; d[j + 2] = 20; d[j + 3] = 190; continue; }
+        if (!isSkyAt(x, y)) {
+          var stripe = ((x + y) % 14) < 5;
+          d[j] = 194; d[j + 1] = 24; d[j + 2] = 91; d[j + 3] = stripe ? 200 : 70;
+        } else { d[j + 3] = 0; }
+      }
+    }
+    S.overlay.getContext('2d').putImageData(S.overlayData, 0, 0, x0, y0, x1 - x0, y1 - y0);
+  }
+
+  // ---------- sun paths ----------
+  function rebuildPaths() {
+    S.paths = null;
+    var pm = $('pathMsg');
+    if (!S.W) { setMsg(pm, '', ''); return; }
+    if (S.lat == null) { setMsg(pm, 'Add a location in step 2 to draw the sun\'s paths.', 'warn'); return; }
+    setMsg(pm, '', '');
+    var year = new Date().getFullYear(), c = cam();
+    var days = [
+      { key: 'jun', label: 'Jun 21', m: 6, d: 21, color: token('--path-jun', '#f2b400'), dash: [] },
+      { key: 'eq', label: 'Mar 20', m: 3, d: 20, color: token('--path-eq', '#ffffff'), dash: [14, 9] },
+      { key: 'dec', label: 'Dec 21', m: 12, d: 21, color: token('--path-dec', '#ff8a65'), dash: [3, 7] }
+    ];
+    var any = false;
+    days.forEach(function (day) {
+      day.segs = []; day.ticks = [];
+      var seg = [];
+      for (var t = 0; t <= 1440; t += 5) {
+        var p = M.solarPosition(M.dateFromSolarTime(year, day.m, day.d, t / 60, S.lon), S.lat, S.lon);
+        var px = p.altitude > 0 ? M.skyToPixel(p.altitude, p.azimuth, c) : { inView: false };
+        if (px.inView) { seg.push(px); any = true; } else if (seg.length) { day.segs.push(seg); seg = []; }
+        if (t % 60 === 0 && px.inView) day.ticks.push({ x: px.x, y: px.y, h: t / 60 });
+      }
+      if (seg.length) day.segs.push(seg);
+    });
+    S.paths = days;
+    if (!any) setMsg(pm, 'None of the sun\'s paths fall inside this photo. Check the lens and location.', 'warn');
+  }
+
+  // ---------- drawing ----------
+  function draw() {
+    if (!S.photo) return;
+    var cv = $('view'), ctx = cv.getContext('2d');
+    var rect = cv.getBoundingClientRect();
+    var k = rect.width ? S.W / rect.width : 1; // canvas px per CSS px
+    ctx.clearRect(0, 0, S.W, S.H);
+    ctx.drawImage(S.photo, 0, 0);
+    if (S.showMask) ctx.drawImage(S.overlay, 0, 0);
+    else if (isFish()) { // keep the lens edge visible
+      var g0 = M.lensGeometry(cam());
+      ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 2 * k; ctx.beginPath(); ctx.arc(S.W / 2, S.H / 2, g0.R, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    }
+    var compassBoxes = drawCompass(ctx, k, true); // positions only; letters draw on top of the paths
+    if (S.showPaths && S.paths) drawPaths(ctx, k, compassBoxes);
+    drawCompass(ctx, k, false);
+    if (S.sunTap) {
+      ctx.save(); ctx.lineWidth = 3 * k; ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.arc(S.sunTap.x, S.sunTap.y, 14 * k, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 1.5 * k; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore();
+    }
+  }
+
+  function haloText(ctx, text, x, y, k, size, color) {
+    ctx.font = '700 ' + (size * k) + 'px system-ui, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round'; ctx.lineWidth = 4 * k; ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+    ctx.strokeText(text, x, y); ctx.fillStyle = color || '#fff'; ctx.fillText(text, x, y);
+  }
+
+  function drawCompass(ctx, k, measureOnly) {
+    var cx = S.W / 2, cy = S.H / 2, pad = 16 * k, boxes = [];
+    [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(function (c) {
+      var rel = (c[1] - S.heading) * Math.PI / 180;
+      var ux = -(cam().mirror ? -1 : 1) * Math.sin(rel), uy = -Math.cos(rel); // same mirroring as SkyMath.skyToPixel
+      var tx = ux ? (ux > 0 ? (S.W - cx - pad) / ux : (pad - cx) / ux) : Infinity;
+      var ty = uy ? (uy > 0 ? (S.H - cy - pad) / uy : (pad - cy) / uy) : Infinity;
+      var t = Math.min(tx, ty);
+      var x = cx + ux * t, y = cy + uy * t;
+      boxes.push({ x: x - 14 * k, y: y - 14 * k, w: 28 * k, h: 28 * k });
+      if (measureOnly) return;
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.85)'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5 * k; ctx.beginPath(); ctx.arc(x, y, 12 * k, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      haloText(ctx, c[0], x, y + 0.5 * k, k, 14, '#fff');
+      ctx.restore();
+    });
+    return boxes;
+  }
+
+  function drawPaths(ctx, k, reserved) {
+    var placed = (reserved || []).slice(); // compass letters keep their spots
+    function free(x, y, w, h) {
+      for (var i = 0; i < placed.length; i++) { var p = placed[i]; if (x < p.x + p.w && x + w > p.x && y < p.y + p.h && y + h > p.y) return false; }
+      placed.push({ x: x, y: y, w: w, h: h }); return true;
+    }
+    S.paths.forEach(function (day) {
+      ctx.save();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      day.segs.forEach(function (seg) {
+        if (seg.length < 2) return;
+        ctx.beginPath(); ctx.moveTo(seg[0].x, seg[0].y);
+        for (var i = 1; i < seg.length; i++) ctx.lineTo(seg[i].x, seg[i].y);
+        ctx.setLineDash([]); ctx.strokeStyle = 'rgba(0,0,0,0.75)'; ctx.lineWidth = 5.5 * k; ctx.stroke();
+        ctx.setLineDash(day.dash.map(function (v) { return v * k; })); ctx.strokeStyle = day.color; ctx.lineWidth = 3 * k; ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      day.ticks.forEach(function (t) {
+        ctx.fillStyle = day.color; ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5 * k;
+        ctx.beginPath(); ctx.arc(t.x, t.y, 4 * k, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+      ctx.restore();
+    });
+    // labels after lines so they sit on top; skip any that would overlap
+    // day names first (they matter most), then hour numbers wherever they still fit
+    S.paths.forEach(function (day) {
+      var noon = day.ticks.filter(function (t) { return t.h === 12; })[0];
+      if (!noon) return;
+      var w = 60 * k, h = 18 * k, lx = noon.x;
+      [noon.y - 16 * k, noon.y + 18 * k].some(function (ly) {
+        if (!free(lx - w / 2, ly - h / 2, w, h)) return false;
+        haloText(ctx, day.label, lx, ly, k, 13, day.color); return true;
+      });
+    });
+    S.paths.forEach(function (day) {
+      day.ticks.forEach(function (t) {
+        if (t.h === 12) return;
+        var w = 20 * k, h = 15 * k, lx = t.x, ly = t.y + 13 * k;
+        if (free(lx - w / 2, ly - h / 2, w, h)) haloText(ctx, String(t.h), lx, ly, k, 12, '#fff');
+      });
+    });
+  }
+
+  // ---------- painting and tapping ----------
+  var painting = null;
+  function canvasPoint(e) {
+    var cv = $('view'), r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * S.W / r.width, y: (e.clientY - r.top) * S.H / r.height, k: S.W / r.width };
+  }
+  function paintAt(x, y, rad, val) {
+    var r2 = rad * rad;
+    var x0 = Math.max(0, Math.floor(x - rad)), x1 = Math.min(S.W - 1, Math.ceil(x + rad));
+    var y0 = Math.max(0, Math.floor(y - rad)), y1 = Math.min(S.H - 1, Math.ceil(y + rad));
+    for (var yy = y0; yy <= y1; yy++) for (var xx = x0; xx <= x1; xx++) {
+      if ((xx - x) * (xx - x) + (yy - y) * (yy - y) <= r2) S.corr[yy * S.W + xx] = val;
+    }
+    rebuildOverlay(x0, y0, x1 + 1, y1 + 1);
+  }
+  function strokeTo(p) {
+    var val = S.tool === 'sky' ? 1 : 2, rad = S.brush * p.k;
+    var last = painting.last, dist = Math.hypot(p.x - last.x, p.y - last.y), steps = Math.max(1, Math.ceil(dist / (rad / 2)));
+    for (var i = 1; i <= steps; i++) paintAt(last.x + (p.x - last.x) * i / steps, last.y + (p.y - last.y) * i / steps, rad, val);
+    painting.last = p;
+    scheduleDraw();
+  }
+  function onPointerDown(e) {
+    if (!S.photo) return;
+    if (S.tool === 'sky' || S.tool === 'blocked') {
+      e.preventDefault();
+      S.undo.push(S.corr.slice()); if (S.undo.length > 15) S.undo.shift();
+      var p = canvasPoint(e);
+      painting = { id: e.pointerId, last: p };
+      try { $('view').setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      paintAt(p.x, p.y, S.brush * p.k, S.tool === 'sky' ? 1 : 2);
+      scheduleDraw();
+    }
+  }
+  function onPointerMove(e) { if (painting && e.pointerId === painting.id) { e.preventDefault(); strokeTo(canvasPoint(e)); } }
+  function onPointerUp(e) {
+    if (painting && e.pointerId === painting.id) { painting = null; updateUndoButtons(); scheduleResults(); return; }
+    if (S.tool === 'sun' && S.photo) handleSunTap(canvasPoint(e));
+  }
+  function updateUndoButtons() {
+    $('undoBtn').disabled = !S.undo.length;
+    var any = false; if (S.corr) for (var i = 0; i < S.corr.length; i++) if (S.corr[i]) { any = true; break; }
+    $('clearBtn').disabled = !any;
+  }
+
+  function photoTimeUTC() {
+    var v = $('photoTime').value, off = parseFloat($('tzOffset').value);
+    var m = v && v.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);
+    if (!m || !isFinite(off)) return null;
+    return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) - off * 3600000);
+  }
+  function fillOffsetFromDevice() {
+    var v = $('photoTime').value, m = v && v.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);
+    var d = m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : new Date();
+    $('tzOffset').value = String(-d.getTimezoneOffset() / 60);
+  }
+  function compassWord(az) { return ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'][Math.round(az / 45) % 8]; }
+
+  function handleSunTap(p) {
+    var msg = $('sunMsg');
+    $('sunDetails').open = true;
+    if (S.lat == null) { setMsg(msg, 'Add a location in step 2 first.', 'error'); return; }
+    var t = photoTimeUTC();
+    if (!t) { setMsg(msg, 'Add the date and time the photo was taken, then tap the sun again.', 'error'); $('photoTime').focus(); return; }
+    var sun = M.solarPosition(t, S.lat, S.lon);
+    if (sun.altitude <= 0) { setMsg(msg, 'At that date and time the sun was below the horizon. Check the time and the time zone offset.', 'error'); return; }
+    var sol = M.solveHeading(sun.altitude, sun.azimuth, p.x, p.y, cam());
+    S.sunTap = { x: p.x, y: p.y };
+    var hd = M.mod(Math.round(sol.heading), 360);
+    setHeading(hd);
+    var text = 'Direction set to ' + hd + ' degrees (top of the photo points ' + compassWord(hd) + '). The sun was ' + Math.round(sun.altitude) + ' degrees up';
+    var kind = 'ok';
+    if (Math.abs(sol.altitudeError) > 8) {
+      text += ', but your tap reads as ' + Math.round(sol.tapAltitude) + ' degrees up. Check the time, or adjust the field of view in step 3.';
+      kind = 'warn';
+    } else {
+      var agree = Math.max(1, Math.round(Math.abs(sol.altitudeError)));
+      text += '; your tap agrees within ' + agree + (agree === 1 ? ' degree.' : ' degrees.');
+    }
+    setMsg(msg, text, kind);
+  }
+
+  // ---------- inputs ----------
+  function setHeading(h) {
+    h = Math.round(M.mod(+h || 0, 360));
+    S.heading = h; $('heading').value = h; $('headingRange').value = h;
+    onGeometryChange();
+  }
+  function onGeometryChange() {
+    if (isFish() && S.overlay) rebuildOverlay(0, 0, S.W, S.H);
+    rebuildPaths(); scheduleDraw(); scheduleResults();
+  }
+  function applyLocation(silent) {
+    var r = M.parseLatLon($('latlon').value), msg = $('locMsg'), input = $('latlon');
+    if (r.empty) { S.lat = S.lon = null; input.removeAttribute('aria-invalid'); setMsg(msg, '', ''); }
+    else if (r.error) { S.lat = S.lon = null; input.setAttribute('aria-invalid', 'true'); setMsg(msg, r.error, 'error'); }
+    else {
+      S.lat = r.lat; S.lon = r.lon; input.removeAttribute('aria-invalid');
+      if (!silent) setMsg(msg, 'Location set.', 'ok');
+      else setMsg(msg, 'Location from the photo. Edit it if it looks wrong.', 'ok');
+    }
+    rebuildPaths(); scheduleDraw(); scheduleResults();
+  }
+  // Every scan gets its own location: listen for the whole scan and keep the most accurate fix.
+  // A location the person typed is left alone.
+  var typed = false, watch = null;
+  function watchSpot() {
+    endWatch();
+    if (typed || !('geolocation' in navigator)) return;
+    var best = Infinity; // maximumAge 0 below: never reuse the last spot's fix
+    watch = navigator.geolocation.watchPosition(function (pos) {
+      if (typed || !(pos.coords.accuracy <= best)) return;
+      best = pos.coords.accuracy;
+      $('latlon').value = pos.coords.latitude.toFixed(6) + ', ' + pos.coords.longitude.toFixed(6);
+      applyLocation(true); setMsg($('locMsg'), 'Location set by your phone, good to about ' + Math.max(5, Math.round(best * 3.281)) + ' feet.', 'ok');
+    }, function (err) { if (S.lat == null) setMsg($('locMsg'), err && err.code === 1 ? 'Location permission was turned down. Type it in instead.' : 'Your location isn\'t available right now. Type it in instead.', 'error'); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 60000 });
+  }
+  function endWatch() { if (watch != null) navigator.geolocation.clearWatch(watch); watch = null; }
+  var NEED_LOC = ' Next, add your location in step 2.';
+  function useGeolocation(fromScan) {
+    fromScan = fromScan === true;
+    var msg = $('locMsg'), btn = $('geoBtn');
+    if (!('geolocation' in navigator)) { setMsg(msg, 'This page can\'t get your location here. Type it in instead.', 'error'); return; }
+    btn.disabled = true; setMsg(msg, 'Finding your location...', '');
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      btn.disabled = false;
+      if (fromScan && S.lat != null) return; // typed one in while we were looking
+      $('latlon').value = pos.coords.latitude.toFixed(5) + ', ' + pos.coords.longitude.toFixed(5);
+      applyLocation(false);
+      if (fromScan) { var sm = $('scanMsg'); sm.textContent = sm.textContent.replace(NEED_LOC, ''); }
+    }, function (err) {
+      btn.disabled = false;
+      var t = err && err.code === 1 ? 'Location permission was turned down, or this page isn\'t allowed to ask. Type it in instead.'
+        : err && err.code === 3 ? 'Finding your location took too long. Try again, or type it in.'
+        : 'Your location isn\'t available right now. Type it in instead.';
+      setMsg(msg, t, 'error');
+    }, { enableHighAccuracy: true, timeout: 30000, maximumAge: 60000 });
+  }
+  function numIn(el, lo, hi, fallback) { var v = parseFloat(el.value); if (!isFinite(v)) return fallback; return Math.min(hi, Math.max(lo, v)); }
+
+  // ---------- results ----------
+  function renderResults() {
+    var box = $('results');
+    $('spotForm').hidden = !S.photo || S.lat == null;
+    var missing = [];
+    if (!S.photo) missing.push('A sky photo (step 1)');
+    if (S.lat == null) missing.push('A location (step 2)');
+    if (missing.length) {
+      box.innerHTML = '<div class="empty-state"><p><strong>Sun hours show up here.</strong> Still needed:</p><ul>' +
+        missing.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul></div>';
+      return;
+    }
+    var year = new Date().getFullYear();
+    var months = M.monthlySunHours(year, S.lat, S.lon, cam(), isSkyAt);
+    var season = M.seasonAverage(months, S.lat);
+    var cat = M.category(season.sun), catHi = M.category(season.sun + season.out);
+    var sm = M.seasonMonths(S.lat), seasonName = MONTHS_LONG[sm[0] - 1] + ' to ' + MONTHS_LONG[sm[sm.length - 1] - 1];
+
+    var html = '<div class="headline">' + ICONS[cat] + '<div><p class="cat">' + CAT_NAME[cat] + '</p>' +
+      '<p>About <strong>' + fmt(season.sun) + ' hours</strong> of direct sun a day, ' + seasonName + ' average.</p>';
+    if (season.out >= 0.25) {
+      html += '<p>Up to ' + fmt(season.sun + season.out) + ' hours if the low sun the photo can\'t see is clear' +
+        (catHi !== cat ? ' (that would make it ' + CAT_NAME[catHi].toLowerCase() + ')' : '') + '.</p>';
+    }
+    html += '</div></div>';
+    html += '<p class="small">Full sun is 6 or more hours, part sun or part shade is 3 to 6, full shade is under 3. Sources draw these lines slightly differently.</p>';
+    if (season.out >= 1) {
+      html += '<div class="msg warn">The photo can\'t see low morning and evening sun: about ' + fmt(season.out) + ' hours a day in this season. ' + (S.scan ? 'Scan again and finish every dot to fill it in.' : 'The guided scan in step 1 fixes this.') + '</div>';
+    }
+
+    var maxH = Math.max(12, Math.ceil(Math.max.apply(null, months.map(function (m) { return m.daylight; }))));
+    var plotH = 200, px = plotH / maxH;
+    var chart = '<div class="chart-wrap"><div class="chart" role="img" aria-label="Bar chart of direct sun hours per day for each month. The same numbers are in the table below.">';
+    [3, 6, 9, 12].forEach(function (g) {
+      if (g > maxH) return;
+      chart += '<div class="grid" style="bottom:' + (20 + g * px) + 'px"><span>' + g + ' h</span></div>';
+    });
+    months.forEach(function (m, i) {
+      chart += '<div class="col" aria-hidden="true"><div class="val">' + fmt(m.sun) + '</div>' +
+        '<div class="track" style="height:' + Math.max(2, m.daylight * px) + 'px">' +
+        '<div class="seg-sun" style="height:' + (m.sun * px) + 'px"></div>' +
+        '<div class="seg-out" style="height:' + (m.out * px) + 'px"></div></div>' +
+        '<div class="mon">' + MONTHS[i] + '</div></div>';
+    });
+    chart += '</div></div>';
+    chart += '<ul class="legend chart-legend"><li><span class="key key-sun" aria-hidden="true"></span>Direct sun (number on top)</li>' +
+      '<li><span class="key key-outh" aria-hidden="true"></span>Out of view: low sun the photo can\'t see</li>' +
+      '<li><span class="key key-shade" aria-hidden="true"></span>Shade (empty part of the bar)</li></ul>' +
+      '<p class="hint">Each bar is the 15th of the month, counted every 5 minutes from sunrise to sunset. Bar height is the whole day of daylight.</p>';
+
+    var table = '<details><summary>Show the numbers as a table</summary><div class="table-scroll"><table><caption class="visually-hidden">Hours per day by month</caption><thead><tr><th scope="col">Month</th><th scope="col">Sun</th><th scope="col">Out of view</th><th scope="col">Shade</th><th scope="col">Daylight</th></tr></thead><tbody>';
+    months.forEach(function (m, i) {
+      table += '<tr><th scope="row">' + MONTHS[i] + '</th><td>' + fmt(m.sun) + '</td><td>' + fmt(m.out) + '</td><td>' + fmt(m.shade) + '</td><td>' + fmt(m.daylight) + '</td></tr>';
+    });
+    table += '</tbody></table></div></details>';
+    box.innerHTML = html + chart + table;
+  }
+
+  // ---------- saved spots, for the bed map ----------
+  function readSpots() { try { var a = JSON.parse(localStorage.getItem('skySpots') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function writeSpots(a) { try { localStorage.setItem('skySpots', JSON.stringify(a)); return true; } catch (e) { return false; } }
+  function showSpots() {
+    var a = readSpots(), ul = $('spotList'); $('spots').hidden = !a.length; ul.replaceChildren();
+    a.forEach(function (s) {
+      var li = document.createElement('li'), t = document.createElement('span'), b = document.createElement('button');
+      t.textContent = s.name + ', ' + fmt(s.sun) + ' h'; b.className = 'btn'; b.type = 'button'; b.textContent = 'Delete'; b.setAttribute('aria-label', 'Delete ' + s.name);
+      b.addEventListener('click', function () { writeSpots(readSpots().filter(function (q) { return q.key !== s.key; })); showSpots(); setMsg($('spotMsg'), s.name + ' deleted.', 'ok'); });
+      li.append(t, b); ul.append(li);
+    });
+  }
+  function shrink(src, side, type, q) {
+    var k = side / Math.max(S.W, S.H), c = document.createElement('canvas'); c.width = Math.round(S.W * k); c.height = Math.round(S.H * k);
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); return c.toDataURL(type, q);
+  }
+  function saveSpot() {
+    if (!S.photo || S.lat == null) return;
+    var a = readSpots(), c = cam(), months = M.monthlySunHours(new Date().getFullYear(), S.lat, S.lon, c, isSkyAt), se = M.seasonAverage(months, S.lat);
+    // white = sky, black = blocked, grey = not seen; kept so later versions can redo the sun without a new scan
+    var m = document.createElement('canvas'); m.width = S.W; m.height = S.H;
+    var mx = m.getContext('2d'), im = mx.createImageData(S.W, S.H);
+    for (var y = 0, i = 0; y < S.H; y++) for (var x = 0; x < S.W; x++, i++) {
+      im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = S.scan && !S.scan.seen[i] ? 128 : isSkyAt(x, y) ? 255 : 0; im.data[i * 4 + 3] = 255;
+    }
+    mx.putImageData(im, 0, 0);
+    var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }, r2 = function (n) { return Math.round(n * 100) / 100; };
+    var s = { key: d.getTime().toString(36) + Math.random().toString(36).slice(2, 7), name: $('spotName').value.trim() || 'Spot ' + (a.length + 1),
+      date: d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()), lat: S.lat, lon: S.lon, south: S.lat < 0,
+      sun: r2(se.sun), out: r2(se.out), months: months.map(function (q) { return r2(q.sun); }),
+      cam: { heading: c.heading, mirror: c.mirror, lens: c.lens }, pic: shrink(S.photo, 480, 'image/jpeg', 0.75), mask: shrink(m, 360, 'image/png') };
+    a.push(s);
+    if (!writeSpots(a)) { setMsg($('spotMsg'), 'This browser is out of room for saved spots. Send the ones you have to your laptop, then delete a few.', 'error'); return; }
+    $('spotName').value = ''; showSpots();
+    setMsg($('spotMsg'), s.name + ' saved. Go to the next spot and scan again, or send your spots to your laptop.', 'ok');
+  }
+  async function sendSpots() {
+    var f = new File([JSON.stringify({ app: 'sky-scans', v: 1, scans: readSpots() })], 'yard-scans.txt', { type: 'text/plain' });
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) {
+      try { await navigator.share({ files: [f] }); setMsg($('spotMsg'), 'Shared. On your laptop, open the bed map and choose Add scans from a file.', 'ok'); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; } // closed the share sheet
+    }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = 'yard-scans.txt'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    setMsg($('spotMsg'), 'Saved as yard-scans.txt in your downloads. Email it to yourself or put it in your cloud drive. On your laptop, open the bed map and choose Add scans from a file.', 'ok');
+  }
+
+  // ---------- guided scan ----------
+  // The motion sensor's own steady direction places the pictures; the compass is averaged over the whole scan
+  // to find north, so one bad compass reading doesn't bend the picture.
+  var FOV_GUESS = 67, AIM_DEG = 6, HOLD_MS = 350;
+  var scan = null;
+
+  function scanFail(text) { closeScan(); setMsg($('scanMsg'), text, 'error'); $('scanBtn').focus(); }
+  function closeScan() {
+    if (!scan) return;
+    if (scan.stream) scan.stream.getTracks().forEach(function (t) { t.stop(); });
+    window.removeEventListener('deviceorientation', onOrient);
+    window.removeEventListener('deviceorientationabsolute', onOrientAbs);
+    cancelAnimationFrame(scan.raf); clearTimeout(scan.sensorTimer); endWatch();
+    $('scanVideo').srcObject = null; $('scan').hidden = true; document.body.style.overflow = '';
+    document.querySelector('main').inert = false;
+    scan = null;
+  }
+  async function startScan() {
+    if (scan) return;
+    var msg = $('scanMsg'); setMsg(msg, '', '');
+    var DO = window.DeviceOrientationEvent;
+    if (!DO || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setMsg(msg, 'The guided scan needs a phone with a camera and motion sensors. You can use one photo instead, below.', 'error'); $('onePhoto').open = true; return;
+    }
+    var me = scan = { targets: M.scanTargets(), shots: [], R: null, abs: null, north: [0, 0], raf: 0, aimSince: 0, last: null, still: false, said: '' };
+    try {
+      if (DO.requestPermission && await DO.requestPermission() !== 'granted') { scanFail('Motion access was turned down, so the scan can\'t tell where the phone points. Allow it and try again, or use one photo below.'); $('onePhoto').open = true; return; }
+      me.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } } });
+    } catch (e) {
+      scanFail(e && e.name === 'NotFoundError' ? 'No camera was found on this device. Use one photo below.'
+        : e && e.name === 'NotReadableError' ? 'Another app is using the camera. Close it and try again.'
+        : 'The camera is blocked for this page. Allow it in your browser\'s site settings and try again, or use one photo below.');
+      $('onePhoto').open = true; return;
+    }
+    if (scan !== me) { me.stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+    watchSpot(); // fills in step 2 while they scan
+    var v = $('scanVideo'); v.srcObject = me.stream;
+    $('scan').hidden = false; document.body.style.overflow = 'hidden'; document.querySelector('main').inert = true;
+    try { await v.play(); } catch (e) { /* autoplay attribute covers it */ }
+    if (scan !== me) return;
+    window.addEventListener('deviceorientation', onOrient);
+    window.addEventListener('deviceorientationabsolute', onOrientAbs);
+    me.sensorTimer = setTimeout(function () { if (scan === me && !me.R) { scanFail('This device isn\'t sending motion readings, so the scan can\'t tell where it points. Use one photo below.'); $('onePhoto').open = true; } }, 4000);
+    say('Hold the phone upright and aim at the dot'); updateScanUI(); $('scanCancel').focus();
+    me.raf = requestAnimationFrame(scanTick);
+  }
+  function addNorth(v) { var n = Math.hypot(v[0], v[1]); if (n > 0.5) { scan.north[0] += v[0] / n; scan.north[1] += v[1] / n; } }
+  function onOrient(e) {
+    if (!scan || e.alpha == null || e.beta == null || e.gamma == null) return;
+    scan.R = M.orientationMatrix(e.alpha, e.beta, e.gamma);
+    // iPhone: no absolute event. Its compass heading is for the top of the phone, reliable while the phone lies fairly flat.
+    if (isFinite(e.webkitCompassHeading) && e.webkitCompassHeading >= 0 && Math.abs(e.beta) < 50 && Math.abs(e.gamma) < 50) {
+      var top = Math.atan2(scan.R[1], scan.R[4]) * 180 / Math.PI, d = (top - e.webkitCompassHeading) * Math.PI / 180;
+      addNorth([Math.cos(d), Math.sin(d)]);
+    } else if (e.absolute) addNorth([1, 0]);
+  }
+  function onOrientAbs(e) {
+    if (!scan || e.alpha == null || !scan.R) return;
+    addNorth(M.yawBetween(M.orientationMatrix(e.alpha, e.beta, e.gamma), scan.R));
+  }
+  function say(t) { if (scan.said !== t) { scan.said = t; $('scanHint').textContent = t; } }
+  function updateScanUI() {
+    var left = scan.targets.filter(function (t) { return !t.done; }).length, n = scan.targets.length;
+    $('scanCount').textContent = (n - left) + ' of ' + n + ' dots done';
+    $('scanUndo').disabled = !scan.shots.length; $('scanDone').disabled = scan.shots.length < 3;
+  }
+  function takeShot(target) {
+    var v = $('scanVideo'), vw = v.videoWidth, vh = v.videoHeight;
+    if (!vw || !vh || !scan.R) return;
+    var k = Math.min(1, 640 / Math.max(vw, vh)), c = document.createElement('canvas');
+    c.width = Math.round(vw * k); c.height = Math.round(vh * k);
+    var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(v, 0, 0, c.width, c.height);
+    if (target) target.done = true;
+    scan.shots.push({ R: scan.R.slice(), w: c.width, h: c.height, rgba: x.getImageData(0, 0, c.width, c.height).data, target: target });
+    scan.flash = performance.now();
+    if (navigator.vibrate) navigator.vibrate(40);
+    updateScanUI();
+    if (scan.targets.every(function (t) { return t.done; })) finishScan();
+  }
+  function angleBetween(a, b) { return Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))) * 180 / Math.PI; }
+  function scanTick(now) {
+    if (!scan) return;
+    scan.raf = requestAnimationFrame(scanTick);
+    var cv = $('scanCanvas'), v = $('scanVideo'), dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    if (!scan.R || !v.videoWidth) return;
+    var turned = screen.orientation ? screen.orientation.angle : (window.orientation || 0);
+    if (turned % 360 !== 0) { say('Turn the phone back upright'); scan.aimSince = 0; return; }
+    var R = scan.R, aim = [-R[2], -R[5], -R[8]], camAim = M.cameraAim(R);
+    if (!scan.base) { // the first dot starts wherever the person is facing
+      if (camAim.altitude > 60 || camAim.altitude < -40) { say('Hold the phone upright, facing out'); return; }
+      scan.base = true; scan.targets.forEach(function (t) { t.d = M.dirOf(t.alt, t.az + camAim.azimuth); });
+    }
+    // still enough?
+    if (!scan.last || now - scan.last.t > 100) {
+      scan.still = !!scan.last && angleBetween(scan.last.aim, aim) / (now - scan.last.t) * 1000 < 12;
+      scan.last = { t: now, aim: aim };
+    }
+    var k = Math.min(W / v.videoWidth, H / v.videoHeight), vw = v.videoWidth * k, vh = v.videoHeight * k, ox = (W - vw) / 2, oy = (H - vh) / 2;
+    var next = null, best = 1e9;
+    scan.targets.forEach(function (t) { if (t.done) return; var a = angleBetween(t.d, aim) + (t.alt > 30 ? 25 : 0) + (t.alt > 80 ? 25 : 0); if (a < best) { best = a; next = t; } });
+    if (!next) return;
+    var off = angleBetween(next.d, aim);
+    scan.targets.forEach(function (t) {
+      var q = M.projectShot(t.d, R, vw, vh, FOV_GUESS); if (!q || q[0] < 0 || q[1] < 0 || q[0] > vw || q[1] > vh) return;
+      ctx.beginPath(); ctx.arc(ox + q[0], oy + q[1], t === next ? 20 : 11, 0, 7);
+      ctx.fillStyle = t.done ? 'rgba(134,201,143,0.45)' : t === next ? '#f2b400' : 'rgba(255,255,255,0.75)'; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = '#000'; ctx.stroke();
+    });
+    ctx.beginPath(); ctx.arc(W / 2, H / 2, 32, 0, 7); ctx.lineWidth = 6; ctx.strokeStyle = '#000'; ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();
+    // direction to the dot in phone axes: x right, y up
+    var dx = R[0] * next.d[0] + R[3] * next.d[1] + R[6] * next.d[2], dy = R[1] * next.d[0] + R[4] * next.d[1] + R[7] * next.d[2];
+    if (off > AIM_DEG) {
+      scan.aimSince = 0;
+      var a = Math.atan2(-dy, dx);
+      ctx.save(); ctx.translate(W / 2 + Math.cos(a) * 62, H / 2 + Math.sin(a) * 62); ctx.rotate(a);
+      ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-10, -14); ctx.lineTo(-10, 14); ctx.closePath(); ctx.fillStyle = '#f2b400'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#000'; ctx.stroke(); ctx.restore();
+      say(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'Turn right' : 'Turn left') : (dy > 0 ? 'Tilt up' : 'Tilt down'));
+    } else if (!scan.still) { scan.aimSince = 0; say('Hold still'); }
+    else {
+      if (!scan.aimSince) scan.aimSince = now;
+      say('Hold still');
+      ctx.beginPath(); ctx.arc(W / 2, H / 2, 32, -Math.PI / 2, -Math.PI / 2 + Math.min(1, (now - scan.aimSince) / HOLD_MS) * 2 * Math.PI); ctx.lineWidth = 6; ctx.strokeStyle = '#86c98f'; ctx.stroke();
+      if (now - scan.aimSince > HOLD_MS) { scan.aimSince = 0; takeShot(next); if (!scan) return; }
+    }
+    scan.next = next; scan.off = off;
+    if (scan.flash && now - scan.flash < 120) { ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(0, 0, W, H); }
+  }
+  function finishScan() {
+    if (!scan || scan.shots.length < 3) return;
+    var shots = scan.shots, north = scan.north, missed = scan.targets.filter(function (t) { return !t.done; }).length;
+    closeScan(); if (S.lat == null && !typed) useGeolocation(true);
+    setMsg($('scanMsg'), 'Putting the sky together...', '');
+    setTimeout(function () {
+      var f = M.estimateFov(shots);
+      S.scan = { shots: shots, fov: f || FOV_GUESS, seen: null };
+      $('scanFov').value = S.scan.fov;
+      $('scanFovHint').textContent = f ? 'Matched from where your pictures overlap.' : 'A typical phone camera. The pictures were too plain to measure yours.';
+      restitch();
+      var strength = Math.hypot(north[0], north[1]), hasNorth = strength > 0;
+      setHeading(hasNorth ? -Math.atan2(north[1], north[0]) * 180 / Math.PI : 0);
+      var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; };
+      $('photoTime').value = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + 'T' + z(d.getHours()) + ':' + z(d.getMinutes()); fillOffsetFromDevice();
+      syncLensUI(); $('scanBtn').textContent = 'Scan again'; setMsg($('fileMsg'), '', ''); $('fileLabel').textContent = 'Choose a sky photo';
+      setMsg($('scanMsg'), 'Sky captured.' + (missed ? ' ' + missed + (missed === 1 ? ' dot was' : ' dots were') + ' skipped, so part of the sky may be missing.' : '') +
+        (hasNorth ? ' North came from the phone\'s compass; if the sun is showing, tap it in step 4 to correct it.' : ' No compass reading came through, so set the direction in step 3 or tap the sun in step 4.') +
+        (S.lat == null ? NEED_LOC : ''), hasNorth && !missed ? 'ok' : 'warn');
+      $('scanBtn').focus();
+    }, 50);
+  }
+  function restitch() {
+    var r = M.stitchScan(S.scan.shots, S.scan.fov, MAX_SIDE), c = document.createElement('canvas');
+    c.width = c.height = MAX_SIDE; c.getContext('2d').putImageData(new ImageData(r.rgba, MAX_SIDE, MAX_SIDE), 0, 0);
+    S.scan.seen = r.seen; $('scanFovVal').textContent = S.scan.fov;
+    setPicture(c, r.rgba); onGeometryChange();
+  }
+  function initScan() {
+    $('scanBtn').addEventListener('click', startScan);
+    $('scanCancel').addEventListener('click', function () { closeScan(); $('scanBtn').focus(); });
+    $('scanDone').addEventListener('click', finishScan);
+    $('scanSnap').addEventListener('click', function () { if (scan && scan.R) takeShot(scan.next && scan.off < 15 ? scan.next : null); });
+    $('scanUndo').addEventListener('click', function () { var s = scan && scan.shots.pop(); if (s && s.target) s.target.done = false; if (scan) updateScanUI(); });
+    $('scanFov').addEventListener('input', function () { $('scanFovVal').textContent = this.value; });
+    $('scanFov').addEventListener('change', function () { if (S.scan) { S.scan.fov = +this.value; restitch(); } });
+    document.addEventListener('keydown', function (e) { if (scan && e.key === 'Escape') { closeScan(); $('scanBtn').focus(); } });
+    window.addEventListener('pagehide', closeScan);
+  }
+
+  // ---------- wiring ----------
+  function syncLensUI() {
+    var fish = isFish();
+    $('photoOpts').hidden = !!S.scan; $('scanOpts').hidden = !S.scan;
+    $('headingLabel').textContent = S.scan ? 'Which way is the top of the picture? (compass degrees)' : 'Which way did the top of the phone point? (compass degrees)';
+    $('rectOpts').hidden = fish; $('fishOpts').hidden = !fish;
+    document.querySelectorAll('input[name="lens"]').forEach(function (r) { r.checked = r.value === S.lens.type; });
+    $('fovRect').value = S.lens.fovRect; $('fovFish').value = S.lens.fovFish; $('circlePct').value = S.lens.circlePct;
+    $('sens').value = S.sens;
+    $('mirror').checked = S.mirror;
+  }
+
+  function init() {
+    loadPrefs(); syncLensUI(); initScan(); showSpots();
+    $('spotSave').addEventListener('click', saveSpot); $('spotSend').addEventListener('click', sendSpots);
+    $('file').addEventListener('change', function (e) { loadFile(e.target.files && e.target.files[0]); });
+    $('latlon').addEventListener('change', function () { typed = !!this.value.trim(); applyLocation(false); });
+    $('geoBtn').addEventListener('click', function () { typed = false; useGeolocation(); });
+    document.querySelectorAll('input[name="lens"]').forEach(function (r) {
+      r.addEventListener('change', function () { S.lens.type = r.value; syncLensUI(); savePrefs(); onGeometryChange(); });
+    });
+    $('mirror').addEventListener('change', function () { S.mirror = this.checked; savePrefs(); onGeometryChange(); });
+    $('fovRect').addEventListener('change', function () { S.lens.fovRect = numIn(this, 60, 170, 120); this.value = S.lens.fovRect; savePrefs(); onGeometryChange(); });
+    $('fovFish').addEventListener('change', function () { S.lens.fovFish = numIn(this, 100, 240, 180); this.value = S.lens.fovFish; savePrefs(); onGeometryChange(); });
+    $('circlePct').addEventListener('change', function () { S.lens.circlePct = numIn(this, 40, 160, 100); this.value = S.lens.circlePct; savePrefs(); onGeometryChange(); });
+    $('heading').addEventListener('change', function () { setHeading(this.value); });
+    $('headingRange').addEventListener('input', function () { setHeading(this.value); });
+    document.querySelectorAll('[data-heading]').forEach(function (b) { b.addEventListener('click', function () { setHeading(b.getAttribute('data-heading')); }); });
+    $('sens').addEventListener('input', function () { S.sens = +this.value; savePrefs(); reclassify(); scheduleDraw(); scheduleResults(); });
+    $('brush').addEventListener('input', function () { S.brush = +this.value; });
+    $('showMask').addEventListener('change', function () { S.showMask = this.checked; scheduleDraw(); });
+    $('showPaths').addEventListener('change', function () { S.showPaths = this.checked; scheduleDraw(); });
+    document.querySelectorAll('input[name="tool"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        S.tool = r.value;
+        $('view').classList.toggle('painting', S.tool !== 'look');
+        if (S.tool === 'sun') { $('sunDetails').open = true; if (!$('tzOffset').value) fillOffsetFromDevice(); }
+      });
+    });
+    $('undoBtn').addEventListener('click', function () {
+      if (!S.undo.length) return;
+      S.corr = S.undo.pop(); rebuildOverlay(0, 0, S.W, S.H); updateUndoButtons(); scheduleDraw(); scheduleResults();
+    });
+    $('clearBtn').addEventListener('click', function () {
+      if (!S.corr) return;
+      S.undo.push(S.corr.slice()); S.corr = new Uint8Array(S.W * S.H);
+      rebuildOverlay(0, 0, S.W, S.H); updateUndoButtons(); scheduleDraw(); scheduleResults();
+    });
+    $('photoTime').addEventListener('change', function () { if (!$('tzOffset').value) fillOffsetFromDevice(); });
+    var view = $('view');
+    view.addEventListener('pointerdown', onPointerDown);
+    view.addEventListener('pointermove', onPointerMove);
+    view.addEventListener('pointerup', onPointerUp);
+    view.addEventListener('pointercancel', function () { painting = null; updateUndoButtons(); scheduleResults(); });
+    var rt = null;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(scheduleDraw, 150); });
+    renderResults();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
