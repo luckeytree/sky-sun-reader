@@ -1,6 +1,6 @@
 {
- "name": "Yard Bed Map",
- "short_name": "Yard Bed Map",
+ "name": "PrairiePlotter",
+ "short_name": "PrairiePlotter",
  "start_url": "yard-map.html",
  "scope": "./",
  "display": "standalone",

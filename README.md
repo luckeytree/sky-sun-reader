@@ -1,11 +1,15 @@
-# Sky Sun Reader and Yard Bed Map
+# PrairiePlotter
 
-Free tools for planning a garden with native plants. They run in your browser, with no account.
+Plan a yard with Texas native plants. It's free, it runs in your browser, and you don't need an account.
 
-- **[Yard Bed Map](https://luckeytree.github.io/sky-sun-reader/yard-map.html)**, for your laptop. Type your address, see your yard from above, draw beds, and see where the sun falls. It can suggest a planting that fits each bed's sun, soil and size, show it as a small pixel-art model through the seasons, and print a plan with a shopping list. It also has practice yards to learn on, a start for balconies and patios, steps for turning lawn into native grass, a care calendar, a request for your HOA, and a rough picture of where rain goes.
-- **[Plant pages](https://luckeytree.github.io/sky-sun-reader/plant.html)**. Facts, photos and sources for every plant in the map, 184 so far.
-- **[Learn](https://luckeytree.github.io/sky-sun-reader/learn.html)**. Short reads and two quizzes about native plants.
-- **[Sky Sun Reader](https://luckeytree.github.io/sky-sun-reader/)**, for your phone. Stand in a spot, aim at 17 dots, and see how many hours of direct sun it gets each month. Add the result to your map to make its sun layer more accurate.
+**[Open PrairiePlotter](https://www.prairieplotter.com/yard-map.html)**
+
+- **[Yard map](https://www.prairieplotter.com/yard-map.html).** Type your address, see your yard from above, draw beds, and see where the sun falls. It can suggest a planting that fits each bed, show it as a small pixel-art garden through the seasons, and print a plan with a shopping list. New here? June's tutorial is a good place to start.
+- **[Plant list](https://www.prairieplotter.com/plant.html).** Facts, photos and sources for 242 plants. 211 of them are Texas natives.
+- **[Learn](https://www.prairieplotter.com/learn.html).** Short reads and two quizzes about native plants.
+- **[Sun scan](https://www.prairieplotter.com/sun-scan.html).** Stand in a spot with your phone, aim at 17 dots, and see how many hours of direct sun it gets each month. Add the result to your map to make its sun layer more accurate.
+
+These files are the finished site. To suggest a plant, fix a fact or change the code, go to the [source project](https://github.com/luckeytree/native-texas-yard-planner).
 
 ## What works where
 
@@ -15,7 +19,7 @@ This is an early version. Sun hours are estimates from what you draw, and they h
 
 ## Privacy
 
-Your pictures and maps stay in your browser unless you save or send them. Looking up an address sends it to OpenStreetMap and the US Census Bureau. The spot then goes to the US Geological Survey (photo, and ground heights if you ask for rain), Esri or OpenStreetMap (building outlines), the USDA (soil), the EPA (native region) and the Regional Climate Centers (weather). In and near Texas it also goes to the state's map office. Your ZIP code goes to phzmapi.org (hardiness zone).
+Your pictures and maps stay in your browser unless you save or send them. Vercel counts visits, and [the privacy page](https://www.prairieplotter.com/privacy.html) says what it keeps and how to turn that off. Looking up an address sends it to OpenStreetMap and the US Census Bureau. The spot then goes to the US Geological Survey (photo, and ground heights if you ask for rain), Esri or OpenStreetMap (building outlines), the USDA (soil), the EPA (native region) and the Regional Climate Centers (weather). In and near Texas it also goes to the state's map office. Your ZIP code goes to phzmapi.org (hardiness zone).
 
 ## Sources
 
