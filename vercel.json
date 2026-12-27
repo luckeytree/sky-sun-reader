@@ -2,6 +2,9 @@
   "redirects": [
     { "source": "/:path*", "has": [{ "type": "host", "value": "prairieplotter.vercel.app" }], "destination": "https://www.prairieplotter.com/:path*", "permanent": true }
   ],
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/account?__path=:path*" }
+  ],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Frame-Options", "value": "SAMEORIGIN" }, { "key": "X-Content-Type-Options", "value": "nosniff" }] },
     { "source": "/plants/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
