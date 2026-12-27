@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-hRwHB1ngMqw7IC1EnDWxds9MQUXkcA1C5FEuz5hLlCQ=' 'sha256-4+0EqzKvpEEgh+nvj6zbdar8Ko0iT+GxFtMcX2G93s0=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-hRwHB1ngMqw7IC1EnDWxds9MQUXkcA1C5FEuz5hLlCQ=' 'sha256-Oiieo/XMGNiFF127d0svqTMBjCaRPH7xRGKNjuQi31o=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function () { // this address has been replaced: send people on, stopping first where they may have yards to bring
   var to = "https://www.prairieplotter.com/", page = location.pathname.split('/').pop(), stay = false, has = false; try { stay = !!sessionStorage.getItem('stayHere'); has = !!(localStorage.getItem('yardMap') || localStorage.getItem('yardShelf') || localStorage.getItem('skySpots')); } catch (e) { /* no storage, nothing to bring */ }
@@ -59,13 +59,14 @@
 // Vercel's script reads the whole page address, and a shared link carries a yard design in it, so clean() cuts the address down first.
 (function () {
   'use strict';
-  var SITE = 'https://www.prairieplotter.com', NO = 'yardNoCount', DID = 'yardCounted', did = null;
+  var SITE = 'https://www.prairieplotter.com', NO = 'yardNoCount', DID = 'yardCounted', TRY = 'yardTryAccounts', did = null;
   var GOAL = { ready: 'Ready-made garden', bed: 'New bed', redo: 'Change a bed', tree: 'Plant a tree', lawn: 'Replace some lawn', pots: 'Pots', draw: 'Just map my yard' };
   var STEP = { ready: 'Pick a garden', find: 'Find your yard', house: 'Check your house', shade: 'Trees and fences', sun: 'Sun layer', bed: 'Draw a bed', plants: 'Fill it with plants', view: 'See it in View', list: 'Shopping list', prep: 'Say what\'s there now', old: 'Draw the bed you have', swap: 'Swap plants', tree: 'Place the tree', kind: 'Choose the tree', patch: 'Mark the lawn', turf: 'Pick a mix', now: 'Say what\'s growing', pots: 'Set up pots', done: 'Finished' };
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   function asked() { return navigator.globalPrivacyControl === true || navigator.doNotTrack === '1'; } // their browser already says no
-  function off() { return asked() || get(NO) === '1'; }
+  function ours() { return navigator.webdriver === true || get(NO) !== '0' && (get(TRY) === '1' || /[?&]accounts=on\b/.test(location.search)); } // our own checks, and a browser that has opened the private account link
+  function off() { return asked() || get(NO) === '1' || ours(); }
   function clean(e) { // the page, and which plant it showed. Everything else in the address stays here
     if (off()) return null; var u = new URL(e.url), p = u.searchParams.get('p'); e.url = u.origin + u.pathname + (/^[a-z0-9]+$/.test(p || '') ? '?p=' + p : ''); return e;
   }
@@ -84,7 +85,7 @@
     },
     broke: function (page) { event('A page broke', { page: page }); },
     report: function (text, said) { return fetch('/api/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'report', text: text, said: said }), keepalive: true, credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error('report ' + r.status); }); }, // only when someone presses Send
-    asked: asked, off: off, choose: function (yes) { if (yes) { try { localStorage.removeItem(NO); } catch (e) { return false; } return true; } return set(NO, '1'); }
+    asked: asked, off: off, choose: function (yes) { if (yes) { if (get(TRY) === '1') return set(NO, '0'); try { localStorage.removeItem(NO); } catch (e) { return false; } return true; } return set(NO, '1'); }
   };
 })();
 </script>

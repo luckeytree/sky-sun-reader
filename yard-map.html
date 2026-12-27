@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-hMQwKAMol0t3oyDQx4R78PScZvvEu+8g+051vx5oveE=' 'sha256-4+0EqzKvpEEgh+nvj6zbdar8Ko0iT+GxFtMcX2G93s0=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw=' 'sha256-vldCtCGi0dCD+qOt/o87NCh9S9msdAFKkR1ntU7ksTc=' 'sha256-LlEk95vKiQrbWm9/ze4AtLwobdKkNziK7BI2S3dEHek=' 'sha256-myHqQFtnvB5XNJNGk0vGEGisZYxqB8mE7ZIRtxccSds=' 'sha256-e0TtPs+Navc82Uxv01odG6Y2H3jSCqtE57rOIe61P3g=' 'sha256-S+uzOsjqutYIsoEtq7AisuxSi6FSPLBUMG0M0re1BlQ=' 'unsafe-hashes' 'sha256-8a+PrJnEo/pxnwHAdzh2DgastZ7ZqROuwaAV51lH6Jk=' 'sha256-ja69Ko5dnPoPhXIcazOKcmbcZ5Y9z2IPA82I87ITI/k=' https://geocoding.geo.census.gov/geocoder/locations/onelineaddress; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://nominatim.openstreetmap.org https://feature.geographic.texas.gov https://imagery.nationalmap.gov https://imagery.geographic.texas.gov https://elevation.nationalmap.gov https://services.arcgis.com https://overpass-api.de https://geodata.epa.gov https://data.rcc-acis.org https://sdmdataaccess.sc.egov.usda.gov https://phzmapi.org https://api.inaturalist.org; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-zeZR2YFfzYEHTjUnVjJk6uFfdN8xaF6dgkmzBCjBsEw=' 'sha256-Oiieo/XMGNiFF127d0svqTMBjCaRPH7xRGKNjuQi31o=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw=' 'sha256-vldCtCGi0dCD+qOt/o87NCh9S9msdAFKkR1ntU7ksTc=' 'sha256-LlEk95vKiQrbWm9/ze4AtLwobdKkNziK7BI2S3dEHek=' 'sha256-myHqQFtnvB5XNJNGk0vGEGisZYxqB8mE7ZIRtxccSds=' 'sha256-e0TtPs+Navc82Uxv01odG6Y2H3jSCqtE57rOIe61P3g=' 'sha256-/jbPP/OQDoDJV6GUbwekJPXhqMqWqb3apUAGuPnvUjo=' 'unsafe-hashes' 'sha256-8a+PrJnEo/pxnwHAdzh2DgastZ7ZqROuwaAV51lH6Jk=' 'sha256-ja69Ko5dnPoPhXIcazOKcmbcZ5Y9z2IPA82I87ITI/k=' https://geocoding.geo.census.gov/geocoder/locations/onelineaddress; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://nominatim.openstreetmap.org https://feature.geographic.texas.gov https://imagery.nationalmap.gov https://imagery.geographic.texas.gov https://elevation.nationalmap.gov https://services.arcgis.com https://overpass-api.de https://geodata.epa.gov https://data.rcc-acis.org https://sdmdataaccess.sc.egov.usda.gov https://phzmapi.org https://api.inaturalist.org; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Map your yard, get plants that suit its sun and soil, and see how it could look. Free, with no account.">
 <link rel="canonical" href="https://www.prairieplotter.com/yard-map.html">
@@ -17,7 +17,7 @@
 // Nothing is sent on its own. The details leave the device only if the person copies them or presses Send, and they never hold a yard, a name or an address.
 (function () {
   'use strict';
-  var BUILD = 'c39aa2cb', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
+  var BUILD = '7e895c07', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
   function tidy(s) {
     return String(s || '').slice(0, 1500).replace(/(?:https?|file|blob):[^\s)]*?([\w.-]*)(?:[?#][^\s)]*?)?((?::\d+){0,2})(?=[\s)]|$)/g, '$1$2') // web addresses can hold a whole shared design, so only the file name stays
       .replace(/(JSON[^\n]*?)(?:\.\.\.|")[^\n]*/g, '$1...').replace(/(Unexpected (?:token|non-whitespace)[^\n]{0,14})[^\n]*/g, '$1').replace(/(["'`])((?:(?!\1)[^\n]){1,400})\1/g, function (a, q, t) { return /^[\w$#.-]{1,24}$/.test(t) ? a : q + '...' + q; }).replace(/-?\d+\.\d{3,}/g, '#');
@@ -64,13 +64,14 @@
 // Vercel's script reads the whole page address, and a shared link carries a yard design in it, so clean() cuts the address down first.
 (function () {
   'use strict';
-  var SITE = 'https://www.prairieplotter.com', NO = 'yardNoCount', DID = 'yardCounted', did = null;
+  var SITE = 'https://www.prairieplotter.com', NO = 'yardNoCount', DID = 'yardCounted', TRY = 'yardTryAccounts', did = null;
   var GOAL = { ready: 'Ready-made garden', bed: 'New bed', redo: 'Change a bed', tree: 'Plant a tree', lawn: 'Replace some lawn', pots: 'Pots', draw: 'Just map my yard' };
   var STEP = { ready: 'Pick a garden', find: 'Find your yard', house: 'Check your house', shade: 'Trees and fences', sun: 'Sun layer', bed: 'Draw a bed', plants: 'Fill it with plants', view: 'See it in View', list: 'Shopping list', prep: 'Say what\'s there now', old: 'Draw the bed you have', swap: 'Swap plants', tree: 'Place the tree', kind: 'Choose the tree', patch: 'Mark the lawn', turf: 'Pick a mix', now: 'Say what\'s growing', pots: 'Set up pots', done: 'Finished' };
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   function asked() { return navigator.globalPrivacyControl === true || navigator.doNotTrack === '1'; } // their browser already says no
-  function off() { return asked() || get(NO) === '1'; }
+  function ours() { return navigator.webdriver === true || get(NO) !== '0' && (get(TRY) === '1' || /[?&]accounts=on\b/.test(location.search)); } // our own checks, and a browser that has opened the private account link
+  function off() { return asked() || get(NO) === '1' || ours(); }
   function clean(e) { // the page, and which plant it showed. Everything else in the address stays here
     if (off()) return null; var u = new URL(e.url), p = u.searchParams.get('p'); e.url = u.origin + u.pathname + (/^[a-z0-9]+$/.test(p || '') ? '?p=' + p : ''); return e;
   }
@@ -89,7 +90,7 @@
     },
     broke: function (page) { event('A page broke', { page: page }); },
     report: function (text, said) { return fetch('/api/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'report', text: text, said: said }), keepalive: true, credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error('report ' + r.status); }); }, // only when someone presses Send
-    asked: asked, off: off, choose: function (yes) { if (yes) { try { localStorage.removeItem(NO); } catch (e) { return false; } return true; } return set(NO, '1'); }
+    asked: asked, off: off, choose: function (yes) { if (yes) { if (get(TRY) === '1') return set(NO, '0'); try { localStorage.removeItem(NO); } catch (e) { return false; } return true; } return set(NO, '1'); }
   };
 })();
 </script>
@@ -304,7 +305,7 @@ body:has(#hello:is([data-step=s-house], [data-step=s-shade], [data-step=s-name])
 #homeBox { border: 1px solid var(--border); border-radius: 16px; padding: 20px; color: var(--text); background: var(--surface); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22); width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; } #homeBox h2 { margin: 0 0 10px; } #homeBox h3 { font-size: calc(15px * var(--big)); margin: 16px 0 6px; } #homeBox ul { list-style: none; margin: 0; padding: 0; } #homeBox li { display: flex; align-items: center; gap: 12px; } #homeBox .big { display: block; width: 100%; text-align: left; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; cursor: pointer; } #homeBox .big.main { background: var(--accent-soft); border-color: var(--accent); } #homeBox .big:hover { border-color: var(--accent); background: var(--accent-soft); } #homeBox .big strong { display: block; font-size: calc(17px * var(--big)); } #homeBox .big span { font-size: calc(15px * var(--big)); color: var(--muted); } #homeBox li .big { flex: 1; min-width: 0; } #homeBox .big { overflow-wrap: anywhere; } #homeBox li .link { flex: none; min-height: 44px; padding: 0 6px; } #homeBox .small a { display: inline-block; padding: 12px 0; } #homeBox .btn, #homeBox input { min-height: 44px; } #homeMsg:not(:empty) { margin: 0 0 12px; }
 #homeBox .big .ok, .kept .ok { display: flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; } #homeBox .big .ok { margin-top: 2px; } .ok svg { width: 1.1em; height: 1.1em; flex: none; } .ok.no, #homeBox .big .ok.no { color: var(--error); } #homeBox.asking > #homeList ~ * { display: none; } #homeBox li .link { width: 4.6em; text-align: left; } @media (pointer: coarse), (max-width: 480px) { #homeBox .small .link { display: inline-flex; align-items: center; min-height: 44px; text-align: left; } } #helloNote, #tip { overflow-wrap: anywhere; } #nameForm p { margin: 0 0 12px; } 
 @media (max-width: 420px) { #homeBox li { flex-wrap: wrap; gap: 0 12px; margin: 0 0 14px; } #homeBox li .link { width: auto; } #homeBox li .big { flex: 1 1 100%; margin: 0; } } #nameForm .row { margin-top: 12px; }
-.kept { margin: 4px 0 12px; font-size: calc(15px * var(--big)); overflow-wrap: anywhere; } .kept .link, #helloSign { min-height: 44px; } #homeBox [data-to="account"] { text-align: left; } @media (forced-colors: active) { #helloLesson { border: 3px solid ButtonText; } }
+.kept { margin: 4px 0 12px; font-size: calc(15px * var(--big)); overflow-wrap: anywhere; } .kept .link, #helloSign, #sideSign { min-height: 44px; } #sideIn { margin: 0 0 4px; font-size: calc(15px * var(--big)); } #sideIn[hidden] { display: none; } #homeBox [data-to="account"] { text-align: left; } @media (forced-colors: active) { #helloLesson { border: 3px solid ButtonText; } }
 .goals .new { display: grid !important; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; background: var(--accent-soft) !important; border-color: var(--accent) !important; } .goals .new img { background: none; } .goals + .or { margin: 4px 0; font-weight: 600; }
 ::highlight(unsaid) { color: transparent; }
 #lesson .row .link, #homeBox .row .link { min-height: 44px; padding: 0 6px; } #helloNote { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); font-size: calc(15px * var(--big)); } #helloNote:empty { display: none; } .swipe { display: none; }
@@ -552,6 +553,7 @@ details > summary::before { content: ''; flex: none; width: 8px; height: 8px; bo
   <main class="side">
     <h1>PrairiePlotter</h1>
     <p id="kept" class="kept" hidden></p>
+    <p id="sideIn" hidden><button type="button" class="link" id="sideSign">Sign in</button></p>
     <p class="small"><a href="learn.html">Learn about native plants</a><br><a href="plant.html">See the plant list</a><br><button type="button" class="link" id="practice">Do the tutorial</button><br><button type="button" class="link" data-see>Text size and contrast</button></p>
 
     <section id="guide" aria-labelledby="h-guide" hidden></section><p id="guideSay" class="hide" role="status"></p>
@@ -8027,7 +8029,8 @@ window.GoSee = [
   // Safari deletes what a site saves after seven days of use without a visit (webkit.org/blog/10218), so a check mark alone would mislead.
   function mayClear() { if (!APPLE || onHold) return ''; return '<p class="small">' + (doc.filed ? 'You kept a copy on ' + day(doc.filed) + '.' : (IOS ? 'Your phone or tablet' : 'Safari') + ' may erase it if you don\'t open this page for about a week.') + ' <button type="button" class="link" id="keepCopy">' + (doc.filed ? 'Keep a new copy' : 'Keep a copy') + '</button></p>'; }
   function keptLine() { // the yard's name, and whether it's saved, always at the top of the panel
-    var K = $('kept'); K.hidden = !!visiting || !worth(doc); var h = K.hidden ? '' : '<strong>' + esc(nameOf(doc)) + '</strong> <button type="button" class="link" id="nameIt">' + (doc.name ? 'Rename' : 'Name it') + '</button>' + savedMark() + (ACCT && doc.name && !onHold && !ACCT.state() ? '<button type="button" class="link" id="keptIn">Use it on my other devices</button>' : '') + mayClear(); if (K.dataset.h !== h) { K.dataset.h = h; K.innerHTML = h; }
+    var K = $('kept'); K.hidden = !!visiting || !worth(doc); var h = K.hidden ? '' : '<strong>' + esc(nameOf(doc)) + '</strong> <button type="button" class="link" id="nameIt">' + (doc.name ? 'Rename' : 'Name it') + '</button>' + savedMark() + (ACCT && doc.name && !onHold && !ACCT.state() ? '<button type="button" class="link" id="keptIn">Sign in to use it on your other devices</button>' : '') + mayClear(); if (K.dataset.h !== h) { K.dataset.h = h; K.innerHTML = h; }
+    if (ACCT) { $('sideSign').textContent = ACCT.state() ? 'Your account' : 'Sign in'; $('sideIn').hidden = !!$('keptIn'); } // one way in at a time
   }
   function raw() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   window.YardFile = saveAll; window.YardSaved = function () { if (visiting) return 'visiting'; if (onHold) return false; clearTimeout(saveT); store(); return raw() === JSON.stringify(doc) || JSON.stringify(doc) === ours; }; // web/oops.js asks this when something breaks
@@ -10240,7 +10243,7 @@ window.GoSee = [
   }
   $('paperCopy').onclick = function () { var t = $('letter') ? $('letter').innerText.replace(/\n{3,}/g, '\n\n').trim() : sheetText; (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $('paperMsg').textContent = 'Copied. Now paste it into a message or a note.'; $('paperText').hidden = true; }, function () { showText(t); }); };
   $('paper').addEventListener('keydown', function (e) { if (e.key === 'Escape') closePaper(); e.stopPropagation(); });
-  $('share').onclick = shareLink; window.addEventListener('hashchange', openShared); openShared(); if (ACCT) { $('helloIn').hidden = false; $('helloSign').onclick = function () { ACCT.open(); }; ACCT.start(acctHooks()); }
+  $('share').onclick = shareLink; window.addEventListener('hashchange', openShared); openShared(); if (ACCT) { $('helloIn').hidden = false; $('helloSign').onclick = $('sideSign').onclick = function () { ACCT.open(); }; ACCT.start(acctHooks()); }
   $('loc').addEventListener('change', function () { if (doc.sunOn) changed(); });
   setTool('select'); fit(); freshen(); keptLine(); screen(shelf().length ? 'ask' : 'welcome', true); guide();
   if (moved) { var mv = takeIn(moved); if (!mv.full) try { localStorage.removeItem('yardIncoming'); } catch (e) { /* asked again next time */ } openHome(); msg('homeMsg', mv.full ? 'This browser is out of room, so your yards from the old site couldn\'t be added. They\'re still safe there.' : mv.added ? 'Your ' + (mv.added === 1 ? 'yard is' : mv.added + ' yards are') + ' here from the old site.' : 'Your yards from the old site were already here.', mv.full ? 'error' : 'ok'); }
