@@ -5374,7 +5374,7 @@ var TRADE = "https://oauth2.googleapis.com/token";
 var FROM = ["https://accounts.google.com", "accounts.google.com"];
 var WAIT = 600;
 var same = (a2, b2) => a2.length === b2.length && timingSafeEqual(Buffer.from(a2), Buffer.from(b2));
-function google({ id, secret, db, one, now, key: key2, secure, welcome, slow, call = fetch }) {
+function google({ id, secret, db, one, now, key: key2, secure, welcome, slow, may = () => true, call = fetch }) {
   const NAME = secure ? "__Host-yard-google" : "yard-google", hold = (v2, age) => `${NAME}=${v2}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${secure ? "; Secure" : ""}`;
   const home = (how, cookies = []) => {
     const h2 = new Headers({ location: "/yard-map.html?in=" + how, "cache-control": "no-store" });
@@ -5403,6 +5403,7 @@ function google({ id, secret, db, one, now, key: key2, secure, welcome, slow, ca
         return home("no");
       }
       if (!FROM.includes(w.iss) || w.aud !== id || !(w.exp * 1e3 > now()) || !w.nonce || !same(String(w.nonce), nonce) || !w.sub) return home("no");
+      if (!may(String(w.email || "").trim().toLowerCase())) return home("no");
       let p = await one("SELECT id FROM person WHERE google = $1", [String(w.sub)]);
       if (!p) {
         const email = String(w.email || "").trim().toLowerCase();
@@ -5434,7 +5435,7 @@ var Stop = class extends Error {
     this.more = more;
   }
 };
-function make({ db, mail, google: google2, secret, now = Date.now, secure = true }) {
+function make({ db, mail, google: google2, secret, now = Date.now, secure = true, may = () => true }) {
   const one = async (q, v2) => (await db.all(q, v2))[0];
   if (!secret || secret.length < 32) throw new Error("Set a secret of at least 32 characters.");
   const lock = (email, code) => createHmac2("sha256", secret).update(email + " " + code).digest("hex");
@@ -5488,6 +5489,7 @@ function make({ db, mail, google: google2, secret, now = Date.now, secure = true
       if (!isEmail(email)) throw new Stop(400, "That email doesn't look right. Check it and try again.");
       await slow("ip " + hash(ip), 20, 60 * MIN);
       await slow("mail " + hash(email), 5, 60 * MIN);
+      if (!may(email)) return reply({ sent: true });
       const code = String(randomInt(0, 1e6)).padStart(6, "0");
       await db.all("INSERT INTO code (email, hash, ends, tries) VALUES ($1, $2, $3, 0) ON CONFLICT (email) DO UPDATE SET hash = excluded.hash, ends = excluded.ends, tries = 0", [email, lock(email, code), now() + CODE]);
       try {
@@ -5583,7 +5585,7 @@ function make({ db, mail, google: google2, secret, now = Date.now, secure = true
       return reply({ name: y2.name, drawing: d2 });
     }
   };
-  const paths = { ...mail ? byMail : {}, ...google2 ? google({ ...google2, db, one, now, key, secure, welcome, slow: (ip) => slow("google " + hash(ip), 40, 60 * MIN) }) : {}, ...mail || google2 ? accounts : {}, ...tell({ db, secret, now, body, slow, reply, Stop }) };
+  const paths = { ...mail ? byMail : {}, ...google2 ? google({ ...google2, may, db, one, now, key, secure, welcome, slow: (ip) => slow("google " + hash(ip), 40, 60 * MIN) }) : {}, ...mail || google2 ? accounts : {}, ...tell({ db, secret, now, body, slow, reply, Stop }) };
   return async function handle2(req, ip = "") {
     try {
       const u = new URL(req.url), m = u.pathname.match(/^\/api\/(yards|shared)\/([\w-]{8,64})(\/link)?$/), path = m ? `/api/${m[1]}/:id${m[3] || ""}` : u.pathname, go2 = paths[`${req.method} ${path}`];
@@ -5640,7 +5642,8 @@ If you didn't ask for this, you can ignore it. Don't share the code with anyone.
 function serve(env, run) {
   const google2 = env.GOOGLE_ID && env.GOOGLE_SECRET ? { id: env.GOOGLE_ID, secret: env.GOOGLE_SECRET } : null;
   const secret = env.YARD_SECRET || createHmac3("sha256", env.DATABASE_URL).update("prairieplotter codes").digest("hex");
-  const api = make({ db: open(run), mail: env.RESEND_API_KEY ? mailer(env.RESEND_API_KEY, env.MAIL_FROM || "PrairiePlotter <codes@prairieplotter.com>") : null, google: google2, secret });
+  const mine = String(env.MAIL_TO || "").toLowerCase().match(/[^\s@<>"',;]+@[^\s@<>"',;]+/g) || [], may = (email) => env.ACCOUNTS_OPEN === "yes" || mine.includes(email);
+  const api = make({ may, db: open(run), mail: env.RESEND_API_KEY ? mailer(env.RESEND_API_KEY, env.MAIL_FROM || "PrairiePlotter <codes@prairieplotter.com>") : null, google: google2, secret });
   return async (req) => {
     const u = new URL(req.url), p = u.searchParams.get("__path");
     u.searchParams.delete("__path");

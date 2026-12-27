@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-QV3GsODjTzvDri1K17fTERjmIAqwVbPnjgNMsCKPo6g=' 'sha256-4+0EqzKvpEEgh+nvj6zbdar8Ko0iT+GxFtMcX2G93s0=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw=' 'sha256-vldCtCGi0dCD+qOt/o87NCh9S9msdAFKkR1ntU7ksTc=' 'sha256-LlEk95vKiQrbWm9/ze4AtLwobdKkNziK7BI2S3dEHek=' 'sha256-myHqQFtnvB5XNJNGk0vGEGisZYxqB8mE7ZIRtxccSds=' 'sha256-JRBZrmzRHeSnGSFBRhD4wUDwL2kiJ02pUeSevz5wftM=' 'sha256-cUCD01WwjnhErNUsgOxKw3ns7hwtMvpbF6upH4VXibI=' 'unsafe-hashes' 'sha256-8a+PrJnEo/pxnwHAdzh2DgastZ7ZqROuwaAV51lH6Jk=' 'sha256-ja69Ko5dnPoPhXIcazOKcmbcZ5Y9z2IPA82I87ITI/k=' https://geocoding.geo.census.gov/geocoder/locations/onelineaddress; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://nominatim.openstreetmap.org https://feature.geographic.texas.gov https://imagery.nationalmap.gov https://imagery.geographic.texas.gov https://elevation.nationalmap.gov https://services.arcgis.com https://overpass-api.de https://geodata.epa.gov https://data.rcc-acis.org https://sdmdataaccess.sc.egov.usda.gov https://phzmapi.org https://api.inaturalist.org; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-hMQwKAMol0t3oyDQx4R78PScZvvEu+8g+051vx5oveE=' 'sha256-4+0EqzKvpEEgh+nvj6zbdar8Ko0iT+GxFtMcX2G93s0=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw=' 'sha256-vldCtCGi0dCD+qOt/o87NCh9S9msdAFKkR1ntU7ksTc=' 'sha256-LlEk95vKiQrbWm9/ze4AtLwobdKkNziK7BI2S3dEHek=' 'sha256-myHqQFtnvB5XNJNGk0vGEGisZYxqB8mE7ZIRtxccSds=' 'sha256-e0TtPs+Navc82Uxv01odG6Y2H3jSCqtE57rOIe61P3g=' 'sha256-S+uzOsjqutYIsoEtq7AisuxSi6FSPLBUMG0M0re1BlQ=' 'unsafe-hashes' 'sha256-8a+PrJnEo/pxnwHAdzh2DgastZ7ZqROuwaAV51lH6Jk=' 'sha256-ja69Ko5dnPoPhXIcazOKcmbcZ5Y9z2IPA82I87ITI/k=' https://geocoding.geo.census.gov/geocoder/locations/onelineaddress; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://nominatim.openstreetmap.org https://feature.geographic.texas.gov https://imagery.nationalmap.gov https://imagery.geographic.texas.gov https://elevation.nationalmap.gov https://services.arcgis.com https://overpass-api.de https://geodata.epa.gov https://data.rcc-acis.org https://sdmdataaccess.sc.egov.usda.gov https://phzmapi.org https://api.inaturalist.org; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Map your yard, get plants that suit its sun and soil, and see how it could look. Free, with no account.">
 <link rel="canonical" href="https://www.prairieplotter.com/yard-map.html">
@@ -17,7 +17,7 @@
 // Nothing is sent on its own. The details leave the device only if the person copies them or presses Send, and they never hold a yard, a name or an address.
 (function () {
   'use strict';
-  var BUILD = 'c7026788', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
+  var BUILD = 'c39aa2cb', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
   function tidy(s) {
     return String(s || '').slice(0, 1500).replace(/(?:https?|file|blob):[^\s)]*?([\w.-]*)(?:[?#][^\s)]*?)?((?::\d+){0,2})(?=[\s)]|$)/g, '$1$2') // web addresses can hold a whole shared design, so only the file name stays
       .replace(/(JSON[^\n]*?)(?:\.\.\.|")[^\n]*/g, '$1...').replace(/(Unexpected (?:token|non-whitespace)[^\n]{0,14})[^\n]*/g, '$1').replace(/(["'`])((?:(?!\1)[^\n]){1,400})\1/g, function (a, q, t) { return /^[\w$#.-]{1,24}$/.test(t) ? a : q + '...' + q; }).replace(/-?\d+\.\d{3,}/g, '#');
@@ -304,7 +304,7 @@ body:has(#hello:is([data-step=s-house], [data-step=s-shade], [data-step=s-name])
 #homeBox { border: 1px solid var(--border); border-radius: 16px; padding: 20px; color: var(--text); background: var(--surface); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22); width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; } #homeBox h2 { margin: 0 0 10px; } #homeBox h3 { font-size: calc(15px * var(--big)); margin: 16px 0 6px; } #homeBox ul { list-style: none; margin: 0; padding: 0; } #homeBox li { display: flex; align-items: center; gap: 12px; } #homeBox .big { display: block; width: 100%; text-align: left; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; cursor: pointer; } #homeBox .big.main { background: var(--accent-soft); border-color: var(--accent); } #homeBox .big:hover { border-color: var(--accent); background: var(--accent-soft); } #homeBox .big strong { display: block; font-size: calc(17px * var(--big)); } #homeBox .big span { font-size: calc(15px * var(--big)); color: var(--muted); } #homeBox li .big { flex: 1; min-width: 0; } #homeBox .big { overflow-wrap: anywhere; } #homeBox li .link { flex: none; min-height: 44px; padding: 0 6px; } #homeBox .small a { display: inline-block; padding: 12px 0; } #homeBox .btn, #homeBox input { min-height: 44px; } #homeMsg:not(:empty) { margin: 0 0 12px; }
 #homeBox .big .ok, .kept .ok { display: flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; } #homeBox .big .ok { margin-top: 2px; } .ok svg { width: 1.1em; height: 1.1em; flex: none; } .ok.no, #homeBox .big .ok.no { color: var(--error); } #homeBox.asking > #homeList ~ * { display: none; } #homeBox li .link { width: 4.6em; text-align: left; } @media (pointer: coarse), (max-width: 480px) { #homeBox .small .link { display: inline-flex; align-items: center; min-height: 44px; text-align: left; } } #helloNote, #tip { overflow-wrap: anywhere; } #nameForm p { margin: 0 0 12px; } 
 @media (max-width: 420px) { #homeBox li { flex-wrap: wrap; gap: 0 12px; margin: 0 0 14px; } #homeBox li .link { width: auto; } #homeBox li .big { flex: 1 1 100%; margin: 0; } } #nameForm .row { margin-top: 12px; }
-.kept { margin: 4px 0 12px; font-size: calc(15px * var(--big)); overflow-wrap: anywhere; } .kept .link { min-height: 44px; }
+.kept { margin: 4px 0 12px; font-size: calc(15px * var(--big)); overflow-wrap: anywhere; } .kept .link, #helloSign { min-height: 44px; } #homeBox [data-to="account"] { text-align: left; } @media (forced-colors: active) { #helloLesson { border: 3px solid ButtonText; } }
 .goals .new { display: grid !important; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; background: var(--accent-soft) !important; border-color: var(--accent) !important; } .goals .new img { background: none; } .goals + .or { margin: 4px 0; font-weight: 600; }
 ::highlight(unsaid) { color: transparent; }
 #lesson .row .link, #homeBox .row .link { min-height: 44px; padding: 0 6px; } #helloNote { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); font-size: calc(15px * var(--big)); } #helloNote:empty { display: none; } .swipe { display: none; }
@@ -6887,6 +6887,124 @@ window.PlantWild = {"milkweed":{"w":"hbumc","d":"rarely","n":0},"coneflower":{"w
     };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
+// Optional accounts: sign in with a code from an email, then keep yards in step across devices.
+// Hidden until the site is built with YARD_ACCOUNTS=1, except in a browser that has opened ?accounts=on. The map works the same without it.
+// h: { doc(), name(doc), worth(doc), away(), rest(), link(id, cloud), put(doc, asNew), save(), note(text), esc(text), shown() }
+// Signing in brings every yard in this browser into the account, and new ones join as they're drawn. d.apart marks a yard someone took back out.
+(function (g) {
+  'use strict';
+  var box, h, who = null, ways = { mail: true }, yards = [], GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>', step = 'email', mail = '', say = '', bad = false, busy = false, clash = null, sure = '', timer = null, sending = false;
+  function $(i) { return document.getElementById(i); }
+  async function ask(method, path, body) {
+    var r; try { r = await fetch('/api/' + path, { method: method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin' }); }
+    catch (e) { throw Object.assign(new Error('We can\'t reach your account right now. Your yard is still saved on this device. Check your internet, then try again.'), { off: true }); }
+    var j = await r.json().catch(function () { return {}; }); if (!r.ok) throw Object.assign(new Error(j.error || 'Something went wrong. Your yard is still saved on this device. Try again in a few minutes.'), { status: r.status, theirs: j.theirs }); return j;
+  }
+  // What gets sent. The server trims it again.
+  function slim(d) {
+    var o = {}, far = function (n) { return Math.round(n * 20) / 20; }; ['turn', 'lawn', 'sunOn', 'sunWhen', 'skip', 'goal'].forEach(function (k) { if (d[k] != null) o[k] = d[k]; });
+    o.objs = d.objs.filter(function (q) { return q.type !== 'scan'; }); if (d.origin) o.origin = { lat: far(d.origin.lat), lon: far(d.origin.lon) };
+    if (d.place) o.place = Object.assign({}, d.place, d.place.at ? { at: d.place.at.map(far) } : {}); return o;
+  }
+  // The drawing from the account, plus what never leaves this device: the photo, the exact spot and the phone scans.
+  function join(theirs, here) {
+    var d = Object.assign({}, theirs); if (!here) return d;
+    ['bg', 'plain', 'origin', 'place'].forEach(function (k) { if (here[k] != null) d[k] = here[k]; });
+    var scans = here.objs.filter(function (o) { return o.type === 'scan'; }), top = d.objs.reduce(function (n, o) { return Math.max(n, +o.id || 0); }, 0);
+    d.objs = d.objs.concat(scans.map(function (o) { return Object.assign({}, o, { id: ++top }); })); return d;
+  }
+  function clock(t) { return new Date(t).toLocaleString([], { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
+  function day(t) { return new Date(t).toLocaleDateString([], { month: 'long', day: 'numeric' }); }
+  function tell(t, isBad) { say = t; bad = !!isBad; draw(); }
+
+  function draw() {
+    if (!box) return; var d = h.doc(), at = d.cloud, was = document.activeElement && document.activeElement.id, e = h.esc, o = '<div class="head"><h2 id="h-acct" tabindex="-1">' + (who ? 'Your account' : 'Sign in') + '</h2><button type="button" class="btn" data-a="close">Close</button></div><p id="acctMsg" class="msg ' + (bad ? 'error' : 'ok') + '" role="status">' + e(say) + '</p>';
+    if (clash) o += '<h3>This yard has two versions</h3><p>Another device saved a different version on ' + clock(clash.saved) + '. Not sure which you want? Keep both.</p><p class="row"><button type="button" class="btn primary" data-a="both">Keep both</button><button type="button" class="btn" data-a="theirs">Use the other device\'s (replaces what\'s here)</button><button type="button" class="btn" data-a="ours">Keep this device\'s (erases the other)</button></p><p class="small">Keep both adds this device\'s version to your account as a second yard.</p>';
+    else if (!who) {
+      if (step === 'email') o += '<p>Open your yards on your other devices: draw on a computer, then check your yard on your phone outside. It\'s free. Signing in saves the yards in this browser to your account. ' + (g.YARD_ACCOUNTS ? 'By signing in, you agree to <a href="terms.html">the terms</a>.' : '<strong>This is a private test.</strong> Only the email that gets the contact form messages will be sent a code.') + '</p>' + (ways.google ? '<p><button type="button" class="btn google" data-a="google">' + GOOGLE + 'Continue with Google</button></p>' : '') + (ways.mail ? (ways.google ? '<p class="or">Or get a code by email. There\'s no password.</p>' : '') + '<form id="acctForm"><label for="acctMail">Your email</label><input id="acctMail" type="email" autocomplete="email" inputmode="email" required value="' + e(mail) + '"><button class="btn' + (ways.google ? '' : ' primary') + '">Email me a code</button></form>' : '');
+      else o += '<p>We sent a six-digit code to <strong>' + e(mail) + '</strong>. It works for 10 minutes.</p><form id="acctForm"><label for="acctCode">Code from the email</label><input id="acctCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required><button class="btn primary">Sign in</button></form><p class="small">Nothing yet? Check your spam folder. <button type="button" class="link" data-a="again">Send a new code</button> or <button type="button" class="link" data-a="other">use a different email</button></p>';
+      o += '<details><summary>What we keep</summary><p>Your email, your drawing, your plants and notes, your goal, and what we looked up about your soil and weather. We round your location to a few miles, so sun and frost dates still work.</p><p>We don\'t save your address, photos or sun scans to your account. They won\'t show up on your other devices.</p><p>If you use Google, it tells us your email address and an account number. We don\'t see anything else in your Google account.</p></details>';
+    } else {
+      o += '<p>Signed in as <strong>' + e(who) + '</strong>.</p>';
+      if (h.worth(d)) o += at ? '<p>This yard saves to your account as you work.</p>' : '<p>' + (d.apart ? 'You took this yard out of your account. It\'s only in this browser.' : 'This yard isn\'t in your account yet.') + '</p><button type="button" class="btn primary" data-a="add">Save this yard to my account</button>';
+      o += '<h3>Yards in your account</h3>' + (yards.length ? '<ul class="acct">' + yards.map(function (y) { var here = at && at.id === y.id; return '<li><strong>' + e(y.name) + '</strong><span class="small">' + (here ? 'Open now. ' : '') + 'Saved ' + day(y.saved) + '.</span><span class="row">' + (here ? '' : '<button type="button" class="btn" data-a="open" data-y="' + y.id + '" aria-label="Open ' + e(y.name) + '">Open</button>') + (y.link ? '<button type="button" class="btn" data-a="copy" data-y="' + y.id + '" aria-label="Copy the link to ' + e(y.name) + '">Copy link</button><button type="button" class="btn" data-a="unlink" data-y="' + y.id + '" aria-label="Stop sharing ' + e(y.name) + '">Stop sharing</button>' : '<button type="button" class="btn" data-a="link" data-y="' + y.id + '" aria-label="Make a link to ' + e(y.name) + '">Make a link</button>') + '<button type="button" class="btn" data-a="drop" data-y="' + y.id + '" aria-label="Delete ' + e(y.name) + ' from your account">' + (sure === y.id ? 'Yes, delete it' : 'Delete') + '</button></span>' + (sure === y.id ? '<span class="small">This takes it out of your account for good, and its link stops working. Copies on your devices stay.</span>' : '') + '</li>'; }).join('') + '</ul><p class="small">Anyone with a link can see the design. It leaves out your map location and notes, but shows what we looked up about your soil and area.</p>' : '<p>None yet.</p>');
+      o += (sure === 'me' ? '<p class="sure">This deletes your email and every yard in your account right away, and turns off your links. Yards already on your devices stay.</p>' : '') + '<p class="row end"><a class="btn" href="/api/everything" download="my-yards.json">Download my yards</a><button type="button" class="btn" data-a="out">Sign out</button><button type="button" class="btn" data-a="gone">' + (sure === 'me' ? 'Yes, delete my account' : 'Delete my account') + '</button></p>';
+    }
+    box.innerHTML = o; box.setAttribute('aria-busy', busy); if (was && $(was)) $(was).focus(); var f = $('acctForm'); if (f) f.onsubmit = function (x) { x.preventDefault(); send(); };
+  }
+  function lead(id) { var n = $(id); if (n) n.focus(); if (id === 'h-acct') box.scrollTop = 0; } // the title is pinned, so focusing it doesn't bring the message under it back
+  async function work(f) { if (busy) return; busy = true; try { await f(); } catch (e) { if (e.status === 401) { who = null; step = 'email'; } tell(e.message, true); } finally { busy = false; box.setAttribute('aria-busy', 'false'); } }
+  async function list() { yards = (await ask('GET', 'yards')).yards; }
+  function send() {
+    work(async function () {
+      if (step === 'email') { mail = $('acctMail').value.trim(); await ask('POST', 'code', { email: mail }); step = 'code'; tell(''); lead('acctCode'); return; }
+      who = (await ask('POST', 'enter', { email: mail, code: $('acctCode').value })).email; step = 'email'; await arrived();
+    });
+  }
+  function send1(d) { d.name = h.name(d); return ask('POST', 'yards', { name: d.name, drawing: slim(d) }); }
+  async function put() { // the open yard joins the account
+    var d = h.doc(), y; if (sending) return; sending = true; try { y = await send1(d); if (h.doc() !== d) { await ask('DELETE', 'yards/' + y.id); return; } delete d.apart; d.cloud = { id: y.id, v: y.version, sent: stamp(d) }; h.save(); } finally { sending = false; } // they moved on while it was sending: it joins from the list instead
+  }
+  async function add() { await put(); await list(); }
+  async function gather() { // every other yard in this browser, too. Gives back how many went in
+    var n = 0, d = h.doc(), L = h.rest(); if (!h.away() && h.worth(d) && !d.cloud && !d.apart) { await put(); n++; }
+    for (var i = 0; i < L.length; i++) { var y = await send1(L[i].doc); h.link(L[i].id, L[i].doc.name, { id: y.id, v: y.version, sent: stamp(L[i].doc) }); n++; } return n;
+  }
+  async function arrived() { // just signed in
+    var n = 0, why = ''; try { n = await gather(); } catch (e) { if (e.status === 401) throw e; why = e.message; } await list(); h.shown();
+    tell('You\'re signed in. ' + (why || (n ? (n === 1 ? 'Your yard is' : 'Your ' + n + ' yards are') + ' saved to your account.' : yards.length ? 'Pick a yard to open.' : 'Yards you draw will save to your account.')), !!why); lead('h-acct');
+  }
+
+  // Called after every change. Waits for a pause, then sends the drawing.
+  function touched() { var d = h.doc(); if (!who || clash || h.away() || (!d.cloud && (d.apart || !h.worth(d)))) return; clearTimeout(timer); timer = setTimeout(push, 2500); }
+  async function push() {
+    if (sending) { touched(); return; } var d = h.doc(), at = d.cloud; if (!who || h.away()) return; if (!at) { if (d.apart || !h.worth(d)) return; try { await put(); h.note(''); h.shown(); } catch (e) { if (e.status === 401) who = null; h.note(e.message); if (e.off) timer = setTimeout(push, 30000); } return; } var now = stamp(d); if (now === at.sent) return; sending = true;
+    try { var y = await ask('PUT', 'yards/' + at.id, { name: h.name(d), drawing: slim(d), base: at.v }); at.v = y.version; at.sent = now; h.save(); h.note(''); }
+    catch (e) {
+      if (e.status === 409 && e.theirs) { clash = e.theirs; open(); }
+      else if (e.status === 404) { delete d.cloud; d.apart = true; h.save(); h.shown(); h.note('This yard was deleted from your account. It\'s still saved on this device. To put it back, choose Home, then Your account.'); }
+      else if (e.status === 401) { who = null; h.note(e.message); }
+      else { h.note(e.message); if (e.off) timer = setTimeout(push, 30000); }
+    } finally { sending = false; }
+  }
+  // On opening the page: is there a newer copy than the one here?
+  async function look() {
+    var back = new URLSearchParams(location.search).get('in'), SAY = { code: 'Google can\'t confirm that address for us. Type it below and we\'ll email you a code.', no: 'Signing in with Google didn\'t finish. Try again.', stopped: 'You didn\'t sign in. Your yards are still saved in this browser.' }; if (back) { var U = new URL(location.href); U.searchParams.delete('in'); history.replaceState(null, '', U.pathname + U.search + U.hash); }
+    try { var me = await ask('GET', 'me'); who = me.email; ways = me.ways || ways; } catch (e) { return; } if (back === 'yes' && who) { await open(); await work(arrived); return; } if (back && !who) { await open(); tell(SAY[back] || SAY.no, back !== 'stopped'); lead(back === 'code' && ways.mail ? 'acctMail' : 'h-acct'); return; }
+    if (who) h.shown(); var d = h.doc(), at = d.cloud; if (!who) return; if (!at) { gather().then(function (n) { if (n) h.shown(); }, function () { /* it tries again after the next change */ }); return; }
+    try { var y = await ask('GET', 'yards/' + at.id); if (y.version > at.v) { if (at.sent === stamp(d)) take(y); else { clash = y; open(); } } } catch (e) { if (e.status === 404) { delete d.cloud; d.apart = true; h.save(); h.shown(); } }
+    gather().then(function (n) { if (n) h.shown(); }, function () { /* the others try again next time */ });
+  }
+  function stamp(d) { var t = JSON.stringify(slim(d), function (k, v) { return v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce(function (o, q) { o[q] = v[q]; return o; }, {}) : v; }) + h.name(d), n = 0; for (var i = 0; i < t.length; i++) n = (n * 31 + t.charCodeAt(i)) | 0; return n; } // tells whether this device has changes the account hasn't seen
+  function take(y) { var d = join(y.drawing, h.doc()); d.name = y.name; d.cloud = { id: y.id, v: y.version }; seen(d); }
+  function seen(d, fresh) { if (h.put(d, fresh) === false) return false; var n = h.doc(); if (n.cloud) { n.cloud.sent = stamp(n); h.save(); } return true; } // nothing to send back until it changes here
+
+  function act(e) {
+    var b = e.target.closest('[data-a]'); if (!b) return; var a = b.dataset.a, y = b.dataset.y;
+    if (a === 'close') { box.close(); return; }
+    if (a === 'google') { h.save(); location.href = '/api/google'; return; }
+    if (a === 'other') { step = 'email'; tell(''); lead('acctMail'); return; }
+    if ((a === 'drop' && sure !== y) || (a === 'gone' && sure !== 'me')) { sure = a === 'gone' ? 'me' : y; draw(); var again = box.querySelector('[data-a="' + a + '"]' + (y ? '[data-y="' + y + '"]' : '')); if (again) again.focus(); return; }
+    work(async function () {
+      if (a === 'again') { await ask('POST', 'code', { email: mail }); tell('We sent a new code. The old one won\'t work now.'); lead('acctCode'); }
+      else if (a === 'add') { await add(); tell('Saved to your account.'); lead('h-acct'); }
+      else if (a === 'open') { if (h.kept(y)) { box.close(); await look(); return; } var f = await ask('GET', 'yards/' + y), d = Object.assign({}, f.drawing, { name: f.name, cloud: { id: f.id, v: f.version } }); if (seen(d, true)) box.close(); }
+      else if (a === 'link') { var L = (await ask('POST', 'yards/' + y + '/link')).link; await list(); await copy(L); }
+      else if (a === 'copy') await copy(yards.find(function (q) { return q.id === y; }).link);
+      else if (a === 'unlink') { await ask('DELETE', 'yards/' + y + '/link'); await list(); tell('That link doesn\'t work anymore.'); lead('h-acct'); }
+      else if (a === 'drop') { await ask('DELETE', 'yards/' + y); sure = ''; var c = h.doc(); h.unlink(y); if (c.cloud && c.cloud.id === y) { delete c.cloud; c.apart = true; h.save(); } h.shown(); await list(); tell('Deleted from your account.'); lead('h-acct'); }
+      else if (a === 'out') { clearTimeout(timer); await ask('POST', 'leave'); who = null; yards = []; h.shown(); tell('You\'re signed out. Your yards are still in this browser. On a shared computer, erase them from the privacy page.'); lead('h-acct'); }
+      else if (a === 'gone') { clearTimeout(timer); await ask('DELETE', 'me'); who = null; yards = []; sure = ''; h.unlink(); var m = h.doc(); delete m.cloud; h.save(); h.shown(); tell('Your account is deleted. The yards in this browser are still here.'); lead('h-acct'); }
+      else if (a === 'theirs') { var t = clash; clash = null; take(t); tell('This device now has the other copy.'); lead('h-acct'); }
+      else if (a === 'ours') { var o = clash; clash = null; h.doc().cloud = { id: o.id, v: o.version }; await push(); await list(); tell('Your account now has this copy.'); lead('h-acct'); }
+      else if (a === 'both') { clash = null; delete h.doc().cloud; var q = h.doc(); q.name = (h.name(q) + ' (copy)').slice(0, 40); await add(); tell('Both are in your account. This one is named ' + q.name + '.'); lead('h-acct'); }
+    });
+  }
+  async function copy(token) { var u = location.origin + location.pathname + '#s=' + token; try { await navigator.clipboard.writeText(u); tell('Link copied.'); } catch (e) { tell('Copy this link: ' + u); } }
+  async function open() { sure = ''; if (!clash) { say = ''; if (who) try { await list(); } catch (e) { say = e.message; bad = true; } } draw(); if (!box.open) box.showModal(); lead(clash || who || ways.google ? 'h-acct' : 'acctMail'); }
+  function start(hooks) { h = hooks; box = document.createElement('dialog'); box.id = 'acct'; var css = document.createElement('style'); css.textContent = '#acct { width: min(560px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow-y: auto; padding: 18px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); } #acct .head { position: sticky; top: -18px; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -18px -20px 4px; padding: 14px 20px 10px; background: var(--surface); } #acct .head .btn { flex: none; } #acct h2 { font-size: calc(21px * min(var(--big), 1.15)); margin: 0; } #acct :is(input, button, summary) { scroll-margin-top: 90px; } #acct h2:focus { outline: none; } #acct .google { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; } #acct .google svg { width: 20px; height: 20px; flex: none; } #acct .or { margin: 14px 0 6px; } #acct h3 { font-size: calc(17px * var(--big)); margin: 18px 0 6px; } #acct .msg:empty { display: none; } #acct form { display: grid; gap: 8px; justify-items: start; margin: 12px 0; } #acct form .btn { margin-top: 4px; } #acct .row { display: flex; flex-wrap: wrap; gap: 8px; } #acct .acct { list-style: none; margin: 0; padding: 0; } #acct .sure { margin: 18px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--warn-bg); color: var(--warn-ink); } #acct .acct li { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--border); } #acct .acct .small { font-size: calc(14px * var(--big)); } #acct .end { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); } @media (pointer: coarse) { #acct :is(.btn, input, summary) { min-height: 44px; } #acct summary { padding: 10px 0; } #acct .link { min-height: 44px; padding: 8px 0; } } @media (forced-colors: active) { #acct .msg:not(:empty) { border: 1px solid; } #acct .msg.error { border-width: 3px; } }'; document.head.appendChild(css); box.setAttribute('aria-labelledby', 'h-acct'); document.body.appendChild(box); box.addEventListener('click', act); box.addEventListener('close', function () { if (clash) h.note('This yard has two versions, so changes here aren\'t going to your account yet. Choose Home, then Your account, to pick one.'); }); return look(); }
+  g.YardAccount = { state: function (d) { return !who ? '' : d && d.cloud ? 'in' : 'out'; }, start: start, open: open, touched: touched, shared: function (t) { return ask('GET', 'shared/' + encodeURIComponent(t)); }, join: join };
+})(window);
 // Fills a bed with plants that fit its sun, soil and size: tall ones at the back, each kind grouped, something in bloom for as long as possible.
 // Pure rules, no page access. Same input and roll, same answer.
 (function (g) {
@@ -7860,7 +7978,10 @@ window.GoSee = [
 <script>
 (function () {
   'use strict';
-  var Y = window.YardMath, PL = window.YardPlants, PLC = window.YardPlace, SG = window.YardSuggest, PAPER = window.YardPaper, SHARE = window.YardShare, ACCT = window.YardAccount || null, $ = function (id) { return document.getElementById(id); }, svg = $('map'), NS = 'http://www.w3.org/2000/svg';
+  function trying() { // accounts are being tested: ?accounts=on shows the buttons in this browser, ?accounts=off hides them. The server decides who can sign in.
+    try { var u = new URL(location.href), a = u.searchParams.get('accounts'), K = 'yardTryAccounts'; if (a) { u.searchParams.delete('accounts'); history.replaceState(null, '', u.pathname + u.search + u.hash); if (a === 'on') localStorage.setItem(K, '1'); else localStorage.removeItem(K); } return localStorage.getItem(K) === '1'; } catch (e) { return false; }
+  }
+  var Y = window.YardMath, PL = window.YardPlants, PLC = window.YardPlace, SG = window.YardSuggest, PAPER = window.YardPaper, SHARE = window.YardShare, ACCT = window.YardAccount && (window.YARD_ACCOUNTS || trying()) ? window.YardAccount : null, $ = function (id) { return document.getElementById(id); }, svg = $('map'), NS = 'http://www.w3.org/2000/svg';
   var KEY = 'yardMap', AIR_FT = 400, NAMES = { bed: 'Bed', lawn: 'New planting', patio: 'Patio', house: 'House', tree: 'Tree', scan: 'Scan', fence: 'Fence', line: 'Property line' }, OPEN = { fence: 1, line: 1 }, MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var STACK = matchMedia('(max-width: 899px), (max-height: 560px)'); function stacked() { return STACK.matches; } var LOW = matchMedia('(max-width: 1150px), (max-height: 560px)'); // View's options sit under the yard
   // the map on top and everything else below it
