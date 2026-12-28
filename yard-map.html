@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-zeZR2YFfzYEHTjUnVjJk6uFfdN8xaF6dgkmzBCjBsEw=' 'sha256-Oiieo/XMGNiFF127d0svqTMBjCaRPH7xRGKNjuQi31o=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw=' 'sha256-vldCtCGi0dCD+qOt/o87NCh9S9msdAFKkR1ntU7ksTc=' 'sha256-LlEk95vKiQrbWm9/ze4AtLwobdKkNziK7BI2S3dEHek=' 'sha256-myHqQFtnvB5XNJNGk0vGEGisZYxqB8mE7ZIRtxccSds=' 'sha256-e0TtPs+Navc82Uxv01odG6Y2H3jSCqtE57rOIe61P3g=' 'sha256-/jbPP/OQDoDJV6GUbwekJPXhqMqWqb3apUAGuPnvUjo=' 'unsafe-hashes' 'sha256-8a+PrJnEo/pxnwHAdzh2DgastZ7ZqROuwaAV51lH6Jk=' 'sha256-ja69Ko5dnPoPhXIcazOKcmbcZ5Y9z2IPA82I87ITI/k=' https://geocoding.geo.census.gov/geocoder/locations/onelineaddress; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://nominatim.openstreetmap.org https://feature.geographic.texas.gov https://imagery.nationalmap.gov https://imagery.geographic.texas.gov https://elevation.nationalmap.gov https://services.arcgis.com https://overpass-api.de https://geodata.epa.gov https://data.rcc-acis.org https://sdmdataaccess.sc.egov.usda.gov https://phzmapi.org https://api.inaturalist.org; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-UWmM7ELBTl73TCTRtddZ0dgVky4PZfZJBNQlIrTdooM=' 'sha256-Oiieo/XMGNiFF127d0svqTMBjCaRPH7xRGKNjuQi31o=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw=' 'sha256-vldCtCGi0dCD+qOt/o87NCh9S9msdAFKkR1ntU7ksTc=' 'sha256-LlEk95vKiQrbWm9/ze4AtLwobdKkNziK7BI2S3dEHek=' 'sha256-myHqQFtnvB5XNJNGk0vGEGisZYxqB8mE7ZIRtxccSds=' 'sha256-+z8rBjCIQ7pqPNKaR7GOGv/lTLMmSoIBh8o5qB8GdhE=' 'sha256-/jbPP/OQDoDJV6GUbwekJPXhqMqWqb3apUAGuPnvUjo=' 'unsafe-hashes' 'sha256-8a+PrJnEo/pxnwHAdzh2DgastZ7ZqROuwaAV51lH6Jk=' 'sha256-ja69Ko5dnPoPhXIcazOKcmbcZ5Y9z2IPA82I87ITI/k=' https://geocoding.geo.census.gov/geocoder/locations/onelineaddress; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://nominatim.openstreetmap.org https://feature.geographic.texas.gov https://imagery.nationalmap.gov https://imagery.geographic.texas.gov https://elevation.nationalmap.gov https://services.arcgis.com https://overpass-api.de https://geodata.epa.gov https://data.rcc-acis.org https://sdmdataaccess.sc.egov.usda.gov https://phzmapi.org https://api.inaturalist.org; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Map your yard, get plants that suit its sun and soil, and see how it could look. Free, with no account.">
 <link rel="canonical" href="https://www.prairieplotter.com/yard-map.html">
@@ -17,7 +17,7 @@
 // Nothing is sent on its own. The details leave the device only if the person copies them or presses Send, and they never hold a yard, a name or an address.
 (function () {
   'use strict';
-  var BUILD = '7e895c07', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
+  var BUILD = '38e56035', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
   function tidy(s) {
     return String(s || '').slice(0, 1500).replace(/(?:https?|file|blob):[^\s)]*?([\w.-]*)(?:[?#][^\s)]*?)?((?::\d+){0,2})(?=[\s)]|$)/g, '$1$2') // web addresses can hold a whole shared design, so only the file name stays
       .replace(/(JSON[^\n]*?)(?:\.\.\.|")[^\n]*/g, '$1...').replace(/(Unexpected (?:token|non-whitespace)[^\n]{0,14})[^\n]*/g, '$1').replace(/(["'`])((?:(?!\1)[^\n]){1,400})\1/g, function (a, q, t) { return /^[\w$#.-]{1,24}$/.test(t) ? a : q + '...' + q; }).replace(/-?\d+\.\d{3,}/g, '#');
@@ -6229,8 +6229,8 @@ window.PotCare = [
   }
   function osm(text) {
     return timed('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&countrycodes=us&q=' + encodeURIComponent(text), 15000).then(function (L) {
-      var m = L[0]; if (!m) return null; var a = m.address || {};
-      return { lat: +m.lat, lon: +m.lon, zip: (String(a.postcode || '').match(/^\d{5}/) || [''])[0], label: String(m.display_name || '').slice(0, 120), near: !!a.house_number, credit: 'OpenStreetMap' };
+      var m = L[0]; if (!m) return null; var a = m.address || {}, guess = m.osm_type === 'way' && m.category === 'place' && m.type === 'house'; // worked out from the numbers along the street, not a mapped house: about 160 ft off when checked
+      return { lat: +m.lat, lon: +m.lon, zip: (String(a.postcode || '').match(/^\d{5}/) || [''])[0], label: String(m.display_name || '').slice(0, 120), near: !!a.house_number && !guess, credit: 'OpenStreetMap' };
     });
   }
   // An address or "lat, lon" to a spot. near is false when only a street or town was found.
@@ -6239,12 +6239,11 @@ window.PotCare = [
     // OpenStreetMap knows the exact building for some addresses. The Census knows nearly all of them, but only to the street.
     var got = await Promise.allSettled([osm(text), census(text)]), a = got[0].value || null, b = got[1].value || null;
     if (got[0].status === 'rejected' && got[1].status === 'rejected') throw new Error('down');
-    if (a && a.near) { if (!a.zip && b) a.zip = b.zip; return a; }
-    // Both can be a block off, so in Texas ask the state's list of address points for this exact house.
-    var hit = b || a, dot = null;
+    // Both can be a block off, so in Texas ask the state's list of address points for this exact house before believing either.
+    var hit = a && a.near ? a : b || a, dot = null; if (a && a.near && !a.zip && b) a.zip = b.zip;
     if (hit ? hit.lat > 25.8 && hit.lat < 36.6 && hit.lon > -106.7 && hit.lon < -93.5 : /\b(tx|texas)\b|\b7[5-9]\d{3}\s*$/i.test(text)) {
       dot = await exact(text, hit).catch(function () { return null; });
-      if (!dot && hit && !b) dot = await exact(text, null).catch(function () { return null; }); // only a town or a road came back, and the house can be miles from its middle
+      if (!dot && hit && !hit.near && !b) dot = await exact(text, null).catch(function () { return null; }); // only a town or a road came back, and the house can be miles from its middle
     }
     return dot || hit;
   }
