@@ -5442,11 +5442,11 @@ function make({ db, mail, google: google2, secret, now = Date.now, secure = true
   const COOKIE = secure ? "__Host-yard" : "yard";
   const cookie = (v2, age) => `${COOKIE}=${v2}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${secure ? "; Secure" : ""}`;
   const reply = (body2, status = 200, head = {}) => new Response(JSON.stringify(body2), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff", ...head } });
-  async function slow(who, most, span) {
+  async function slow(who, most, span, why = "That's a lot of tries. Wait an hour, then try again.") {
     const t = now();
     await db.all("DELETE FROM knock WHERE at < $1", [t - DAY2]);
     const n = Number((await one("SELECT COUNT(*) AS n FROM knock WHERE who = $1 AND at > $2", [who, t - span])).n);
-    if (n >= most) throw new Stop(429, "That's a lot of tries. Wait a few minutes, then try again.");
+    if (n >= most) throw new Stop(429, why);
     await db.all("INSERT INTO knock (who, at) VALUES ($1, $2)", [who, t]);
   }
   async function person(req) {
@@ -5490,6 +5490,7 @@ function make({ db, mail, google: google2, secret, now = Date.now, secure = true
       await slow("ip " + hash(ip), 20, 60 * MIN);
       await slow("mail " + hash(email), 5, 60 * MIN);
       if (!may(email)) return reply({ sent: true });
+      await slow("all codes", 80, DAY2, "We can't send any more sign-in emails today. Your yards are still saved in this browser. Try again tomorrow.");
       const code = String(randomInt(0, 1e6)).padStart(6, "0");
       await db.all("INSERT INTO code (email, hash, ends, tries) VALUES ($1, $2, $3, 0) ON CONFLICT (email) DO UPDATE SET hash = excluded.hash, ends = excluded.ends, tries = 0", [email, lock(email, code), now() + CODE]);
       try {
