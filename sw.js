@@ -1,5 +1,5 @@
 // Keeps the pages working with no signal. Pages come from the network first, so an update is never stuck behind an old copy.
-var V = 'yard-ea172050d0', PHOTOS = 'yard-photos', PAGES = ["./", "index.html", "about.html", "contact.html", "sun-scan.html", "learn.html", "privacy.html", "growing.html", "plant.html", "quiz.html", "spot.html", "yard-map.html", "plant-photos.js", "yard-view.js?v=2636a595ab", "app.webmanifest", "icon-180.png", "icon-192.png", "welcome.jpg", "tour.jpg", "home-map.jpg", "home-plants.jpg", "home-scan.jpg", "home-learn.jpg"];
+var V = 'yard-f987a4612e', PHOTOS = 'yard-photos', PAGES = ["./", "index.html", "about.html", "contact.html", "sun-scan.html", "learn.html", "privacy.html", "growing.html", "plant.html", "quiz.html", "spot.html", "yard-map.html", "plant-photos.js", "yard-view.js?v=2636a595ab", "app.webmanifest", "icon-180.png", "icon-192.png", "welcome.jpg", "tour.jpg", "home-map.jpg", "home-plants.jpg", "home-scan.jpg", "home-learn.jpg"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(PAGES.map(function (u) { return new Request(u, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
 });
