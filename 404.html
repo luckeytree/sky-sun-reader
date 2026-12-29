@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-MofHnxRyzSlI3fKzQfZtAo8GdCIqXs/W6TLsbqr07AY=' 'sha256-0usXXP5X20FYinGZhg+bfCZVT7Yfe4AsrdntNtYLO3I=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-MofHnxRyzSlI3fKzQfZtAo8GdCIqXs/W6TLsbqr07AY=' 'sha256-kG7NpG2CQyFDBJBn/+7HlxJCMF35+qrkivy4rxNejpM=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function () { // this address has been replaced: send people on, stopping first where they may have yards to bring
   var to = "https://www.prairieplotter.com/", page = location.pathname.split('/').pop(), stay = false, has = false; try { stay = !!sessionStorage.getItem('stayHere'); has = !!(localStorage.getItem('yardMap') || localStorage.getItem('yardShelf') || localStorage.getItem('skySpots')); } catch (e) { /* no storage, nothing to bring */ }
@@ -89,7 +89,7 @@
     },
     broke: function (page) { event('A page broke', { page: page }); },
     report: function (text, said) { return fetch('/api/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'report', text: text, said: said }), keepalive: true, credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error('report ' + r.status); }); }, // only when someone presses Send
-    asked: asked, off: off, choose: function (yes) { if (yes) { if (get(TRY) === '1') return set(NO, '0'); try { localStorage.removeItem(NO); } catch (e) { return false; } return true; } return set(NO, '1'); }
+    asked: asked, off: off, testing: ours, choose: function (yes) { if (yes) { if (get(TRY) === '1') return set(NO, '0'); try { localStorage.removeItem(NO); } catch (e) { return false; } return true; } return set(NO, '1'); }
   };
 })();
 </script>

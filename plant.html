@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-t2KPCpFTNQS8yBJks2QaWxsJqN5j/IcIorfgDxMsQoY=' 'sha256-0usXXP5X20FYinGZhg+bfCZVT7Yfe4AsrdntNtYLO3I=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw=' 'sha256-yf8OzKbZOzR2JZYeq4h19sA/ZFS8OnMPIeNVsIo9pD0=' 'sha256-thc4FJRnsc6uRbAjTBq6J3XvSLARyYsOS4cN3YitGzo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><script>(function () { // this address has been replaced: send people on, stopping first where they may have yards to bring
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-JzKh2Jl4h44CwEJLrVnz9lgpX4ndh5jK5upeZ3s4BpI=' 'sha256-kG7NpG2CQyFDBJBn/+7HlxJCMF35+qrkivy4rxNejpM=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw=' 'sha256-smLtzv8BXcFLnf8vzOhdtw/sYaFXCCMChBJCrko/uPU=' 'sha256-thc4FJRnsc6uRbAjTBq6J3XvSLARyYsOS4cN3YitGzo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><script>(function () { // this address has been replaced: send people on, stopping first where they may have yards to bring
   var to = "https://www.prairieplotter.com/", page = location.pathname.split('/').pop(), stay = false, has = false; try { stay = !!sessionStorage.getItem('stayHere'); has = !!(localStorage.getItem('yardMap') || localStorage.getItem('yardShelf') || localStorage.getItem('skySpots')); } catch (e) { /* no storage, nothing to bring */ }
   if ("https://luckeytree.github.io" && location.origin !== "https://luckeytree.github.io") return; if (stay) return; if (has && !/^#[ds]=/.test(location.hash) && /^(yard-map\.html|index\.html|)$/.test(page)) location.replace('move.html'); else location.replace(to + page + location.search + location.hash); })();</script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%231f4d2b'/%3E%3Cpath d='M14 57C13 33 20 11 38 11' fill='none' stroke='%23a9d08a' stroke-width='5.4' stroke-linecap='round'/%3E%3Cg transform='translate(38 11) rotate(-7)'%3E%3Cpath fill='%23f0c878' d='M0 0C14.8 10.3 15.6 29 0 46.8C-15.6 29 -14.8 10.3 0 0Z'/%3E%3Cpath fill='none' stroke='%231f4d2b' stroke-width='2.7' d='M-12.7 12.6L0 19.7L12.7 12.6M-14.5 20.6L0 27.6L14.5 20.6M-12.3 28.5L0 35.6L12.3 28.5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
@@ -10,7 +10,7 @@
 // Nothing is sent on its own. The details leave the device only if the person copies them or presses Send, and they never hold a yard, a name or an address.
 (function () {
   'use strict';
-  var BUILD = '5439d3be', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
+  var BUILD = 'f1c4917a', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
   function tidy(s) {
     return String(s || '').slice(0, 1500).replace(/(?:https?|file|blob):[^\s)]*?([\w.-]*)(?:[?#][^\s)]*?)?((?::\d+){0,2})(?=[\s)]|$)/g, '$1$2') // web addresses can hold a whole shared design, so only the file name stays
       .replace(/(JSON[^\n]*?)(?:\.\.\.|")[^\n]*/g, '$1...').replace(/(Unexpected (?:token|non-whitespace)[^\n]{0,14})[^\n]*/g, '$1').replace(/(["'`])((?:(?!\1)[^\n]){1,400})\1/g, function (a, q, t) { return /^[\w$#.-]{1,24}$/.test(t) ? a : q + '...' + q; }).replace(/-?\d+\.\d{3,}/g, '#');
@@ -87,7 +87,7 @@
     },
     broke: function (page) { event('A page broke', { page: page }); },
     report: function (text, said) { return fetch('/api/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'report', text: text, said: said }), keepalive: true, credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error('report ' + r.status); }); }, // only when someone presses Send
-    asked: asked, off: off, choose: function (yes) { if (yes) { if (get(TRY) === '1') return set(NO, '0'); try { localStorage.removeItem(NO); } catch (e) { return false; } return true; } return set(NO, '1'); }
+    asked: asked, off: off, testing: ours, choose: function (yes) { if (yes) { if (get(TRY) === '1') return set(NO, '0'); try { localStorage.removeItem(NO); } catch (e) { return false; } return true; } return set(NO, '1'); }
   };
 })();
 </script>
@@ -11541,12 +11541,14 @@ window.PlantPhotos = {
   async function find(text) {
     var ll = g.YardMath.parseLL(text); if (ll) return { lat: ll.lat, lon: ll.lon, zip: '', label: '', near: true };
     // OpenStreetMap knows the exact building for some addresses. The Census knows nearly all of them, but only to the street.
+    var texan = /\b(tx|texas)\b|\b7[5-9]\d{3}\s*$/i.test(text), list = texan ? onRoad(text) : null; if (list) list.catch(function () { /* looked at below, if it's needed */ }); // the state can take a while, so it starts now
     var got = await Promise.allSettled([osm(text), census(text)]), a = got[0].value || null, b = got[1].value || null;
     if (got[0].status === 'rejected' && got[1].status === 'rejected') throw new Error('down');
     // Both can be a block off, so in Texas ask the state's list of address points for this exact house before believing either.
     var hit = a && a.near ? a : b || a, dot = null; if (a && a.near && !a.zip && b) a.zip = b.zip;
-    if (hit ? hit.lat > 25.8 && hit.lat < 36.6 && hit.lon > -106.7 && hit.lon < -93.5 : /\b(tx|texas)\b|\b7[5-9]\d{3}\s*$/i.test(text)) {
+    if (hit ? hit.lat > 25.8 && hit.lat < 36.6 && hit.lon > -106.7 && hit.lon < -93.5 : texan) {
       dot = await exact(text, hit).catch(function () { return null; });
+      if (!dot && !(hit && hit.near)) dot = await (list || onRoad(text)).then(function (L) { return L && between(L, text, hit, b); }).catch(function () { return null; }); // on a numbered country road, the Census can be miles off
       if (!dot && hit && !hit.near && !b) dot = await exact(text, null).catch(function () { return null; }); // only a town or a road came back, and the house can be miles from its middle
     }
     return dot || hit;
@@ -11579,13 +11581,42 @@ window.PlantPhotos = {
     });
     return best && { lat: best.geometry.y, lon: best.geometry.x, zip: /^\d{5}/.test(best.attributes.post_code || '') ? best.attributes.post_code.slice(0, 5) : spot && spot.zip || '', label: String(best.attributes.full_addr || '').slice(0, 120), near: true };
   }
+  var POINTS = 'https://feature.geographic.texas.gov/arcgis/rest/services/Address_Points/stratmap_address_points_48_most_recent/MapServer/0/query?', FIELDS = 'full_addr,st_name,st_pretyp,st_postyp,st_predir,post_comm,post_code';
+  function named(r) { return "(st_name IN ('" + r.num + "','" + r.num.padStart(4, '0') + "') OR st_name LIKE '% " + r.num + "')"; }
+  // Every house the state has on a numbered road, wherever it says that road is in the town or ZIP code typed. If this house isn't there, its neighbors' numbers say about where it is: within 75 ft for half of 547 houses tried, and 190 ft for most.
+  function between(L, text, spot, census) {
+    var n = parseInt(text, 10), R = road(String(text).replace(/^\s*\d+/, '')), zip = zipOf(text), G = {}, best = null, low = Infinity; if (!R || !isFinite(n)) return null;
+    L.forEach(function (f) {
+      var a = f.attributes || {}, g = f.geometry, q = road((a.st_pretyp || '') + ' ' + a.st_name), m = parseInt(a.add_number, 10), k, town; if (!g || !isFinite(g.x) || !isFinite(g.y) || !isFinite(m) || !q || q.num !== R.num || (q.kind !== R.kind && /CR|PR/.test(q.kind + R.kind))) return;
+      k = a.county + '|' + q.kind; G[k] = G[k] || { P: [], here: false }; G[k].P.push({ n: m, lat: g.y, lon: g.x, zip: String(a.post_code || '').slice(0, 5) }); // plenty of counties share a road number
+      town = words(a.post_comm); if ((zip && String(a.post_code || '').slice(0, 5) === zip) || (town.length && (' ' + words(R.rest).join(' ') + ' ').indexOf(' ' + town.join(' ') + ' ') >= 0)) G[k].here = true;
+    });
+    Object.keys(G).forEach(function (k) {
+      var A = null, B = null, t, gap, P = G[k].P; if (!G[k].here && !(spot && P.some(function (p) { return miles(p, spot) < 6; }))) return; // some counties leave the town out
+      P.forEach(function (p) { if (p.n <= n && (!A || p.n > A.n)) A = p; if (p.n >= n && (!B || p.n < B.n)) B = p; });
+      if (A && B) { var apart = miles(A, B); if (apart > 1 || (apart > 0.4 && census && Math.min(miles(A, census), miles(B, census)) < 1)) return; gap = B.n - A.n; t = gap ? (n - A.n) / gap : 0; } // houses far apart say little about what's between them, and the Census says more if it's on the same stretch
+      else { A = B = A || B; gap = 2 * Math.abs(A.n - n) + 50; t = 0; if (gap > 450) return; } // past the last house
+      if (!G[k].here) gap += 1000; if (gap < low) { low = gap; best = { lat: A.lat + t * (B.lat - A.lat), lon: A.lon + t * (B.lon - A.lon), zip: /^\d{5}$/.test(A.zip) ? A.zip : zip || '', label: '', near: A === B && A.n === n }; }
+    });
+    return best;
+  }
+  function miles(p, q) { return Math.hypot((p.lat - q.lat) * 69, (p.lon - q.lon) * 58); }
+  function zipOf(t) { return (String(t).match(/\s(\d{5})(?:-\d{4})?\s*$/) || [])[1]; }
+  var SPELT = { CR: ['COUNTY ROAD', 'COUNTY RD', 'CO RD', 'CR', 'C R'], PR: ['PRIVATE ROAD', 'PRIVATE RD', 'PR'], FM: ['FM', 'FM ROAD', 'FM RD', 'FARM TO MARKET ROAD', 'FARM TO MARKET', 'RM', 'RANCH ROAD'], HWY: ['HIGHWAY', 'HWY', 'STATE HIGHWAY', 'US HIGHWAY', 'SH', 'US'] };
+  function onRoad(text) {
+    var r = road(String(text).replace(/^\s*\d+/, '')), zip = zipOf(text); if (!r || !own(SPELT, r.kind) || !isFinite(parseInt(text, 10)) || (!/CR|PR/.test(r.kind) && !zip)) return Promise.resolve(null); // a highway has too many houses to ask for without a ZIP code
+    var N = [r.num, r.num.padStart(4, '0')].concat(SPELT[r.kind].map(function (w) { return w + ' ' + r.num; })), q = { outFields: FIELDS + ',add_number,county', outSR: '4326', resultRecordCount: '2000', f: 'json', where: "st_name IN ('" + N.join("','") + "')" + (/CR|PR/.test(r.kind) ? '' : " AND post_code='" + zip + "'") }; // asking for exact names is quicker than searching inside them, and road() leaves only letters and digits
+    return timed(POINTS + new URLSearchParams(q), 25000).then(function (d) { return d.exceededTransferLimit ? null : d.features || []; });
+  }
+  // The same house on the same road, however the road is written, so one address isn't offered twice.
+  function same(t) { var m = String(t).match(/^\s*(\d+[A-Za-z]?)\s+(.*)$/), r = m && road(m[2]); return (r ? m[1] + ' ' + r.kind + ' ' + r.num + ' ' + r.rest : words(t).join(' ')).toUpperCase(); }
   function exact(text, spot) {
     var r, n = text.trim().match(/^(\d{1,6})\s+(.+)/); if (!n) return Promise.resolve(null);
-    var q = { outFields: 'full_addr,st_name,st_pretyp,st_postyp,st_predir,post_comm,post_code', outSR: '4326', resultRecordCount: '300', f: 'json', where: "add_number='" + n[1] + "'" };
+    var q = { outFields: FIELDS, outSR: '4326', resultRecordCount: '300', f: 'json', where: "add_number='" + n[1] + "'" };
     if (spot) Object.assign(q, { geometry: spot.lon + ',' + spot.lat, geometryType: 'esriGeometryPoint', inSR: '4326', spatialRel: 'esriSpatialRelIntersects', distance: '2500', units: 'esriSRUnit_Meter' });
-    else if ((r = road(n[2]))) q.where += " AND (st_name IN ('" + r.num + "','" + r.num.padStart(4, '0') + "') OR st_name LIKE '% " + r.num + "')"; // a house number and a road number together are rare enough to ask the whole state
+    else if ((r = road(n[2]))) q.where += ' AND ' + named(r); // a house number and a road number together are rare enough to ask the whole state
     else { var w = words(n[2]).filter(function (t) { return !/^(N|S|E|W|NE|NW|SE|SW)$/.test(t); })[0]; if (!w) return Promise.resolve(null); q.where += " AND UPPER(st_name) LIKE '" + w + "%'"; } // words() leaves only letters and digits
-    return timed('https://feature.geographic.texas.gov/arcgis/rest/services/Address_Points/stratmap_address_points_48_most_recent/MapServer/0/query?' + new URLSearchParams(q), spot ? 9000 : 20000).then(function (d) { return choose(d.features || [], text, spot); });
+    return timed(POINTS + new URLSearchParams(q), spot ? 9000 : 20000).then(function (d) { return choose(d.features || [], text, spot); });
   }
 
   // ---------- frost and rain, from 20 years of daily weather (PRISM, through the Applied Climate Information System) ----------
@@ -11712,7 +11743,7 @@ window.PlantPhotos = {
     if (/not for heavy clay|heavy,?( wet)? clay, (a|planting)|deep clay|heavy wet clay is trouble/i.test(n + ' ' + s)) return true;
     return /drain|soggy/i.test(s) && !/clay/i.test(s) && !(p.ground && p.ground.indexOf('clay') >= 0) || /not soggy clay/i.test(s);
   }
-  g.YardPlace = { wary: wary, choose: choose, exact: exact, noTown: noTown, find: find, look: look, clean: clean, climate: climate, zoneFor: zoneFor, soil: soil, land: land, landText: landText, askSoil: askSoil, soilText: soilText, soilHere: soilHere, dayName: dayName, toxic: toxic, toxTo: toxTo, native: native, doubts: doubts, inTexas: inTexas, stateOf: stateOf, readCensus: readCensus, STATES: STATES, SOILS: SOILS };
+  g.YardPlace = { wary: wary, choose: choose, between: between, same: same, exact: exact, noTown: noTown, find: find, look: look, clean: clean, climate: climate, zoneFor: zoneFor, soil: soil, land: land, landText: landText, askSoil: askSoil, soilText: soilText, soilHere: soilHere, dayName: dayName, toxic: toxic, toxTo: toxTo, native: native, doubts: doubts, inTexas: inTexas, stateOf: stateOf, readCensus: readCensus, STATES: STATES, SOILS: SOILS };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-oaHzuie+94HLCUDGaWQXp7l6dI40xb3u0zlSkVUkCPg=' 'sha256-0usXXP5X20FYinGZhg+bfCZVT7Yfe4AsrdntNtYLO3I=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw=' 'sha256-vldCtCGi0dCD+qOt/o87NCh9S9msdAFKkR1ntU7ksTc=' 'sha256-LlEk95vKiQrbWm9/ze4AtLwobdKkNziK7BI2S3dEHek=' 'sha256-myHqQFtnvB5XNJNGk0vGEGisZYxqB8mE7ZIRtxccSds=' 'sha256-Qk0zuGD0W9GPjdXZbsbEA1rnqfFHR18KSE1wyC5x4cM=' 'sha256-3LaqwRPxuPWE6rflbNsNParw84yb82g/ZlepAYvfiGA=' 'unsafe-hashes' 'sha256-8a+PrJnEo/pxnwHAdzh2DgastZ7ZqROuwaAV51lH6Jk=' 'sha256-ja69Ko5dnPoPhXIcazOKcmbcZ5Y9z2IPA82I87ITI/k=' https://geocoding.geo.census.gov/geocoder/locations/onelineaddress; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://nominatim.openstreetmap.org https://feature.geographic.texas.gov https://imagery.nationalmap.gov https://imagery.geographic.texas.gov https://elevation.nationalmap.gov https://services.arcgis.com https://overpass-api.de https://geodata.epa.gov https://data.rcc-acis.org https://sdmdataaccess.sc.egov.usda.gov https://phzmapi.org https://api.inaturalist.org https://ibasemaps-api.arcgis.com https://geocode-api.arcgis.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-86Qe1NmsbIjONZMOEYoR1FNRMAxjE4B/Z3KAVHdA86I=' 'sha256-kG7NpG2CQyFDBJBn/+7HlxJCMF35+qrkivy4rxNejpM=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw=' 'sha256-vldCtCGi0dCD+qOt/o87NCh9S9msdAFKkR1ntU7ksTc=' 'sha256-LlEk95vKiQrbWm9/ze4AtLwobdKkNziK7BI2S3dEHek=' 'sha256-myHqQFtnvB5XNJNGk0vGEGisZYxqB8mE7ZIRtxccSds=' 'sha256-FfDSgLVqCcxovN69KceJknrBOiD+UhnXiXxnc28xEUM=' 'sha256-X04aqoa380lTWXVfC9UMJei9e77GUgb7PdEbojLKALo=' 'unsafe-hashes' 'sha256-8a+PrJnEo/pxnwHAdzh2DgastZ7ZqROuwaAV51lH6Jk=' 'sha256-ja69Ko5dnPoPhXIcazOKcmbcZ5Y9z2IPA82I87ITI/k=' https://geocoding.geo.census.gov/geocoder/locations/onelineaddress; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://nominatim.openstreetmap.org https://feature.geographic.texas.gov https://imagery.nationalmap.gov https://imagery.geographic.texas.gov https://elevation.nationalmap.gov https://services.arcgis.com https://overpass-api.de https://geodata.epa.gov https://data.rcc-acis.org https://sdmdataaccess.sc.egov.usda.gov https://phzmapi.org https://api.inaturalist.org https://ibasemaps-api.arcgis.com https://geocode-api.arcgis.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Map your yard, get plants that suit its sun and soil, and see how it could look. Free, with no account.">
 <link rel="canonical" href="https://www.prairieplotter.com/yard-map.html">
@@ -17,7 +17,7 @@
 // Nothing is sent on its own. The details leave the device only if the person copies them or presses Send, and they never hold a yard, a name or an address.
 (function () {
   'use strict';
-  var BUILD = '87cdae4b', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
+  var BUILD = '7dddcaa8', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
   function tidy(s) {
     return String(s || '').slice(0, 1500).replace(/(?:https?|file|blob):[^\s)]*?([\w.-]*)(?:[?#][^\s)]*?)?((?::\d+){0,2})(?=[\s)]|$)/g, '$1$2') // web addresses can hold a whole shared design, so only the file name stays
       .replace(/(JSON[^\n]*?)(?:\.\.\.|")[^\n]*/g, '$1...').replace(/(Unexpected (?:token|non-whitespace)[^\n]{0,14})[^\n]*/g, '$1').replace(/(["'`])((?:(?!\1)[^\n]){1,400})\1/g, function (a, q, t) { return /^[\w$#.-]{1,24}$/.test(t) ? a : q + '...' + q; }).replace(/-?\d+\.\d{3,}/g, '#');
@@ -94,7 +94,7 @@
     },
     broke: function (page) { event('A page broke', { page: page }); },
     report: function (text, said) { return fetch('/api/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'report', text: text, said: said }), keepalive: true, credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error('report ' + r.status); }); }, // only when someone presses Send
-    asked: asked, off: off, choose: function (yes) { if (yes) { if (get(TRY) === '1') return set(NO, '0'); try { localStorage.removeItem(NO); } catch (e) { return false; } return true; } return set(NO, '1'); }
+    asked: asked, off: off, testing: ours, choose: function (yes) { if (yes) { if (get(TRY) === '1') return set(NO, '0'); try { localStorage.removeItem(NO); } catch (e) { return false; } return true; } return set(NO, '1'); }
   };
 })();
 </script>
@@ -291,6 +291,7 @@ body:has(#hello:is([data-step=s-house], [data-step=s-shade], [data-step=s-name])
 /* the answer stays in sight when the question scrolls */
 #houseDo:not(:empty), #s-shade > .row:last-child, #pots > .row:last-child { position: sticky; bottom: 0; background: var(--surface); padding: 8px 0; margin-bottom: 0; } #setTreeMsg, :is(#s-shade, #pots, #ready) :is(input, select, button) { scroll-margin-bottom: 84px; }
 /* Back shares the line with the step count, which leaves the photo more room */
+#hello h2[tabindex="-1"]:focus { outline: none; } /* moved there for screen readers. Nobody can press a heading */
 #hello:is([data-step=where], [data-step=s-house], [data-step=s-shade], [data-step=s-name]) .startBody { position: relative; } #hello:is([data-step=where], [data-step=s-house], [data-step=s-shade], [data-step=s-name]) .back { position: absolute; top: 14px; right: 24px; margin: 0; } #hello[data-step=where] .back { right: max(24px, calc(50% - 310px)); } #hello:is([data-step=where], [data-step=s-house], [data-step=s-shade], [data-step=s-name]) #startWay { padding-right: 76px; margin-bottom: 18px; }
 @media (max-width: 699px) { #hello:is([data-step=where], [data-step=s-house], [data-step=s-shade], [data-step=s-name]) .startBody { padding-top: 14px; } #hello:is([data-step=where], [data-step=s-house], [data-step=s-shade], [data-step=s-name]) .back { top: 4px; right: 16px; } #hello:is([data-step=where], [data-step=s-house], [data-step=s-shade], [data-step=s-name]) #startWay { margin-bottom: 10px; } #s-shade > .row:last-child { border-top: 1px solid var(--border); } }
 @media (max-width: 480px) and (max-height: 620px), (max-height: 480px) { #s-shade > h2 + p { display: none; } #s-shade > .row:last-child { border-top: 1px solid var(--border); } #hello #s-shade h3 { margin-top: 12px; } }
@@ -786,7 +787,7 @@ body:has(> .siteFoot) { min-height: 100vh; } .siteFoot { position: sticky; top: 
   <div class="row"><button id="guestClose" class="btn primary" type="button">Close</button></div></dialog>
 <dialog id="tell" aria-labelledby="h-tell"><h2 id="h-tell">Where your address goes</h2>
   <p>There's no account and no server of ours. Your browser asks public services directly, and your map stays on this device. Like any website, those services can see your internet address. <a href="privacy.html">Read the full privacy page</a>.</p>
-  <ul><li><strong>Your address</strong> goes to OpenStreetMap and the US Census Bureau to find the spot. As you type, it also goes to Esri, a mapping company, which suggests addresses that match. In Texas, we ask the state's map office too. It gets your house number and the rough spot. If there's no rough spot, it gets the first word of your street name instead.</li>
+  <ul><li><strong>Your address</strong> goes to OpenStreetMap and the US Census Bureau to find the spot. As you type, it also goes to Esri, a mapping company, which suggests addresses that match. In or near Texas, we ask the state's map office too. It gets your house number and the rough spot. For a road that goes by a number, like County Road 12, it can get the road too, and sometimes your ZIP code. If we don't have a good rough spot, it can get your house number with that road number, or with the first word of your street name.</li>
   <li><strong>The spot on the map</strong> goes to Esri for the photo, to the US Geological Survey for the shape of your ground and a backup photo, to Esri or OpenStreetMap for building outlines, and to the USDA, the EPA and the Regional Climate Centers for soil, native region and weather. In and near Texas it also goes to the state's map office.</li>
   <li><strong>The part of a laser survey around your yard</strong> comes from a public US Geological Survey library that Amazon hosts, but only if you press <strong>Find my trees</strong>. Amazon can tell roughly which block you asked about.</li>
   <li><strong>Your ZIP code</strong> goes to phzmapi.org to find your hardiness zone.</li>
@@ -6351,12 +6352,14 @@ window.PotCare = [
   async function find(text) {
     var ll = g.YardMath.parseLL(text); if (ll) return { lat: ll.lat, lon: ll.lon, zip: '', label: '', near: true };
     // OpenStreetMap knows the exact building for some addresses. The Census knows nearly all of them, but only to the street.
+    var texan = /\b(tx|texas)\b|\b7[5-9]\d{3}\s*$/i.test(text), list = texan ? onRoad(text) : null; if (list) list.catch(function () { /* looked at below, if it's needed */ }); // the state can take a while, so it starts now
     var got = await Promise.allSettled([osm(text), census(text)]), a = got[0].value || null, b = got[1].value || null;
     if (got[0].status === 'rejected' && got[1].status === 'rejected') throw new Error('down');
     // Both can be a block off, so in Texas ask the state's list of address points for this exact house before believing either.
     var hit = a && a.near ? a : b || a, dot = null; if (a && a.near && !a.zip && b) a.zip = b.zip;
-    if (hit ? hit.lat > 25.8 && hit.lat < 36.6 && hit.lon > -106.7 && hit.lon < -93.5 : /\b(tx|texas)\b|\b7[5-9]\d{3}\s*$/i.test(text)) {
+    if (hit ? hit.lat > 25.8 && hit.lat < 36.6 && hit.lon > -106.7 && hit.lon < -93.5 : texan) {
       dot = await exact(text, hit).catch(function () { return null; });
+      if (!dot && !(hit && hit.near)) dot = await (list || onRoad(text)).then(function (L) { return L && between(L, text, hit, b); }).catch(function () { return null; }); // on a numbered country road, the Census can be miles off
       if (!dot && hit && !hit.near && !b) dot = await exact(text, null).catch(function () { return null; }); // only a town or a road came back, and the house can be miles from its middle
     }
     return dot || hit;
@@ -6389,13 +6392,42 @@ window.PotCare = [
     });
     return best && { lat: best.geometry.y, lon: best.geometry.x, zip: /^\d{5}/.test(best.attributes.post_code || '') ? best.attributes.post_code.slice(0, 5) : spot && spot.zip || '', label: String(best.attributes.full_addr || '').slice(0, 120), near: true };
   }
+  var POINTS = 'https://feature.geographic.texas.gov/arcgis/rest/services/Address_Points/stratmap_address_points_48_most_recent/MapServer/0/query?', FIELDS = 'full_addr,st_name,st_pretyp,st_postyp,st_predir,post_comm,post_code';
+  function named(r) { return "(st_name IN ('" + r.num + "','" + r.num.padStart(4, '0') + "') OR st_name LIKE '% " + r.num + "')"; }
+  // Every house the state has on a numbered road, wherever it says that road is in the town or ZIP code typed. If this house isn't there, its neighbors' numbers say about where it is: within 75 ft for half of 547 houses tried, and 190 ft for most.
+  function between(L, text, spot, census) {
+    var n = parseInt(text, 10), R = road(String(text).replace(/^\s*\d+/, '')), zip = zipOf(text), G = {}, best = null, low = Infinity; if (!R || !isFinite(n)) return null;
+    L.forEach(function (f) {
+      var a = f.attributes || {}, g = f.geometry, q = road((a.st_pretyp || '') + ' ' + a.st_name), m = parseInt(a.add_number, 10), k, town; if (!g || !isFinite(g.x) || !isFinite(g.y) || !isFinite(m) || !q || q.num !== R.num || (q.kind !== R.kind && /CR|PR/.test(q.kind + R.kind))) return;
+      k = a.county + '|' + q.kind; G[k] = G[k] || { P: [], here: false }; G[k].P.push({ n: m, lat: g.y, lon: g.x, zip: String(a.post_code || '').slice(0, 5) }); // plenty of counties share a road number
+      town = words(a.post_comm); if ((zip && String(a.post_code || '').slice(0, 5) === zip) || (town.length && (' ' + words(R.rest).join(' ') + ' ').indexOf(' ' + town.join(' ') + ' ') >= 0)) G[k].here = true;
+    });
+    Object.keys(G).forEach(function (k) {
+      var A = null, B = null, t, gap, P = G[k].P; if (!G[k].here && !(spot && P.some(function (p) { return miles(p, spot) < 6; }))) return; // some counties leave the town out
+      P.forEach(function (p) { if (p.n <= n && (!A || p.n > A.n)) A = p; if (p.n >= n && (!B || p.n < B.n)) B = p; });
+      if (A && B) { var apart = miles(A, B); if (apart > 1 || (apart > 0.4 && census && Math.min(miles(A, census), miles(B, census)) < 1)) return; gap = B.n - A.n; t = gap ? (n - A.n) / gap : 0; } // houses far apart say little about what's between them, and the Census says more if it's on the same stretch
+      else { A = B = A || B; gap = 2 * Math.abs(A.n - n) + 50; t = 0; if (gap > 450) return; } // past the last house
+      if (!G[k].here) gap += 1000; if (gap < low) { low = gap; best = { lat: A.lat + t * (B.lat - A.lat), lon: A.lon + t * (B.lon - A.lon), zip: /^\d{5}$/.test(A.zip) ? A.zip : zip || '', label: '', near: A === B && A.n === n }; }
+    });
+    return best;
+  }
+  function miles(p, q) { return Math.hypot((p.lat - q.lat) * 69, (p.lon - q.lon) * 58); }
+  function zipOf(t) { return (String(t).match(/\s(\d{5})(?:-\d{4})?\s*$/) || [])[1]; }
+  var SPELT = { CR: ['COUNTY ROAD', 'COUNTY RD', 'CO RD', 'CR', 'C R'], PR: ['PRIVATE ROAD', 'PRIVATE RD', 'PR'], FM: ['FM', 'FM ROAD', 'FM RD', 'FARM TO MARKET ROAD', 'FARM TO MARKET', 'RM', 'RANCH ROAD'], HWY: ['HIGHWAY', 'HWY', 'STATE HIGHWAY', 'US HIGHWAY', 'SH', 'US'] };
+  function onRoad(text) {
+    var r = road(String(text).replace(/^\s*\d+/, '')), zip = zipOf(text); if (!r || !own(SPELT, r.kind) || !isFinite(parseInt(text, 10)) || (!/CR|PR/.test(r.kind) && !zip)) return Promise.resolve(null); // a highway has too many houses to ask for without a ZIP code
+    var N = [r.num, r.num.padStart(4, '0')].concat(SPELT[r.kind].map(function (w) { return w + ' ' + r.num; })), q = { outFields: FIELDS + ',add_number,county', outSR: '4326', resultRecordCount: '2000', f: 'json', where: "st_name IN ('" + N.join("','") + "')" + (/CR|PR/.test(r.kind) ? '' : " AND post_code='" + zip + "'") }; // asking for exact names is quicker than searching inside them, and road() leaves only letters and digits
+    return timed(POINTS + new URLSearchParams(q), 25000).then(function (d) { return d.exceededTransferLimit ? null : d.features || []; });
+  }
+  // The same house on the same road, however the road is written, so one address isn't offered twice.
+  function same(t) { var m = String(t).match(/^\s*(\d+[A-Za-z]?)\s+(.*)$/), r = m && road(m[2]); return (r ? m[1] + ' ' + r.kind + ' ' + r.num + ' ' + r.rest : words(t).join(' ')).toUpperCase(); }
   function exact(text, spot) {
     var r, n = text.trim().match(/^(\d{1,6})\s+(.+)/); if (!n) return Promise.resolve(null);
-    var q = { outFields: 'full_addr,st_name,st_pretyp,st_postyp,st_predir,post_comm,post_code', outSR: '4326', resultRecordCount: '300', f: 'json', where: "add_number='" + n[1] + "'" };
+    var q = { outFields: FIELDS, outSR: '4326', resultRecordCount: '300', f: 'json', where: "add_number='" + n[1] + "'" };
     if (spot) Object.assign(q, { geometry: spot.lon + ',' + spot.lat, geometryType: 'esriGeometryPoint', inSR: '4326', spatialRel: 'esriSpatialRelIntersects', distance: '2500', units: 'esriSRUnit_Meter' });
-    else if ((r = road(n[2]))) q.where += " AND (st_name IN ('" + r.num + "','" + r.num.padStart(4, '0') + "') OR st_name LIKE '% " + r.num + "')"; // a house number and a road number together are rare enough to ask the whole state
+    else if ((r = road(n[2]))) q.where += ' AND ' + named(r); // a house number and a road number together are rare enough to ask the whole state
     else { var w = words(n[2]).filter(function (t) { return !/^(N|S|E|W|NE|NW|SE|SW)$/.test(t); })[0]; if (!w) return Promise.resolve(null); q.where += " AND UPPER(st_name) LIKE '" + w + "%'"; } // words() leaves only letters and digits
-    return timed('https://feature.geographic.texas.gov/arcgis/rest/services/Address_Points/stratmap_address_points_48_most_recent/MapServer/0/query?' + new URLSearchParams(q), spot ? 9000 : 20000).then(function (d) { return choose(d.features || [], text, spot); });
+    return timed(POINTS + new URLSearchParams(q), spot ? 9000 : 20000).then(function (d) { return choose(d.features || [], text, spot); });
   }
 
   // ---------- frost and rain, from 20 years of daily weather (PRISM, through the Applied Climate Information System) ----------
@@ -6522,7 +6554,7 @@ window.PotCare = [
     if (/not for heavy clay|heavy,?( wet)? clay, (a|planting)|deep clay|heavy wet clay is trouble/i.test(n + ' ' + s)) return true;
     return /drain|soggy/i.test(s) && !/clay/i.test(s) && !(p.ground && p.ground.indexOf('clay') >= 0) || /not soggy clay/i.test(s);
   }
-  g.YardPlace = { wary: wary, choose: choose, exact: exact, noTown: noTown, find: find, look: look, clean: clean, climate: climate, zoneFor: zoneFor, soil: soil, land: land, landText: landText, askSoil: askSoil, soilText: soilText, soilHere: soilHere, dayName: dayName, toxic: toxic, toxTo: toxTo, native: native, doubts: doubts, inTexas: inTexas, stateOf: stateOf, readCensus: readCensus, STATES: STATES, SOILS: SOILS };
+  g.YardPlace = { wary: wary, choose: choose, between: between, same: same, exact: exact, noTown: noTown, find: find, look: look, clean: clean, climate: climate, zoneFor: zoneFor, soil: soil, land: land, landText: landText, askSoil: askSoil, soilText: soilText, soilHere: soilHere, dayName: dayName, toxic: toxic, toxTo: toxTo, native: native, doubts: doubts, inTexas: inTexas, stateOf: stateOf, readCensus: readCensus, STATES: STATES, SOILS: SOILS };
 })(typeof window !== 'undefined' ? window : globalThis);
 // The sharp photo and the address suggestions, both from Esri. They need the key the site hands out. Without it, the map works the way it did before.
 (function (g) {
@@ -6560,13 +6592,13 @@ window.PotCare = [
   }
 
   // ---------- addresses as you type ----------
-  function tidy(t) { return String(t || '').replace(/,\s*(USA|United States)\s*$/i, '').replace(/,\s*([A-Z]{2}),\s*(\d{5}(?:-\d{4})?)$/, ', $1 $2'); }
+  function tidy(t) { return String(t || '').replace(/^(\s*\d+[A-Za-z]?\s+)([A-Za-z]{2})(?=\s+(County|Private) R)/i, function (m, a, b) { return a + b.toUpperCase(); }).replace(/,\s*(USA|United States)\s*$/i, '').replace(/,\s*([A-Z]{2}),\s*(\d{5}(?:-\d{4})?)$/, ', $1 $2'); }
   function ready(t) { return /^\s*\d+[A-Za-z]?\s+[A-Za-z0-9]/.test(t) && t.trim().length > 3; } // a house number and the start of a street, so coordinates never go out
   function suggest(text, k, signal) {
     var q = new URLSearchParams({ text: text.trim().slice(0, 120), f: 'json', countryCode: 'USA', category: 'Address', maxSuggestions: '6', location: '-97.5,31.5', token: k });
     return fetch(GEO + '?' + q, { signal: signal }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.error) throw new Error('refused'); var L = [];
-      (d.suggestions || []).forEach(function (s) { var t = tidy(s.text).slice(0, 120); if (!s.isCollection && /^\d/.test(t) && L.indexOf(t) < 0) L.push(t); }); return L.slice(0, 5);
+      if (d.error) throw new Error('refused'); var L = [], had = {}, same = g.YardPlace ? g.YardPlace.same : String;
+      (d.suggestions || []).forEach(function (s) { var t = tidy(s.text).slice(0, 120); if (!s.isCollection && /^\d/.test(t) && !had[same(t)]) { had[same(t)] = true; L.push(t); } }); return L.slice(0, 5);
     });
   }
   function box(input, go) {
@@ -7089,7 +7121,7 @@ window.YARD_ACCOUNTS = true;
 // Signing in brings every yard in this browser into the account, and new ones join as they're drawn. d.apart marks a yard someone took back out.
 (function (g) {
   'use strict';
-  var box, h, who = null, ways = { mail: true }, yards = [], met = false, GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>', step = 'email', mail = '', say = '', bad = false, busy = false, clash = null, sure = '', timer = null, sending = false;
+  var box, h, missed = 0, who = null, ways = { mail: true }, yards = [], met = false, GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>', step = 'email', mail = '', say = '', bad = false, busy = false, clash = null, sure = '', timer = null, sending = false;
   function $(i) { return document.getElementById(i); }
   async function ask(method, path, body) {
     var r; try { r = await fetch('/api/' + path, { method: method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin' }); }
@@ -7153,14 +7185,17 @@ window.YARD_ACCOUNTS = true;
 
   // Called after every change. Waits for a pause, then sends the drawing.
   function touched() { var d = h.doc(); if (!who || clash || h.away() || (!d.cloud && (d.apart || !h.worth(d)))) return; clearTimeout(timer); timer = setTimeout(push, 2500); }
+  // One lost request is ordinary on a phone. It tries again quietly, and speaks up after about a minute.
+  function again(e) { missed++; h.shown(); if (missed > 3) h.note(e.message); clearTimeout(timer); timer = setTimeout(push, [4000, 15000, 40000][missed - 1] || 30000); }
   async function push() {
-    if (sending) { touched(); return; } var d = h.doc(), at = d.cloud; if (!who || h.away()) return; if (!at) { if (d.apart || !h.worth(d)) return; try { await put(); h.note(''); h.shown(); } catch (e) { if (e.status === 401) who = null; h.note(e.message); if (e.off) timer = setTimeout(push, 30000); } return; } var now = stamp(d); if (now === at.sent) return; sending = true;
-    try { var y = await ask('PUT', 'yards/' + at.id, { name: h.name(d), drawing: slim(d), base: at.v }); at.v = y.version; at.sent = now; h.save(); h.note(''); }
+    if (sending) { touched(); return; } var d = h.doc(), at = d.cloud; if (!who || h.away()) return; if (!at) { if (d.apart || !h.worth(d)) return; try { await put(); missed = 0; h.note(''); h.shown(); } catch (e) { if (e.off) { again(e); return; } if (e.status === 401) who = null; h.note(e.message); } return; } var now = stamp(d); if (now === at.sent) return; sending = true;
+    try { var y = await ask('PUT', 'yards/' + at.id, { name: h.name(d), drawing: slim(d), base: at.v }); at.v = y.version; at.sent = now; h.save(); h.note(''); if (missed) { missed = 0; h.shown(); } }
     catch (e) {
+      if (e.off) { again(e); return; }
       if (e.status === 409 && e.theirs) { clash = e.theirs; open(); }
       else if (e.status === 404) { delete d.cloud; d.apart = true; h.save(); h.shown(); h.note('This yard was deleted from your account. It\'s still saved on this device. To put it back, choose Home, then Your account.'); }
       else if (e.status === 401) { who = null; h.note(e.message); }
-      else { h.note(e.message); if (e.off) timer = setTimeout(push, 30000); }
+      else h.note(e.message);
     } finally { sending = false; }
   }
   // On opening the page: is there a newer copy than the one here?
@@ -7203,7 +7238,7 @@ window.YARD_ACCOUNTS = true;
   async function open() { sure = ''; if (!clash) { say = ''; if (who) try { await list(); } catch (e) { say = e.message; bad = true; } } draw(); if (!box.open) box.showModal(); begin(); if (!met) try { await me(); if ((who || ways.google) && step === 'email' && !($('acctMail') || {}).value) { if (who) { await list(); h.shown(); } draw(); begin(); } } catch (e) { /* the form still works, and says so if it can't */ } }
   function begin() { lead(clash || who || ways.google || !$('acctMail') ? 'h-acct' : 'acctMail'); }
   function start(hooks) { h = hooks; box = document.createElement('dialog'); box.id = 'acct'; var css = document.createElement('style'); css.textContent = '#acct { width: min(560px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow-y: auto; padding: 18px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); } #acct .head { position: sticky; top: -18px; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -18px -20px 4px; padding: 14px 20px 10px; background: var(--surface); } #acct .head .btn { flex: none; } #acct h2 { font-size: calc(21px * min(var(--big), 1.15)); margin: 0; } #acct :is(input, button, summary) { scroll-margin-top: 90px; } #acct h2:focus { outline: none; } #acct .google { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; } #acct .google svg { width: 20px; height: 20px; flex: none; } #acct .or { margin: 14px 0 6px; } #acct h3 { font-size: calc(17px * var(--big)); margin: 18px 0 6px; } #acct .msg:empty { display: none; } #acct form { display: grid; gap: 8px; justify-items: start; margin: 12px 0; } #acct form .btn { margin-top: 4px; } #acct .row { display: flex; flex-wrap: wrap; gap: 8px; } #acct .acct { list-style: none; margin: 0; padding: 0; } #acct .sure { margin: 18px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--warn-bg); color: var(--warn-ink); } #acct .acct li { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--border); } #acct .acct .small { font-size: calc(14px * var(--big)); } #acct .end { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); } @media (pointer: coarse) { #acct :is(.btn, input, summary) { min-height: 44px; } #acct summary { padding: 10px 0; } #acct .link { min-height: 44px; padding: 8px 0; } } @media (forced-colors: active) { #acct .msg:not(:empty) { border: 1px solid; } #acct .msg.error { border-width: 3px; } }'; document.head.appendChild(css); box.setAttribute('aria-labelledby', 'h-acct'); document.body.appendChild(box); box.addEventListener('click', act); box.addEventListener('close', function () { if (clash) h.note('This yard has two versions, so changes here aren\'t going to your account yet. Choose Home, then Your account, to pick one.'); }); return look(); }
-  g.YardAccount = { state: function (d) { return !who ? '' : d && d.cloud ? 'in' : 'out'; }, start: start, open: open, touched: touched, shared: function (t) { return ask('GET', 'shared/' + encodeURIComponent(t)); }, join: join };
+  g.YardAccount = { behind: function () { return missed > 0; }, state: function (d) { return !who ? '' : d && d.cloud ? 'in' : 'out'; }, start: start, open: open, touched: touched, shared: function (t) { return ask('GET', 'shared/' + encodeURIComponent(t)); }, join: join };
 })(window);
 // Fills a bed with plants that fit its sun, soil and size: tall ones at the back, each kind grouped, something in bloom for as long as possible.
 // Pure rules, no page access. Same input and roll, same answer.
@@ -8226,7 +8261,7 @@ window.GoSee = [
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
   // Saved yards are never written over blindly. wrote is the save this tab last read or made, ours is this tab's map at that moment, onHold means a damaged save is still waiting to be copied.
   var COPIES = window.YardCopies, onHold = false, wrote = null, ours = '', copied = 0;
-  function savedMark() { var no = onHold || !!$('saveMsg').dataset.full; return '<span class="ok' + (no ? ' no">' : '">' + CHECK) + (onHold ? 'Not saved. Save a file so you don\'t lose it.' : no ? 'Latest changes not saved. Save a file so you don\'t lose them.' : ACCT && ACCT.state(visiting ? mine() : doc) === 'in' ? 'Saved to your account' : 'Saved in this browser') + '</span>'; }
+  function savedMark() { var no = onHold || !!$('saveMsg').dataset.full; return '<span class="ok' + (no ? ' no">' : '">' + CHECK) + (onHold ? 'Not saved. Save a file so you don\'t lose it.' : no ? 'Latest changes not saved. Save a file so you don\'t lose them.' : ACCT && ACCT.state(visiting ? mine() : doc) === 'in' ? (ACCT.behind() ? 'Saved in this browser. We\'ll keep trying to save it to your account.' : 'Saved to your account') : 'Saved in this browser') + '</span>'; }
   function day(t) { return new Date(t).toLocaleDateString([], { month: 'long', day: 'numeric' }); }
   // Safari deletes what a site saves after seven days of use without a visit (webkit.org/blog/10218), so a check mark alone would mislead.
   function mayClear() { if (!APPLE || onHold) return ''; return '<p class="small">' + (doc.filed ? 'You kept a copy on ' + day(doc.filed) + '.' : (IOS ? 'Your phone or tablet' : 'Safari') + ' may erase it if you don\'t open this page for about a week.') + ' <button type="button" class="link" id="keepCopy">' + (doc.filed ? 'Keep a new copy' : 'Keep a copy') + '</button></p>'; }
