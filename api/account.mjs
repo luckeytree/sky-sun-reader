@@ -5316,7 +5316,7 @@ function drawing(d2) {
   if (!d2 || typeof d2 !== "object" || !Array.isArray(d2.objs) || d2.objs.length > 2e3) return null;
   const o = {};
   for (const k of KEEP) if (k !== "origin" && k !== "place" && d2[k] !== void 0) o[k] = tidy(d2[k], 0);
-  o.objs = o.objs.filter((q) => q && typeof q === "object" && q.type !== "scan");
+  o.objs = o.objs.filter((q) => q && typeof q === "object" && q.type !== "scan" && !q.county);
   if (d2.origin && isNum(d2.origin.lat) && isNum(d2.origin.lon)) o.origin = { lat: rough(d2.origin.lat), lon: rough(d2.origin.lon) };
   if (d2.place && typeof d2.place === "object") {
     o.place = tidy(d2.place, 0);
