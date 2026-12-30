@@ -5294,7 +5294,7 @@ import { createHmac as createHmac3 } from "node:crypto";
 import { createHash as createHash2, createHmac as createHmac2, randomBytes, randomInt, timingSafeEqual as timingSafeEqual2 } from "node:crypto";
 
 // server/drawing.mjs
-var KEEP = ["objs", "turn", "lawn", "sunOn", "sunWhen", "skip", "goal", "place", "origin"];
+var KEEP = ["objs", "turn", "lawn", "sunOn", "sunWhen", "skip", "goal", "day", "trip", "careful", "area", "place", "origin"];
 var near = (n) => Math.round(n * 100) / 100;
 var rough = (n) => Math.round(n * 20) / 20;
 var isNum = (n) => typeof n === "number" && isFinite(n);
@@ -5580,7 +5580,7 @@ function make({ db, mail, google: google2, secret, now = Date.now, secure = true
       const y2 = await one("SELECT yard.* FROM link JOIN yard ON yard.id = link.yard WHERE link.token = $1", [token]);
       if (!y2) throw new Stop(404, "This link was turned off, or it was copied wrong. Ask the person who sent it for a new one.");
       const d2 = JSON.parse(y2.drawing);
-      delete d2.origin;
+      for (const k of ["origin", "day", "trip", "careful", "area"]) delete d2[k];
       if (d2.place) delete d2.place.at;
       d2.objs = d2.objs.map(({ grow, note, notes, ...q }) => q);
       return reply({ name: y2.name, drawing: d2 });
