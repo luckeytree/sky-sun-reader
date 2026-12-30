@@ -1,5 +1,5 @@
 // Keeps the pages working with no signal. Pages come from the network first, so an update is never stuck behind an old copy.
-var V = 'yard-92c7d7f0a8', PHOTOS = 'yard-photos', PAGES = ["./", "index.html", "about.html", "contact.html", "sun-scan.html", "learn.html", "privacy.html", "growing.html", "help.html", "plant.html", "quiz.html", "spot.html", "yard-map.html", "plant-photos.js", "yard-view.js?v=4cca896efc", "app.webmanifest", "icon-180.png", "icon-192.png", "welcome.jpg", "tour.jpg", "home-map.jpg", "home-plants.jpg", "home-scan.jpg", "home-learn.jpg"];
+var V = 'yard-b38c21b124', PHOTOS = 'yard-photos', PAGES = ["./", "index.html", "about.html", "contact.html", "sun-scan.html", "learn.html", "privacy.html", "growing.html", "help.html", "plant.html", "plant-offline.html", "quiz.html", "spot.html", "yard-map.html", "plant-photos.js", "yard-view.js?v=4cca896efc", "app.webmanifest", "icon-180.png", "icon-192.png", "welcome.jpg", "tour.jpg", "home-map.jpg", "home-plants.jpg", "home-scan.jpg", "home-learn.jpg"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(PAGES.map(function (u) { return new Request(u, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
 });
@@ -7,7 +7,7 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (K) { return Promise.all(K.filter(function (k) { return /^yard-/.test(k) && k !== V && k !== PHOTOS; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
 });
 function late(ms) { return new Promise(function (ok, no) { setTimeout(function () { no(new Error('slow')); }, ms); }); }
-function kept(req) { return caches.match(req, { ignoreSearch: true }); }
+function kept(req) { return caches.match(req, { ignoreSearch: true }).then(function (hit) { return hit || (/\/plant-(?!offline)[a-z0-9-]+\.html$/.test(new URL(req.url).pathname) ? caches.match('plant-offline.html') : undefined); }); } // a plant page you haven't opened yet has a spare that can draw any of them
 self.addEventListener('fetch', function (e) {
   var u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || e.request.headers.has('range') || /^\/(api|_vercel)\//.test(u.pathname)) return; // address, photo and soil lookups are never touched
   if (/\/plants\//.test(u.pathname)) { // a plant's photos are kept once you've seen them

@@ -1,22 +1,29 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-yt0C+M7lX6dKUvX+DczsTiTzicMrVqaJWI2kAzPPEjQ=' 'sha256-kG7NpG2CQyFDBJBn/+7HlxJCMF35+qrkivy4rxNejpM=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw=' 'sha256-p8Tzp7NTakAoadkayCNWr2CtIKt78am9QoE3wyik2Ik=' 'sha256-8oRRKsCP4j9IZ2Cb/ciVDTug+/ucqVclTRtZaIw1/II='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><script>(function () { // this address has been replaced: send people on, stopping first where they may have yards to bring
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y9HvjFQPmS9EqwxjA7pX8eXydDop/Jk8pTWa22oArWc=' 'sha256-ihWU6CfQ2A6I88S0B1ASZQV+wL0G/4N/YuZQIqm8YrA=' 'sha256-RQa5MBUyz8Y19rfzHIVeeQ3wk6wSgITxQPJATwmA85w=' 'sha256-zV7/PBAwNXKAA5v3LFejjGzEsOshbtUjrcoKSuyH7EM=' 'sha256-DMrQ3yVQjQEcbDo50uyWPp6HYcTBmBMkfaHaCasYLZw=' 'sha256-p8Tzp7NTakAoadkayCNWr2CtIKt78am9QoE3wyik2Ik=' 'sha256-8oRRKsCP4j9IZ2Cb/ciVDTug+/ucqVclTRtZaIw1/II='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><script>(function () { // this address has been replaced: send people on, stopping first where they may have yards to bring
   var to = "https://www.prairieplotter.com/", page = location.pathname.split('/').pop(), stay = false, has = false; try { stay = !!sessionStorage.getItem('stayHere'); has = !!(localStorage.getItem('yardMap') || localStorage.getItem('yardShelf') || localStorage.getItem('skySpots')); } catch (e) { /* no storage, nothing to bring */ }
   if ("https://luckeytree.github.io" && location.origin !== "https://luckeytree.github.io") return; if (stay) return; if (has && !/^#[ds]=/.test(location.hash) && /^(yard-map\.html|index\.html|)$/.test(page)) location.replace('move.html'); else location.replace(to + page + location.search + location.hash); })();</script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%231f4d2b'/%3E%3Cpath d='M14 57C13 33 20 11 38 11' fill='none' stroke='%23a9d08a' stroke-width='5.4' stroke-linecap='round'/%3E%3Cg transform='translate(38 11) rotate(-7)'%3E%3Cpath fill='%23f0c878' d='M0 0C14.8 10.3 15.6 29 0 46.8C-15.6 29 -14.8 10.3 0 0Z'/%3E%3Cpath fill='none' stroke='%231f4d2b' stroke-width='2.7' d='M-12.7 12.6L0 19.7L12.7 12.6M-14.5 20.6L0 27.6L14.5 20.6M-12.3 28.5L0 35.6L12.3 28.5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]offline\b/.test(location.search))) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* it only means no signal, no page */ }); });</script>
 <script>
 // When something breaks that nothing else caught, say so in plain words. On every page, and first in the head, so it also catches a page that never finishes starting.
-// Nothing is sent on its own. The details leave the device only if the person copies them or presses Send, and they never hold a yard, a name or an address.
+// The full details leave the device only if the person copies them or presses Send, and they never hold a yard, a name or an address.
+// On our own site, the count of broken pages also says which line of our code broke. See brief().
 (function () {
   'use strict';
-  var BUILD = '91ba1707', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
+  var BUILD = 'ad55ca6a', MAX = 3, shown = 0, last = '', count = 0, box = null, text = '', from = null;
   function tidy(s) {
     return String(s || '').slice(0, 1500).replace(/(?:https?|file|blob):[^\s)]*?([\w.-]*)(?:[?#][^\s)]*?)?((?::\d+){0,2})(?=[\s)]|$)/g, '$1$2') // web addresses can hold a whole shared design, so only the file name stays
       .replace(/(JSON[^\n]*?)(?:\.\.\.|")[^\n]*/g, '$1...').replace(/(Unexpected (?:token|non-whitespace)[^\n]{0,14})[^\n]*/g, '$1').replace(/(["'`])((?:(?!\1)[^\n]){1,400})\1/g, function (a, q, t) { return /^[\w$#.-]{1,24}$/.test(t) ? a : q + '...' + q; }).replace(/-?\d+\.\d{3,}/g, '#');
   }
   function notes(name, stack) {
     return ['Page: ' + (location.pathname.split('/').pop() || 'index.html') + ' (version ' + BUILD + ')', 'Problem: ' + name, 'Where: ' + (stack || 'not known'), 'Browser: ' + navigator.userAgent, 'Window: ' + innerWidth + ' by ' + innerHeight].join('\n');
+  }
+  // What gets counted: the browser's own wording for the error, the line of our code, and the version. Wording that didn't come from the browser is left out, and so is anything in quotes that isn't a name in our code.
+  function brief(e, stack) {
+    var own = [TypeError, ReferenceError, RangeError, SyntaxError].some(function (T) { return e instanceof T; }), kind = e && typeof e.name === 'string' && /^[A-Za-z]{1,40}$/.test(e.name) ? e.name : 'Error', at = tidy(stack).match(/[\w.-]+\.(?:html|js):\d+(?::\d+)?/g) || [];
+    var said = own ? tidy(e.message).split('\n')[0].replace(/(reading|setting|evaluating|property|properties of undefined|properties of null)? ?(['"`])([^'"`]*)\2/g, function (a, w, q, t) { return w && /^[\w$.]{1,24}$/.test(t) ? w + ' ' + t : (w || '') + ' ...'; }).split(': ')[0].slice(0, 120) : ''; // after a colon, a browser can repeat the text it choked on
+    return (kind + (said ? ': ' + said : '') + ' | ' + (at.filter(function (x, i) { return at.indexOf(x) === i; }).slice(0, 3).join(' < ') || 'line not known') + ' | ' + BUILD).slice(0, 240);
   }
   var UNSAFE = { say: 'Your last changes may not be saved. Save your yards to a file before you reload.', file: true };
   function safe() { // what's true about the yard right now, in one line. { say, stuck, file }
@@ -46,7 +53,7 @@
     var name = tidy(e && (e.message !== undefined ? (e.name || 'Error') + ': ' + e.message : e)) || 'not known', stack = e && e.stack || where || '';
     if (/ResizeObserver loop/.test(name) || (e && e.name === 'AbortError') || /(?:^|[\s(@])(?:chrome|moz|safari-web|webkit-masked)?-?extension:/.test(stack + ' ' + where) || /^Script error\.?$/.test(name)) return; // the browser's own chatter, or an add-on's
     if (name === last) { count++; return; } if (shown >= MAX) return; shown++; last = name; count = 1;
-    text = notes(name, tidy(stack).split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l && l.indexOf(name) < 0; }).slice(0, 4).join(' < ')); if (window.YardTell) window.YardTell.broke((location.pathname.split('/').pop() || 'index').replace(/\.html$/, '')); show();
+    text = notes(name, tidy(stack).split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l && l.indexOf(name) < 0; }).slice(0, 4).join(' < ')); if (window.YardTell) window.YardTell.broke((location.pathname.split('/').pop() || 'index').replace(/\.html$/, ''), brief(e, stack)); show();
   }
   addEventListener('error', function (e) { if (e.target && e.target !== window) return; caught(e.error || e.message, (e.filename || '') + ':' + e.lineno + ':' + e.colno); });
   addEventListener('unhandledrejection', function (e) { caught(e.reason, ''); });
@@ -85,7 +92,7 @@
       if (!on) return; var names = { june: 'Tutorial', pearl: 'Picture lesson' }, w = i < 0 ? 'Started' : i >= n ? 'Finished' : 'Step ' + (i + 1), id = 'lesson-' + k + ':' + i; if (!names[k]) return;
       if (!did) { try { did = JSON.parse(get(DID)); } catch (e) { did = null; } if (!Array.isArray(did)) did = []; } if (did.indexOf(id) >= 0) return; did = did.concat([id]); if (set(DID, JSON.stringify(did))) event(names[k] + ': ' + w);
     },
-    broke: function (page) { event('A page broke', { page: page }); },
+    broke: function (page, what) { event('A page broke', { page: page, what: what }); },
     report: function (text, said) { return fetch('/api/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'report', text: text, said: said }), keepalive: true, credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error('report ' + r.status); }); }, // only when someone presses Send
     asked: asked, off: off, testing: ours, choose: function (yes) { if (yes) { if (get(TRY) === '1') return set(NO, '0'); try { localStorage.removeItem(NO); } catch (e) { return false; } return true; } return set(NO, '1'); }
   };
@@ -117,7 +124,7 @@
 <title>Help and how-tos | PrairiePlotter</title>
 <meta name="description" content="Step-by-step guides with pictures: map your yard, draw a bed, find the sun, choose native plants, and print a shopping list.">
 <link rel="canonical" href="https://www.prairieplotter.com/help.html">
-<meta property="og:type" content="website"><meta property="og:url" content="https://www.prairieplotter.com/"><meta property="og:title" content="How to use PrairiePlotter"><meta property="og:description" content="Step-by-step guides with pictures: map your yard, draw a bed, find the sun, choose native plants, and print a shopping list."><meta property="og:image" content="https://www.prairieplotter.com/welcome.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.prairieplotter.com/help.html"><meta property="og:title" content="How to use PrairiePlotter"><meta property="og:description" content="Step-by-step guides with pictures: map your yard, draw a bed, find the sun, choose native plants, and print a shopping list."><meta property="og:image" content="https://www.prairieplotter.com/welcome.jpg"><meta name="twitter:card" content="summary_large_image">
 
 <style>
 :root {
