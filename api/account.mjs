@@ -5291,7 +5291,7 @@ var export_types = ct.types;
 import { createHmac as createHmac3 } from "node:crypto";
 
 // server/api.mjs
-import { createHash as createHash2, createHmac as createHmac2, randomBytes, randomInt, timingSafeEqual as timingSafeEqual2 } from "node:crypto";
+import { createHash as createHash2, createHmac as createHmac2, randomBytes as randomBytes2, randomInt, timingSafeEqual as timingSafeEqual2 } from "node:crypto";
 
 // server/drawing.mjs
 var KEEP = ["objs", "turn", "lawn", "sunOn", "sunWhen", "skip", "goal", "day", "trip", "careful", "area", "place", "origin"];
@@ -5417,20 +5417,293 @@ function google({ id, secret, db, one, now, key: key2, secure, welcome, slow, ma
   };
 }
 
+// server/nudge.mjs
+import { randomBytes } from "node:crypto";
+
+// web/care.js
+(function(g) {
+  "use strict";
+  var SRC = {
+    start: ["Native Plant Society of Texas, starting a native garden", "https://www.npsot.org/resources/start-a-native-garden/"],
+    grass: ["Native Plant Society of Texas, native grasses", "https://www.npsot.org/posts/using-native-grasses-in-the-landscape/"],
+    stems: ["Xerces Society, stems for nesting bees (PDF)", "https://xerces.org/sites/default/files/publications/22-005_01_web-press.pdf"],
+    leaves: ["Xerces Society, leave the leaves", "https://xerces.org/leave-the-leaves"],
+    prune: ["Texas AgriLife Extension, pruning (PDF)", "https://aggie-horticulture.tamu.edu/wp-content/uploads/2013/06/Pruning-with-a-Purpose.pdf"],
+    oak: ["Texas A&M Forest Service, oak wilt", "https://tfsweb.tamu.edu/prevent-the-spread-of-oak-wilt-in-texas-2/"],
+    trees: ["Texas A&M Forest Service, watering new trees (PDF)", "https://tfsweb.tamu.edu/wp-content/uploads/2025/03/Watering-Newly-Planted-Trees.pdf"],
+    water: ["Texas Water Development Board, landscape water guide (PDF)", "https://www.twdb.texas.gov/publications/brochures/conservation/doc/Texas-Landscape-Water-Guide-2505_eBook.pdf"],
+    fall: ["TCEQ, fall is ideal for planting trees and shrubs", "https://content.govdelivery.com/accounts/TXTCEQ/bulletins/11cf412"],
+    seed: ["Texas Parks and Wildlife, planting wildflower seed", "https://tpwd.texas.gov/newsmedia/releases/?req=20241016a"],
+    reseed: ["Rockwall County Master Gardeners, annuals that reseed", "https://txmg.org/rockwall/annuals-that-reseed/"],
+    oats: ["City of Austin, inland sea oats", "https://www.austintexas.gov/watershed-protection/plant-guide/inland-seaoats"],
+    sedge: ["City of Austin, sedges", "https://www.austintexas.gov/watershed-protection/plant-guide/sedges"],
+    frog: ["City of Austin, frogfruit", "https://www.austintexas.gov/watershed-protection/plant-guide/frogfruit"],
+    horse: ["City of Austin, horseherb", "https://www.austintexas.gov/watershed-protection/plant-guide/horseherb"],
+    basics: ["North Texas water utilities, landscape basics (PDF)", "https://waterisawesome.com/wp-content/uploads/2025/06/Landscape-Basics_Guide-to-Gardening-in-North-Texas.pdf"]
+  };
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var OAK = /^(liveoak|escarpmentoak|shumard|buroak|chinquapin|postoak|texasredoak|oak)$/, SEDGE = { sedge: 1, texassedge: 1, whitetopsedge: 1, emorysedge: 1, creeksedge: 1 }, TURF = { buffalograss: 1 };
+  var SPRINGTREE = { redbud: 1, mexplum: 1, blackhaw: 1, evesnecklace: 1, mexbuckeye: 1, mountainlaurel: 1, redbuckeye: 1, cherrylaurel: 1, pear: 1, dogwood: 1, magnolia: 1, huisache: 1 };
+  var FRUIT = { peach: 1, plum: 1, apple: 1, fig: 1, blackberry: 1, dewberry: 1 }, NOCUT = { redyucca: 1, paleyucca: 1, arkansasyucca: 1, palmetto: 1, twistleafyucca: 1, texassotol: 1, sacahuista: 1, centuryplant: 1, candelilla: 1, leatherstem: 1, pricklypear: 1, claretcup: 1, lacecactus: 1, spicelily: 1, maidenhair: 1 };
+  function kind(p) {
+    if (p.standin) return "standin";
+    if (OAK.test(p.key)) return "oak";
+    if (FRUIT[p.key]) return "fruit";
+    if (p.tree) return SPRINGTREE[p.key] ? "springtree" : "tree";
+    if (SEDGE[p.key]) return "sedge";
+    if (TURF[p.key]) return "turf";
+    if (p.grass) return "grass";
+    if (p.annual) return p.adapted ? "potcolor" : p.warm ? "summerseed" : "seed";
+    if (NOCUT[p.key]) return "nocut";
+    if (p.key === "frogfruit") return "frog";
+    if (p.key === "horseherb") return "horse";
+    if (p.vine) return p.bloom[0] <= 5 && p.bloom[1] <= 6 ? "springshrub" : "vine";
+    if (p.key === "hydrangea") return "oldwood";
+    if (p.kind === "shrub") return p.bloom[0] <= 5 && p.bloom[1] <= 6 ? "springshrub" : "shrub";
+    return "flower";
+  }
+  var JOBS = [
+    { m: [1, 2], k: ["shrub", "vine"], t: "Trim if you need to", d: "These flower later in the year on new growth, so trim them now while they rest. Skip it if you like their size.", s: ["prune"] },
+    { m: [6, 7], k: ["oldwood"], t: "Prune hydrangeas right after they bloom", d: "Finish before August, since next year's flowers form on this year's stems. In winter, cut only what a hard freeze killed.", s: ["prune"] },
+    { m: [1, 2], k: ["tree"], t: "Prune, if a branch needs to go", d: "Shade trees are easiest to prune while they're bare. Young ones rarely need much.", s: ["prune"] },
+    { m: [1], k: ["oak"], t: "Prune oaks now, if you must", d: "Finish before February. From February through June, a fresh cut can spread oak wilt, a disease that can kill the tree. Paint every cut right away, in any month.", s: ["oak"] },
+    { m: [2, 3, 4, 5, 6], k: ["oak"], t: "Don't prune oaks", d: "Oak wilt spreads through fresh cuts from February through June. If a branch breaks, paint the wound right away.", s: ["oak"], quiet: true },
+    { m: [2], f: 1, k: ["grass"], t: "Cut grasses back before they wake up", d: "If they look untidy, cut them to 6 or 8 inches before new green shows. The plant doesn't need it.", s: ["grass"], not: ["oats"] },
+    { m: [2], f: 1, only: ["oats"], t: "Cut back the sea oats", d: "Cut them to about 4 inches. They drop a lot of seed, so do it sooner if you don't want more.", s: ["oats"] },
+    { m: [2], f: 1, k: ["frog"], t: "Cut frogfruit to 3 inches", d: "It turns brown in winter and comes back from low stems.", s: ["frog"] },
+    { m: [3], f: 1, k: ["flower"], t: "Cut old stems, and leave some stubble", d: "Cut last year's dead stems to between 8 and 24 inches. Native bees nest inside, and new leaves soon hide them.", s: ["stems", "start"] },
+    { m: [3], f: 1, k: [""], t: "Top up the mulch", d: "Bring it back to 2 or 3 inches, and keep it off stems and trunks. Leave some bare soil where you want flowers to reseed.", s: ["trees", "basics"] },
+    { m: [3, 4, 5, 9, 10], k: [""], t: "Pull weeds while they're small", d: "A few minutes a week now saves hours later. Check your plants' photos first, since seedlings look alike.", s: [], own: true, quiet: true },
+    { m: [6], k: ["springshrub", "springtree"], t: "Trim spring bloomers now that they're done", d: "A light trim is plenty. If you wait until fall or winter, you'll cut off next year's flowers.", s: ["prune"] },
+    { m: [6, 7], k: ["seed"], t: "Let the flowers drop their seed", d: "Wait until the seed heads are dry and empty before you cut or pull them. That's next spring's flowers.", s: ["seed"] },
+    { m: [11], k: ["summerseed"], t: "Let the last seed drop", d: "It comes back from its own seed, so leave the plants standing until the pods or seed heads are empty.", s: ["seed"] },
+    { m: [6, 7, 8, 9], k: [""], t: "Water in dry spells", d: "Most settled plants need no more than one deep watering a week. Skip it when it rains. Some, like hydrangea, need more, so check each plant's page.", s: ["water"], quiet: true },
+    { m: [8], k: ["shrub", "springshrub", "oldwood", "vine", "tree", "springtree"], t: "Stop trimming for the year", d: "New growth that starts now can be hurt by the first freeze.", s: ["prune"] },
+    { m: [10, 11], k: ["seed"], t: "Sow or let seed settle", d: "Rake mulch off a patch of soil so seed can touch the ground. Barely cover it, and don't use weed preventer there.", s: ["reseed", "seed"] },
+    { m: [9, 10, 11, 12], k: ["tree", "oak", "springtree", "shrub", "springshrub", "oldwood", "vine"], t: "Best time to plant", d: "Trees and shrubs planted in fall grow roots all winter, before the heat comes.", s: ["fall"], quiet: true },
+    { m: [10, 11], k: ["flower", "grass", "sedge", "frog", "horse", "nocut"], t: "A good time to plant", d: "Fall planting gives roots a cool season to grow.", s: ["start"], quiet: true },
+    { m: [11, 12], k: ["flower", "grass", "sedge"], t: "Leave the stems and seed heads", d: "Birds eat the seed, and bees spend the winter in the stems.", s: ["stems", "start"] },
+    { m: [11, 12], k: [""], t: "Leave the leaves in your beds", d: "A couple of inches shelters butterflies and other insects. Rake them off lawn grass and horseherb, since thick leaves can kill them.", s: ["leaves"] },
+    { m: [12, 1, 2], k: ["fruit"], t: "Plant fruit while it's dormant", d: "Winter is the usual time for most fruit trees. Your county's extension office can tell you about yours, and about berries.", s: [], own: true, quiet: true },
+    { m: [12, 1], k: ["fruit"], t: "Check how to prune your fruit", d: "Each fruit is pruned its own way. Search your county's extension office for the one you have.", s: [], own: true },
+    { m: [4, 10], k: ["potcolor"], t: "Swap out seasonal color", d: "These last one season. A native perennial in the same spot can come back each year.", s: [], own: true }
+  ];
+  function shift(weather) {
+    var d2 = weather && weather.last;
+    return d2 == null ? 0 : d2 < 230 ? -1 : d2 > 305 ? 2 : d2 > 275 ? 1 : 0;
+  }
+  function calendar(plants, by) {
+    var K2 = plants.map(function(p) {
+      return { p, k: kind(p) };
+    });
+    return MONTHS.map(function(name, i) {
+      var L = [];
+      JOBS.forEach(function(j) {
+        var M2 = j.f && by ? j.m.map(function(n) {
+          return n + by;
+        }) : j.m;
+        if (M2.indexOf(i + 1) < 0) return;
+        var who = K2.filter(function(q) {
+          return j.only ? j.only.indexOf(q.p.key) >= 0 : (j.k[0] === "" || j.k.indexOf(q.k) >= 0) && !(j.not && j.not.indexOf(q.p.key) >= 0);
+        }).map(function(q) {
+          return q.p;
+        });
+        if (who.length) L.push({ title: j.t, text: j.d, who: j.k && j.k[0] === "" ? [] : who, quiet: !!j.quiet, src: j.s, first: M2[0] === i + 1 || M2.indexOf(i === 0 ? 12 : i) < 0 });
+      });
+      return { m: i + 1, name, jobs: L };
+    });
+  }
+  function firstYear(plants) {
+    var tree = plants.some(function(p) {
+      return p.tree;
+    }), other = plants.some(function(p) {
+      return !p.tree;
+    }), L = [];
+    var dry = plants.some(function(p) {
+      return !p.tree && (/^very low/i.test(p.water || "") || /yucca/.test(p.key));
+    });
+    if (other) L.push(["Flowers, grasses and shrubs", "In the first year, water deeply once or twice a week in dry spells. Check the soil first, and wait if it's still damp. You'll rarely need to in winter." + (dry ? " Yuccas and other dry-ground plants need less." : ""), ["start", "basics"]]);
+    if (tree) L.push(["Trees", "When it doesn't rain, water three times a week in the first month, twice a week in the second and once a week in the third. After that, water once or twice a month through the first year. Give it 2 to 4 gallons for each inch of trunk thickness.", ["trees"]]);
+    L.push(["Later on", "Water less and less. Many natives can live on rain once they're settled." + (tree ? " Give trees water in dry spells through their second summer." : ""), tree ? ["start", "trees"] : ["start"]]);
+    return L;
+  }
+  function sources(list) {
+    var seen = {};
+    return list.filter(function(k) {
+      return SRC[k] && !seen[k] && (seen[k] = 1);
+    }).map(function(k) {
+      return SRC[k];
+    });
+  }
+  var BUY = [
+    ["Native nurseries near you", "The Native Plant Society of Texas works with local nurseries, chapter by chapter.", "https://www.npsot.org/our-work/nice-native-plant-partners/", "tx"],
+    ["Native nurseries around Dallas and Fort Worth", "A list kept by the society's North Central chapter.", "https://www.npsot.org/chapters/north-central/programs-nice/", "ntx"],
+    ["Plant sales", "Most are in spring and fall. The society lists its chapters' sales here.", "https://www.npsot.org/resources/upcoming-plant-sales/", "tx"],
+    ["H-E-B native plants", "A seasonal sale at some stores. Check the dates and which stores take part.", "https://www.npsot.org/our-work/texas-native-plant-week/h-e-b-native-plant-sale/", "tx"],
+    ["Native seed", "Native American Seed, a Texas seller, ships seed and seed mixes.", "https://seedsource.com/", "tx"],
+    ["Growers in other states", "The Lady Bird Johnson Wildflower Center's supplier directory.", "https://www.wildflower.org/suppliers/index.php", ""]
+  ];
+  var ASK2 = [
+    "Ask by the plant's scientific name. One common name can mean several plants.",
+    "Ask if it was treated with neonicotinoids or other insecticides that stay inside the plant. They can harm the bees and caterpillars you're planting for.",
+    "Ask where it was grown, and choose plants native to your part of the state when you can."
+  ];
+  function when(m, woody) {
+    var who = 'the <a href="https://www.npsot.org/resources/start-a-native-garden/" target="_blank" rel="noopener">Native Plant Society of Texas</a>';
+    if (m >= 9 && m <= 11) return "Now is a good time. Fall is best, says " + who + ".";
+    if (m === 12 && woody) return "Trees, shrubs and vines can still go in this month. For flowers and grasses, fall is best, says " + who + ". If you don't want to wait that long, plant them in March, before it gets hot.";
+    if (m === 12 || m <= 2) return "Fall is best, says " + who + ". If you don't want to wait that long, plant in March, before it gets hot. Winter is a good time to clear the ground.";
+    if (m <= 4) return "You can plant now, but finish before it gets hot. Fall is best, says " + who + ", because roots can grow before summer.";
+    return "Wait for fall if you can. It's too hot now for new plants, says " + who + ". Use the time to clear the ground.";
+  }
+  function buy(place) {
+    return BUY.filter(function(b2) {
+      return !b2[3] || (b2[3] === "tx" ? place.texas : place.north);
+    }).filter(function(b2) {
+      return b2[3] || !place.texas;
+    });
+  }
+  var HOA = {
+    steps: ["Read your HOA's landscaping rules first, and follow its steps for sending a request.", "Send this plan before you start. Work done without approval may have to come out.", "Add a photo or two of a yard you like that has these plants.", "Include your city's water-wise planting guide, if it has one."],
+    src: [["Native Plant Society of Texas, working with your HOA", "https://www.npsot.org/posts/tips-for-working-with-your-hoa/"], ["Save Tarrant Water, HOA guide", "https://savetarrantwater.com/hoaguide/"], ["Texas Property Code 202.007", "https://texas.public.law/statutes/tex._prop._code_section_202.007"]]
+  };
+  var GROUP = {
+    steps: ["Ask who owns the land and who mows it. You may need a yes from both.", "Get a name for each week of the first summer, when new plants need water and schools are out.", "Ask where the sprinkler lines run, and call 811 at least two business days before you dig.", "Keep plants off the paths. A wheelchair route needs a clear width of at least 36 inches."],
+    src: [["National Wildlife Federation, gardens at school", "https://www.nwf.org/schoolyard"], ["U.S. Access Board, walking surfaces", "https://www.access-board.gov/ada/chapter/ch04/"]]
+  };
+  g.YardCare = { SRC, MONTHS, JOBS, kind, calendar, shift, firstYear, sources, buy, when, ASK: ASK2, HOA, GROUP };
+})(typeof window !== "undefined" ? window : globalThis);
+
+// server/plants.gen.json
+var plants_gen_default = { milkweed: { name: "Butterfly milkweed", plain: "butterfly milkweed", kind: "flower", bloom: [5, 9] }, coneflower: { name: "Purple coneflower", plain: "purple coneflower", kind: "flower", bloom: [4, 9] }, susan: { name: "Black-eyed Susan", plain: "black-eyed Susan", kind: "flower", bloom: [3, 11] }, sage: { name: "Mealy blue sage", plain: "mealy blue sage", kind: "flower", bloom: [4, 10] }, zexmenia: { name: "Zexmenia", plain: "zexmenia", kind: "flower", bloom: [5, 11] }, aster: { name: "Fall aster", plain: "fall aster", kind: "flower", bloom: [9, 12] }, bluestem: { name: "Little bluestem", plain: "little bluestem", grass: true, kind: "grass", bloom: [6, 12] }, muhly: { name: "Gulf muhly", plain: "Gulf muhly", grass: true, kind: "grass", bloom: [10, 11] }, oats: { name: "Inland sea oats", plain: "inland sea oats", grass: true, kind: "grass", bloom: [6, 9] }, turkscap: { name: "Turk's cap", plain: "Turk's cap", kind: "shrub", bloom: [6, 11] }, bluebonnet: { name: "Texas bluebonnet", plain: "Texas bluebonnet", annual: true, kind: "annual", bloom: [3, 5] }, honeysuckle: { name: "Coral honeysuckle", plain: "coral honeysuckle", vine: true, kind: "vine", bloom: [3, 6] }, beautyberry: { name: "American beautyberry", plain: "American beautyberry", kind: "shrub", bloom: [5, 7] }, coralberry: { name: "Coralberry", plain: "coralberry", kind: "shrub", bloom: [4, 9] }, sumac: { name: "Aromatic sumac", plain: "aromatic sumac", kind: "shrub", bloom: [4, 5] }, yaupon: { name: "Dwarf yaupon", plain: "dwarf yaupon", kind: "shrub", bloom: [4, 5] }, autumnsage: { name: "Autumn sage", plain: "autumn sage", kind: "shrub", bloom: [3, 11] }, cenizo: { name: "Texas sage", plain: "Texas sage", kind: "shrub", bloom: [3, 11] }, redyucca: { name: "Red yucca", plain: "red yucca", kind: "shrub", bloom: [2, 7], dry: 1 }, acanthus: { name: "Flame acanthus", plain: "flame acanthus", kind: "shrub", bloom: [6, 11] }, pigeonberry: { name: "Pigeonberry", plain: "pigeonberry", kind: "flower", bloom: [3, 10] }, lyreleaf: { name: "Lyreleaf sage", plain: "lyreleaf sage", kind: "flower", bloom: [3, 6] }, sedge: { name: "Cedar sedge", plain: "cedar sedge", grass: true, kind: "grass", bloom: [3, 5] }, groundsel: { name: "Golden groundsel", plain: "golden groundsel", kind: "flower", bloom: [2, 6] }, mistflower: { name: "Gregg's mistflower", plain: "Gregg's mistflower", kind: "flower", bloom: [3, 11] }, frogfruit: { name: "Frogfruit", plain: "frogfruit", kind: "flower", bloom: [3, 11] }, penstemon: { name: "Gulf Coast penstemon", plain: "Gulf Coast penstemon", kind: "flower", bloom: [3, 6] }, cedarsage: { name: "Cedar sage", plain: "cedar sage", kind: "flower", bloom: [3, 8], dry: 1 }, winecup: { name: "Winecup", plain: "winecup", kind: "flower", bloom: [3, 6] }, rockrose: { name: "Rock rose", plain: "rock rose", kind: "shrub", bloom: [4, 11] }, blackfoot: { name: "Blackfoot daisy", plain: "blackfoot daisy", kind: "flower", bloom: [3, 11] }, fournerve: { name: "Four-nerve daisy", plain: "four-nerve daisy", kind: "flower", bloom: [3, 10], dry: 1 }, sideoats: { name: "Sideoats grama", plain: "sideoats grama", grass: true, kind: "grass", bloom: [6, 11] }, lindheimer: { name: "Lindheimer muhly", plain: "Lindheimer muhly", grass: true, kind: "grass", bloom: [8, 11] }, indianblanket: { name: "Indian blanket", plain: "Indian blanket", annual: true, kind: "flower", bloom: [5, 8] }, sunflower: { name: "Maximilian sunflower", plain: "Maximilian sunflower", kind: "flower", bloom: [8, 11] }, crossvine: { name: "Crossvine", plain: "crossvine", vine: true, kind: "vine", bloom: [3, 5] }, passionflower: { name: "Purple passionflower", plain: "purple passionflower", vine: true, kind: "vine", bloom: [5, 9] }, indiangrass: { name: "Indiangrass", plain: "indiangrass", grass: true, kind: "grass", bloom: [8, 10] }, switchgrass: { name: "Switchgrass", plain: "switchgrass", grass: true, kind: "grass", bloom: [8, 11] }, coreopsis: { name: "Plains coreopsis", plain: "plains coreopsis", annual: true, kind: "flower", bloom: [3, 7] }, rainlily: { name: "Evening rain lily", plain: "Evening rain lily", kind: "flower", bloom: [5, 9] }, horseherb: { name: "Horseherb", plain: "horseherb", kind: "flower", bloom: [3, 11] }, wildrye: { name: "Virginia wildrye", plain: "Virginia wildrye", grass: true, kind: "grass", bloom: [3, 5] }, buffalograss: { name: "Buffalograss", plain: "buffalograss", grass: true, kind: "grass", bloom: [4, 10], dry: 1 }, bigbluestem: { name: "Big bluestem", plain: "big bluestem", grass: true, kind: "grass", bloom: [8, 11] }, elbowbush: { name: "Elbow bush", plain: "elbow bush", kind: "shrub", bloom: [2, 4] }, primrose: { name: "Pink evening primrose", plain: "pink evening primrose", kind: "flower", bloom: [2, 10] }, verbena: { name: "Prairie verbena", plain: "prairie verbena", kind: "flower", bloom: [3, 10] }, mexhat: { name: "Mexican hat", plain: "Mexican hat", kind: "flower", bloom: [5, 10] }, beebalm: { name: "Lemon beebalm", plain: "lemon beebalm", annual: true, kind: "annual", bloom: [5, 10] }, engelmann: { name: "Engelmann daisy", plain: "Engelmann daisy", kind: "flower", bloom: [3, 7] }, asperula: { name: "Antelope-horns", plain: "antelope-horns", kind: "flower", bloom: [3, 10] }, cobaea: { name: "Prairie penstemon", plain: "prairie penstemon", kind: "flower", bloom: [4, 6] }, partridgepea: { name: "Partridge pea", plain: "partridge pea", annual: true, warm: true, kind: "annual", bloom: [6, 10] }, gayfeather: { name: "Dotted gayfeather", plain: "dotted gayfeather", kind: "flower", bloom: [8, 11] }, cypressflower: { name: "Standing cypress", plain: "standing cypress", kind: "flower", bloom: [5, 9] }, frostweed: { name: "Frostweed", plain: "frostweed", kind: "flower", bloom: [7, 12] }, yellowstar: { name: "Texas yellowstar", plain: "Texas yellowstar", annual: true, kind: "annual", bloom: [3, 5] }, squarebud: { name: "Square-bud primrose", plain: "square-bud primrose", kind: "flower", bloom: [3, 9] }, mozprimrose: { name: "Missouri primrose", plain: "Missouri primrose", kind: "flower", bloom: [4, 8] }, spiderwort: { name: "Ohio spiderwort", plain: "Ohio spiderwort", kind: "flower", bloom: [5, 7] }, goldenrod: { name: "Tall goldenrod", plain: "tall goldenrod", kind: "flower", bloom: [8, 11] }, giantconeflower: { name: "Giant coneflower", plain: "giant coneflower", kind: "flower", bloom: [6, 7] }, wildpetunia: { name: "Wild petunia", plain: "wild petunia", kind: "flower", bloom: [4, 10] }, scarletsage: { name: "Scarlet sage", plain: "scarlet sage", kind: "flower", bloom: [5, 11] }, bushybluestem: { name: "Bushy bluestem", plain: "bushy bluestem", grass: true, kind: "grass", bloom: [8, 11] }, canadarye: { name: "Canada wildrye", plain: "Canada wildrye", grass: true, kind: "grass", bloom: [3, 6] }, texaslantana: { name: "Texas lantana", plain: "Texas lantana", kind: "shrub", bloom: [4, 11], dry: 1 }, paleyucca: { name: "Pale-leaf yucca", plain: "pale-leaf yucca", kind: "shrub", bloom: [5, 6], dry: 1 }, elderberry: { name: "American elderberry", plain: "American elderberry", kind: "shrub", bloom: [5, 7] }, agarita: { name: "Agarita", plain: "agarita", kind: "shrub", bloom: [2, 4], dry: 1 }, leatherflower: { name: "Purple leatherflower", plain: "purple leatherflower", vine: true, kind: "vine", bloom: [3, 10] }, virginiacreeper: { name: "Virginia creeper", plain: "Virginia creeper", vine: true, kind: "vine", bloom: [9, 11] }, antelopehorn: { name: "Green antelopehorn", plain: "green antelopehorn", kind: "flower", bloom: [4, 9] }, swampmilkweed: { name: "Swamp milkweed", plain: "swamp milkweed", kind: "flower", bloom: [6, 10] }, cardinal: { name: "Cardinal flower", plain: "cardinal flower", kind: "flower", bloom: [5, 10] }, obedient: { name: "Fall obedient plant", plain: "fall obedient plant", kind: "flower", bloom: [8, 11] }, gamagrass: { name: "Eastern gamagrass", plain: "eastern gamagrass", grass: true, kind: "grass", bloom: [4, 6] }, buttonbush: { name: "Buttonbush", plain: "buttonbush", kind: "shrub", bloom: [6, 9] }, palmetto: { name: "Dwarf palmetto", plain: "dwarf palmetto", kind: "shrub", bloom: [5, 6] }, spiderlily: { name: "Texas spider lily", plain: "Texas spider lily", kind: "flower", bloom: [2, 9] }, emorysedge: { name: "Emory's sedge", plain: "Emory's sedge", grass: true, kind: "grass", bloom: [4, 8] }, ironweed: { name: "Missouri ironweed", plain: "Missouri ironweed", kind: "flower", bloom: [7, 9] }, commonsunflower: { name: "Common sunflower", plain: "common sunflower", annual: true, warm: true, kind: "flower", bloom: [7, 10] }, wildonion: { name: "Canada wild onion", plain: "Canada wild onion", kind: "flower", bloom: [3, 7] }, barbarasbuttons: { name: "Barbara's buttons", plain: "Barbara's buttons", kind: "flower", bloom: [4, 6] }, phlox: { name: "Drummond phlox", plain: "Drummond phlox", annual: true, kind: "flower", bloom: [3, 6] }, babyblueeyes: { name: "Baby blue eyes", plain: "baby blue eyes", annual: true, kind: "flower", bloom: [3, 5] }, bluecurls: { name: "Blue curls", plain: "blue curls", annual: true, kind: "flower", bloom: [3, 5] }, goldenwave: { name: "Goldenwave", plain: "goldenwave", annual: true, kind: "flower", bloom: [4, 7] }, narrowconeflower: { name: "Narrow-leaf coneflower", plain: "narrow-leaf coneflower", kind: "flower", bloom: [5, 7] }, scarletpea: { name: "Scarlet pea", plain: "scarlet pea", kind: "flower", bloom: [4, 11] }, snakeherb: { name: "Snakeherb", plain: "snakeherb", kind: "flower", bloom: [4, 10] }, hibiscus: { name: "Halberdleaf rosemallow", plain: "halberdleaf rosemallow", kind: "flower", bloom: [5, 11] }, bluemistflower: { name: "Blue mistflower", plain: "blue mistflower", kind: "flower", bloom: [7, 11] }, texasaster: { name: "Texas aster", plain: "Texas aster", kind: "flower", bloom: [9, 11] }, gaura: { name: "Butterfly gaura", plain: "butterfly gaura", kind: "flower", bloom: [4, 10] }, prairieblazingstar: { name: "Prairie blazing star", plain: "prairie blazing star", kind: "flower", bloom: [6, 12] }, giantspiderwort: { name: "Giant spiderwort", plain: "giant spiderwort", kind: "flower", bloom: [3, 5] }, giantrainlily: { name: "Giant rain lily", plain: "giant rain lily", kind: "flower", bloom: [3, 8] }, heartskullcap: { name: "Heart-leaf skullcap", plain: "heart-leaf skullcap", kind: "flower", bloom: [4, 7] }, bushyskullcap: { name: "Bushy skullcap", plain: "bushy skullcap", kind: "flower", bloom: [3, 7], dry: 1 }, chocolatedaisy: { name: "Chocolate daisy", plain: "chocolate daisy", kind: "flower", bloom: [4, 11] }, columbine: { name: "Red columbine", plain: "red columbine", kind: "flower", bloom: [2, 7] }, riverfern: { name: "River fern", plain: "river fern", kind: "flower", bloom: [4, 10] }, ponyfoot: { name: "Silver ponyfoot", plain: "silver ponyfoot", kind: "flower", bloom: [4, 10] }, chilepequin: { name: "Chile pequin", plain: "chile pequin", kind: "shrub", bloom: [5, 10] }, wildpoinsettia: { name: "Wild poinsettia", plain: "wild poinsettia", annual: true, warm: true, kind: "annual", bloom: [5, 11] }, goldeneye: { name: "Plateau goldeneye", plain: "plateau goldeneye", kind: "flower", bloom: [6, 11], dry: 1 }, greeneyes: { name: "Texas greeneyes", plain: "Texas greeneyes", kind: "flower", bloom: [4, 11] }, boneset: { name: "Shrubby boneset", plain: "shrubby boneset", kind: "shrub", bloom: [9, 11] }, lizardtail: { name: "Lizard's tail", plain: "lizard's tail", kind: "flower", bloom: [5, 9] }, dewberry: { name: "Southern dewberry", plain: "southern dewberry", kind: "shrub", bloom: [2, 6] }, texasgrama: { name: "Texas grama", plain: "Texas grama", grass: true, kind: "grass", bloom: [4, 11] }, texasbluegrass: { name: "Texas bluegrass", plain: "Texas bluegrass", grass: true, kind: "grass", bloom: [3, 5] }, creeksedge: { name: "Creek sedge", plain: "creek sedge", grass: true, kind: "grass", bloom: [3, 6] }, hairygrama: { name: "Hairy grama", plain: "hairy grama", grass: true, kind: "grass", bloom: [6, 11] }, bluegrama: { name: "Blue grama", plain: "blue grama", grass: true, kind: "grass", bloom: [7, 10] }, feathergrass: { name: "Mexican feathergrass", plain: "Mexican feathergrass", grass: true, kind: "grass", bloom: [5, 9] }, purpletop: { name: "Purpletop", plain: "purpletop", grass: true, kind: "grass", bloom: [8, 11] }, trumpetcreeper: { name: "Trumpet creeper", plain: "trumpet creeper", vine: true, kind: "vine", bloom: [6, 9] }, yellowpassion: { name: "Yellow passionflower", plain: "yellow passionflower", vine: true, kind: "vine", bloom: [5, 9] }, jessamine: { name: "Carolina jessamine", plain: "Carolina jessamine", vine: true, kind: "vine", bloom: [2, 5] }, arkansasyucca: { name: "Arkansas yucca", plain: "Arkansas yucca", kind: "shrub", bloom: [5, 10], dry: 1 }, blackdalea: { name: "Black dalea", plain: "black dalea", kind: "shrub", bloom: [7, 10], dry: 1 }, waxmyrtle: { name: "Wax myrtle", plain: "wax myrtle", kind: "shrub", bloom: [8, 2] }, damianita: { name: "Damianita", plain: "damianita", kind: "shrub", bloom: [4, 10], dry: 1 }, desertmarigold: { name: "Desert marigold", plain: "desert marigold", kind: "flower", bloom: [3, 11], dry: 1 }, greggdalea: { name: "Gregg's dalea", plain: "Gregg's dalea", kind: "shrub", bloom: [3, 10], dry: 1 }, desertgoldeneye: { name: "Skeleton-leaf goldeneye", plain: "skeleton-leaf goldeneye", kind: "shrub", bloom: [4, 10], dry: 1 }, globemallow: { name: "Globemallow", plain: "globemallow", kind: "flower", bloom: [5, 10] }, fleabane: { name: "Prairie fleabane", plain: "prairie fleabane", kind: "flower", bloom: [4, 6] }, rockpenstemon: { name: "Rock penstemon", plain: "rock penstemon", kind: "flower", bloom: [5, 10] }, silversunflower: { name: "Silverleaf sunflower", plain: "silverleaf sunflower", annual: true, warm: true, kind: "flower", bloom: [7, 11] }, clammyweed: { name: "Clammyweed", plain: "clammyweed", annual: true, warm: true, kind: "flower", bloom: [5, 10] }, paperflower: { name: "Paperflower", plain: "paperflower", kind: "flower", bloom: [4, 10], dry: 1 }, prairiegoldenrod: { name: "Prairie goldenrod", plain: "prairie goldenrod", kind: "flower", bloom: [8, 11] }, kidneywood: { name: "Texas kidneywood", plain: "Texas kidneywood", kind: "shrub", bloom: [4, 11], dry: 1 }, evergreensumac: { name: "Evergreen sumac", plain: "Evergreen sumac", kind: "shrub", bloom: [7, 9] }, esperanza: { name: "Esperanza", plain: "esperanza", kind: "shrub", bloom: [4, 11] }, barbadoscherry: { name: "Barbados cherry", plain: "Barbados cherry", kind: "shrub", bloom: [4, 10] }, whitebrush: { name: "Whitebrush", plain: "whitebrush", kind: "shrub", bloom: [3, 11], dry: 1 }, fragrantmimosa: { name: "Fragrant mimosa", plain: "fragrant mimosa", kind: "shrub", bloom: [3, 5], dry: 1 }, coralbean: { name: "Coralbean", plain: "coralbean", kind: "shrub", bloom: [4, 6] }, apacheplume: { name: "Apache plume", plain: "apache plume", kind: "shrub", bloom: [5, 10], dry: 1 }, woollybutterflybush: { name: "Woolly butterfly-bush", plain: "woolly butterfly-bush", kind: "shrub", bloom: [3, 10], dry: 1 }, whiteplumbago: { name: "White plumbago", plain: "white plumbago", kind: "shrub", bloom: [5, 9] }, spicebush: { name: "Spicebush", plain: "spicebush", kind: "shrub", bloom: [3, 4] }, texassotol: { name: "Texas sotol", plain: "Texas sotol", kind: "shrub", bloom: [5, 7] }, sacahuista: { name: "Sacahuista", plain: "sacahuista", kind: "shrub", bloom: [3, 6], dry: 1 }, twistleafyucca: { name: "Twist-leaf yucca", plain: "twist-leaf yucca", kind: "shrub", bloom: [4, 6], dry: 1 }, candelilla: { name: "Candelilla", plain: "candelilla", kind: "shrub", bloom: [3, 7], dry: 1 }, leatherstem: { name: "Leatherstem", plain: "leatherstem", kind: "shrub", bloom: [4, 6], dry: 1 }, pricklypear: { name: "Spineless prickly pear", plain: "spineless prickly pear", kind: "shrub", bloom: [4, 7], dry: 1 }, claretcup: { name: "Claret cup cactus", plain: "claret cup cactus", kind: "flower", bloom: [4, 6], dry: 1 }, lacecactus: { name: "Lace cactus", plain: "lace cactus", kind: "flower", bloom: [5, 6], dry: 1 }, centuryplant: { name: "Century plant", plain: "century plant", kind: "shrub", bloom: [6, 8] }, spicelily: { name: "Spice lily", plain: "spice lily", kind: "flower", bloom: [4, 7] }, whitetopsedge: { name: "White-topped sedge", plain: "white-topped sedge", grass: true, kind: "grass", bloom: [4, 9] }, texassedge: { name: "Texas sedge", plain: "Texas sedge", grass: true, kind: "grass", bloom: [3, 5], dry: 1 }, maidenhair: { name: "Southern maidenhair fern", plain: "southern maidenhair fern", kind: "flower", bloom: [4, 10] }, blueflag: { name: "Virginia blueflag", plain: "Virginia blueflag", kind: "flower", bloom: [4, 6] }, saltmarshmallow: { name: "Saltmarsh mallow", plain: "saltmarsh mallow", kind: "flower", bloom: [6, 11] }, scarletleather: { name: "Scarlet leatherflower", plain: "scarlet leatherflower", vine: true, kind: "vine", bloom: [4, 7] }, snapdragonvine: { name: "Snapdragon vine", plain: "snapdragon vine", vine: true, kind: "vine", bloom: [4, 11] }, wisteria: { name: "American wisteria", plain: "American wisteria", vine: true, kind: "vine", bloom: [4, 5] }, mustanggrape: { name: "Mustang grape", plain: "mustang grape", vine: true, kind: "vine", bloom: [7, 9] }, gulfcordgrass: { name: "Gulf cordgrass", plain: "Gulf cordgrass", grass: true, kind: "grass", bloom: [3, 9] }, alkalisacaton: { name: "Alkali sacaton", plain: "alkali sacaton", grass: true, kind: "grass", bloom: [7, 10] }, stemodia: { name: "Woolly stemodia", plain: "woolly stemodia", kind: "flower", bloom: [5, 9] }, mountainmint: { name: "White-leaf mountain mint", plain: "white-leaf mountain mint", kind: "flower", bloom: [7, 10] }, blackgrama: { name: "Black grama", plain: "black grama", grass: true, kind: "grass", bloom: [7, 10] }, rosemary: { name: "Rosemary", plain: "rosemary", adapted: true, kind: "shrub", bloom: [4, 6] }, blackberry: { name: "Thornless blackberry", plain: "thornless blackberry", adapted: true, kind: "shrub", bloom: [6, 7] }, boxwood: { name: "Boxwood", plain: "boxwood", adapted: true, kind: "shrub", bloom: [3, 4] }, hawthorn: { name: "Indian hawthorn", plain: "Indian hawthorn", adapted: true, kind: "shrub", bloom: [4, 5] }, rose: { name: "Knock Out rose", plain: "Knock Out rose", adapted: true, kind: "shrub", bloom: [4, 11] }, nandina: { name: "Nandina", plain: "nandina", adapted: true, kind: "shrub", bloom: [5, 6] }, loropetalum: { name: "Purple-leaf loropetalum", plain: "purple-leaf loropetalum", adapted: true, kind: "shrub", bloom: [3, 4] }, abelia: { name: "Glossy abelia", plain: "glossy abelia", adapted: true, kind: "shrub", bloom: [5, 10] }, burford: { name: "Dwarf Burford holly", plain: "dwarf Burford holly", adapted: true, kind: "shrub", bloom: [10, 2] }, azalea: { name: "Evergreen azalea", plain: "Evergreen azalea", adapted: true, kind: "shrub", bloom: [3, 4] }, hydrangea: { name: "Bigleaf hydrangea", plain: "bigleaf hydrangea", adapted: true, kind: "shrub", bloom: [5, 8] }, photinia: { name: "Red tip photinia", plain: "red tip photinia", adapted: true, kind: "shrub", bloom: [4, 5] }, privet: { name: "Wax-leaf and glossy privet", plain: "wax-leaf and glossy privet", adapted: true, kind: "shrub", bloom: [4, 6] }, liriope: { name: "Liriope", plain: "liriope", adapted: true, kind: "flower", bloom: [7, 9] }, asianjasmine: { name: "Asian jasmine", plain: "Asian jasmine", adapted: true, kind: "flower", bloom: [5, 6] }, daylily: { name: "Daylily", plain: "daylily", adapted: true, kind: "flower", bloom: [5, 7] }, lantana: { name: "Garden lantana", plain: "garden lantana", adapted: true, kind: "shrub", bloom: [6, 10] }, petunia: { name: "Petunia", plain: "petunia", annual: true, adapted: true, kind: "annual", bloom: [3, 6] }, begonia: { name: "Wax begonia", plain: "wax begonia", annual: true, adapted: true, kind: "annual", bloom: [5, 9] }, marigold: { name: "Marigold", plain: "marigold", annual: true, adapted: true, kind: "annual", bloom: [5, 10] }, pansy: { name: "Pansy", plain: "pansy", annual: true, adapted: true, kind: "annual", bloom: [10, 5] }, vinca: { name: "Annual vinca", plain: "annual vinca", annual: true, adapted: true, kind: "annual", bloom: [6, 10] }, maidengrass: { name: "Maiden grass", plain: "maiden grass", grass: true, adapted: true, kind: "grass", bloom: [8, 11] }, stscreen: { name: "Tall evergreen hedge shrub", plain: "tall evergreen hedge shrub", standin: true, adapted: true, kind: "shrub", bloom: [13, 13] }, stmedium: { name: "Medium evergreen shrub", plain: "medium evergreen shrub", standin: true, adapted: true, kind: "shrub", bloom: [13, 13] }, stlow: { name: "Low rounded evergreen shrub", plain: "low rounded evergreen shrub", standin: true, adapted: true, kind: "shrub", bloom: [13, 13] }, stnarrow: { name: "Small narrow evergreen", plain: "small narrow evergreen", standin: true, adapted: true, kind: "shrub", bloom: [13, 13] }, stjuniper: { name: "Low spreading juniper", plain: "low spreading juniper", standin: true, adapted: true, kind: "shrub", bloom: [13, 13] }, stcamellia: { name: "Evergreen flowering shrub for part shade", plain: "Evergreen flowering shrub for part shade", standin: true, adapted: true, kind: "shrub", bloom: [11, 4] }, staucuba: { name: "Big-leaf evergreen shrub for shade", plain: "big-leaf evergreen shrub for shade", standin: true, adapted: true, kind: "shrub", bloom: [13, 13] }, stoleander: { name: "Tall flowering evergreen shrub", plain: "tall flowering evergreen shrub", standin: true, adapted: true, kind: "shrub", bloom: [5, 10] }, stbigbloom: { name: "Big flowering shrub (drops leaves)", plain: "big flowering shrub (drops leaves)", standin: true, adapted: true, kind: "shrub", bloom: [3, 8] }, stsmallcolor: { name: "Small colorful shrub (drops leaves)", plain: "small colorful shrub (drops leaves)", standin: true, adapted: true, kind: "shrub", bloom: [4, 8] }, sttropical: { name: "Tropical patio plant", plain: "tropical patio plant", standin: true, adapted: true, kind: "shrub", bloom: [5, 10] }, stcitrus: { name: "Citrus tree in a pot", plain: "citrus tree in a pot", standin: true, adapted: true, kind: "shrub", bloom: [3, 4] }, stberry: { name: "Berry bush", plain: "berry bush", standin: true, adapted: true, kind: "shrub", bloom: [3, 4] }, stpalm: { name: "Palm", plain: "palm", standin: true, adapted: true, kind: "shrub", bloom: [13, 13] }, stsago: { name: "Sago palm", plain: "sago palm", standin: true, adapted: true, kind: "shrub", bloom: [13, 13] }, stagave: { name: "Agave, aloe or yucca", plain: "agave, aloe or yucca", standin: true, adapted: true, kind: "shrub", bloom: [13, 13] }, stsucculent: { name: "Small succulent", plain: "small succulent", standin: true, adapted: true, kind: "flower", bloom: [5, 9] }, sttallgrass: { name: "Tall ornamental grass", plain: "tall ornamental grass", standin: true, grass: true, adapted: true, kind: "grass", bloom: [8, 11] }, stsmallgrass: { name: "Small ornamental grass", plain: "small ornamental grass", standin: true, grass: true, adapted: true, kind: "grass", bloom: [7, 10] }, stbamboo: { name: "Bamboo", plain: "bamboo", standin: true, grass: true, adapted: true, kind: "grass", bloom: [13, 13] }, stbigleaf: { name: "Big tropical leaves", plain: "big tropical leaves", standin: true, adapted: true, kind: "flower", bloom: [6, 10] }, stground: { name: "Low evergreen ground cover", plain: "low evergreen ground cover", standin: true, adapted: true, kind: "flower", bloom: [13, 13] }, stfern: { name: "Fern", plain: "fern", standin: true, adapted: true, kind: "flower", bloom: [13, 13] }, sthosta: { name: "Leafy perennial for shade", plain: "leafy perennial for shade", standin: true, adapted: true, kind: "flower", bloom: [5, 8] }, stgreenvine: { name: "Evergreen climbing vine", plain: "Evergreen climbing vine", standin: true, adapted: true, vine: true, kind: "vine", bloom: [4, 6] }, stvine: { name: "Flowering or fruiting vine", plain: "flowering or fruiting vine", standin: true, adapted: true, vine: true, kind: "vine", bloom: [4, 10] }, stsunlow: { name: "Low flowers for sun (one season)", plain: "low flowers for sun (one season)", standin: true, annual: true, adapted: true, kind: "annual", bloom: [4, 10] }, stsuntall: { name: "Upright flowers for sun (one season)", plain: "upright flowers for sun (one season)", standin: true, annual: true, adapted: true, kind: "annual", bloom: [5, 10] }, stshadeannual: { name: "Color for shade (one season)", plain: "color for shade (one season)", standin: true, annual: true, adapted: true, kind: "annual", bloom: [5, 10] }, stcool: { name: "Cool-season flowers (fall to spring)", plain: "cool-season flowers (fall to spring)", standin: true, annual: true, adapted: true, kind: "annual", bloom: [10, 4] }, stperennial: { name: "Flowering perennial for sun", plain: "flowering perennial for sun", standin: true, adapted: true, kind: "flower", bloom: [4, 10] }, stbulb: { name: "Spring bulbs", plain: "spring bulbs", standin: true, adapted: true, kind: "flower", bloom: [2, 4] }, ststrappy: { name: "Iris, agapanthus and other strappy bloomers", plain: "iris, agapanthus and other strappy bloomers", standin: true, adapted: true, kind: "flower", bloom: [4, 9] }, stveg: { name: "Vegetables and herbs", plain: "vegetables and herbs", standin: true, annual: true, adapted: true, kind: "annual", bloom: [3, 11] } };
+
+// server/nudge.mjs
+var CARE = globalThis.YardCare;
+var SITE = "https://www.prairieplotter.com";
+var DAY2 = 864e5;
+var A_DAY = 15;
+var say = (L) => {
+  const n = L.map((p) => p.plain);
+  return n.length > 6 ? n.slice(0, 5).join(", ") + " and " + (n.length - 5) + " more" : n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n.at(-1) : n[0];
+};
+var line = (s) => String(s || "").replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ").trim().slice(0, 60);
+function month(t) {
+  const d2 = new Date(t - 6 * 36e5);
+  return { y: d2.getUTCFullYear(), m: d2.getUTCMonth() + 1, id: d2.toISOString().slice(0, 7) };
+}
+function letter(yards, t) {
+  const at = month(t), now = at.y * 12 + at.m - 1, jobs = /* @__PURE__ */ new Map(), wet = [];
+  let dry = false;
+  for (const y2 of yards) {
+    const have = {}, by = CARE.shift(y2.drawing.place && y2.drawing.place.weather);
+    for (const o of y2.drawing.objs || []) {
+      const g = o.type === "bed" && o.grow, a2 = g && /^(20\d\d)-(0[1-9]|1[0-2])$/.exec(g.at || "");
+      if (!a2) continue;
+      const age = now - (+a2[1] * 12 + +a2[2] - 1);
+      if (age < 0) continue;
+      const K2 = [.../* @__PURE__ */ new Set([...Array.isArray(o.plants) ? o.plants : [], ...Array.isArray(o.own) ? o.own.map((q) => q && q.k) : []])].filter((k) => Object.hasOwn(plants_gen_default, k) && !(g.how && g.how[k] === "died"));
+      for (const k of K2) have[k] = { key: k, ...plants_gen_default[k] };
+      if (K2.length && age <= 12 && at.m >= 4 && at.m <= 10) {
+        wet.push(line(o.name) || "a bed");
+        dry = dry || K2.some((k) => plants_gen_default[k].dry);
+      }
+    }
+    const L = Object.values(have);
+    if (!L.length) continue;
+    for (const j of CARE.calendar(L, by)[at.m - 1].jobs) if (j.first && !j.quiet) {
+      const had = jobs.get(j.title) || { ...j, who: [] };
+      for (const p of j.who) if (!had.who.some((q) => q.key === p.key)) had.who.push(p);
+      jobs.set(j.title, had);
+    }
+  }
+  const J = [...jobs.values()].map((j) => `${j.title}
+${j.who.length ? "For " + say(j.who) + ".\n" : ""}${j.text}`);
+  if (wet.length) J.unshift(`Water new plants in dry spells
+For beds planted in the last year: ${[...new Set(wet)].slice(0, 4).join(", ")}${new Set(wet).size > 4 ? " and more" : ""}.
+Give first-year plants a deep watering once or twice a week when it doesn't rain. Feel the soil first, and wait if it's damp.${dry ? " Yuccas and other dry-ground plants need less." : ""}`);
+  if (!J.length) return null;
+  const name = CARE.MONTHS[at.m - 1];
+  return {
+    subject: `Your yard in ${name}: ${J.length === 1 ? "one thing" : J.length + " things"} to do`,
+    text: `Here's what your plants need in ${name}.
+
+${J.map((q, i) => i + 1 + ". " + q).join("\n\n")}
+
+While you're out there, take a photo for your garden journal:
+${SITE}/yard-map.html?go=journal`
+  };
+}
+var page = (title, body, status = 200) => new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title} | PrairiePlotter</title><style>body{font:17px/1.5 system-ui,sans-serif;max-width:34em;margin:12vh auto;padding:0 20px;color:#1a1a1a;background:#fff}h1{font-size:26px;line-height:1.25}button{font:inherit;font-weight:700;min-height:48px;padding:8px 20px;border:0;border-radius:10px;background:#2f6b3a;color:#fff;cursor:pointer}:focus-visible{outline:3px solid #1d5c34;outline-offset:3px}a{display:inline-block;padding:10px 0;color:#1d5c34}</style></head><body><main><h1>${title}</h1>${body}</main></body></html>`, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'" } });
+var BACK = `<p><a href="${SITE}/">Go to PrairiePlotter</a></p>`;
+function nudge({ db, one, mail, now, must, body, reply, Stop: Stop2 }) {
+  const stopAt = (req) => {
+    const s = new URL(req.url).searchParams.get("t") || "";
+    return /^[\w-]{20,64}$/.test(s) ? s : "";
+  };
+  return {
+    "PUT /api/nudge": async (req) => {
+      const p = await must(req), on = (await body(req)).on === true;
+      if (on) await db.all("INSERT INTO nudge (person, stop, last) VALUES ($1, $2, $3) ON CONFLICT (person) DO NOTHING", [p.id, randomBytes(24).toString("base64url"), month(now()).id]);
+      else await db.all("DELETE FROM nudge WHERE person = $1", [p.id]);
+      return reply({ nudge: on });
+    },
+    "GET /api/stop": async (req) => {
+      const s = stopAt(req);
+      if (!s) return page("This link isn't complete", "<p>Open the link in your email again, or turn reminders off in your account.</p>" + BACK, 400);
+      return page("Stop the monthly reminders?", `<p>Your account and your yards stay as they are.</p><form method="post" action="/api/stop?t=${s}"><button>Stop the reminders</button></form>` + BACK);
+    },
+    "POST /api/stop": async (req) => {
+      const s = stopAt(req);
+      if (s) await db.all("DELETE FROM nudge WHERE stop = $1", [s]);
+      return page("You won't get any more reminders", "<p>To turn them back on, open the map and choose Home, then Your account.</p>" + BACK);
+    },
+    "GET /api/nudges": async () => {
+      const t = now(), at = month(t), hour = new Date(t).getUTCHours();
+      if (hour < 13 || hour > 18) return reply({ ok: true });
+      await db.all("DELETE FROM knock WHERE at < $1", [t - DAY2]);
+      const sent = Number((await one("SELECT COUNT(*) AS n FROM knock WHERE who = 'nudge' AND at > $1", [t - DAY2])).n);
+      const due = await db.all("SELECT nudge.person, nudge.stop, nudge.last, person.email FROM nudge JOIN person ON person.id = nudge.person WHERE nudge.last < $1 ORDER BY nudge.last, person.made LIMIT 60", [at.id]);
+      let left = A_DAY - sent, failed = 0;
+      for (const p of due) {
+        if (left <= 0 || failed > 2) break;
+        const mine = await one("UPDATE nudge SET last = $1 WHERE person = $2 AND last = $3 RETURNING person", [at.id, p.person, p.last]);
+        if (!mine) continue;
+        try {
+          const L = letter((await db.all("SELECT name, drawing FROM yard WHERE person = $1 ORDER BY saved DESC", [p.person])).map((y2) => ({ name: y2.name, drawing: JSON.parse(y2.drawing) })), t);
+          if (!L) continue;
+          const link = `${SITE}/api/stop?t=${p.stop}`;
+          await db.all("INSERT INTO knock (who, at) VALUES ($1, $2)", ["nudge", t]);
+          left--;
+          await mail({ to: p.email, subject: L.subject, text: `${L.text}
+
+You asked PrairiePlotter for a monthly reminder. We only send one when there's something to do. To stop them:
+${link}`, stop: link });
+        } catch (e) {
+          failed++;
+          console.error("nudge: one could not be sent");
+          await db.all("UPDATE nudge SET last = $1 WHERE person = $2", [p.last, p.person]);
+        }
+      }
+      if (due.length > A_DAY) console.log("nudge: more were due than one day allows");
+      return reply({ ok: true });
+    }
+  };
+}
+
 // server/api.mjs
 var MIN = 6e4;
-var DAY2 = 864e5;
+var DAY3 = 864e5;
 var CODE = 10 * MIN;
-var STAY = 180 * DAY2;
+var STAY = 180 * DAY3;
 var YARDS = 25;
 var hash = (t) => createHash2("sha256").update(t).digest("hex");
-var key = () => randomBytes(24).toString("base64url");
+var key = () => randomBytes2(24).toString("base64url");
 var same2 = (a2, b2) => a2.length === b2.length && timingSafeEqual2(Buffer.from(a2), Buffer.from(b2));
 var clean = (e) => String(e || "").trim().toLowerCase();
 var isEmail = (e) => e.length < 255 && /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/.test(e);
 var Stop = class extends Error {
-  constructor(status, say, more) {
-    super(say);
+  constructor(status, say2, more) {
+    super(say2);
     this.status = status;
     this.more = more;
   }
@@ -5444,7 +5717,7 @@ function make({ db, mail, google: google2, secret, now = Date.now, secure = true
   const reply = (body2, status = 200, head = {}) => new Response(JSON.stringify(body2), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff", ...head } });
   async function slow(who, most, span, why = "That's a lot of tries. Wait an hour, then try again.") {
     const t = now();
-    await db.all("DELETE FROM knock WHERE at < $1", [t - DAY2]);
+    await db.all("DELETE FROM knock WHERE at < $1", [t - DAY3]);
     const n = Number((await one("SELECT COUNT(*) AS n FROM knock WHERE who = $1 AND at > $2", [who, t - span])).n);
     if (n >= most) throw new Stop(429, why);
     await db.all("INSERT INTO knock (who, at) VALUES ($1, $2)", [who, t]);
@@ -5490,7 +5763,7 @@ function make({ db, mail, google: google2, secret, now = Date.now, secure = true
       await slow("ip " + hash(ip), 20, 60 * MIN);
       await slow("mail " + hash(email), 5, 60 * MIN);
       if (!may(email)) return reply({ sent: true });
-      await slow("all codes", 80, DAY2, "We can't send any more sign-in emails today. Your yards are still saved in this browser. Try again tomorrow.");
+      await slow("all codes", 80, DAY3, "We can't send any more sign-in emails today. Your yards are still saved in this browser. Try again tomorrow.");
       const code = String(randomInt(0, 1e6)).padStart(6, "0");
       await db.all("INSERT INTO code (email, hash, ends, tries) VALUES ($1, $2, $3, 0) ON CONFLICT (email) DO UPDATE SET hash = excluded.hash, ends = excluded.ends, tries = 0", [email, lock(email, code), now() + CODE]);
       try {
@@ -5521,7 +5794,7 @@ function make({ db, mail, google: google2, secret, now = Date.now, secure = true
     },
     "GET /api/me": async (req) => {
       const p = await person(req);
-      return reply({ email: p ? p.email : null, ways: { mail: !!mail, google: !!google2 } });
+      return reply({ email: p ? p.email : null, nudge: !!p && !!await one("SELECT person FROM nudge WHERE person = $1", [p.id]), ways: { mail: !!mail, google: !!google2 } });
     },
     "DELETE /api/me": async (req) => {
       const p = await must(req);
@@ -5529,16 +5802,17 @@ function make({ db, mail, google: google2, secret, now = Date.now, secure = true
       await db.all("DELETE FROM yard WHERE person = $1", [p.id]);
       await db.all("DELETE FROM visit WHERE person = $1", [p.id]);
       await db.all("DELETE FROM code WHERE email = $1", [p.email]);
+      await db.all("DELETE FROM nudge WHERE person = $1", [p.id]);
       await db.all("DELETE FROM person WHERE id = $1", [p.id]);
       return reply({ gone: true }, 200, { "set-cookie": cookie("", 0) });
     },
     "GET /api/everything": async (req) => {
       const p = await must(req), Y = await db.all("SELECT * FROM yard WHERE person = $1 ORDER BY saved DESC", [p.id]);
-      return reply({ email: p.email, yards: Y.map(full) }, 200, { "content-disposition": 'attachment; filename="my-yards.json"' });
+      return reply({ email: p.email, monthlyReminder: !!await one("SELECT person FROM nudge WHERE person = $1", [p.id]), yards: Y.map(full) }, 200, { "content-disposition": 'attachment; filename="my-yards.json"' });
     },
     "GET /api/yards": async (req) => {
       const p = await must(req);
-      return reply({ yards: (await db.all("SELECT yard.id, yard.name, yard.version, yard.saved, link.token FROM yard LEFT JOIN link ON link.yard = yard.id WHERE yard.person = $1 ORDER BY yard.saved DESC", [p.id])).map((y2) => ({ ...card(y2), link: y2.token || null })) });
+      return reply({ yards: (await db.all("SELECT yard.id, yard.name, yard.version, yard.saved, link.token FROM yard LEFT JOIN link ON link.yard = yard.id WHERE yard.person = $1 ORDER BY yard.saved DESC", [p.id])).map((y2) => ({ ...card(y2), link: y2.token || null })), nudge: !!await one("SELECT person FROM nudge WHERE person = $1", [p.id]) });
     },
     "POST /api/yards": async (req) => {
       const p = await must(req), b2 = await body(req), d2 = drawing(b2.drawing);
@@ -5586,12 +5860,12 @@ function make({ db, mail, google: google2, secret, now = Date.now, secure = true
       return reply({ name: y2.name, drawing: d2 });
     }
   };
-  const paths = { ...mail ? byMail : {}, ...google2 ? google({ ...google2, may, db, one, now, key, secure, welcome, slow: (ip) => slow("google " + hash(ip), 40, 60 * MIN) }) : {}, ...mail || google2 ? accounts : {}, ...tell({ db, secret, now, body, slow, reply, Stop }) };
+  const paths = { ...mail ? byMail : {}, ...google2 ? google({ ...google2, may, db, one, now, key, secure, welcome, slow: (ip) => slow("google " + hash(ip), 40, 60 * MIN) }) : {}, ...mail || google2 ? accounts : {}, ...mail ? nudge({ db, one, mail, now, must, body, reply, Stop }) : {}, ...tell({ db, secret, now, body, slow, reply, Stop }) };
   return async function handle2(req, ip = "") {
     try {
       const u = new URL(req.url), m = u.pathname.match(/^\/api\/(yards|shared)\/([\w-]{8,64})(\/link)?$/), path = m ? `/api/${m[1]}/:id${m[3] || ""}` : u.pathname, go2 = paths[`${req.method} ${path}`];
       if (!go2) return reply({ error: "Not found." }, 404);
-      if (req.method !== "GET") {
+      if (req.method !== "GET" && path !== "/api/stop") {
         const from = req.headers.get("origin");
         if (!from || from !== u.origin) throw new Stop(403, "That request came from another site.");
       }
@@ -5605,7 +5879,7 @@ function make({ db, mail, google: google2, secret, now = Date.now, secure = true
 }
 
 // server/schema.sql
-var schema_default = "-- Works in Postgres (hosted) and SQLite (this computer). Times are milliseconds since 1970.\nCREATE TABLE IF NOT EXISTS person (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, made BIGINT NOT NULL, google TEXT UNIQUE);\nCREATE TABLE IF NOT EXISTS code (email TEXT PRIMARY KEY, hash TEXT NOT NULL, ends BIGINT NOT NULL, tries INTEGER NOT NULL);\nCREATE TABLE IF NOT EXISTS visit (hash TEXT PRIMARY KEY, person TEXT NOT NULL REFERENCES person(id) ON DELETE CASCADE, ends BIGINT NOT NULL);\nCREATE TABLE IF NOT EXISTS yard (id TEXT PRIMARY KEY, person TEXT NOT NULL REFERENCES person(id) ON DELETE CASCADE, name TEXT NOT NULL, drawing TEXT NOT NULL, version INTEGER NOT NULL, saved BIGINT NOT NULL);\nCREATE TABLE IF NOT EXISTS link (token TEXT PRIMARY KEY, yard TEXT NOT NULL UNIQUE REFERENCES yard(id) ON DELETE CASCADE, made BIGINT NOT NULL);\nCREATE TABLE IF NOT EXISTS knock (who TEXT NOT NULL, at BIGINT NOT NULL);\nCREATE INDEX IF NOT EXISTS yard_person ON yard(person);\nCREATE INDEX IF NOT EXISTS visit_person ON visit(person);\nCREATE INDEX IF NOT EXISTS knock_who ON knock(who, at);\nCREATE TABLE IF NOT EXISTS tally (day TEXT NOT NULL, what TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, what));\nCREATE TABLE IF NOT EXISTS report (at BIGINT NOT NULL, text TEXT NOT NULL, said TEXT NOT NULL);\n";
+var schema_default = "-- Works in Postgres (hosted) and SQLite (this computer). Times are milliseconds since 1970.\nCREATE TABLE IF NOT EXISTS person (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, made BIGINT NOT NULL, google TEXT UNIQUE);\nCREATE TABLE IF NOT EXISTS code (email TEXT PRIMARY KEY, hash TEXT NOT NULL, ends BIGINT NOT NULL, tries INTEGER NOT NULL);\nCREATE TABLE IF NOT EXISTS visit (hash TEXT PRIMARY KEY, person TEXT NOT NULL REFERENCES person(id) ON DELETE CASCADE, ends BIGINT NOT NULL);\nCREATE TABLE IF NOT EXISTS yard (id TEXT PRIMARY KEY, person TEXT NOT NULL REFERENCES person(id) ON DELETE CASCADE, name TEXT NOT NULL, drawing TEXT NOT NULL, version INTEGER NOT NULL, saved BIGINT NOT NULL);\nCREATE TABLE IF NOT EXISTS link (token TEXT PRIMARY KEY, yard TEXT NOT NULL UNIQUE REFERENCES yard(id) ON DELETE CASCADE, made BIGINT NOT NULL);\n-- Who wants the monthly reminder. stop is the key in the email's link that turns it off, and last is the month of the newest one, like 2026-12.\nCREATE TABLE IF NOT EXISTS nudge (person TEXT PRIMARY KEY REFERENCES person(id) ON DELETE CASCADE, stop TEXT NOT NULL UNIQUE, last TEXT NOT NULL);\nCREATE TABLE IF NOT EXISTS knock (who TEXT NOT NULL, at BIGINT NOT NULL);\nCREATE INDEX IF NOT EXISTS yard_person ON yard(person);\nCREATE INDEX IF NOT EXISTS visit_person ON visit(person);\nCREATE INDEX IF NOT EXISTS knock_who ON knock(who, at);\nCREATE TABLE IF NOT EXISTS tally (day TEXT NOT NULL, what TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, what));\nCREATE TABLE IF NOT EXISTS report (at BIGINT NOT NULL, text TEXT NOT NULL, said TEXT NOT NULL);\n";
 
 // server/serve.mjs
 function open(run) {
@@ -5623,19 +5897,19 @@ function open(run) {
   } };
 }
 function mailer(key2, from, send = fetch) {
-  return async ({ to: to2, code }) => {
+  return async ({ to: to2, code, subject, text, stop }) => {
     const r = await send("https://api.resend.com/emails", {
       method: "POST",
       headers: { authorization: "Bearer " + key2, "content-type": "application/json" },
       signal: AbortSignal.timeout(8e3),
-      body: JSON.stringify({ from, to: [to2], subject: "Your PrairiePlotter code is " + code, text: `Your sign-in code is ${code}.
+      body: JSON.stringify(stop ? { from: from.replace("codes@", "reminders@"), to: [to2], subject, text, headers: { "List-Unsubscribe": `<${stop}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } } : { from, to: [to2], subject: "Your PrairiePlotter code is " + code, text: `Your sign-in code is ${code}.
 
 Type it on the page where you asked for it. It works for 10 minutes.
 
 If you didn't ask for this, you can ignore it. Don't share the code with anyone.` })
     });
     if (!r.ok) {
-      console.error("code: the email service said", r.status);
+      console.error((stop ? "nudge" : "code") + ": the email service said", r.status);
       throw new Error("mail");
     }
   };

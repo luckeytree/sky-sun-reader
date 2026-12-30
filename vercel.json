@@ -1,7 +1,8 @@
 {
   "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "prairieplotter.vercel.app" }], "destination": "https://www.prairieplotter.com/:path*", "permanent": true }
+    { "source": "/:path((?!api/).*)", "has": [{ "type": "host", "value": "prairieplotter.vercel.app" }], "destination": "https://www.prairieplotter.com/:path*", "permanent": true }
   ],
+  "crons": [{ "path": "/api/nudges", "schedule": "0 14 * * *" }],
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/account?__path=:path*" }
   ],
