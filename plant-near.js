@@ -241,8 +241,8 @@
   }
   // Plants whose own sources ask for soil that drains, with nothing saying clay is fine. On clay they're a second choice, not a no.
   function wary(p) {
-    if (p.standin || p.adapted) return false; var s = p.soil || '', n = (p.notes || []).join(' ');
-    if (/not for heavy clay|heavy,?( wet)? clay, (a|planting)|deep clay|heavy wet clay is trouble/i.test(n + ' ' + s)) return true;
+    if (p.standin || p.adapted) return false; var s = p.soil || '';
+    if (p.noClay == null ? /not for heavy clay|heavy,?( wet)? clay, (a|planting)|deep clay|heavy wet clay is trouble/i.test((p.notes || []).join(' ') + ' ' + s) : p.noClay) return true; // the map's short list has no notes, so it says noClay instead
     return /drain|soggy/i.test(s) && !/clay/i.test(s) && !(p.ground && p.ground.indexOf('clay') >= 0) || /not soggy clay/i.test(s);
   }
   g.YardPlace = { wary: wary, choose: choose, between: between, same: same, exact: exact, noTown: noTown, find: find, look: look, clean: clean, climate: climate, zoneFor: zoneFor, soil: soil, land: land, landText: landText, askSoil: askSoil, soilText: soilText, soilHere: soilHere, dayName: dayName, toxic: toxic, toxTo: toxTo, native: native, doubts: doubts, inTexas: inTexas, stateOf: stateOf, readCensus: readCensus, STATES: STATES, SOILS: SOILS };

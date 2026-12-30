@@ -38,11 +38,11 @@ var Nn = T((lt) => {
   lt.byteLength = Uo;
   lt.toByteArray = Qo;
   lt.fromByteArray = Wo;
-  var le = [], X = [], Oo = typeof Uint8Array < "u" ? Uint8Array : Array, qt = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-  for (Ae = 0, Qn = qt.length; Ae < Qn; ++Ae) le[Ae] = qt[Ae], X[qt.charCodeAt(Ae)] = Ae;
+  var le = [], X2 = [], Oo = typeof Uint8Array < "u" ? Uint8Array : Array, qt = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  for (Ae = 0, Qn = qt.length; Ae < Qn; ++Ae) le[Ae] = qt[Ae], X2[qt.charCodeAt(Ae)] = Ae;
   var Ae, Qn;
-  X[45] = 62;
-  X[95] = 63;
+  X2[45] = 62;
+  X2[95] = 63;
   function qn(r) {
     var e = r.length;
     if (e % 4 > 0) throw new Error("Invalid string. Length must be a multiple of 4");
@@ -63,12 +63,12 @@ var Nn = T((lt) => {
   a(Do, "_byteLength");
   function Qo(r) {
     var e, t = qn(r), n = t[0], i = t[1], s = new Oo(Do(r, n, i)), o = 0, u = i > 0 ? n - 4 : n, c;
-    for (c = 0; c < u; c += 4) e = X[r.charCodeAt(c)] << 18 | X[r.charCodeAt(c + 1)] << 12 | X[r.charCodeAt(c + 2)] << 6 | X[r.charCodeAt(
+    for (c = 0; c < u; c += 4) e = X2[r.charCodeAt(c)] << 18 | X2[r.charCodeAt(c + 1)] << 12 | X2[r.charCodeAt(c + 2)] << 6 | X2[r.charCodeAt(
       c + 3
     )], s[o++] = e >> 16 & 255, s[o++] = e >> 8 & 255, s[o++] = e & 255;
-    return i === 2 && (e = X[r.charCodeAt(c)] << 2 | X[r.charCodeAt(
+    return i === 2 && (e = X2[r.charCodeAt(c)] << 2 | X2[r.charCodeAt(
       c + 1
-    )] >> 4, s[o++] = e & 255), i === 1 && (e = X[r.charCodeAt(c)] << 10 | X[r.charCodeAt(c + 1)] << 4 | X[r.charCodeAt(c + 2)] >> 2, s[o++] = e >> 8 & 255, s[o++] = e & 255), s;
+    )] >> 4, s[o++] = e & 255), i === 1 && (e = X2[r.charCodeAt(c)] << 10 | X2[r.charCodeAt(c + 1)] << 4 | X2[r.charCodeAt(c + 2)] >> 2, s[o++] = e >> 8 & 255, s[o++] = e & 255), s;
   }
   a(Qo, "toByteArray");
   function qo(r) {
@@ -4615,14 +4615,14 @@ var bo = T((Jp, wo) => {
 var Eo = T((rd, So) => {
   "use strict";
   h();
-  var Fl = (yo(), O(po)), Ml = _t(), td = mo(), xo = ve().EventEmitter, kl = (it(), O(nt)), Ol = Lt(), vo = bo(), Y = So.exports = function(r) {
+  var Fl = (yo(), O(po)), Ml = _t(), td = mo(), xo = ve().EventEmitter, kl = (it(), O(nt)), Ol = Lt(), vo = bo(), Y2 = So.exports = function(r) {
     xo.call(this), r = r || {}, this._Promise = r.Promise || b.Promise, this._types = new Ml(r.types), this.native = new Fl({ types: this._types }), this._queryQueue = [], this._ending = false, this._connecting = false, this._connected = false, this._queryable = true;
     var e = this.connectionParameters = new Ol(r);
     this.user = e.user, Object.defineProperty(this, "password", { configurable: true, enumerable: false, writable: true, value: e.password }), this.database = e.database, this.host = e.host, this.port = e.port, this.namedQueries = {};
   };
-  Y.Query = vo;
-  kl.inherits(Y, xo);
-  Y.prototype._errorAllQueries = function(r) {
+  Y2.Query = vo;
+  kl.inherits(Y2, xo);
+  Y2.prototype._errorAllQueries = function(r) {
     let e = a((t) => {
       y.nextTick(() => {
         t.native = this.native, t.handleError(r);
@@ -4630,7 +4630,7 @@ var Eo = T((rd, So) => {
     }, "enqueueError");
     this._hasActiveQuery() && (e(this._activeQuery), this._activeQuery = null), this._queryQueue.forEach(e), this._queryQueue.length = 0;
   };
-  Y.prototype._connect = function(r) {
+  Y2.prototype._connect = function(r) {
     var e = this;
     if (this._connecting) {
       y.nextTick(() => r(new Error("Client has already been connected. You cannot reuse a client.")));
@@ -4648,7 +4648,7 @@ var Eo = T((rd, So) => {
       });
     });
   };
-  Y.prototype.connect = function(r) {
+  Y2.prototype.connect = function(r) {
     if (r) {
       this._connect(r);
       return;
@@ -4659,7 +4659,7 @@ var Eo = T((rd, So) => {
       });
     });
   };
-  Y.prototype.query = function(r, e, t) {
+  Y2.prototype.query = function(r, e, t) {
     var n, i, s, o, u;
     if (r == null) throw new TypeError("Client was passed a null or undefined query");
     if (typeof r.submit == "function") s = r.query_timeout || this.connectionParameters.query_timeout, i = n = r, typeof e == "function" && (r.callback = e);
@@ -4689,7 +4689,7 @@ var Eo = T((rd, So) => {
       n.handleError(new Error("Client has encountered a connection error and is not queryable"));
     }), i);
   };
-  Y.prototype.end = function(r) {
+  Y2.prototype.end = function(r) {
     var e = this;
     this._ending = true, this._connected || this.once("connect", this.end.bind(this, r));
     var t;
@@ -4701,10 +4701,10 @@ var Eo = T((rd, So) => {
       });
     }), t;
   };
-  Y.prototype._hasActiveQuery = function() {
+  Y2.prototype._hasActiveQuery = function() {
     return this._activeQuery && this._activeQuery.state !== "error" && this._activeQuery.state !== "end";
   };
-  Y.prototype._pulseQueryQueue = function(r) {
+  Y2.prototype._pulseQueryQueue = function(r) {
     if (this._connected && !this._hasActiveQuery()) {
       var e = this._queryQueue.shift();
       if (!e) {
@@ -4718,22 +4718,22 @@ var Eo = T((rd, So) => {
       });
     }
   };
-  Y.prototype.cancel = function(r) {
+  Y2.prototype.cancel = function(r) {
     this._activeQuery === r ? this.native.cancel(function() {
     }) : this._queryQueue.indexOf(r) !== -1 && this._queryQueue.splice(this._queryQueue.indexOf(r), 1);
   };
-  Y.prototype.ref = function() {
+  Y2.prototype.ref = function() {
   };
-  Y.prototype.unref = function() {
+  Y2.prototype.unref = function() {
   };
-  Y.prototype.setTypeParser = function(r, e, t) {
+  Y2.prototype.setTypeParser = function(r, e, t) {
     return this._types.setTypeParser(
       r,
       e,
       t
     );
   };
-  Y.prototype.getTypeParser = function(r, e) {
+  Y2.prototype.getTypeParser = function(r, e) {
     return this._types.getTypeParser(r, e);
   };
 });
@@ -5527,9 +5527,9 @@ import { randomBytes } from "node:crypto";
     L.push(["Later on", "Water less and less. Many natives can live on rain once they're settled." + (tree ? " Give trees water in dry spells through their second summer." : ""), tree ? ["start", "trees"] : ["start"]]);
     return L;
   }
-  function sources(list) {
+  function sources(list2) {
     var seen = {};
-    return list.filter(function(k) {
+    return list2.filter(function(k) {
       return SRC[k] && !seen[k] && (seen[k] = 1);
     }).map(function(k) {
       return SRC[k];
@@ -5690,6 +5690,87 @@ ${link}`, stop: link });
   };
 }
 
+// server/watch.mjs
+var HOUR = 36e5;
+var AT = { lat: 30.2747, lon: -97.7404, zip: "78701" };
+var X = AT.lon * 111319.4908;
+var Y = Math.log(Math.tan((90 + AT.lat) * Math.PI / 360)) * 6378137;
+var box = (m) => [X - m, Y - m, X + m, Y + m].map((n) => n.toFixed(1)).join(",");
+var deg = (d2) => [AT.lon - d2, AT.lat - d2, AT.lon + d2, AT.lat + d2].map((n) => n.toFixed(5)).join(",");
+var json = (f) => async (r) => {
+  const d2 = await r.json();
+  return !d2.error && !!f(d2);
+};
+var picture = async (r) => /^image\//.test(r.headers.get("content-type") || "") && (await r.arrayBuffer()).byteLength > 500;
+var post = (type, body) => ({ method: "POST", headers: { "content-type": type }, body });
+var GIS = "https://feature.geographic.texas.gov/arcgis/rest/services/";
+var SERVICES = (key2) => [
+  { id: "sharp", name: "Esri's sharp aerial photo", hurt: "People get the blurrier government photo.", url: "https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/53940/29953?token=" + key2, good: picture, skip: !key2 },
+  { id: "typing", name: "Esri's address suggestions", hurt: "No suggestions show while someone types an address. Search still works.", url: "https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer/suggest?f=json&countryCode=USA&maxSuggestions=1&text=1100%20Congress%20Ave%20Austin&token=" + key2, good: json((d2) => Array.isArray(d2.suggestions)), skip: !key2 },
+  { id: "usgs", name: "The USGS aerial photo", hurt: "In Texas the state's photo fills in. Elsewhere there may be no photo.", url: `https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=${box(60)}&bboxSR=3857&imageSR=3857&size=200,200&format=jpg&f=image`, good: picture, wait: 6e4 },
+  { id: "txphoto", name: "The state's aerial photo", hurt: "It's the spare, so people only notice if the USGS photo is down too.", url: `https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer/exportImage?bbox=${box(60)}&bboxSR=3857&imageSR=3857&size=200,200&format=jpg&f=image`, good: picture },
+  { id: "txpoints", name: "The state's address list", hurt: "Some Texas addresses land on the street, not the house.", url: GIS + "Address_Points/stratmap_address_points_48_most_recent/MapServer/0/query?where=1%3D1&outFields=full_addr&returnGeometry=false&resultRecordCount=1&inSR=4326&geometryType=esriGeometryEnvelope&geometry=" + deg(4e-3) + "&f=json", good: json((d2) => Array.isArray(d2.features)) },
+  { id: "txlots", name: "The state's property lines", hurt: `No yellow lines, and "Add my property line" can't work.`, url: GIS + `Parcels/stratmap_land_parcels_48_most_recent/MapServer/export?bbox=${box(120)}&bboxSR=3857&imageSR=3857&size=300,300&format=png32&transparent=true&f=image`, good: picture },
+  { id: "osm", name: "OpenStreetMap address search", hurt: "Fewer addresses are found.", url: "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&q=1100%20Congress%20Ave%2C%20Austin%2C%20TX", good: json((d2) => Array.isArray(d2)) },
+  { id: "census", name: "Census address search", hurt: "Fewer addresses are found.", url: "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address=1100%20Congress%20Ave%2C%20Austin%2C%20TX", good: json((d2) => d2.result) },
+  { id: "houses", name: "House outlines", hurt: "OpenStreetMap's outlines fill in where it has them. If not, people draw their own house.", url: "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/MSBFP2/FeatureServer/0/query?where=1%3D1&geometry=" + deg(4e-4) + "&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&f=json", good: json((d2) => Array.isArray(d2.features)) },
+  { id: "osmhouses", name: "OpenStreetMap house outlines", hurt: "It's the spare for house outlines.", url: "https://overpass-api.de/api/interpreter?data=" + encodeURIComponent(`[out:json][timeout:20];way["building"](around:35,${AT.lat},${AT.lon});out ids;`), good: json((d2) => Array.isArray(d2.elements)) },
+  { id: "soil", name: "USDA soil", hurt: "New yards don't get their soil. People can still pick it themselves.", url: "https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest", with: post("application/json", JSON.stringify({ format: "JSON", query: "SELECT TOP 1 mukey FROM mapunit" })), good: json((d2) => d2.Table) },
+  { id: "region", name: "EPA regions", hurt: "New yards don't learn which plants grew there first.", url: `https://geodata.epa.gov/arcgis/rest/services/ORD/USEPA_Ecoregions_Level_III_and_IV/MapServer/7/query?geometry=${AT.lon},${AT.lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=US_L3CODE&returnGeometry=false&f=json`, good: json((d2) => d2.features && d2.features.length) },
+  { id: "weather", name: "Weather history", hurt: "New yards get the usual Texas dates, not their own.", url: "https://data.rcc-acis.org/GridData", with: post("application/x-www-form-urlencoded", "params=" + encodeURIComponent(JSON.stringify({ loc: AT.lon + "," + AT.lat, grid: "21", sdate: "2024-01-01", edate: "2024-01-02", elems: [{ name: "mint" }] }))), good: json((d2) => d2.data && d2.data.length) },
+  { id: "zone", name: "Hardiness zones", hurt: "New yards don't get a zone.", url: `https://phzmapi.org/${AT.zip}.json`, good: json((d2) => d2.zone) },
+  { id: "height", name: "USGS ground heights", hurt: "Slope and rain don't work for new yards.", url: `https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=${box(60)}&bboxSR=3857&imageSR=3857&size=40,40&format=png&f=image`, wait: 6e4, good: async (r) => /^image\//.test(r.headers.get("content-type") || "") },
+  { id: "nearby", name: "iNaturalist sightings", hurt: "The plant picker can't show what people have seen nearby.", url: `https://api.inaturalist.org/v2/observations/species_counts?taxon_id=47157&lat=${AT.lat.toFixed(1)}&lng=${AT.lon.toFixed(1)}&radius=10&per_page=1&fields=(count:!t)`, good: json((d2) => Array.isArray(d2.results)) }
+].filter((s) => !s.skip);
+async function works(s, send) {
+  for (let i = 0; i < 2; i++) {
+    try {
+      const w = s.with || {}, r = await send(s.url, { ...w, headers: { "user-agent": "PrairiePlotter service check (www.prairieplotter.com)", referer: "https://www.prairieplotter.com/", ...w.headers || {} }, signal: AbortSignal.timeout(s.wait || 25e3) });
+      if (r.ok && await s.good(r)) return true;
+    } catch {
+    }
+  }
+  return false;
+}
+var list = (L) => L.map((s) => `${s.name}
+${s.hurt}`).join("\n\n");
+var several = (L, one, many) => L.length === 1 ? L[0].name + " " + one : L.length + " services " + many;
+function watch({ db, one, mail, now, reply, to: to2, key: key2, send = fetch }) {
+  return {
+    "GET /api/watch": async () => {
+      const t = now();
+      await db.all("INSERT INTO watch (what, since, misses, told) VALUES ('run', 0, 0, 0) ON CONFLICT (what) DO NOTHING", []);
+      if (!await one("UPDATE watch SET since = $1 WHERE what = 'run' AND since < $2 RETURNING what", [t, t - 2 * HOUR])) return reply({ ok: true });
+      const S = SERVICES(key2), up = await Promise.all(S.map((s) => works(s, send))), was = Object.fromEntries((await db.all("SELECT what, misses, told FROM watch", [])).map((r) => [r.what, r])), down = [], back = [];
+      for (let i = 0; i < S.length; i++) {
+        const s = S[i], w = was[s.id];
+        if (up[i]) {
+          if (w && Number(w.told)) back.push(s);
+          else if (w) await db.all("DELETE FROM watch WHERE what = $1", [s.id]);
+          continue;
+        }
+        await db.all("INSERT INTO watch (what, since, misses, told) VALUES ($1, $2, 1, 0) ON CONFLICT (what) DO UPDATE SET misses = watch.misses + 1", [s.id, t]);
+        console.error("watch: " + s.id + " didn't answer");
+        if (w && !Number(w.told)) down.push(s);
+      }
+      if (!mail || !to2 || !(down.length || back.length)) return reply({ ok: true });
+      const subject = "PrairiePlotter: " + (down.length ? several(down, "isn't working", "aren't working") : several(back, "is back", "are back"));
+      try {
+        await mail({ to: to2, subject, text: [down.length && `These haven't answered for about three hours:
+
+${list(down)}`, back.length && `Working again:
+
+${back.map((s) => s.name).join("\n")}`, down.length && "There's nothing you need to do right away. You'll get one more email when they're back."].filter(Boolean).join("\n\n") });
+        for (const s of down) await db.all("UPDATE watch SET told = 1 WHERE what = $1", [s.id]);
+        for (const s of back) await db.all("DELETE FROM watch WHERE what = $1", [s.id]);
+      } catch {
+        console.error("watch: the email could not be sent");
+      }
+      return reply({ ok: true });
+    }
+  };
+}
+
 // server/api.mjs
 var MIN = 6e4;
 var DAY3 = 864e5;
@@ -5708,7 +5789,7 @@ var Stop = class extends Error {
     this.more = more;
   }
 };
-function make({ db, mail, google: google2, secret, now = Date.now, secure = true, may = () => true }) {
+function make({ db, mail, google: google2, secret, owner = "", esri = "", send, now = Date.now, secure = true, may = () => true }) {
   const one = async (q, v2) => (await db.all(q, v2))[0];
   if (!secret || secret.length < 32) throw new Error("Set a secret of at least 32 characters.");
   const lock = (email, code) => createHmac2("sha256", secret).update(email + " " + code).digest("hex");
@@ -5807,8 +5888,8 @@ function make({ db, mail, google: google2, secret, now = Date.now, secure = true
       return reply({ gone: true }, 200, { "set-cookie": cookie("", 0) });
     },
     "GET /api/everything": async (req) => {
-      const p = await must(req), Y = await db.all("SELECT * FROM yard WHERE person = $1 ORDER BY saved DESC", [p.id]);
-      return reply({ email: p.email, monthlyReminder: !!await one("SELECT person FROM nudge WHERE person = $1", [p.id]), yards: Y.map(full) }, 200, { "content-disposition": 'attachment; filename="my-yards.json"' });
+      const p = await must(req), Y2 = await db.all("SELECT * FROM yard WHERE person = $1 ORDER BY saved DESC", [p.id]);
+      return reply({ email: p.email, monthlyReminder: !!await one("SELECT person FROM nudge WHERE person = $1", [p.id]), yards: Y2.map(full) }, 200, { "content-disposition": 'attachment; filename="my-yards.json"' });
     },
     "GET /api/yards": async (req) => {
       const p = await must(req);
@@ -5860,7 +5941,7 @@ function make({ db, mail, google: google2, secret, now = Date.now, secure = true
       return reply({ name: y2.name, drawing: d2 });
     }
   };
-  const paths = { ...mail ? byMail : {}, ...google2 ? google({ ...google2, may, db, one, now, key, secure, welcome, slow: (ip) => slow("google " + hash(ip), 40, 60 * MIN) }) : {}, ...mail || google2 ? accounts : {}, ...mail ? nudge({ db, one, mail, now, must, body, reply, Stop }) : {}, ...tell({ db, secret, now, body, slow, reply, Stop }) };
+  const paths = { ...mail ? byMail : {}, ...google2 ? google({ ...google2, may, db, one, now, key, secure, welcome, slow: (ip) => slow("google " + hash(ip), 40, 60 * MIN) }) : {}, ...mail || google2 ? accounts : {}, ...mail ? nudge({ db, one, mail, now, must, body, reply, Stop }) : {}, ...watch({ db, one, mail, now, reply, to: owner, key: esri, send }), ...tell({ db, secret, now, body, slow, reply, Stop }) };
   return async function handle2(req, ip = "") {
     try {
       const u = new URL(req.url), m = u.pathname.match(/^\/api\/(yards|shared)\/([\w-]{8,64})(\/link)?$/), path = m ? `/api/${m[1]}/:id${m[3] || ""}` : u.pathname, go2 = paths[`${req.method} ${path}`];
@@ -5879,7 +5960,7 @@ function make({ db, mail, google: google2, secret, now = Date.now, secure = true
 }
 
 // server/schema.sql
-var schema_default = "-- Works in Postgres (hosted) and SQLite (this computer). Times are milliseconds since 1970.\nCREATE TABLE IF NOT EXISTS person (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, made BIGINT NOT NULL, google TEXT UNIQUE);\nCREATE TABLE IF NOT EXISTS code (email TEXT PRIMARY KEY, hash TEXT NOT NULL, ends BIGINT NOT NULL, tries INTEGER NOT NULL);\nCREATE TABLE IF NOT EXISTS visit (hash TEXT PRIMARY KEY, person TEXT NOT NULL REFERENCES person(id) ON DELETE CASCADE, ends BIGINT NOT NULL);\nCREATE TABLE IF NOT EXISTS yard (id TEXT PRIMARY KEY, person TEXT NOT NULL REFERENCES person(id) ON DELETE CASCADE, name TEXT NOT NULL, drawing TEXT NOT NULL, version INTEGER NOT NULL, saved BIGINT NOT NULL);\nCREATE TABLE IF NOT EXISTS link (token TEXT PRIMARY KEY, yard TEXT NOT NULL UNIQUE REFERENCES yard(id) ON DELETE CASCADE, made BIGINT NOT NULL);\n-- Who wants the monthly reminder. stop is the key in the email's link that turns it off, and last is the month of the newest one, like 2026-12.\nCREATE TABLE IF NOT EXISTS nudge (person TEXT PRIMARY KEY REFERENCES person(id) ON DELETE CASCADE, stop TEXT NOT NULL UNIQUE, last TEXT NOT NULL);\nCREATE TABLE IF NOT EXISTS knock (who TEXT NOT NULL, at BIGINT NOT NULL);\nCREATE INDEX IF NOT EXISTS yard_person ON yard(person);\nCREATE INDEX IF NOT EXISTS visit_person ON visit(person);\nCREATE INDEX IF NOT EXISTS knock_who ON knock(who, at);\nCREATE TABLE IF NOT EXISTS tally (day TEXT NOT NULL, what TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, what));\nCREATE TABLE IF NOT EXISTS report (at BIGINT NOT NULL, text TEXT NOT NULL, said TEXT NOT NULL);\n";
+var schema_default = "-- Works in Postgres (hosted) and SQLite (this computer). Times are milliseconds since 1970.\nCREATE TABLE IF NOT EXISTS person (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, made BIGINT NOT NULL, google TEXT UNIQUE);\nCREATE TABLE IF NOT EXISTS code (email TEXT PRIMARY KEY, hash TEXT NOT NULL, ends BIGINT NOT NULL, tries INTEGER NOT NULL);\nCREATE TABLE IF NOT EXISTS visit (hash TEXT PRIMARY KEY, person TEXT NOT NULL REFERENCES person(id) ON DELETE CASCADE, ends BIGINT NOT NULL);\nCREATE TABLE IF NOT EXISTS yard (id TEXT PRIMARY KEY, person TEXT NOT NULL REFERENCES person(id) ON DELETE CASCADE, name TEXT NOT NULL, drawing TEXT NOT NULL, version INTEGER NOT NULL, saved BIGINT NOT NULL);\nCREATE TABLE IF NOT EXISTS link (token TEXT PRIMARY KEY, yard TEXT NOT NULL UNIQUE REFERENCES yard(id) ON DELETE CASCADE, made BIGINT NOT NULL);\n-- Who wants the monthly reminder. stop is the key in the email's link that turns it off, and last is the month of the newest one, like 2026-12.\nCREATE TABLE IF NOT EXISTS nudge (person TEXT PRIMARY KEY REFERENCES person(id) ON DELETE CASCADE, stop TEXT NOT NULL UNIQUE, last TEXT NOT NULL);\n-- Outside services that didn't answer. The row called run says when the last check was.\nCREATE TABLE IF NOT EXISTS watch (what TEXT PRIMARY KEY, since BIGINT NOT NULL, misses INTEGER NOT NULL, told INTEGER NOT NULL);\nCREATE TABLE IF NOT EXISTS knock (who TEXT NOT NULL, at BIGINT NOT NULL);\nCREATE INDEX IF NOT EXISTS yard_person ON yard(person);\nCREATE INDEX IF NOT EXISTS visit_person ON visit(person);\nCREATE INDEX IF NOT EXISTS knock_who ON knock(who, at);\nCREATE TABLE IF NOT EXISTS tally (day TEXT NOT NULL, what TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, what));\nCREATE TABLE IF NOT EXISTS report (at BIGINT NOT NULL, text TEXT NOT NULL, said TEXT NOT NULL);\n";
 
 // server/serve.mjs
 function open(run) {
@@ -5902,14 +5983,14 @@ function mailer(key2, from, send = fetch) {
       method: "POST",
       headers: { authorization: "Bearer " + key2, "content-type": "application/json" },
       signal: AbortSignal.timeout(8e3),
-      body: JSON.stringify(stop ? { from: from.replace("codes@", "reminders@"), to: [to2], subject, text, headers: { "List-Unsubscribe": `<${stop}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } } : { from, to: [to2], subject: "Your PrairiePlotter code is " + code, text: `Your sign-in code is ${code}.
+      body: JSON.stringify(subject && !stop ? { from: from.replace("codes@", "site@"), to: [to2], subject, text } : stop ? { from: from.replace("codes@", "reminders@"), to: [to2], subject, text, headers: { "List-Unsubscribe": `<${stop}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } } : { from, to: [to2], subject: "Your PrairiePlotter code is " + code, text: `Your sign-in code is ${code}.
 
 Type it on the page where you asked for it. It works for 10 minutes.
 
 If you didn't ask for this, you can ignore it. Don't share the code with anyone.` })
     });
     if (!r.ok) {
-      console.error((stop ? "nudge" : "code") + ": the email service said", r.status);
+      console.error((stop ? "nudge" : subject ? "watch" : "code") + ": the email service said", r.status);
       throw new Error("mail");
     }
   };
@@ -5918,7 +5999,7 @@ function serve(env, run) {
   const google2 = env.GOOGLE_ID && env.GOOGLE_SECRET ? { id: env.GOOGLE_ID, secret: env.GOOGLE_SECRET } : null;
   const secret = env.YARD_SECRET || createHmac3("sha256", env.DATABASE_URL).update("prairieplotter codes").digest("hex");
   const mine = String(env.MAIL_TO || "").toLowerCase().match(/[^\s@<>"',;]+@[^\s@<>"',;]+/g) || [], may = (email) => env.ACCOUNTS_OPEN === "yes" || mine.includes(email);
-  const api = make({ may, db: open(run), mail: env.RESEND_API_KEY ? mailer(env.RESEND_API_KEY, env.MAIL_FROM || "PrairiePlotter <codes@prairieplotter.com>") : null, google: google2, secret });
+  const api = make({ may, db: open(run), mail: env.RESEND_API_KEY ? mailer(env.RESEND_API_KEY, env.MAIL_FROM || "PrairiePlotter <codes@prairieplotter.com>") : null, google: google2, secret, owner: mine[0], esri: env.ESRI_KEY });
   return async (req) => {
     const u = new URL(req.url), p = u.searchParams.get("__path");
     u.searchParams.delete("__path");
